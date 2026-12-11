@@ -1,0 +1,19 @@
+<svg viewBox="2.3 0.7 40.6 40.6" role="img" xmlns="http://www.w3.org/2000/svg" width="64" height="64"><title>empiROAR logo</title>
+    <g id="export-plain-lockup">
+      <g transform="translate(10.3 1.85) scale(0.1) translate(-475 -266)">
+<defs><clipPath id="export-plain-penguin-clip"><use href="#export-plain-penguin-silhouette"/></clipPath></defs>
+<g data-part="dancer"><path id="export-plain-penguin-silhouette" fill="#155B82" d="M529.283 297.162 A85 70 0 0 1 683.727 348.07 C681.946 356.448 678.337 364.437 676.494 376.565 C674.652 388.693 674.576 404.959 676.619 417.104 C678.661 429.249 682.822 437.274 686.193 445.618 A111 131 0 1 1 475 502 C475 479.867 479.753 457.735 485.72 431.973 C491.688 406.211 498.871 376.821 505.454 353.035 C512.038 329.249 518.021 311.069 529.283 297.162 Z"/><g clip-path="url(#export-plain-penguin-clip)">
+  <path data-part="bib" fill="#FFFFFF" d="M684.948 338.443 A85 70 0 0 1 683.727 348.07 C681.946 356.448 678.337 364.437 676.494 376.565 C674.652 388.693 674.576 404.959 676.619 417.104 C678.661 429.249 682.822 437.274 686.193 445.618 A111 131 0 0 1 539.089 620.726 C528 599 535 561 553 530 C570 501 595 478 600 442 C604 420 592.42 382.47 603 362 C606 351.9 616.275 355.69 632.875 350.89 C649.104 352.188 667.577 348.639 684.948 338.443 Z"/>
+  <path data-part="rim" fill="none" stroke="#155B82" stroke-width="8" d="M684.948 338.443 A85 70 0 0 1 683.727 348.07 C681.946 356.448 678.337 364.437 676.494 376.565 C674.652 388.693 674.576 404.959 676.619 417.104 C678.661 429.249 682.822 437.274 686.193 445.618 A111 131 0 0 1 514.651 602.352"/>
+  <path data-part="cheek" fill="#20BFC2" d="M586 311 C584.11 332.42 605.24 348.68 632.875 350.89 C617.875 356.89 607.6 353.1 603 362 C585 365 566 376 554 371 C541 363 544 343 552 328 C559 316 570 305 579 304 C583 303 586 306 586 311 Z"/>
+</g><path data-part="flipper" fill="#159DD0" transform="rotate(0 575 419)" d="M575 410 C587 406 593 416 593 430 C593 456 573 480 550 504 C528 527 512 550 501 568 C497 574 492 573 491 565 C488 525 502 478 526 447 C543 425 562 414 575 410 Z"/><g data-part="head" transform="translate(600 336) rotate(0)">
+  <g transform="translate(38 -31)" fill="#FFFFFF">
+    <circle data-part="open-eye" r="9.5" transform="scale(1 1)" opacity="1"/>
+  </g>
+  <g data-part="bill" fill="#159DD0" transform="translate(83.5 -14) scale(1.25)">
+    <path data-part="lower-bill" transform="rotate(0)" d="M-12 1 C-12 -3 -3 -1.5 0 -.55 C9 -.7 30 -6.25 30 -4 C30 -.3 11 10.1 2 10.8 C-5 11.4 -12 7.5 -12 1 Z"/>
+    <path data-part="upper-bill" transform="rotate(0)" d="M-12 1 C-12 -6 -8.5 -12 -2 -12 C8 -12.5 30 -8.4 30 -4 C30 -1.8 10 .8 0 .6 C-6 1.9 -12 5.5 -12 1 Z"/>
+  </g>
+</g><g data-part="feet" fill="#159DD0"><path d="M529 618h40c9 0 16 7 16 16s-7 15-16 15h-40c-10 0-16-6-16-15s6-16 16-16Z"/><path d="M614 618h41c9 0 16 7 16 16s-7 15-16 15h-41c-9 0-15-6-15-15s6-16 15-16Z"/></g></g></g>
+    </g>
+  </svg>

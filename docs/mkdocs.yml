@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
-site_name: Empiroar Docs
+site_name: empiROAR Docs
 repo_url: https://github.com/empirico-oss/empiroar
 site_url: https://docs.empiroar.io/
 docs_dir: .
@@ -17,8 +17,8 @@ validation:
 
 theme:
   name: material
-  favicon: assets/penguin-light.svg
-  logo: assets/penguin-light.svg
+  favicon: assets/favicon.ico
+  logo: assets/favicon.svg
   features:
     - content.action.edit
     - content.code.copy
@@ -28,10 +28,12 @@ theme:
     - navigation.expand
   palette:
     - scheme: default
+      primary: white
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
+      primary: black
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
