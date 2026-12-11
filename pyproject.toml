@@ -65,7 +65,7 @@ build = ["maturin>=1.16.0,<2.0"]
 dev = [
     { include-group = "build" },
     "boto3>=1.43.6",
-    "duckdb>=2.0.0",
+    "duckdb>=2.0.1",
     "empiroar-dev",
     "empiroar-viz",
     # Dev-group rather than a root dependency, mirroring empiroar-testkit: the
@@ -74,14 +74,14 @@ dev = [
     # license-check uses `--all-groups`, and msprime is GPLv3.
     "empiroar-simulation",
     "empiroar-testkit",
-    "pandas>=3.1.1",
+    "pandas>=3.1.2",
     "polars>=1.0",
     "psutil>=7.0.0",
     "pyspark>=4.3.0",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "pytest-cov",
-    "ruff>=0.17.5",
+    "ruff>=0.17.6",
     "cargo-zigbuild>=0.24.1",
     "ipykernel>=7.4.0"
 ]

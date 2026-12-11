@@ -13,7 +13,7 @@ dependencies = [
     # declared even though it arrives transitively via empiroar-testkit.
     # pathlib.Path would collapse the ``//`` in an ``s3://``/``gs://`` authority;
     # UPath preserves it.
-    "universal-pathlib>=0.3.10",
+    "universal-pathlib>=0.3.11",
 ]
 
 [tool.uv.sources]

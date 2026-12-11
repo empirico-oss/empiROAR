@@ -9,7 +9,7 @@ requires-python = ">=3.11"
 classifiers = ["Private :: Do Not Upload"]
 dependencies = [
     "dunamai==1.26.5",
-    "packaging>=24",
+    "packaging>=26.4",
     "pyarrow>=26.0.1",
     "tomlkit>=0.13,<0.14",
 ]
