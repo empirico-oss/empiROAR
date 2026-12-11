@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img src="docs/assets/logo.svg" alt="empiROAR" width="260">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-hero-dark.svg">
+    <img src="docs/assets/logo-hero.svg" alt="empiROAR" width="260">
   </picture>
 </h1>
 

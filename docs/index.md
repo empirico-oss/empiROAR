@@ -1,6 +1,6 @@
 <h1>
-  <img src="assets/logo.svg#only-light" alt="empiROAR" width="260">
-  <img src="assets/logo-dark.svg#only-dark" alt="empiROAR" width="260">
+  <img src="assets/logo-hero.svg#only-light" alt="empiROAR" width="260">
+  <img src="assets/logo-hero-dark.svg#only-dark" alt="empiROAR" width="260">
 </h1>
 
 A high-performance streaming GWAS and variant analysis toolkit written in Rust.
