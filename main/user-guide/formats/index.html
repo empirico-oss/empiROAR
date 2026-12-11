@@ -1,0 +1,3680 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/formats/">
+      
+      
+        <link rel="prev" href="../end-to-end-example/">
+      
+      
+        <link rel="next" href="../dosage-vs-hard-calls/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Input/Output Formats - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#inputoutput-formats" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Input/Output Formats
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#genetic-data-roar-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROAR format
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ROAR format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-hard-calls-were-made" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How hard calls were made
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How hard calls were made">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hard-calls-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hard calls only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recorded-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recorded settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant identifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parquet-writer-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parquet writer settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parquet writer settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#roar-format-versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROAR format versioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consumer-orientation-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How analyses interpret stored alleles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vcf-bcf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VCF / BCF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VCF / BCF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-ingest-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ingest reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-ingest-drops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ingest drops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-trip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round trip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bgen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BGEN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BGEN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-ingest-reads_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ingest reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-sample-identifiers-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where sample identifiers come from
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-ingest-drops_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ingest drops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-trip_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round trip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pgen-plink-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PGEN (PLINK 2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PGEN (PLINK 2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dosage-tracks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dosage tracks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-pgen-ingest-refuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What PGEN ingest refuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-is-no-sidecar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PGEN uses its built-in index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-trip_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round trip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tree-sequences-msprimetskit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tree sequences (msprime/tskit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#genotype-table-tsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Genotype table (TSV)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phenotype-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phenotype Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phenotype Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#covariate-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Covariate Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sample-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample Lists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample Lists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-set-configuration-jsonl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample Set Configuration (JSONL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample sets and cohorts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample sets and cohorts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-filters-are-not-sample-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample filters are not sample sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variant-list-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant Lists
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#genetic-data-roar-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROAR format
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ROAR format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-hard-calls-were-made" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How hard calls were made
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How hard calls were made">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hard-calls-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hard calls only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recorded-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recorded settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant identifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parquet-writer-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parquet writer settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parquet writer settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#roar-format-versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROAR format versioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consumer-orientation-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How analyses interpret stored alleles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vcf-bcf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VCF / BCF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VCF / BCF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-ingest-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ingest reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-ingest-drops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ingest drops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-trip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round trip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bgen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BGEN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BGEN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-ingest-reads_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ingest reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-sample-identifiers-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where sample identifiers come from
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-ingest-drops_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ingest drops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-trip_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round trip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pgen-plink-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PGEN (PLINK 2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PGEN (PLINK 2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dosage-tracks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dosage tracks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-pgen-ingest-refuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What PGEN ingest refuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-is-no-sidecar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PGEN uses its built-in index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-trip_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round trip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tree-sequences-msprimetskit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tree sequences (msprime/tskit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#genotype-table-tsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Genotype table (TSV)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phenotype-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phenotype Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phenotype Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#covariate-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Covariate Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sample-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample Lists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample Lists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-set-configuration-jsonl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample Set Configuration (JSONL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample sets and cohorts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample sets and cohorts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-filters-are-not-sample-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample filters are not sample sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variant-list-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant Lists
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/formats.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="inputoutput-formats">Input/Output Formats</h1>
+<p><a href="#genetic-data-roar-format">Roar genotypes</a> · <a href="#phenotype-data">Phenotypes</a> · <a href="#covariate-data">Covariates</a> · <a href="../gwas/#output-schema">GWAS result columns</a></p>
+<h2 id="genetic-data-roar-format">ROAR format</h2>
+<p>Directory containing chromosome-partitioned parquet files with Roaring bitmap-encoded genotypes:</p>
+<div class="highlight"><pre><span></span><code>&lt;dataset&gt;/
+  metadata.json
+  chrom=chr1/
+    part-0.parquet
+    part-1.parquet
+  chrom=chr2/
+    ...
+</code></pre></div>
+<p><strong>Parquet Schema</strong> (per variant row):</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chrom</code></td>
+<td>string</td>
+<td>Chromosome</td>
+</tr>
+<tr>
+<td><code>pos</code></td>
+<td>uint32</td>
+<td>1-based position</td>
+</tr>
+<tr>
+<td><code>genetic_entity_id</code></td>
+<td>string</td>
+<td>Genetic-entity identifier. Named <code>id</code> on v2 and earlier datasets, still read via fallback. See <a href="#variant-identifiers">Variant identifiers</a> for how convert builds it</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>string</td>
+<td>Reference allele</td>
+</tr>
+<tr>
+<td><code>alt</code></td>
+<td>string</td>
+<td>Alternate allele</td>
+</tr>
+<tr>
+<td><code>encoded_allele_is_alt</code></td>
+<td>bool</td>
+<td>Legacy orientation flag; <code>false</code> when reference alignment swapped labels</td>
+</tr>
+<tr>
+<td><code>encoded_allele_flip</code></td>
+<td>bool</td>
+<td>Convert-time hom-complement audit on minor-allele-encoded datasets (<code>minor_allele_encoded=true</code>); <code>true</code> when full-cohort minor is the <code>ref</code> label</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>struct</td>
+<td>Extension metadata: nullable <code>variant_qc</code>, optional <code>reference_alignment</code> on fallback-kept rows</td>
+</tr>
+<tr>
+<td><code>genotypes</code></td>
+<td>binary</td>
+<td>Roaring bitmap-encoded genotype data</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Storage contract:</strong> <code>ref</code>/<code>alt</code> strings are convention-based (genome REF/ALT when aligned, else PLINK A1=ALT). The <code>encoded_homs</code> bitmap slot holds homozygotes of the encoded allele. When <code>minor_allele_encoded=true</code> that is the full-cohort minor homozygote: ALT/ALT if <code>encoded_allele_flip</code> is false (the minor allele is the <code>alt</code> label), REF/REF if it is true. When <code>minor_allele_encoded=false</code>, the slot is parquet ALT only if <code>encoded_allele_is_alt</code> is true, and REF/REF if reference alignment swapped the labels. Analyses recover the ALT-coded count from those flags, not from the slot name. GWAS tests stored <code>alt</code> by default; MAC/MAF filters use sample-set minor counts from labels, not the storage slot.</p>
+<p>The <code>genotypes</code> column contains Roaring bitmap-encoded genotype data for efficient storage and SIMD-optimized operations.</p>
+<p><strong>Dataset metadata</strong> (<code>metadata.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>roar_format_version</code></td>
+<td>On-disk format version (see <a href="#roar-format-versioning">compatibility policy</a>). Absent on pre-versioning datasets, read as <code>1</code></td>
+</tr>
+<tr>
+<td><code>reference_used</code></td>
+<td><code>true</code> when convert was run with <code>--reference</code>; <code>false</code> otherwise</td>
+</tr>
+<tr>
+<td><code>minor_allele_encoded</code></td>
+<td><code>true</code> when full-cohort minor-allele bitmap encoding was applied</td>
+</tr>
+<tr>
+<td><code>reference_unaligned_variants</code></td>
+<td><code>keep</code> or <code>drop</code> policy applied to reference-unaligned rows (<code>Mismatch</code>/<code>Ambiguous</code>) during reference-aware convert</td>
+</tr>
+<tr>
+<td><code>sample_ids</code></td>
+<td>Canonical sample ordering for all bitmap indices</td>
+</tr>
+<tr>
+<td><code>hard_calls</code></td>
+<td>How the stored hard calls were made: <code>rule</code>, its threshold, and the source <code>field</code> the rule read. See <a href="#how-hard-calls-were-made">How hard calls were made</a>. Absent when no single rule is known for every partition</td>
+</tr>
+</tbody>
+</table>
+<p><a id="hard-call-provenance"></a></p>
+<h4 id="how-hard-calls-were-made">How hard calls were made</h4>
+<h5 id="hard-calls-only">Hard calls only</h5>
+<p>empiROAR analyzes hard-call genotypes: each sample at each variant is homozygous reference,
+heterozygous, homozygous alternate, or missing.
+Imputed genotype probabilities and dosages are hard-called once, at <code>convert</code>, by the rule you
+choose with <code>--hard-calls</code>. They are not copied into the dataset, and the source file is not
+modified. A dosage-based association analysis has to be run on the source file, with a tool that
+analyses dosages. <a href="../dosage-vs-hard-calls/">Dosage analysis vs hard-call analysis</a> measures
+the effect of hard calling on one simulated imputed cohort.</p>
+<p>The rules, their thresholds, which field each format reads, and when a rule is required are
+described in the <a href="../convert/#hard-calls">convert guide</a>. The rule a dataset was made by is
+recorded in <code>metadata.json</code> as <a href="#how-hard-calls-were-made"><code>hard_calls</code></a>.</p>
+<h5 id="recorded-settings">Recorded settings</h5>
+<p><code>hard_calls</code> is an object that always has <code>rule</code> and <code>field</code>, plus the one threshold its rule
+uses:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rule</code></td>
+<td><code>file</code>, <code>probability</code>, or <code>dosage</code> (see the <a href="../convert/#the-rules">rule table</a>)</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td>The source field the rule read, as the input names it: <code>GT</code>, <code>DS</code> or <code>GP</code> (<code>--from vcf</code>), <code>probabilities</code> (<code>--from bgen</code>), <code>hard-call track</code> (<code>--from pgen</code>), <code>genotypes</code> (<code>--from plink</code>, <code>--from trees</code>), or <code>mixed</code></td>
+</tr>
+<tr>
+<td><code>min_probability</code></td>
+<td>Only under <code>probability</code>: the threshold, a number held at six decimals</td>
+</tr>
+<tr>
+<td><code>max_dosage_distance</code></td>
+<td>Only under <code>dosage</code>: the threshold, a number held at six decimals</td>
+</tr>
+</tbody>
+</table>
+<p>Examples for each rule, followed by a dataset merged from different source fields:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">&quot;rule&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;file&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GT&quot;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">&quot;rule&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;probability&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;min_probability&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;probabilities&quot;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">&quot;rule&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dosage&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;max_dosage_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DS&quot;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">&quot;rule&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;file&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mixed&quot;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>How these settings are preserved when datasets are copied or merged:</p>
+<ul>
+<li><strong>Derived datasets carry it forward.</strong> <code>--from roar</code>, <code>variant-filter</code>, and the simulation
+  rewrites copy the input's value.</li>
+<li><strong>Merges compare rule and threshold.</strong> An append, a concurrent commit into a shared prefix, or a
+  ROAR <code>--concat-samples</code> whose partitions were made by a different rule or threshold is refused,
+  naming both. Thresholds are compared at six decimals.</li>
+<li><strong>A field-only difference records <code>mixed</code>.</strong> Partitions made by the same rule and threshold from
+  different source fields, such as a cohort read <code>--from plink</code> (<code>genotypes</code>) and one read
+  <code>--from pgen</code> (<code>hard-call track</code>), merge to <code>"field": "mixed"</code>. Only a merge produces <code>mixed</code>.</li>
+<li><strong>Absent means unknown.</strong> The key is absent for output whose writer states no rule (gene
+  burden output) and for any merge with data whose rule is unknown. Such a merge warns.
+  Appending to a dataset that lacks the key never adds it, because it would then describe
+  partitions that were not called under that rule.</li>
+</ul>
+<p>Python exposes it as <code>RoarDatasetSummary.hard_calls</code>.</p>
+<h3 id="variant-identifiers">Variant identifiers</h3>
+<p><code>genetic_entity_id</code> is not always <code>chrom:pos:ref:alt</code>, so do not derive allele orientation
+from it; read <code>ref</code> and <code>alt</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th><code>genetic_entity_id</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--from vcf</code>, <code>--from bgen</code>, <code>--from pgen</code>, <code>--from trees</code></td>
+<td><code>chrom:pos:REF:ALT</code></td>
+</tr>
+<tr>
+<td><code>--from plink</code> with <code>--reference</code>, <code>--ref-from-id</code>, or <code>--bim-ref-allele a1\|a2</code></td>
+<td><code>chrom:pos:ref:alt</code>, rebuilt from the aligned alleles</td>
+</tr>
+<tr>
+<td><code>--from plink</code> without any of those flags</td>
+<td>The <code>.bim</code> SNP ID (column 2) when it contains <code>:</code>, with its chromosome prefix replaced by the canonical chromosome; otherwise <code>chrom:pos:A1:A2</code> in <code>.bim</code> column order</td>
+</tr>
+</tbody>
+</table>
+<p>Without an orienting flag, PLINK ingest stores A1 as <code>alt</code> and A2 as <code>ref</code>, so a synthesized
+<code>chrom:pos:A1:A2</code> reads as <code>chrom:pos:alt:ref</code>. For example, a <code>.bim</code> row
+<code>1  rs1  0  100  G  A</code> becomes <code>genetic_entity_id = chr1:100:G:A</code> with <code>ref = A</code> and <code>alt = G</code>.</p>
+<h3 id="parquet-writer-settings">Parquet writer settings</h3>
+<p>Every ROAR Parquet file that <code>convert</code>, <code>variant-filter</code> and <code>experimental sample</code> write uses the same writer
+settings. Storage sizes for a ROAR dataset depend on them.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Flag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rows per row group</td>
+<td>At most 1,000, except <code>--from trees</code> (below)</td>
+<td><code>--rows-per-batch</code></td>
+</tr>
+<tr>
+<td>Row groups per file</td>
+<td>At most 10, so at most 10,000 rows per file except <code>--from trees</code></td>
+<td><code>--batches-per-file</code></td>
+</tr>
+<tr>
+<td><code>genotypes</code> compression</td>
+<td>ZSTD level 3</td>
+<td><code>--genotype-compression zstd\|snappy\|uncompressed</code></td>
+</tr>
+<tr>
+<td>Compression of every other column</td>
+<td>ZSTD level 3</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Dictionary encoding</td>
+<td>On for <code>chrom</code>, <code>ref</code> and <code>alt</code> only; off for every other column</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>pos</code> encoding</td>
+<td><code>DELTA_BINARY_PACKED</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>Choose the <code>genotypes</code> codec with <code>--genotype-compression</code>; every other column always uses ZSTD.</p>
+<table>
+<thead>
+<tr>
+<th>Codec</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zstd</code> (default, level 3)</td>
+<td>General default: modest CPU cost, smaller files and less I/O for cloud or network reads. Matches the GWAS and WGR result writers.</td>
+</tr>
+<tr>
+<td><code>snappy</code></td>
+<td>Faster compression and decompression than ZSTD with a weaker ratio; useful when CPU is the bottleneck but some size reduction is still wanted.</td>
+</tr>
+<tr>
+<td><code>uncompressed</code></td>
+<td>No compression CPU on write or read; files are larger. Use when storage is cheap or decompression latency matters more than disk space.</td>
+</tr>
+</tbody>
+</table>
+<p><code>--from trees</code> ignores <code>--rows-per-batch</code>. Its row-group width is the decode window that
+<code>--trees-memory-ceiling-bytes</code> allows (2 GiB of batches by default), which is not capped at
+1,000 and can be much wider. A file holds up to that width times <code>--batches-per-file</code> rows.
+The run logs the width as <code>window width N rows</code>. Before comparing storage sizes across inputs,
+read the row-group counts from the Parquet footers of any trees-derived dataset.</p>
+<p>The Parquet footer carries no ROAR key-value metadata. Its only key-value entry is the
+<code>ARROW:schema</code> entry the Arrow writer adds. Dataset-level metadata lives in <code>metadata.json</code>.</p>
+<h4 id="roar-format-versioning">ROAR format versioning</h4>
+<p><code>roar_format_version</code> identifies the file format and determines which empiROAR
+versions can read it. It is separate from <code>package_version</code>, which records the
+software release that last wrote the metadata:</p>
+<ul>
+<li><strong>Backward-compatible reads.</strong> A reader opens any dataset whose
+  <code>roar_format_version</code> is at or below the version it supports.</li>
+<li><strong>Not forward-compatible.</strong> Opening a dataset newer than the reader supports
+  fails loudly (<code>incompatible .roar format version</code>) rather than silently
+  misinterpreting minor-allele bitmap semantics. Upgrade empiroar to read it.</li>
+<li><strong>Uniform within a dataset.</strong> Append requires the existing dataset's version to
+  match the writer's version. Overwrite writes the writer's version.</li>
+</ul>
+<p>Version map:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Format changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code> (default when absent)</td>
+<td>(Legacy) core parquet columns; <code>encoded_homs</code> holds ALT homs; <code>minor_allele_encoded</code> absent or <code>false</code></td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Orientation columns (<code>encoded_allele_is_alt</code>, <code>encoded_allele_flip</code>), optional <code>info</code> struct; minor-allele bitmap encoding when <code>minor_allele_encoded=true</code></td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Genotype identity column renamed <code>id</code> → <code>genetic_entity_id</code>. Readers accept v2 datasets by falling back to the legacy <code>id</code> column when <code>genetic_entity_id</code> is absent, so no re-conversion is required</td>
+</tr>
+</tbody>
+</table>
+<p>Per-variant reference-alignment status (<code>Aligned</code> / <code>Swapped</code> / <code>NoReference</code>) is not stored in parquet. When <code>reference_used</code> is true, orientation is recoverable from <code>encoded_allele_is_alt</code> (<code>true</code> = aligned, <code>false</code> = swapped). For PLINK input without reference alignment, allele labels are provisional and <code>encoded_allele_is_alt = true</code>.</p>
+<h4 id="consumer-orientation-support">How analyses interpret stored alleles</h4>
+<p>The storage choice does not change which allele a genotype refers to in analysis
+or export. empiROAR uses the dataset metadata and per-variant flags to interpret it.</p>
+<table>
+<thead>
+<tr>
+<th>Analysis or export</th>
+<th>How stored alleles are handled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GWAS / WGR</td>
+<td>Genotypes are interpreted relative to the stored ALT allele.</td>
+</tr>
+<tr>
+<td>PLINK and VCF export</td>
+<td>Genotypes are written relative to the output allele labels.</td>
+</tr>
+<tr>
+<td>Variant QC / filtering</td>
+<td>Allele counts account for the storage encoding.</td>
+</tr>
+<tr>
+<td>LD, pruning, and clumping</td>
+<td>Squared correlation, unsigned D′, and MAF are unchanged when allele coding is reversed.</td>
+</tr>
+<tr>
+<td>Gene burdens</td>
+<td>Genotypes are decoded before aggregation.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="sample-order">Sample order</h4>
+<p><code>metadata.json:sample_ids</code> records the sample order used throughout the dataset.
+This order may differ from the original FAM file after layout optimization.</p>
+<p>Sample order within <code>metadata.json:sample_ids</code> depends on the input and layout options; within a ROAR dataset samples maintain a consistent ordering regardless of these cases:</p>
+<ul>
+<li><strong>FAM / source order.</strong> What you get when <code>convert</code> was run with
+  <code>--optimize-layout=false</code> or with no layout-optimization inputs (the
+  documented no-op fallback). For PLINK ingest this is the FAM column-2
+  order. A repeated column 2, and a line whose first field is a comment
+  marker (<code>#</code> or <code>//</code>), are <code>InvalidData</code> naming the path and the line. For
+  <code>--from roar</code> it is the input dataset's <code>sample_ids</code> verbatim.
+  <code>--concat-samples</code> output order is the concatenation of each input's
+  <code>sample_ids</code> in flag order. With <code>--concat-outer</code>, a sample whose cohort
+  lacks a site is stored as missing at that site.</li>
+<li><strong>VCF header order.</strong> For <code>--from vcf</code> it is the <code>#CHROM</code> line's sample
+  order, which every shard of a globbed cohort must declare identically.</li>
+<li><strong>Ancestry-blocked order.</strong> What you get when <code>convert --optimize-layout</code>
+  (the default) is given <code>--sample-set-config</code> / <code>--sample-set</code>. Samples
+  are grouped in the declared sample-set order, keeping each cohort together
+  for efficient filtering. See
+  <a href="../convert/#layout-optimization"><code>docs/user-guide/convert.md</code></a> for the
+  full resolution table.</li>
+</ul>
+<p>The ROAR format itself does not change between these cases — only the
+order of <code>metadata.json:sample_ids</code> differs.</p>
+<h3 id="vcf-bcf">VCF / BCF</h3>
+<p><code>convert --from vcf</code> reads VCF and BCF as an input format, and <code>convert --to vcf</code> writes them back
+out. See <a href="../convert/#vcf-ingest-from-vcf"><code>convert.md</code></a> for the flags; this section describes the supported files and stored data.</p>
+<p><strong>Accepted containers:</strong> plain VCF, bgzipped VCF (<code>.vcf.gz</code>, <code>.vcf.bgz</code>), and BCF (<code>.bcf</code>,
+<code>.bcf.gz</code>). The container is determined by sniffing the file's magic bytes, so a misnamed file is
+read correctly rather than misparsed. On output, the container is chosen by the <code>--output</code>
+extension, and an unrecognised extension is refused.</p>
+<h4 id="what-ingest-reads">What ingest reads</h4>
+<table>
+<thead>
+<tr>
+<th>VCF element</th>
+<th>How it maps to ROAR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#CHROM</code> samples</td>
+<td><code>metadata.json:sample_ids</code>, in header order</td>
+</tr>
+<tr>
+<td><code>CHROM</code>, <code>POS</code></td>
+<td><code>chrom</code> (canonicalized), <code>pos</code></td>
+</tr>
+<tr>
+<td><code>REF</code>, <code>ALT</code></td>
+<td><code>ref</code>, <code>alt</code>, verbatim -- VCF alleles are authoritative and are never realigned</td>
+</tr>
+<tr>
+<td><code>FORMAT/GT</code>, <code>DS</code> or <code>GP</code></td>
+<td>het / hom-alt / missing bitmaps, from the one field the <code>--hard-calls</code> rule reads</td>
+</tr>
+<tr>
+<td>Multiallelic sites</td>
+<td>By default, one row per ALT. With <code>--hard-calls file</code>, other ALTs count as REF for that row. Probability and dosage rules differ; see <a href="../convert/#multiallelic-sites-split">Multiallelic sites</a></td>
+</tr>
+</tbody>
+</table>
+<p>A header that declares <code>FORMAT/DS</code> or <code>FORMAT/GP</code> requires <code>--hard-calls</code>; one that declares
+neither is read from <code>GT</code>. <code>file</code> reads <code>GT</code>, <code>probability</code> reads <code>GP</code>, and <code>dosage</code> reads <code>DS</code>, or
+the expected ALT dosage under <code>GP</code> when the header declares no <code>DS</code>. The field is decided once
+from the header and every record is read from it: a record that lacks it is refused before any
+write, and so is a cohort whose shards resolve to different fields. See
+<a href="../convert/#what-each-input-reads">What each input reads</a>.</p>
+<h4 id="what-ingest-drops">What ingest drops</h4>
+<table>
+<thead>
+<tr>
+<th>Dropped</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The VCF <code>ID</code> (rsIDs)</td>
+<td><code>genetic_entity_id</code> is always rewritten to <code>chrom:pos:REF:ALT</code>; after a multiallelic split one VCF ID would cover several rows, breaking per-row uniqueness</td>
+</tr>
+<tr>
+<td><code>INFO</code>, <code>QUAL</code>, <code>FILTER</code></td>
+<td>Not represented in the ROAR schema</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>ROAR stores het/hom-alt/missing bitmaps; <code>0\|1</code> and <code>1/0</code> are one row</td>
+</tr>
+<tr>
+<td><code>DS</code> / <code>GP</code> values</td>
+<td>Hard-called at ingest; see <a href="#hard-calls-only">Hard calls only</a></td>
+</tr>
+<tr>
+<td>Symbolic/structural ALTs</td>
+<td><code>&lt;DEL&gt;</code>, <code>&lt;*&gt;</code>, breakends are not literal alleles; refused by default</td>
+</tr>
+</tbody>
+</table>
+<p>The hard-call rule and the field it read are recorded as <code>hard_calls</code> in <code>metadata.json</code>. How many
+ALTs a policy dropped and how many REF alleles disagreed with a reference FASTA are recorded per
+run in <code>vcf_ingest_report.json</code>, written beside <code>metadata.json</code>, together with the same
+<code>hard_calls</code>. Those counts are not recoverable from the parquet files afterwards.</p>
+<p><code>metadata.json:reference_used</code> follows <code>--reference</code> exactly as for PLINK ingest, and
+<code>minor_allele_encoded</code> is set exactly as for PLINK ingest, so it means the same thing whatever the input format was.</p>
+<h4 id="round-trip">Round trip</h4>
+<p>VCF -&gt; ROAR -&gt; VCF is stable in the elements ROAR stores: sample set and order, chromosome,
+position, REF, ALT, and genotypes. It is <strong>not</strong> byte-identical to the input, and the differences
+are exactly the dropped elements above plus:</p>
+<ul>
+<li>The <code>ID</code> column carries <code>chrom:pos:REF:ALT</code>, not the source rsID.</li>
+<li>Genotypes are written unphased.</li>
+<li>A multiallelic input site comes back as N biallelic records.</li>
+<li>The header is <code>##fileformat=VCFv4.2</code> with <code>##contig</code> lines empiROAR generated, plus <code>##reference</code>
+  when <code>--reference</code> was given. <code>##contig</code> carries a <code>length=</code> only when a <code>&lt;reference&gt;.fai</code>
+  supplied one.</li>
+</ul>
+<p>ROAR -&gt; VCF -&gt; ROAR is stable in schema, sample order, row count, and bitmaps.</p>
+<h3 id="bgen">BGEN</h3>
+<p><code>convert --from bgen</code> reads BGEN as an input format, and <code>convert --to bgen</code> writes it back out.
+See <a href="../convert/#bgen-ingest-from-bgen"><code>convert.md</code></a> for the flags; this section describes the supported files and stored data.</p>
+<p><strong>Accepted files:</strong> BGEN v1.1 (layout 1) and v1.2/v1.3 (layout 2), uncompressed, zlib, or zstd,
+at any probability bit depth from 1 to 32. The layout and codec come from the header's flags, not
+from the filename. <code>--to bgen</code> always writes layout 2 with embedded sample identifiers.</p>
+<h4 id="what-ingest-reads_1">What ingest reads</h4>
+<table>
+<thead>
+<tr>
+<th>BGEN element</th>
+<th>How it maps to ROAR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample identifiers</td>
+<td><code>metadata.json:sample_ids</code>, in file order (see below)</td>
+</tr>
+<tr>
+<td>Chromosome, position</td>
+<td><code>chrom</code> (canonicalized), <code>pos</code></td>
+</tr>
+<tr>
+<td>Allele 0</td>
+<td><code>ref</code> -- BGEN allele 0 is REF, and is never realigned</td>
+</tr>
+<tr>
+<td>Alleles 1..K</td>
+<td><code>alt</code>, one ROAR row per ALT</td>
+</tr>
+<tr>
+<td>Probability blocks</td>
+<td>Hard-called into het / hom-alt / missing bitmaps by the <code>--hard-calls</code> rule (field <code>probabilities</code>)</td>
+</tr>
+<tr>
+<td>Ploidy byte</td>
+<td>Passed through to the call: a haploid ALT is hom-alt, not het</td>
+</tr>
+<tr>
+<td>Missingness bit</td>
+<td>The sample is missing, whatever its stored probabilities say</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Probabilities become hard calls by the rule you choose</strong> (see <a href="#hard-calls-only">Hard calls only</a>).
+Every BGEN ingest, including <code>--concat-samples</code>, requires <code>--hard-calls probability</code> or
+<code>--hard-calls dosage</code>; both read the probability blocks, and <code>file</code> is refused because a BGEN stores
+no hard calls. How each rule treats multiallelic sites and phased blocks is in
+<a href="../convert/#hard-calls">Hard calls</a>. The rule is
+recorded as <code>hard_calls</code> and included in the index-file fingerprint used to detect changes in conversion settings.</p>
+<h4 id="where-sample-identifiers-come-from">Where sample identifiers come from</h4>
+<p>A BGEN written with <code>SampleIdentifiers=1</code> names its own cohort. One written with
+<code>SampleIdentifiers=0</code>, which is what UK Biobank ships, carries no names, and <code>--bgen-sample</code> must
+supply an Oxford <code>.sample</code> file; the identifier is taken from <code>ID_2</code> when the file declares that
+column and from <code>ID_1</code> otherwise. When both are present they must agree exactly, and a
+disagreement is refused rather than resolved, because there is no basis for preferring one.</p>
+<p><strong>With an external <code>.sample</code>, the cross-shard sample order is assumed, not verified.</strong> Shards
+without embedded identifiers carry nothing to compare against, so only the sample <em>count</em> can be
+checked, and the run warns. The ingest report records which source was used.</p>
+<h4 id="what-ingest-drops_1">What ingest drops</h4>
+<table>
+<thead>
+<tr>
+<th>Dropped</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The variant ID and rsID</td>
+<td><code>genetic_entity_id</code> is always rewritten to <code>chrom:pos:REF:ALT</code>; after a multiallelic split one ID would cover several rows</td>
+</tr>
+<tr>
+<td>Probability values</td>
+<td>Hard-called at ingest; see <a href="#hard-calls-only">Hard calls only</a></td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>A phased block's haplotypes are called and counted; ROAR has no phase slot</td>
+</tr>
+<tr>
+<td>Ploidy above 2 on export</td>
+<td>ROAR records only the call, so every exported sample is written diploid</td>
+</tr>
+<tr>
+<td>Non-literal alleles</td>
+<td>Symbolic and structural alleles are not base strings; refused by default, skippable with <code>--bgen-symbolic-allele skip</code></td>
+</tr>
+</tbody>
+</table>
+<p>All of it is summarised per run in <code>bgen_ingest_report.json</code>, written beside <code>metadata.json</code>:
+the <code>hard_calls</code> rule, the layouts and codecs seen, phased versus unphased row counts, the four
+call-class totals, how many no-calls the <em>source</em> declared versus how many the rule declined to
+call, and the multiallelic split counts. Apart from <code>hard_calls</code>, which <code>metadata.json</code> also
+records, none of it is recoverable from the parquet afterwards.</p>
+<p><code>minor_allele_encoded</code> is set exactly as for PLINK and VCF ingest. <code>--reference</code> is <em>not</em> consulted:
+BGEN allele 0 is REF by definition, exactly as VCF REF/ALT are.</p>
+<h4 id="round-trip_1">Round trip</h4>
+<p>BGEN -&gt; ROAR -&gt; BGEN is stable in the elements ROAR stores: sample set and order, chromosome,
+position, REF, ALT, and the four call classes. It is <strong>not</strong> byte-identical, and the differences
+are the dropped elements above plus:</p>
+<ul>
+<li><strong>Exported probabilities represent the hard calls.</strong> A called genotype has probability 1.0,
+  and the other genotypes have probability 0.0. Re-exporting an imputed BGEN through ROAR does not recover
+  its probabilities; they stay in the source file (see <a href="#hard-calls-only">Hard calls only</a>).</li>
+<li>Every sample is written diploid and unphased.</li>
+<li>A multiallelic input site comes back as N biallelic records.</li>
+<li>The variant ID and rsID columns both carry <code>chrom:pos:REF:ALT</code>.</li>
+</ul>
+<p>ROAR -&gt; BGEN -&gt; ROAR is stable in schema, sample order, row count, and bitmaps.</p>
+<h3 id="pgen-plink-2">PGEN (PLINK 2)</h3>
+<p><code>convert --from pgen</code> reads a PLINK 2 fileset, and <code>convert --to pgen</code> writes one back out.</p>
+<p><strong>A fileset contains three files:</strong> <code>X.pgen</code> stores genotypes, <code>X.pvar</code> describes variants,
+and <code>X.psam</code> describes samples. Import and export use the <strong>prefix</strong> <code>X</code>, rather than an
+individual filename. An output path ending in <code>.pgen</code> is rejected; use the prefix instead.</p>
+<p><strong>Accepted files:</strong> storage modes <code>0x01</code> (a PLINK 1 variant-major <code>.bed</code> body behind a PGEN magic
+number), <code>0x02</code> (fixed-width), <code>0x10</code> and <code>0x11</code> (the usual variable-width modes, which is what
+<code>plink2 --make-pgen</code> writes). Within those, every main-track encoding for biallelic hard calls:
+uncompressed, one-bit, difflist, LD-compressed, and inverted LD-compressed. <strong>Written files</strong> are
+always mode <code>0x10</code>, using the same set of encodings.</p>
+<p>Companions may be plain text <code>.pvar</code>/<code>.psam</code>, or a headerless PLINK 1 <code>.bim</code>/<code>.fam</code>, which the
+specification defines as valid PVAR and PSAM. <strong>Zstandard-compressed <code>.pvar.zst</code> is refused</strong>: it
+cannot be read at an offset, so it would have to be decompressed whole, which is the memory
+behaviour this reader exists to avoid. Re-export it plain with <code>plink2 --make-just-pvar</code>.</p>
+<table>
+<thead>
+<tr>
+<th>PGEN element</th>
+<th>How it maps to ROAR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main data track</td>
+<td>The three bitmaps: het, hom-ALT, missing; hom-REF is implicit (field <code>hard-call track</code>)</td>
+</tr>
+<tr>
+<td>Dosage track (record-type bits 5-7)</td>
+<td>Skipped in storage modes <code>0x10</code>/<code>0x11</code>, which then require <code>--hard-calls file</code> (see below)</td>
+</tr>
+<tr>
+<td><code>.pvar</code> <code>#CHROM</code>, <code>POS</code></td>
+<td><code>chrom</code> (canonicalised), <code>pos</code></td>
+</tr>
+<tr>
+<td><code>.pvar</code> <code>REF</code>, <code>ALT</code></td>
+<td><code>ref</code>, <code>alt</code> -- taken as given and never realigned</td>
+</tr>
+<tr>
+<td><code>.pvar</code> <code>ID</code></td>
+<td><strong>Not carried.</strong> The row id is rebuilt as <code>chrom:pos:REF:ALT</code></td>
+</tr>
+<tr>
+<td><code>.psam</code> <code>IID</code></td>
+<td><code>metadata.json:sample_ids</code>, in file order</td>
+</tr>
+<tr>
+<td><code>.psam</code> <code>FID</code>, <code>SID</code>, <code>SEX</code></td>
+<td>Not carried; ROAR identifies a sample by IID, as the PLINK 1 path does</td>
+</tr>
+<tr>
+<td>Everything below</td>
+<td>Refused rather than approximated</td>
+</tr>
+</tbody>
+</table>
+<h4 id="dosage-tracks">Dosage tracks</h4>
+<p>A record's dosage track follows its hard-call track, and empiROAR reads only the hard-call track
+(see <a href="#hard-calls-only">Hard calls only</a>). A variable-width fileset (storage modes <code>0x10</code>/<code>0x11</code>)
+in which any record carries a dosage track therefore requires <code>--hard-calls file</code>: the hard-call
+track is read and the dosage bytes are skipped by record length. Without it, or with <code>--hard-calls probability</code> or <code>dosage</code>, the run is
+refused before any write, and the refusal gives the remedy: to call genotypes from the dosages
+with a threshold of your choosing, re-call them and drop the dosage track first, then convert the
+result, which then needs no <code>--hard-calls</code>:</p>
+<div class="highlight"><pre><span></span><code>plink2<span class="w"> </span>--pfile<span class="w"> </span>&lt;<span class="k">in</span>&gt;<span class="w"> </span>--hard-call-threshold<span class="w"> </span>&lt;t&gt;<span class="w"> </span>--make-pgen<span class="w"> </span>erase-dosage<span class="w"> </span>--out<span class="w"> </span>&lt;out&gt;
+</code></pre></div>
+<p>The fixed-width dosage modes <code>0x03</code>/<code>0x04</code> stay refused whatever <code>--hard-calls</code> says (see the
+table below). A fileset without dosage tracks holds only hard calls and needs no flag. Both kinds
+of accepted fileset record <code>{"rule": "file", "field": "hard-call track"}</code>.</p>
+<h4 id="what-pgen-ingest-refuses">What PGEN ingest refuses</h4>
+<p>ROAR stores three bitmaps per variant and one ALT per row. A fileset carrying phase or a third
+allele is <strong>refused with the <code>plink2</code> re-export that removes it</strong>, rather than silently
+approximated.</p>
+<table>
+<thead>
+<tr>
+<th>Refused</th>
+<th>Why</th>
+<th>Re-export with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed-width dosage modes <code>0x03</code>/<code>0x04</code></td>
+<td>Every record carries a dosage track, and these modes are not read</td>
+<td><code>--make-pgen erase-dosage erase-phase</code></td>
+</tr>
+<tr>
+<td>Hard-call phase (bit 4)</td>
+<td>No phase slot</td>
+<td><code>--make-pgen erase-phase</code></td>
+</tr>
+<tr>
+<td>Multiallelic hard calls (bit 3, or header allele counts)</td>
+<td>One ALT per row</td>
+<td><code>--make-pgen multiallelics=-</code></td>
+</tr>
+<tr>
+<td>Mixed provisional REF</td>
+<td>ROAR records one coding decision per dataset</td>
+<td><code>--make-pgen</code> after <code>--ref-allele</code> or <code>--real-ref-alleles</code></td>
+</tr>
+<tr>
+<td>A separate <code>.pgi</code> index (modes <code>0x20</code>/<code>0x21</code>)</td>
+<td>The index is not read from a sibling</td>
+<td><code>--make-pgen</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="there-is-no-sidecar">PGEN uses its built-in index</h4>
+<p>Unlike VCF and BGEN, a PGEN ingest writes no <code>.roaridx</code>. The PGEN header already carries the byte
+offset of every 65,536-variant block plus the type and length of every record, so the index is
+read rather than built -- there is no scan pass and nothing to invalidate.</p>
+<h4 id="round-trip_2">Round trip</h4>
+<p>PGEN -&gt; ROAR -&gt; PGEN is stable in the elements ROAR stores: sample set and order, chromosome,
+position, REF/ALT, and every call including the missing ones.</p>
+<p>What does not survive:</p>
+<ul>
+<li>Dosage tracks, which ingest skips, and phase, which it refuses. An export writes hard calls only.</li>
+<li>The <code>.pvar</code> <code>ID</code> column, the <code>FID</code>/<code>SID</code>/<code>SEX</code> columns, <code>QUAL</code>, <code>FILTER</code>, <code>INFO</code>, and <code>CM</code>.</li>
+<li>The exact record encodings. Which encoding a variant had on the way in is not recorded, so the
+  export re-derives one from the calls.</li>
+</ul>
+<h3 id="tree-sequences-msprimetskit">Tree sequences (msprime/tskit)</h3>
+<p><code>convert --from trees</code> reads an msprime/tskit <code>.trees</code> file as an ordinary genotype source.
+There is no <code>--to trees</code>. See <a href="../convert/#tree-sequence-ingest-from-trees"><code>convert.md</code></a> for
+the flags; this section describes the supported files and stored data.</p>
+<p><strong>Authoring is not ingest.</strong> empiROAR never imports msprime. You write the <code>.trees</code> file
+yourself -- typically <code>msprime.sim_ancestry</code> then <code>msprime.sim_mutations</code> with a nucleotide model
+such as JC69 -- then pass the path. <code>empiroar.simulation.simulate_cohort_to_roar</code> is the
+orchestrator: one plan, optional synthetic FASTA, ingest, optional missingness mask.</p>
+<table>
+<thead>
+<tr>
+<th>Tree-sequence element</th>
+<th>How it maps to ROAR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individuals / sample nodes</td>
+<td><code>metadata.json:sample_ids</code>, diploid, two haplotypes per individual</td>
+</tr>
+<tr>
+<td>Site position</td>
+<td><code>pos</code> = <code>round(site.position)</code>, with an order-dependent collision bump</td>
+</tr>
+<tr>
+<td>Ancestral / derived states</td>
+<td><code>ref</code> / <code>alt</code>; default <code>require-nucleotide</code> refuses non-ACGT. Nested mutations last-write-wins; reversions are dropped</td>
+</tr>
+<tr>
+<td>Mutation carriers</td>
+<td>het / hom-alt bitmaps via a per-mutation sample-list walk; never <code>ts.genotype_matrix()</code></td>
+</tr>
+<tr>
+<td>Isolated samples (no ancestry on that tree)</td>
+<td>Missing. Either haplotype isolated makes the individual missing</td>
+</tr>
+<tr>
+<td>Chromosome layout</td>
+<td><code>ChromSpec</code> / <code>--trees-chroms</code>: the ARG's one coordinate space sliced into named chromosomes with local positions</td>
+</tr>
+</tbody>
+</table>
+<p>Hom-ref is implicit, as for every other ingest. A site with no derived carriers is not a row.</p>
+<p><strong>What ingest refuses or does not carry</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dropped / refused</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote paths</td>
+<td>Local file only; a tree sequence is one cohort in one file</td>
+</tr>
+<tr>
+<td><code>--rows-per-batch</code> as the window</td>
+<td>Decode width comes from <code>BatchBudget</code> / <code>--trees-memory-ceiling-bytes</code></td>
+</tr>
+<tr>
+<td>Row-dropping QC filters</td>
+<td>Plan ordinals count unfiltered rows; convert first, then <code>variant-filter</code></td>
+</tr>
+<tr>
+<td>Phenotypes, relatedness, GRCh38</td>
+<td>Not supplied by genotype conversion; phenotype data and reference-genome coordinates require separate preparation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="genotype-table-tsv">Genotype table (TSV)</h2>
+<p><code>convert --to tsv</code> writes a long-format genotype table. It is an <strong>output-only inspection view</strong>,
+not an interchange format: there is no <code>--from tsv</code>, nothing reads it back into a dataset, and it
+is deliberately bounded to fewer than 20 variants because it emits one row per (variant, sample).
+See <a href="../convert/#exporting-a-genotype-table-to-tsv"><code>convert.md</code></a> for the flags.</p>
+<p><strong>Container:</strong> UTF-8 text, LF line endings, tab-separated, no quoting layer. Local paths only.
+The first line is always the header below.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>genomic_entity_id</code></td>
+<td>The variant id as stored -- <code>chrom:pos:REF:ALT</code>, the <code>genetic_entity_id</code> column</td>
+</tr>
+<tr>
+<td><code>sample_id</code></td>
+<td>A <code>metadata.json:sample_ids</code> entry, after <code>--filter-samples</code> / <code>--exclude-samples</code></td>
+</tr>
+<tr>
+<td><code>gt</code></td>
+<td><code>0/0</code>, <code>0/1</code>, <code>1/1</code>, or <code>./.</code></td>
+</tr>
+</tbody>
+</table>
+<p>The header says <code>genomic_entity_id</code> while the parquet column is <code>genetic_entity_id</code>. The values
+are identical; only the header spelling differs, so a join against a ROAR dataset or a GWAS result
+keys on the same strings under a different column name.</p>
+<p><strong>Output order:</strong> variants by chromosome then position, samples within each
+variant in dataset order (never the include file's order). The same command twice produces
+byte-identical output.</p>
+<p><strong>What it does not carry.</strong> Everything except the three columns: no REF/ALT, no position column,
+no phase (ROAR has none), no dosage or posterior (hard-called at ingest), and no allele counts.
+Genotypes are reported relative to ALT, regardless of how the alleles are encoded
+in the ROAR dataset. Because there is no reader, there is no
+round trip: recover a dataset from its source, not from this file.</p>
+<h2 id="phenotype-data">Phenotype Data</h2>
+<p>Wide table, one row per sample. The sample-id column is named by <code>--sample-id-column</code> (default <code>person_id</code>; GWAS tables often use <code>eid</code>). Every other column is a phenotype, and the column name is the phenotype id.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>person_id</code></td>
+<td>Sample ID (configurable via <code>--sample-id-column</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;phenotype_1&gt;</code></td>
+<td>Phenotype values (0/1, 1/2, or 0/1/2 for binary; float for quantitative)</td>
+</tr>
+<tr>
+<td><code>&lt;phenotype_2&gt;</code></td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<p>A header is required. <code>--phenotype-data</code>, and the pheno-assoc <code>--predictor-data</code> / <code>--response-data</code> flags, accept:</p>
+<ul>
+<li>a Parquet file or directory on a local path</li>
+<li>one local <code>.csv</code> (comma), <code>.tsv</code> (tab), <code>.txt</code>, or extensionless delimited file</li>
+</ul>
+<p>A directory is always a parquet input. A remote <code>.csv</code>, <code>.tsv</code>, or <code>.txt</code> is rejected. Detection for <code>.txt</code> and extensionless paths uses the first non-empty line: tab wins over comma, and an extensionless line that contains both is an error. A delimited file whose columns are exactly <code>FieldName</code> and <code>CASE_CONTROL</code> is rejected; long format stays parquet-only. A wide file that merely contains a column named <code>FieldName</code> is loaded.</p>
+<p>Missing cells are null. In a delimited file that means an empty field, or one of <code>NA</code>, <code>NaN</code>, <code>nan</code>, <code>N/A</code>, <code>n/a</code>, <code>NULL</code>, <code>null</code>, <code>None</code>, <code>none</code>, <code>.</code>. The sample-id column is read as text, so a zero-padded id such as <code>0001</code> is not rewritten as <code>1</code>. Duplicate sample ids in a delimited phenotype file are an error.</p>
+<h3 id="covariate-data">Covariate Data</h3>
+<p>Wide table with a sample-id column and one column per covariate. <code>--covariate-data</code> accepts the same containers as phenotype data. Each sample ID must occur only once across all files under the path, for both Parquet and delimited covariate tables.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>person_id</code></td>
+<td>Sample ID (configurable via <code>--sample-id-column</code>)</td>
+</tr>
+<tr>
+<td><code>PC1</code>, <code>PC2</code>, ...</td>
+<td>Principal components</td>
+</tr>
+<tr>
+<td><code>Sex</code>, <code>Age</code>, ...</td>
+<td>Additional covariates</td>
+</tr>
+</tbody>
+</table>
+<p>When <code>--covariates</code> is omitted, every column except the sample-id column and the id aliases (<code>eid</code>, <code>person_id</code>, <code>FID</code>, <code>IID</code>, <code>master_index</code>, <code>master_idx</code>, <code>sample_id</code>, <code>id</code>, <code>index</code>) enters the model. A non-numeric column is an error; pass <code>--covariates</code> to select the numeric columns and leave it out. A name in <code>--covariates</code> that is absent from the file, or that is a sample-id alias, is an error. The resolved column list is logged and recorded in the run metadata.</p>
+<p>A covariate file that also holds other numeric columns, such as <code>BMI</code>, adjusts for those columns unless <code>--covariates</code> names the intended set.</p>
+<h2 id="sample-files">Sample Lists</h2>
+<p>Sample files (for <code>--sample-list</code>, <code>--include-samples</code>, <code>--exclude-samples</code>, and
+<code>--sample-set &lt;ID&gt;=&lt;FILE&gt;</code>, for example) support:</p>
+<ul>
+<li><strong>Plain format</strong>: One sample ID per line</li>
+<li><strong>FAM format</strong>: Uses second column (individual ID)</li>
+<li>Lines starting with <code>#</code> are treated as comments</li>
+<li>Inline comments (text after <code>#</code>) are stripped</li>
+<li>Empty lines and leading/trailing whitespace are ignored</li>
+</ul>
+<div class="highlight"><pre><span></span><code>sample_001
+sample_002
+sample_003  # inline comment is stripped
+# This entire line is a comment
+</code></pre></div>
+<h3 id="sample-set-configuration-jsonl">Sample Set Configuration (JSONL)</h3>
+<p>For multi-ancestry analysis, you can provide a JSONL file with one JSON object per line, or use the CLI option:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;sample_set_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pop1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;sample_set_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pop1.fam&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;loco_offsets_root&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/data/loco/&quot;</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">&quot;sample_set_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pop2&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;sample_set_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pop2.fam&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;loco_offsets_root&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/data/loco/&quot;</span><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample_set_id</code></td>
+<td>Unique identifier for the sample set (e.g., ancestry code)</td>
+</tr>
+<tr>
+<td><code>sample_set_ids</code></td>
+<td>Path to FAM file or plain text file with sample IDs</td>
+</tr>
+<tr>
+<td><code>loco_offsets_root</code></td>
+<td>Optional path to LOCO offsets root directory</td>
+</tr>
+<tr>
+<td><code>variant_qc</code></td>
+<td>Optional object of per-set variant filters: <code>min_mac</code>, <code>max_mac</code>, <code>min_maf</code>, <code>max_maf</code>, <code>max_missing</code>, <code>variant_list</code>. An unknown key inside it is an error. See <a href="../gwas/#variant-qc-filters">Variant QC filters</a></td>
+</tr>
+</tbody>
+</table>
+<p>Comments starting with <code>#</code> or <code>//</code> are ignored.</p>
+<p><strong>Precedence with CLI Options</strong>:</p>
+<ul>
+<li>CLI <code>--sample-set &lt;ID&gt;=&lt;FILE&gt;</code> overrides JSONL entries with the same <code>sample_set_id</code></li>
+<li>LOCO offset resolution order: CLI <code>--loco-root-override</code> &gt; JSONL <code>loco_offsets_root</code> &gt; CLI <code>--loco-root</code></li>
+</ul>
+<h3 id="sample-sets">Sample sets and cohorts</h3>
+<p>A <strong>sample set</strong> is a named subset of the samples in a dataset, such as one
+ancestry group or one study cohort. Commands that accept sample sets analyze
+each set separately and label every output with its <code>sample_set_id</code>. In
+results and metadata, "cohort" means the same thing: <code>meta</code> pools results
+across <code>sample_set_id</code> values.</p>
+<p>Name each set on the command line with a sample file:</p>
+<div class="highlight"><pre><span></span><code>--sample-set<span class="w"> </span><span class="nv">EUR</span><span class="o">=</span>cohorts/eur.txt<span class="w"> </span>--sample-set<span class="w"> </span><span class="nv">AFR</span><span class="o">=</span>cohorts/afr.txt
+</code></pre></div>
+<p>or list them in a JSONL file passed with <code>--sample-set-config</code>, one set per
+line, using the fields in the table above. When both are given, a
+<code>--sample-set</code> entry replaces the JSONL row with the same ID and keeps that
+row's other fields.</p>
+<p>In Python, the same settings are config fields (<code>sample_set</code>,
+<code>sample_set_config</code>). <code>sample_set</code> is a <code>dict</code> from set id to file path.</p>
+<p>With no sample sets configured, a command analyzes every eligible sample as one
+implicit set labeled <code>all_samples</code>. <code>wgr</code> and the single-set commands (<code>grm</code>,
+<code>king</code>, <code>pca</code>, <code>pheno-assoc</code>) let you change that label with
+<code>--sample-set-id</code>; it names the output and changes nothing else.</p>
+<p>A sample set does not add samples. For each set, the analyzed samples are the
+set's IDs intersected with the samples the run can use: those in the genotype
+data, with phenotype and covariate values, and inside any sample filter.
+Sample IDs in a set file that are absent from the dataset are dropped, and the
+log reports how many.</p>
+<p><code>gwas</code> reads each block of variants once and tests every sample set against
+it, so adding a set does not add another pass over the genotypes. A set whose
+intersection is empty produces no rows; the run records an
+<code>empty_ancestry_intersection</code> failure for that set and continues with the
+other sets. <code>wgr</code> fits one cohort at a time over the same opened dataset; each
+cohort gets its own folds, model, and offset partition.</p>
+<p>Variant filters such as <code>--min-mac</code>, <code>--min-maf</code>, and <code>--max-missing</code> are
+evaluated inside each set, so a variant can be kept in one set and dropped in
+another. Per-set values use the <code>-override</code> flags (for example
+<code>--min-mac-override AFR=10</code>) or the <code>variant_qc</code> field of a JSONL row. See
+<a href="../gwas/#variant-qc-filters">gwas: Variant QC Filters</a> and
+<a href="../wgr/#per-cohort-variant-filters">wgr: Per-cohort variant filters</a>.</p>
+<h4 id="sample-filters-are-not-sample-sets">Sample filters are not sample sets</h4>
+<p><code>--include-samples</code>, <code>--exclude-samples</code>, <code>--filter-samples</code>, and
+<code>--sample-list</code> restrict which samples a run uses. They do not create a named
+set or a separate output partition.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Sample sets</th>
+<th>Sample filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../wgr/"><code>wgr</code></a></td>
+<td><code>--sample-set</code>, <code>--sample-set-config</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../gwas/"><code>gwas</code></a></td>
+<td><code>--sample-set</code>, <code>--sample-set-config</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../meta/"><code>meta</code></a></td>
+<td><code>--cohorts</code> pools existing results by <code>sample_set_id</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../variant-qc/"><code>variant-qc</code></a></td>
+<td><code>--sample-set</code>, <code>--sample-set-config</code>, <code>--all-samples</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../sample-qc/"><code>sample-qc</code></a></td>
+<td><code>--sample-set</code>, <code>--all-samples</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../ld/"><code>ld-prune</code>, <code>ld-clump</code></a></td>
+<td><code>--sample-set</code>, <code>--sample-set-config</code></td>
+<td><code>--include-samples</code> is the single-set shorthand</td>
+</tr>
+<tr>
+<td><a href="../ld/"><code>ld</code></a></td>
+<td>—</td>
+<td><code>--include-samples</code></td>
+</tr>
+<tr>
+<td><a href="../convert/"><code>convert</code></a></td>
+<td><code>--sample-set</code>, <code>--sample-set-config</code></td>
+<td><code>--filter-samples</code>, <code>--exclude-samples</code></td>
+</tr>
+<tr>
+<td><a href="../variant-filter/"><code>variant-filter</code></a></td>
+<td>—</td>
+<td><code>--include-samples</code>, <code>--exclude-samples</code></td>
+</tr>
+<tr>
+<td><a href="../grm/"><code>grm</code></a>, <a href="../king/"><code>king</code></a>, <a href="../pca/"><code>pca</code></a></td>
+<td><code>--sample-set-id</code> only</td>
+<td><code>--sample-list</code></td>
+</tr>
+<tr>
+<td><a href="../pheno-assoc/"><code>pheno-assoc</code></a></td>
+<td><code>--sample-set-id</code> only</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The usual multi-cohort pipeline fits null models per cohort, runs association
+per cohort, then pools:</p>
+<ol>
+<li><code>wgr --sample-set EUR=... --sample-set AFR=...</code> writes LOCO offsets under
+   <code>sample_set_id=EUR/</code> and <code>sample_set_id=AFR/</code>.</li>
+<li><code>gwas</code> with the same sample sets reads each cohort's offsets and writes
+   results partitioned by <code>sample_set_id</code>. Adding <code>--meta-output-dir</code> also
+   writes a meta-analysis in the same run.</li>
+<li><code>meta --cohorts EUR,AFR</code> pools the GWAS results afterwards.</li>
+</ol>
+<p><code>--sample-set-id</code> only names the implicit full cohort; it does not select a
+sample file, so use <code>--sample-set</code> to select ancestries.</p>
+<h2 id="variant-list-files">Variant Lists</h2>
+<p>Variant list files (for <code>--variant-list</code>) use the same format as sample files: one variant ID per line, matching the <code>genetic_entity_id</code> column (legacy <code>id</code> on v2 datasets) in the ROAR dataset. Comments and whitespace rules are identical.</p>
+<div class="highlight"><pre><span></span><code>chr1:12345:A:G
+chr2:67890:C:T  # trailing comment is stripped
+# This is a comment
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

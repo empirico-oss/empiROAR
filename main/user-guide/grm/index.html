@@ -1,0 +1,3220 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/grm/">
+      
+      
+        <link rel="prev" href="../king/">
+      
+      
+        <link rel="next" href="../pca/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>grm - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#grm-genetic-relationship-matrix" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              grm
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#write-a-sparse-grm-for-saige" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write a sparse GRM for SAIGE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-an-ld-pruned-marker-set-and-a-sample-subset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use an LD-pruned marker set and a sample subset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-the-exact-dense-grm-for-gcta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build the exact dense GRM for GCTA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-the-screen-reproducible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make the screen reproducible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-from-and-write-to-google-cloud-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read from and write to Google Cloud Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sparse-versus-dense-calculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sparse versus dense calculation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marker-qc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marker QC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-and-variant-subsetting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample and Variant Subsetting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample and Variant Subsetting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-subsetting-sample-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample subsetting (--sample-list)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chromosome-and-variant-subsetting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chromosome and variant subsetting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Formats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-parquet-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native parquet (parquet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saige-matrixmarket-saige-mtx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SAIGE MatrixMarket (saige-mtx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SAIGE MatrixMarket (saige-mtx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standardization-and-differences-from-saige" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standardization and differences from SAIGE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gcta-sparse-text-gcta-sp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GCTA sparse text (gcta-sp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gcta-dense-binary-gcta-bin-dense-mode-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GCTA dense binary (gcta-bin) — dense mode only
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#write-a-sparse-grm-for-saige" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write a sparse GRM for SAIGE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-an-ld-pruned-marker-set-and-a-sample-subset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use an LD-pruned marker set and a sample subset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-the-exact-dense-grm-for-gcta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build the exact dense GRM for GCTA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-the-screen-reproducible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make the screen reproducible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-from-and-write-to-google-cloud-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read from and write to Google Cloud Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sparse-versus-dense-calculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sparse versus dense calculation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marker-qc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marker QC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-and-variant-subsetting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample and Variant Subsetting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample and Variant Subsetting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-subsetting-sample-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample subsetting (--sample-list)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chromosome-and-variant-subsetting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chromosome and variant subsetting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Formats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-parquet-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native parquet (parquet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saige-matrixmarket-saige-mtx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SAIGE MatrixMarket (saige-mtx)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SAIGE MatrixMarket (saige-mtx)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standardization-and-differences-from-saige" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standardization and differences from SAIGE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gcta-sparse-text-gcta-sp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GCTA sparse text (gcta-sp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gcta-dense-binary-gcta-bin-dense-mode-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GCTA dense binary (gcta-bin) — dense mode only
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/grm.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="grm-genetic-relationship-matrix"><code>grm</code>: genetic relationship matrix</h1>
+<p>Build a standardized genetic relationship matrix (GRM),
+either as a <strong>sparse matrix of related pairs</strong> that scales to biobank cohorts or as
+the <strong>exact dense matrix</strong>, and write it as Parquet or as SAIGE / GCTA input files.</p>
+<p><strong>Outputs generated are compatible with SAIGE and fastGWA</strong>.</p>
+<div class="admonition abstract">
+<p class="admonition-title">At a glance</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>ROAR genotype dataset · <em>optional</em> sample list · <em>optional</em> variant list (for example an LD-pruned set)</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><code>grm/</code> as Hive-partitioned Parquet and/or SAIGE <code>.mtx</code>, GCTA <code>.grm.sp</code>, GCTA <code>.grm.bin</code> · run metadata file</td>
+</tr>
+<tr>
+<td><strong>Comes before</strong></td>
+<td>Mixed-model tools that take a GRM: SAIGE (<code>--sparseGRMFile</code>), GCTA / fastGWA (<code>--grm-sparse</code>, <code>--grm</code>)</td>
+</tr>
+<tr>
+<td><strong>Comes after</strong></td>
+<td><a href="../convert/"><code>convert</code></a>, usually <a href="../ld/#ld-pruning-ld-prune"><code>ld-prune</code></a></td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><code>empiroar.core.GrmConfig</code> → <code>empiroar.results.GrmResults</code> (run metadata only)</td>
+</tr>
+<tr>
+<td><strong>Reference method</strong></td>
+<td>GCTA <code>--make-grm-alg 0</code> (<code>dense</code>); SAIGE <code>createSparseGRM.R</code> method (<code>screen-refine</code>). See <a href="#standardization-and-differences-from-saige">Standardization</a> (VanRaden / Yang 2010)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Feature gate</p>
+<p>The standard CLI build includes <code>grm</code>. For a custom build with reduced
+features, enable the <code>pca</code> feature to include this command.</p>
+</div>
+<h2 id="quick-start">Quick start</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>grm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/grm/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--compute-mode<span class="w"> </span>screen-refine<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--relatedness-cutoff<span class="w"> </span><span class="m">0</span>.05
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrmConfig</span>
+
+<span class="n">GrmConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/grm/&quot;</span><span class="p">,</span>
+    <span class="n">compute_mode</span><span class="o">=</span><span class="s2">&quot;screen-refine&quot;</span><span class="p">,</span>
+    <span class="n">relatedness_cutoff</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This writes the sparse GRM (the diagonal plus every pair at or above <code>0.05</code>) to
+<code>results/grm/grm/sample_set_id=all_samples/</code>. See <a href="#outputs">Outputs</a> for the
+layout and <a href="#working-with-results">Working with results</a> to read it back.</p>
+<h2 id="common-tasks">Common tasks</h2>
+<h3 id="write-a-sparse-grm-for-saige">Write a sparse GRM for SAIGE</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">CLI</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>grm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/grm/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--compute-mode<span class="w"> </span>screen-refine<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--relatedness-cutoff<span class="w"> </span><span class="m">0</span>.05<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-formats<span class="w"> </span>parquet,saige-mtx
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GrmConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/grm/&quot;</span><span class="p">,</span>
+    <span class="n">compute_mode</span><span class="o">=</span><span class="s2">&quot;screen-refine&quot;</span><span class="p">,</span>
+    <span class="n">relatedness_cutoff</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">output_formats</span><span class="o">=</span><span class="s2">&quot;parquet,saige-mtx&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This writes the native Parquet GRM plus <code>&lt;id&gt;.sparseGRM.mtx</code> and its sample-ID
+file for SAIGE. See <a href="#saige-matrixmarket-saige-mtx">SAIGE MatrixMarket</a>.</p>
+<h3 id="use-an-ld-pruned-marker-set-and-a-sample-subset">Use an LD-pruned marker set and a sample subset</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">CLI</label><label for="__tabbed_3_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>grm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/grm/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--variants<span class="w"> </span>results/prune/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sample-list<span class="w"> </span>cohort_samples.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-formats<span class="w"> </span>parquet,gcta-sp
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GrmConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/grm/&quot;</span><span class="p">,</span>
+    <span class="n">variants</span><span class="o">=</span><span class="s2">&quot;results/prune/&quot;</span><span class="p">,</span>
+    <span class="n">sample_list</span><span class="o">=</span><span class="s2">&quot;cohort_samples.txt&quot;</span><span class="p">,</span>
+    <span class="n">output_formats</span><span class="o">=</span><span class="s2">&quot;parquet,gcta-sp&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>All chromosomes are used. The sample axis follows the order of
+<code>cohort_samples.txt</code>. See <a href="#sample-and-variant-subsetting">Sample and Variant Subsetting</a>.</p>
+<h3 id="build-the-exact-dense-grm-for-gcta">Build the exact dense GRM for GCTA</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">CLI</label><label for="__tabbed_4_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>grm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/grm_dense/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--compute-mode<span class="w"> </span>dense<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--no-cutoff<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-formats<span class="w"> </span>gcta-bin
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GrmConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/grm_dense/&quot;</span><span class="p">,</span>
+    <span class="n">compute_mode</span><span class="o">=</span><span class="s2">&quot;dense&quot;</span><span class="p">,</span>
+    <span class="n">no_cutoff</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">output_formats</span><span class="o">=</span><span class="s2">&quot;gcta-bin&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This is the whole-matrix path: the full <code>n×n</code> matrix is held in memory
+(<code>8·n²</code> bytes). See <a href="#sparse-versus-dense-calculation">Sparse versus dense calculation</a> before running it on a
+large cohort.</p>
+<h3 id="make-the-screen-reproducible">Make the screen reproducible</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">CLI</label><label for="__tabbed_5_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>--threads<span class="w"> </span><span class="m">32</span><span class="w"> </span>grm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/grm/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target-chromosomes<span class="w"> </span>chr21,chr22<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--screen-markers<span class="w"> </span><span class="m">4000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--screen-seed<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sample-set-id<span class="w"> </span>eur
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GrmConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/grm/&quot;</span><span class="p">,</span>
+    <span class="n">target_chromosomes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr21&quot;</span><span class="p">,</span> <span class="s2">&quot;chr22&quot;</span><span class="p">],</span>
+    <span class="n">screen_markers</span><span class="o">=</span><span class="mi">4000</span><span class="p">,</span>
+    <span class="n">screen_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+    <span class="n">sample_set_id</span><span class="o">=</span><span class="s2">&quot;eur&quot;</span><span class="p">,</span>
+    <span class="n">threads</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>A fixed <code>--screen-seed</code> picks the same random screen markers on every run.</p>
+<h3 id="read-from-and-write-to-google-cloud-storage">Read from and write to Google Cloud Storage</h3>
+<p><code>--genetic-data</code> and <code>--output</code> accept Google Cloud Storage paths:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">CLI</label><label for="__tabbed_6_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>grm<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>gs://my-bucket/genotypes.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>gs://my-bucket/grm/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-formats<span class="w"> </span>parquet
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GrmConfig</span><span class="p">(</span>
+    <span class="s2">&quot;gs://my-bucket/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;gs://my-bucket/grm/&quot;</span><span class="p">,</span>
+    <span class="n">output_formats</span><span class="o">=</span><span class="s2">&quot;parquet&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="inputs">Inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Flag / argument</th>
+<th>Format</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genotypes</td>
+<td><code>--genetic-data</code> / <code>genetic_data</code></td>
+<td>ROAR dataset from <a href="../convert/"><code>convert</code></a></td>
+<td>Genotypes used to estimate genetic relationships between samples.</td>
+</tr>
+<tr>
+<td>Samples</td>
+<td><code>--sample-list</code> / <code>sample_list</code></td>
+<td>One sample ID per line, or a PLINK FAM-style file. See <a href="#sample-subsetting-sample-list">Sample subsetting</a>.</td>
+<td>Samples to include in the matrix, in the order listed. All other samples are excluded.</td>
+</tr>
+<tr>
+<td>Variants</td>
+<td><code>--variants</code> / <code>variants</code></td>
+<td>A file of variant ids, an <code>ld-prune</code> output root, or one <code>sample_set_id=</code> partition of it.</td>
+<td>Markers to use for estimating relatedness; all other variants are excluded.</td>
+</tr>
+</tbody>
+</table>
+<p>Formats are described in <a href="../formats/">Input/Output Formats</a>.</p>
+<h2 id="options-reference">Options reference</h2>
+<p>Python keyword arguments have the same names as the CLI flags, with dashes
+replaced by underscores (<code>--relatedness-cutoff</code> → <code>relatedness_cutoff</code>).
+<code>target_chromosomes</code> and <code>tags</code> take a <code>list[str]</code>, <code>grm_part</code> is a <code>"P/K"</code>
+string, and <code>compute_mode</code>, <code>output_formats</code>, and <code>write_mode</code> are plain
+strings. See <a href="../python-api/core/#configs-mirror-cli-flags">Python API</a>.</p>
+<h3 id="required-options">Required Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--genetic-data &lt;PATH&gt;</code></td>
+<td>Input ROAR (Parquet) genotype dataset.</td>
+</tr>
+<tr>
+<td><code>-o, --output &lt;PATH&gt;</code></td>
+<td>Output root; GRM files land under <code>&lt;output&gt;/grm/</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="options">Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-t, --threads &lt;NUM&gt;</code></td>
+<td>all CPUs</td>
+<td>Number of analysis threads. This global option may appear before or after the subcommand</td>
+</tr>
+<tr>
+<td><code>--compute-mode &lt;MODE&gt;</code></td>
+<td><code>screen-refine</code></td>
+<td>Choose <code>screen-refine</code> to screen for related pairs and then calculate their GRM values, or <code>dense</code> to calculate every pair. See <a href="#sparse-versus-dense-calculation">Sparse versus dense calculation</a>.</td>
+</tr>
+<tr>
+<td><code>--relatedness-cutoff &lt;F&gt;</code></td>
+<td><code>0.05</code></td>
+<td>Minimum relationship value to report between different samples. Self-relatedness entries are always included</td>
+</tr>
+<tr>
+<td><code>--no-cutoff</code></td>
+<td><code>false</code></td>
+<td>Dense mode only: emit the full matrix with no thresholding (overrides <code>--relatedness-cutoff</code>)</td>
+</tr>
+<tr>
+<td><code>--min-maf &lt;F&gt;</code></td>
+<td><code>0.01</code></td>
+<td>Minor-allele-frequency floor for markers used in the GRM</td>
+</tr>
+<tr>
+<td><code>--max-missing &lt;F&gt;</code></td>
+<td><code>0.15</code></td>
+<td>Maximum per-marker missing rate</td>
+</tr>
+<tr>
+<td><code>--screen-markers &lt;NUM&gt;</code></td>
+<td><code>2000</code></td>
+<td>Number of random markers used by the screening pass (screen-refine mode)</td>
+</tr>
+<tr>
+<td><code>--screen-seed &lt;NUM&gt;</code></td>
+<td><code>1</code></td>
+<td>Seed for the screen's random marker selection (reproducibility)</td>
+</tr>
+<tr>
+<td><code>--band-size &lt;NUM&gt;</code></td>
+<td><code>2048</code></td>
+<td>Number of samples per processing block during screening. Affects memory use and performance; normally leave at the default</td>
+</tr>
+<tr>
+<td><code>--grm-band-rows &lt;NUM&gt;</code></td>
+<td><code>8192</code></td>
+<td>Number of sample rows calculated at a time in tiled dense mode. Smaller values reduce peak memory but require more passes through the genotypes</td>
+</tr>
+<tr>
+<td><code>--grm-part &lt;P/K&gt;</code></td>
+<td>whole matrix</td>
+<td>Compute part <code>P</code> of <code>K</code>, numbered from 1. Run all <code>K</code> parts to cover the matrix. Parquet readers combine the parts; dense GCTA parts can be concatenated. To produce SAIGE output from Parquet parts, use <code>grm-gather</code></td>
+</tr>
+<tr>
+<td><code>--diagonal-one</code></td>
+<td><code>false</code></td>
+<td>Force the diagonal to exactly <code>1.0</code> (SAIGE's <code>isDiagofKinSetAsOne</code>)</td>
+</tr>
+<tr>
+<td><code>--block-size &lt;NUM&gt;</code></td>
+<td><code>10000</code></td>
+<td>Variants per streaming block</td>
+</tr>
+<tr>
+<td><code>--sample-set-id &lt;ID&gt;</code></td>
+<td><code>all_samples</code></td>
+<td>Partition / file label written into every output</td>
+</tr>
+<tr>
+<td><code>--sample-list &lt;FILE&gt;</code></td>
+<td>all samples</td>
+<td>FAM (column 2, the individual id) or one id per line</td>
+</tr>
+<tr>
+<td><code>--target-chromosomes &lt;CSV&gt;</code></td>
+<td>all</td>
+<td>Chromosome allowlist, e.g. <code>chr21,chr22</code>.</td>
+</tr>
+<tr>
+<td><code>--variants &lt;PATH&gt;</code></td>
+<td>all markers</td>
+<td>Variants to use: a file of ids (one per line), an <code>ld-prune</code> output root, or one <code>sample_set_id=&lt;id&gt;</code> partition of it. See <a href="#chromosome-and-variant-subsetting">Chromosome and variant subsetting</a></td>
+</tr>
+<tr>
+<td><code>--output-formats &lt;CSV&gt;</code></td>
+<td><code>parquet</code></td>
+<td>Serializations to emit (see <a href="#output-formats">Output Formats</a>)</td>
+</tr>
+<tr>
+<td><code>--write-mode &lt;MODE&gt;</code></td>
+<td><code>error-if-exists</code></td>
+<td>Existing-output handling: <code>error-if-exists</code>, <code>overwrite</code>, <code>append-skip-existing</code> (parquet and tiled parts only). See <a href="#write-modes">Write Modes</a></td>
+</tr>
+<tr>
+<td><code>-d, --description &lt;STR&gt;</code></td>
+<td>-</td>
+<td>Operator description on the envelope</td>
+</tr>
+<tr>
+<td><code>--tags &lt;CSV&gt;</code></td>
+<td>-</td>
+<td>Comma-separated tags on the envelope</td>
+</tr>
+</tbody>
+</table>
+<p>All defaults match SAIGE's sparse-GRM conventions (cutoff <code>0.05</code>, MAF <code>0.01</code>,
+missing-rate <code>0.15</code>, 2000-marker screen, diagonal not forced to <code>1</code>).</p>
+<h4 id="sparse-versus-dense-calculation">Sparse versus dense calculation</h4>
+<p><code>--compute-mode screen-refine</code> (the default) first estimates
+relatedness using <code>--screen-markers</code> randomly selected markers. It then
+calculates GRM values over all QC-passing markers for the candidate pairs and
+keeps those meeting <code>--relatedness-cutoff</code>, plus the diagonal. This reduces
+computation and memory for large cohorts, but a related pair missed by the
+initial screen is not recovered during refinement. <code>--screen-seed</code> makes the
+marker selection reproducible.</p>
+<p><code>--compute-mode dense</code> calculates every pair over all QC-passing
+markers, avoiding screening misses at a higher computational cost. With a
+cutoff, it can still write a sparse result; “dense” describes which pairs are
+calculated, not necessarily the output format. Native Parquet output with a
+cutoff is calculated in batches of sample rows to limit memory use. A full,
+unpartitioned matrix requires roughly <code>8 × n²</code> bytes for <code>n</code> samples.</p>
+<p>Both modes use the same genotype standardization. Choose <code>screen-refine</code> for
+a scalable sparse GRM, or <code>dense</code> when every pair must be evaluated.</p>
+<h3 id="marker-qc">Marker QC</h3>
+<p>Markers enter the GRM only if they pass:</p>
+<ul>
+<li>MAF ≥ <code>--min-maf</code> (default <code>0.01</code>)</li>
+<li>per-marker missing rate ≤ <code>--max-missing</code> (default <code>0.15</code>)</li>
+</ul>
+<p>Missing genotypes are mean-imputed per marker (alg-0 convention). Restrict the
+marker set explicitly with <code>--variants</code> (for example the output root of
+<code>empiroar ld-prune</code>) and the sample set with <code>--sample-list</code> (see
+<a href="#sample-and-variant-subsetting">Sample and Variant Subsetting</a>).</p>
+<h3 id="sample-and-variant-subsetting">Sample and Variant Subsetting</h3>
+<h4 id="sample-subsetting-sample-list">Sample subsetting (<code>--sample-list</code>)</h4>
+<p><code>--sample-list</code> restricts the GRM to an allowlist of samples.</p>
+<ul>
+<li><strong>Order</strong>: the sample axis follows the order in the file, not the dataset
+  order. Matrix indices <code>i</code> and <code>j</code> in the output are assigned in that order.</li>
+<li><strong>Missing ids</strong>: ids absent from the dataset are dropped with a warning; the
+  run errors only if none match.</li>
+<li><strong>Include-only</strong>: <code>grm</code> has no <code>--exclude-samples</code>. To exclude samples, pass
+  the complement as the allowlist.</li>
+</ul>
+<p>The file format and parser rules are in <a href="../formats/#sample-files">Sample Files</a>.
+A plain one-id-per-line file also works for <code>ld-prune --include-samples</code> and the
+other commands that take a sample list, so derive the cohort once and reuse it.</p>
+<h4 id="chromosome-and-variant-subsetting">Chromosome and variant subsetting</h4>
+<ul>
+<li><code>--target-chromosomes chr21,chr22</code> restricts the run
+  to those chromosomes.</li>
+<li>
+<p><code>--variants &lt;PATH&gt;</code> is a variant allowlist, given as one of:</p>
+<ul>
+<li>a file of variant ids, one per line. Blank lines and lines starting with
+  <code>//</code> are ignored, anything after <code>#</code> is a comment, and duplicate ids
+  count once. A file that names no variant on some dataset chromosomes
+  gets a warning that suggests <code>--target-chromosomes</code>;</li>
+<li>an <code>ld-prune</code> output root, e.g. <code>results/prune/</code>, which must hold one
+  sample set;</li>
+<li>one partition of a root, e.g. <code>results/prune/sample_set_id=eur</code>. Use this
+  when the prune run had several sample sets; a multi-set root is refused
+  with a message that lists the partition paths.</li>
+</ul>
+<p>Write-mode behavior, the errors for unfinished chromosomes, the
+logged digest, and how to freeze a list are in
+<a href="../ld/#using-prune-output-as-a-variant-list">Using prune output as a variant list</a>.</p>
+<p>The flag is <code>--variants</code> (as on <code>pca</code> and <code>wgr</code>); <code>ld-prune</code>, <code>ld-clump</code>,
+<code>variant-filter</code>, and <code>convert</code> call it <code>--variant-list</code>. Of these, only
+<code>pca</code>, <code>grm</code>, and <code>variant-filter</code> also accept an <code>ld-prune</code> root or
+partition.</p>
+</li>
+</ul>
+<h3 id="write-modes">Write Modes</h3>
+<p>The unit each output replaces or skips is listed in the
+<a href="../configuration/#write-modes">write-mode table</a>. <code>grm</code> specifics:</p>
+<ul>
+<li>Mixing <code>parquet</code> with a flat format refuses <code>append-skip-existing</code>, because
+  the flat files have no unit to skip.</li>
+</ul>
+<h2 id="outputs">Outputs</h2>
+<h3 id="output-formats">Output Formats</h3>
+<p>Selected via <code>--output-formats</code> (comma-separated). All files are written under
+<code>&lt;output&gt;/grm/</code>. The GRM is computed in <code>float64</code>; the SAIGE / GCTA
+compatibility writers emit <code>float32</code> to match those tools' precision, while the
+native parquet stays <code>float64</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Files</th>
+<th>Mode</th>
+<th>Precision</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parquet</code> (default)</td>
+<td><code>sample_set_id=&lt;id&gt;/part-00000000.parquet</code></td>
+<td>both</td>
+<td><code>float64</code></td>
+<td>Native GRM output for reading with Parquet tools.</td>
+</tr>
+<tr>
+<td><code>saige-mtx</code></td>
+<td><code>&lt;id&gt;.sparseGRM.mtx</code>, <code>&lt;id&gt;.sparseGRM.mtx.sampleIDs.txt</code></td>
+<td>both (sparse)</td>
+<td><code>float32</code></td>
+<td>Sparse matrix and sample IDs for SAIGE.</td>
+</tr>
+<tr>
+<td><code>gcta-sp</code></td>
+<td><code>&lt;id&gt;.grm.sp</code>, <code>&lt;id&gt;.grm.id</code></td>
+<td>both (sparse)</td>
+<td><code>float32</code></td>
+<td>Sparse relationship matrix and sample IDs for GCTA or fastGWA.</td>
+</tr>
+<tr>
+<td><code>gcta-bin</code></td>
+<td><code>&lt;id&gt;.grm.bin</code>, <code>&lt;id&gt;.grm.N.bin</code>, <code>&lt;id&gt;.grm.id</code></td>
+<td><strong>dense only</strong></td>
+<td><code>float32</code></td>
+<td>Dense binary relationship matrix for GCTA. Requires dense compute mode.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="native-parquet-parquet">Native parquet (<code>parquet</code>)</h3>
+<p>Long-form sparse triplet, Hive-partitioned by <code>sample_set_id</code>, one entry per row
+in lower-triangle order (<code>i &gt;= j</code>), diagonal included, sorted by <code>(i, j)</code>. This
+is the recommended format for downstream analysis in polars / pandas / Spark.</p>
+<div class="highlight"><pre><span></span><code>&lt;output&gt;/grm/sample_set_id=&lt;id&gt;/part-00000000.parquet
+</code></pre></div>
+<p>The <strong>tiled dense path</strong> (dense + cutoff + parquet-only) instead writes one
+<code>band-&lt;offset&gt;.parquet</code> file per sample-row band under a <code>grm_part=&lt;P&gt;/</code>
+sub-partition:</p>
+<div class="highlight"><pre><span></span><code>&lt;output&gt;/grm/sample_set_id=&lt;id&gt;/grm_part=&lt;P&gt;/band-000000000000.parquet
+</code></pre></div>
+<p>A Hive-partitioned read of <code>grm/sample_set_id=&lt;id&gt;/</code> unions all parts and bands
+transparently; the union is exactly the full lower-triangle GRM.</p>
+<p>Tiled runs also write <code>grm/sample_set_id=&lt;id&gt;/_grm_parts.json</code>
+(<code>{"num_parts": K}</code>), and each part writes <code>grm_part=&lt;P&gt;/_part_complete.json</code>
+(<code>{"part", "num_parts", "files", "cells"}</code>) last. Parquet readers skip both as
+<code>_</code>-prefixed files. A part that owns no rows or band pairs still writes one
+zero-row <code>part-00000000.parquet</code> and its marker, so every part of a complete
+scatter is visible on object stores too.</p>
+<p><strong>Schema</strong>:</p>
+<p><code>sample_set_id</code> is encoded in the Hive partition path
+(<code>.../sample_set_id=&lt;id&gt;/</code>) only, not as an in-file column; a Hive-partitioned
+read (polars / pandas / Spark) reconstructs it from the directory layout.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample_set_id</code></td>
+<td><code>utf8</code></td>
+<td>The <code>--sample-set-id</code> label</td>
+</tr>
+<tr>
+<td><code>sample_i</code></td>
+<td><code>utf8</code></td>
+<td>Sample id of row <code>i</code></td>
+</tr>
+<tr>
+<td><code>sample_j</code></td>
+<td><code>utf8</code></td>
+<td>Sample id of column <code>j</code></td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td><code>uint32</code></td>
+<td>0-based matrix row index (<code>i &gt;= j</code>)</td>
+</tr>
+<tr>
+<td><code>j</code></td>
+<td><code>uint32</code></td>
+<td>0-based matrix column index</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>float64</code></td>
+<td>Relatedness (diagonal = self-relatedness; off-diagonal ≥ cutoff)</td>
+</tr>
+</tbody>
+</table>
+<p>Rows where <code>sample_i == sample_j</code> (equivalently <code>i == j</code>) are the diagonal;
+off-diagonal rows are retained related pairs.</p>
+<h3 id="saige-matrixmarket-saige-mtx">SAIGE MatrixMarket (<code>saige-mtx</code>)</h3>
+<p>Drop-in input for SAIGE's <code>--sparseGRMFile</code> / <code>--sparseGRMSampleIDFile</code>.</p>
+<ul>
+<li><code>&lt;id&gt;.sparseGRM.mtx</code> — MatrixMarket coordinate format, header
+  <code>%%MatrixMarket matrix coordinate real symmetric</code>, then a <code>n n nnz</code> size line,
+  then <strong>1-based</strong> <code>row col value</code> entries over the symmetric lower triangle
+  (<code>row &gt;= col</code>), diagonal included, <code>float32</code> values.</li>
+<li><code>&lt;id&gt;.sparseGRM.mtx.sampleIDs.txt</code> — one sample id per line in matrix order.</li>
+</ul>
+<h4 id="standardization-and-differences-from-saige">Standardization and differences from SAIGE</h4>
+<p>The MatrixMarket files can be read by SAIGE, but their values need not match
+matrices generated by SAIGE itself. empiROAR estimates allele frequencies from
+called genotypes and replaces missing genotypes with the mean. The SAIGE 1.3.1
+implementation examined in our benchmarks instead rounds missing genotypes to
+<code>round(2p)</code> and recomputes allele frequencies after filling them in. This changes
+the centering and scaling, so relatedness values—and pairs near the cutoff—can
+differ even with the same samples and markers.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>empiROAR</th>
+<th>GCTA (<code>--make-grm-alg 0</code>)</th>
+<th>SAIGE 1.3.1 (<code>createSparseGRM</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allele frequency <code>p</code></td>
+<td>from non-missing calls</td>
+<td>from non-missing calls</td>
+<td>from non-missing calls, <strong>then recomputed after imputation</strong></td>
+</tr>
+<tr>
+<td>Missing genotype</td>
+<td><strong>mean-imputed</strong> (centered value → 0)</td>
+<td><strong>mean-imputed</strong> (centered value → 0)</td>
+<td><strong>hard-imputed to <code>round(2p)</code></strong> ∈ {0,1,2}, repacked</td>
+</tr>
+<tr>
+<td>Center / scale</td>
+<td><code>2p</code> / <code>sqrt(2p(1−p))</code></td>
+<td><code>2p</code> / <code>sqrt(2p(1−p))</code></td>
+<td><code>2p'</code> / <code>sqrt(2p'(1−p'))</code> using the <strong>post-imputation</strong> <code>p'</code></td>
+</tr>
+<tr>
+<td>Precision</td>
+<td><code>float64</code></td>
+<td><code>float32</code> (binary output)</td>
+<td><code>float32</code></td>
+</tr>
+<tr>
+<td>Diagonal</td>
+<td>computed (<code>--diagonal-one</code> optional)</td>
+<td>computed</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p>empiROAR calculates the GRM in <code>float64</code> and writes <code>saige-mtx</code> values in
+<code>float32</code>. Choosing this output format does not change genotype standardization.
+The diagonal is calculated from the genotypes unless <code>--diagonal-one</code> is set.</p>
+<h3 id="gcta-sparse-text-gcta-sp">GCTA sparse text (<code>gcta-sp</code>)</h3>
+<p>Drop-in input for GCTA / fastGWA <code>--grm-sparse</code>.</p>
+<ul>
+<li><code>&lt;id&gt;.grm.sp</code> — tab-separated <code>i\tj\tvalue</code>, <strong>0-based</strong> lower triangle
+  (<code>i &gt;= j</code>), diagonal included, <code>float32</code> values written with 8 significant
+  digits.</li>
+<li><code>&lt;id&gt;.grm.id</code> — tab-separated <code>FID\tIID</code> per row in matrix order. With no
+  separate family id, <code>FID</code> is set equal to <code>IID</code>.</li>
+</ul>
+<h3 id="gcta-dense-binary-gcta-bin-dense-mode-only">GCTA dense binary (<code>gcta-bin</code>) — dense mode only</h3>
+<p>Drop-in input for GCTA <code>--grm</code>.</p>
+<ul>
+<li><code>&lt;id&gt;.grm.bin</code> — <code>float32</code>, little-endian, lower triangle including the
+  diagonal, row-major: <code>n(n+1)/2</code> elements, element <code>(i, j&lt;=i)</code> at index
+  <code>i(i+1)/2 + j</code>.</li>
+<li><code>&lt;id&gt;.grm.N.bin</code> — same layout, storing the per-pair non-missing marker count.
+  Under alg-0 mean-imputation co-observed counts are not tracked, so this is the
+  constant marker count <code>M</code> for every pair.</li>
+<li><code>&lt;id&gt;.grm.id</code> — <code>FID\tIID</code> per row (FID = IID).</li>
+</ul>
+<p>Requesting <code>gcta-bin</code> in <code>screen-refine</code> mode is an error (there is no dense
+matrix to serialize).</p>
+<h2 id="run-metadata">Run metadata</h2>
+<p><code>grm</code> writes <code>{output}/metadata/grm_run__{run_id}.jsonl</code>. Use it to check the
+run settings and the number of samples and markers used. <code>grm-gather</code> does
+not write run metadata.</p>
+<p>See the <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/grm_run_metadata.schema.json">GRM JSON Schema</a>,
+the <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json">shared envelope schema</a>,
+and <a href="../run-metadata/#reading-run-metadata">Reading run metadata</a> for shell and
+Python examples.</p>
+<h2 id="working-with-results">Working with results</h2>
+<p><code>GrmResults</code> reads run metadata. Read the matrix from the output files.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrmConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrmResults</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">GrmConfig</span><span class="p">(</span><span class="s2">&quot;data/genotypes.roar&quot;</span><span class="p">,</span> <span class="s2">&quot;results/grm/&quot;</span><span class="p">,</span> <span class="n">sample_set_id</span><span class="o">=</span><span class="s2">&quot;eur&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">recorded</span> <span class="o">=</span> <span class="n">GrmResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">recorded</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>  <span class="c1"># &quot;ok&quot;</span>
+</code></pre></div>
+<p>Point a parquet reader at the Hive-partitioned directory
+<code>&lt;output&gt;/grm/sample_set_id=&lt;id&gt;/</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+
+<span class="n">grm</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">scan_parquet</span><span class="p">(</span><span class="s2">&quot;results/grm/grm/sample_set_id=eur/&quot;</span><span class="p">,</span> <span class="n">hive_partitioning</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># related pairs only (drop the diagonal)</span>
+<span class="n">related</span> <span class="o">=</span> <span class="n">grm</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;sample_i&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;sample_j&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">related</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">descending</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">())</span>
+</code></pre></div>
+<p>The reader API shared by every tool is described in
+<a href="../python-api/core/#working-with-results">Python API</a>.</p>
+<h2 id="limits-troubleshooting">Limits &amp; troubleshooting</h2>
+<ul>
+<li><strong>Out of memory on a dense run:</strong> <code>--no-cutoff</code> and <code>gcta-bin</code> hold the full
+  <code>8·n²</code> matrix. Keep a cutoff and Parquet output to use the tiled path, lower
+  <code>--grm-band-rows</code>, or use <code>screen-refine</code>. See <a href="#sparse-versus-dense-calculation">Sparse versus dense calculation</a>.</li>
+<li><strong><code>gcta-bin</code> rejected:</strong> it needs <code>--compute-mode dense</code>. See
+  <a href="#gcta-dense-binary-gcta-bin-dense-mode-only">GCTA dense binary</a>.</li>
+<li><strong><code>saige-mtx</code> rejected with <code>--grm-part</code>:</strong> run <code>grm-gather --output-formats saige-mtx</code>
+  on the Parquet parts.</li>
+<li><strong>Fewer related pairs than SAIGE near the cutoff:</strong> expected; SAIGE imputes
+  missing genotypes differently. See
+  <a href="#standardization-and-differences-from-saige">Standardization</a>.</li>
+<li><strong>No sample IDs matched:</strong> the run errors only when none of the
+  <code>--sample-list</code> IDs are in the dataset. See
+  <a href="#sample-subsetting-sample-list">Sample subsetting</a>.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../ld/#ld-pruning-ld-prune"><code>ld-prune</code></a> — produce the LD-pruned marker set commonly passed to
+  <code>--variants</code>. Pass its output root, or one <code>sample_set_id=</code> partition, directly.</li>
+<li><a href="../king/"><code>king</code></a> — KING-robust kinship, the other relatedness estimator on
+  the same feature gate.</li>
+<li><a href="../pca/"><code>pca</code></a> — population structure over the same ROAR input.</li>
+<li><a href="https://doi.org/10.3168/jds.2007-0980">VanRaden (2008, method 2)</a> and <a href="https://doi.org/10.1038/ng.608">Yang et al. (2010)</a>: per-variant standardization underlying empiROAR’s GRM.</li>
+<li><a href="https://saigegit.github.io/SAIGE-doc/docs/createSparseGRM.html">SAIGE sparse GRM workflow</a>: the comparable random-marker screening and related-pair refinement approach. Shared workflow does not imply identical normalization or matrix values.</li>
+<li><a href="https://www.nature.com/articles/s41588-019-0530-8">Jiang et al. (2019), fastGWA</a>: mixed-model association analysis using a sparse GRM to account for relatedness. The <code>gcta-sp</code> output can be supplied to fastGWA with <code>--grm-sparse</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

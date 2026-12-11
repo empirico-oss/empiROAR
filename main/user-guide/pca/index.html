@@ -1,0 +1,2845 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/pca/">
+      
+      
+        <link rel="prev" href="../grm/">
+      
+      
+        <link rel="next" href="../wgr/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>pca / pca-project - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pca-pca-project-principal-components" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              pca / pca-project
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#relevant-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relevant commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing variants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#project-new-samples-onto-a-reference-pca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project new samples onto a reference PCA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pca-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pca options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="pca options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variant-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant lists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engine-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engine selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pca-project-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pca-project options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pca
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pca-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pca-project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#relevant-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relevant commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing variants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#project-new-samples-onto-a-reference-pca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project new samples onto a reference PCA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pca-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pca options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="pca options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variant-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant lists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engine-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engine selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pca-project-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pca-project options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pca
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pca-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pca-project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/pca.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="pca-pca-project-principal-components"><code>pca</code> / <code>pca-project</code>: principal components</h1>
+<h2 id="relevant-commands">Relevant commands</h2>
+<p><code>pca</code> computes principal-component scores from a ROAR genotype dataset.
+<code>pca-project</code> places query samples into that coordinate system by projecting
+them onto a prior run's loadings.</p>
+<h2 id="background">Background</h2>
+<p>Exact PCA (<code>--solver exact</code>) computes the leading PCs without a randomized
+approximation, but requires a sample-by-sample matrix in memory. Randomized
+PCA (<code>--solver randomized</code>) approximates the leading PCs and can stream the
+genotypes to reduce memory use. It uses a similar randomized approach to
+<a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html">scikit-learn's PCA with <code>svd_solver="randomized"</code></a>.
+More power iterations generally improve the accuracy of the approximate PCs
+at the cost of longer runtime; <code>--power-iterations</code> controls this tradeoff.</p>
+<p>By default, empiROAR uses exact PCA when the sample-by-sample matrix fits
+within <code>--max-gram-gb</code>, and switches to streaming randomized PCA when it does
+not. See <a href="#engine-selection">Engine selection</a>.</p>
+<div class="admonition abstract">
+<p class="admonition-title">At a glance</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td><code>pca</code>: ROAR genotype dataset · <code>pca-project</code>: query ROAR dataset + loadings from a <code>pca</code> run</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><code>pca</code>: <code>scores/</code>, <code>eigenvalues/</code>, <em>optional</em> <code>loadings/</code> · <code>pca-project</code>: <code>projected_scores/</code>, <code>projection_qc/</code> · run metadata file for each</td>
+</tr>
+<tr>
+<td><strong>Comes before</strong></td>
+<td><a href="../gwas/"><code>gwas</code></a> and <a href="../wgr/"><code>wgr</code></a> (scores as covariates) · <code>pca-project</code> (from <code>pca</code> loadings)</td>
+</tr>
+<tr>
+<td><strong>Comes after</strong></td>
+<td><a href="../convert/"><code>convert</code></a>, usually <a href="../ld/#ld-pruning-ld-prune"><code>ld-prune</code></a> and <a href="../king/"><code>king</code></a> (unrelated samples)</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><code>empiroar.core.PcaConfig</code> → <code>empiroar.results.PcaResults</code> · <code>empiroar.core.ProjectionConfig</code> → <code>empiroar.results.PcaProjectResults</code> (run metadata only)</td>
+</tr>
+<tr>
+<td><strong>Reference method</strong></td>
+<td>Randomized PCA uses a similar approach to scikit-learn’s randomized PCA solver</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="choosing-variants">Choosing variants</h2>
+<p>For ancestry PCA, use quality-controlled, LD-pruned variants so that strongly
+correlated regions do not dominate the PCs. This follows
+<a href="https://www.cog-genomics.org/plink/2.0/strat">PLINK’s PCA guidance</a>.
+Supply the selected variants through <code>--variants</code>; <a href="#variant-lists">Variant lists</a>
+includes an example using <code>ld-prune</code> output.</p>
+<h2 id="quick-start">Quick start</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>pca<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/pca/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--loadings
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">PcaConfig</span>
+
+<span class="n">PcaConfig</span><span class="p">(</span><span class="s2">&quot;data/genotypes.roar&quot;</span><span class="p">,</span> <span class="s2">&quot;results/pca/&quot;</span><span class="p">,</span> <span class="n">loadings</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This writes the top 10 PC scores and eigenvalues, plus per-variant loadings,
+under <code>results/pca/</code>. See <a href="#outputs">Outputs</a> for the tables and
+<a href="#working-with-results">Working with results</a> to read them back.</p>
+<h2 id="common-tasks">Common tasks</h2>
+<h3 id="project-new-samples-onto-a-reference-pca">Project new samples onto a reference PCA</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">CLI</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>pca-project<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/query.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--loadings<span class="w"> </span>results/pca/loadings/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/projected/
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectionConfig</span>
+
+<span class="n">ProjectionConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/query.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/pca/loadings/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/projected/&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>On <code>pca</code>, <code>--loadings</code> is a boolean flag (default off) that writes per-variant
+loadings. On <code>pca-project</code>, <code>--loadings</code> is the path to those reference
+loadings. The two flags share a name and nothing else.</p>
+<p>The reference run must have been made with <code>--loadings</code>. See
+<a href="#pca-project-options">Projection options</a>.</p>
+<h2 id="inputs">Inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Flag / argument</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genotypes (<code>pca</code>), query genotypes (<code>pca-project</code>)</td>
+<td><code>--genetic-data</code> / <code>genetic_data</code></td>
+<td>Roar dataset from <a href="../convert/"><code>convert</code></a>, local or <code>gs://</code></td>
+</tr>
+<tr>
+<td>Reference loadings (<code>pca-project</code>)</td>
+<td><code>--loadings</code> / <code>loadings</code></td>
+<td>The <code>loadings/</code> table of a <code>pca --loadings</code> run: the table root or one <code>sample_set_id=</code> partition</td>
+</tr>
+<tr>
+<td>Samples</td>
+<td><code>--sample-list</code> / <code>sample_list</code></td>
+<td>FAM (column 2) or one id per line, same parser as <a href="../grm/#sample-subsetting-sample-list"><code>grm</code></a></td>
+</tr>
+<tr>
+<td>Variants (<code>pca</code>)</td>
+<td><code>--variants</code> / <code>variants</code></td>
+<td>One variant ID per line, for example an LD-pruned set</td>
+</tr>
+<tr>
+<td>Reference genotypes (<code>pca-project</code>, fallback)</td>
+<td><code>--reference-genetic-data</code> / <code>reference_genetic_data</code></td>
+<td>Roar dataset. Only for loadings without an <code>af</code> column</td>
+</tr>
+</tbody>
+</table>
+<p>Formats are described in <a href="../formats/">Input/Output Formats</a>.</p>
+<h2 id="options-reference">Options reference</h2>
+<p>Python keyword arguments have the same names as the CLI flags, with dashes
+replaced by underscores (<code>--max-gram-gb</code> → <code>max_gram_gb</code>), and
+<code>target_chromosomes</code> and <code>tags</code> take a <code>list[str]</code>. See
+<a href="../python-api/core/#configs-mirror-cli-flags">Python API</a>.</p>
+<h3 id="pca-options"><code>pca</code> options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--genetic-data &lt;PATH&gt;</code></td>
+<td><em>(required)</em></td>
+<td>ROAR genotype dataset to decompose.</td>
+</tr>
+<tr>
+<td><code>-o, --output &lt;PATH&gt;</code></td>
+<td><em>(required)</em></td>
+<td>Directory for the PCA tables and the metadata file.</td>
+</tr>
+<tr>
+<td><code>--k &lt;NUM&gt;</code></td>
+<td><code>10</code></td>
+<td>Number of principal components to retain (<code>k &gt;= 1</code>, and <code>k</code> must not exceed the sample count)</td>
+</tr>
+<tr>
+<td><code>--solver &lt;MODE&gt;</code></td>
+<td><code>exact</code></td>
+<td>Method for calculating principal components: <code>exact</code> or <code>randomized</code></td>
+</tr>
+<tr>
+<td><code>--power-iterations &lt;NUM&gt;</code></td>
+<td><code>10</code> in memory; <code>3</code> when streaming</td>
+<td>Number of refinement passes for randomized PCA. More passes generally improve PC accuracy but take longer. Unused by the exact solver.</td>
+</tr>
+<tr>
+<td><code>--missingness &lt;MODE&gt;</code></td>
+<td><code>mean-impute</code></td>
+<td><code>mean-impute</code> or <code>per-pair</code> (per-pair divides each sample pair by the number of variants where both are non-missing)</td>
+</tr>
+<tr>
+<td><code>--score-scaling &lt;MODE&gt;</code></td>
+<td><code>scaled</code></td>
+<td><code>scaled</code> (<code>V · diag(s)</code>) or <code>raw</code> (unit-norm eigenvectors).</td>
+</tr>
+<tr>
+<td><code>--loadings</code></td>
+<td><code>false</code></td>
+<td>Write per-variant loadings for projecting other samples with <code>pca-project</code>. Requires a second pass through the genotypes; this flag takes no path</td>
+</tr>
+<tr>
+<td><code>--gram-free</code></td>
+<td><code>false</code></td>
+<td>Force the Gram-free streaming randomized engine</td>
+</tr>
+<tr>
+<td><code>--no-gram-free</code></td>
+<td><code>false</code></td>
+<td>Force the dense in-memory Gram. Conflicts with <code>--gram-free</code></td>
+</tr>
+<tr>
+<td><code>--max-gram-gb &lt;F&gt;</code></td>
+<td><code>8.0</code></td>
+<td>Auto-stream when the <code>n×n</code> Gram would exceed this many GB</td>
+</tr>
+<tr>
+<td><code>--sample-set-id &lt;ID&gt;</code></td>
+<td><code>all_samples</code></td>
+<td>Hive partition label. Not an in-file column</td>
+</tr>
+<tr>
+<td><code>--sample-list &lt;FILE&gt;</code></td>
+<td>all samples</td>
+<td>FAM (column 2, the individual id) or one id per line</td>
+</tr>
+<tr>
+<td><code>--target-chromosomes &lt;CSV&gt;</code></td>
+<td>all</td>
+<td>Chromosome allowlist, e.g. <code>chr21,chr22</code>.</td>
+</tr>
+<tr>
+<td><code>--variants &lt;PATH&gt;</code></td>
+<td>all polymorphic markers</td>
+<td>Variants to use: a file of ids (one per line), an <code>ld-prune</code> output root, or one <code>sample_set_id=&lt;id&gt;</code> partition of it. See <a href="#variant-lists">Variant lists</a></td>
+</tr>
+<tr>
+<td><code>--block-size &lt;NUM&gt;</code></td>
+<td><code>10000</code></td>
+<td>Variants per streaming block</td>
+</tr>
+<tr>
+<td><code>--oversampling &lt;NUM&gt;</code></td>
+<td><code>20</code></td>
+<td>Extra randomized-solver dimensions beyond <code>--k</code></td>
+</tr>
+<tr>
+<td><code>--seed &lt;NUM&gt;</code></td>
+<td><code>0</code></td>
+<td>Seed for the randomized solver</td>
+</tr>
+<tr>
+<td><code>--write-mode &lt;MODE&gt;</code></td>
+<td><code>error-if-exists</code></td>
+<td><code>error-if-exists</code>, <code>overwrite</code>, <code>append-skip-existing</code></td>
+</tr>
+<tr>
+<td><code>-t, --threads &lt;NUM&gt;</code></td>
+<td>all CPUs</td>
+<td>Rayon worker threads. Global; may appear before or after the subcommand</td>
+</tr>
+<tr>
+<td><code>-d, --description &lt;STR&gt;</code></td>
+<td>-</td>
+<td>Description for run to be written to run metadata</td>
+</tr>
+<tr>
+<td><code>--tags &lt;CSV&gt;</code></td>
+<td>-</td>
+<td>Comma-separated tags to be written to run metadata</td>
+</tr>
+</tbody>
+</table>
+<h4 id="variant-lists">Variant lists</h4>
+<p><code>--variants</code> takes a file of variant ids (one per line), an <code>ld-prune</code> output
+root, or one <code>sample_set_id=</code> partition of a root. A root must hold one sample
+set; a multi-set root is refused with a message that lists the partition paths.
+A list file that names no variant on some dataset chromosomes gets a warning that
+suggests <code>--target-chromosomes</code>. The run logs the runs read, the id count, and a
+digest; write-mode behavior, the errors for unfinished chromosomes, and
+how to freeze a list are in
+<a href="../ld/#using-prune-output-as-a-variant-list">Using prune output as a variant list</a>.</p>
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>ld-prune<span class="w"> </span>--genetic-data<span class="w"> </span>data/genotypes.roar<span class="w"> </span>-o<span class="w"> </span>results/prune/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--r2<span class="w"> </span><span class="m">0</span>.2<span class="w"> </span>--window-kb<span class="w"> </span><span class="m">500</span><span class="w"> </span>--window-variants<span class="w"> </span><span class="m">50</span><span class="w"> </span>--min-maf<span class="w"> </span><span class="m">0</span>.01
+empiroar<span class="w"> </span>pca<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/pca/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--variants<span class="w"> </span>results/prune/
+</code></pre></div>
+<h4 id="engine-selection">Engine selection</h4>
+<p>By default, PCA chooses how to run based on the memory needed for a
+sample-by-sample matrix of genetic similarity, also called the <strong>Gram matrix</strong>.
+For <code>n</code> included samples, this matrix contains <code>n²</code> values of 8 bytes each,
+requiring <code>8 × n²</code> bytes. The default <code>--max-gram-gb 8.0</code> allows 8 GiB
+(<code>8 × 1024³</code> bytes), enough for this matrix at <strong>32,768 samples</strong>.
+Above that sample count, PCA automatically uses streaming randomized PCA,
+which avoids storing the full matrix. Otherwise, it stores the matrix in
+memory and uses <code>--solver</code> (default <code>exact</code>). This threshold covers the matrix
+alone, not the run's total memory use.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--gram-free</code></td>
+<td>Always use the streaming randomized engine. Requires mean-impute. Rejected with <code>--solver exact</code>.</td>
+</tr>
+<tr>
+<td><code>--no-gram-free</code></td>
+<td>Force the dense in-memory Gram, even when it exceeds <code>--max-gram-gb</code>. Mutually exclusive with <code>--gram-free</code>. This is the escape hatch that lets <code>--solver exact</code> run at large <code>n</code> (<code>O(n²)</code> memory).</td>
+</tr>
+<tr>
+<td>(neither)</td>
+<td>Auto: stream when <code>8 · n²</code> bytes would exceed <code>--max-gram-gb</code>. If <code>--solver exact</code> is still set, the run warns and proceeds with the streaming randomized engine, because the exact solver cannot stream.</td>
+</tr>
+</tbody>
+</table>
+<p><code>--solver randomized</code> uses <code>--oversampling</code> extra dimensions (default <code>20</code>)
+and power iterations to improve the approximation of the leading PCs. More
+iterations generally improve accuracy but increase runtime. Each streaming
+iteration reads the genotype data again. When <code>--power-iterations</code> is omitted,
+the default depends on how the calculation runs:</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Unset <code>--power-iterations</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dense in-memory Gram</td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td>Gram-free streaming</td>
+<td><code>3</code></td>
+</tr>
+</tbody>
+</table>
+<p>Setting <code>--power-iterations</code> overrides either default. The exact solver does
+not use power iterations.</p>
+<h3 id="pca-project-options"><code>pca-project</code> options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--genetic-data &lt;PATH&gt;</code></td>
+<td><em>(required)</em></td>
+<td>Query ROAR dataset to project.</td>
+</tr>
+<tr>
+<td><code>--loadings &lt;PATH&gt;</code></td>
+<td><em>(required)</em></td>
+<td>Reference PCA loadings: the output root, or a single <code>sample_set_id=</code> partition directory. This is a path, not the boolean flag used by <code>pca</code>.</td>
+</tr>
+<tr>
+<td><code>-o, --output &lt;PATH&gt;</code></td>
+<td><em>(required)</em></td>
+<td>Directory for the projected scores and the metadata file.</td>
+</tr>
+<tr>
+<td><code>--sample-set-id &lt;ID&gt;</code></td>
+<td><code>all_samples</code></td>
+<td>Hive partition label for the query output. Not an in-file column</td>
+</tr>
+<tr>
+<td><code>--sample-list &lt;FILE&gt;</code></td>
+<td>all query samples</td>
+<td>Query sample ids: FAM (column 2, the individual id) or one id per line</td>
+</tr>
+<tr>
+<td><code>--block-size &lt;NUM&gt;</code></td>
+<td><code>10000</code></td>
+<td>Variants per streaming block (also used by the <code>af</code> recompute fallback)</td>
+</tr>
+<tr>
+<td><code>--reference-genetic-data &lt;PATH&gt;</code></td>
+<td>-</td>
+<td>Reference Roar dataset. Used only to recompute <code>af</code> when the loadings parquet has no <code>af</code> column</td>
+</tr>
+<tr>
+<td><code>--reference-sample-list &lt;FILE&gt;</code></td>
+<td>full reference dataset, if the fallback runs</td>
+<td>Sample ids the reference PCA ran on: FAM (column 2, the individual id) or one id per line. Used only by that <code>af</code> recompute so the frequency matches the reference sample set</td>
+</tr>
+<tr>
+<td><code>--write-mode &lt;MODE&gt;</code></td>
+<td><code>error-if-exists</code></td>
+<td>Same modes as <code>pca</code></td>
+</tr>
+<tr>
+<td><code>-t, --threads &lt;NUM&gt;</code></td>
+<td>all CPUs</td>
+<td>Rayon worker threads</td>
+</tr>
+<tr>
+<td><code>-d</code> / <code>--description</code>, <code>--tags</code></td>
+<td>-</td>
+<td>Same sidecar annotations as <code>pca</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>pca-project</code> does not take <code>--k</code>, <code>--solver</code>, <code>--power-iterations</code>,
+<code>--missingness</code>, <code>--score-scaling</code>, or the Gram flags. <code>k</code> is inferred from
+the <code>PC*</code> columns in the loadings.</p>
+<h2 id="outputs">Outputs</h2>
+<p><code>sample_set_id</code> is a Hive path column
+(<code>.../sample_set_id=&lt;id&gt;/part-00000000.parquet</code>), not an in-file column. A
+Hive-partitioned read reconstructs it from the directory. A value that would
+break the partition path (for example <code>=</code> or <code>/</code>) is rejected before compute
+starts.</p>
+<h3 id="pca"><code>pca</code></h3>
+<p>Written under <code>--output</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Path</th>
+<th>In-file columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scores</td>
+<td><code>&lt;output&gt;/scores/sample_set_id=&lt;id&gt;/part-00000000.parquet</code></td>
+<td><code>sample_id</code>, <code>PC1</code>..<code>PCk</code> (<code>float64</code>)</td>
+</tr>
+<tr>
+<td>Eigenvalues</td>
+<td><code>&lt;output&gt;/eigenvalues/sample_set_id=&lt;id&gt;/part-00000000.parquet</code></td>
+<td><code>pc_index</code> (<code>uint32</code>, 1-based), <code>eigenvalue</code> (<code>float64</code>)</td>
+</tr>
+<tr>
+<td>Loadings</td>
+<td><code>&lt;output&gt;/loadings/sample_set_id=&lt;id&gt;/part-00000000.parquet</code></td>
+<td><code>variant_id</code>, <code>PC1</code>..<code>PCk</code>, <code>af</code> (<code>float64</code>). Written only when <code>--loadings</code> is set</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>af</code> column records allele frequencies in the reference dataset for use in projection and is separate from the <code>PC*</code> loading columns. Pass the
+<code>loadings</code> directory (the table root or one partition) to <code>pca-project
+--loadings</code>.</p>
+<h3 id="pca-project"><code>pca-project</code></h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Path</th>
+<th>In-file columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Projected scores</td>
+<td><code>&lt;output&gt;/projected_scores/sample_set_id=&lt;id&gt;/part-00000000.parquet</code></td>
+<td><code>sample_id</code>, <code>PC1</code>..<code>PCk</code> (same schema as PCA scores)</td>
+</tr>
+<tr>
+<td>QC</td>
+<td><code>&lt;output&gt;/projection_qc/sample_set_id=&lt;id&gt;/part-00000000.parquet</code></td>
+<td><code>n_reference_variants</code>, <code>n_variants_used</code> (<code>uint64</code>), <code>overlap_fraction</code> (<code>float64</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-metadata">Run metadata</h2>
+<p>Both commands write a file under <code>{output}/metadata/</code>. Use it to check the
+run settings and how many variants went into the fit or projection.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Metadata file</th>
+<th>JSON Schema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pca</code></td>
+<td><code>pca_run__{run_id}.jsonl</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/pca_run_metadata.schema.json">PCA</a></td>
+</tr>
+<tr>
+<td><code>pca-project</code></td>
+<td><code>pca_project_run__{run_id}.jsonl</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/pca_project_run_metadata.schema.json">PCA projection</a></td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json">shared envelope schema</a>
+and <a href="../run-metadata/#reading-run-metadata">Reading run metadata</a> for shell and
+Python examples.</p>
+<h2 id="working-with-results">Working with results</h2>
+<p><code>PcaResults</code> and <code>PcaProjectResults</code> read the run metadata file. The matrix
+itself is the parquet under the output root, not a typed row loader, so read
+the score tables with Polars:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">PcaConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">PcaResults</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">PcaConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/pca/&quot;</span><span class="p">,</span>
+    <span class="n">variants</span><span class="o">=</span><span class="s2">&quot;results/prune/&quot;</span><span class="p">,</span>  <span class="c1"># ld-prune root, partition, or id file</span>
+    <span class="n">loadings</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">PcaResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">)</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>  <span class="c1"># &quot;ok&quot;</span>
+
+<span class="n">scores</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">scan_parquet</span><span class="p">(</span><span class="s2">&quot;results/pca/scores/&quot;</span><span class="p">,</span> <span class="n">hive_partitioning</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+<span class="n">eigenvalues</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">scan_parquet</span><span class="p">(</span>
+    <span class="s2">&quot;results/pca/eigenvalues/&quot;</span><span class="p">,</span> <span class="n">hive_partitioning</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</code></pre></div>
+<p>Open a projection's run metadata file with <code>PcaProjectResults.from_path("results/projected/")</code>,
+and its scores at <code>results/projected/projected_scores/</code>. The reader API shared
+by every tool is described in <a href="../python-api/core/#working-with-results">Python API</a>.</p>
+<h2 id="limits-troubleshooting">Limits &amp; troubleshooting</h2>
+<ul>
+<li><strong><code>--loadings</code> rejected with <code>--missingness per-pair</code>:</strong> loadings need the
+  mean-impute normalization. See <a href="#pca-options">PCA options</a>.</li>
+<li><strong><code>--gram-free</code> rejected with <code>--solver exact</code>:</strong> the streaming engine is
+  randomized only. See <a href="#engine-selection">Engine selection</a>.</li>
+<li><strong>Warning that the exact solver was replaced:</strong> the Gram exceeded
+  <code>--max-gram-gb</code>. Pass <code>--no-gram-free</code> (CLI only) to keep the dense exact
+  solver, or raise <code>--max-gram-gb</code>.</li>
+<li><strong><code>pca-project</code> warns about low overlap, or fails with zero matches:</strong> fewer
+  than half, or none, of the reference variants are in the query. Check
+  <code>projection_qc/</code>. See <a href="#pca-project-options">Projection options</a>.</li>
+<li><strong><code>--sample-set-id</code> rejected:</strong> the value contains a character such as <code>=</code>
+  or <code>/</code> that would break the partition path.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../grm/"><code>grm</code></a> — relatedness matrix over the same ROAR input. Also gated on
+  the <code>pca</code> cargo feature. <code>--sample-list</code> uses the same parser as <code>pca</code>.</li>
+<li><a href="../king/"><code>king</code></a> — choose unrelated samples before running PCA.</li>
+<li><a href="../ld/#ld-pruning-ld-prune"><code>ld-prune</code></a> — the near-independent variant set
+  passed to <code>--variants</code>. Pass its output root, or one <code>sample_set_id=</code>
+  partition, directly.</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html">scikit-learn PCA</a>: its <code>svd_solver="randomized"</code> uses a similar approximation approach. empiROAR applies genotype-specific normalization, so the comparison is between solver approaches rather than identical outputs.</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.utils.extmath.randomized_svd.html">scikit-learn randomized SVD</a>: how power iterations and oversampling affect approximation accuracy and runtime.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

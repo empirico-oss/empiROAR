@@ -1,0 +1,3356 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/gwas-conditional/">
+      
+      
+        <link rel="prev" href="../gwas/">
+      
+      
+        <link rel="next" href="../pheno-assoc/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>gwas-conditional - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gwas-conditional-stepwise-conditional-analysis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              gwas-conditional
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyse-an-explicit-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analyse an explicit region
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-whether-a-variant-of-interest-is-an-independent-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check whether a variant of interest is an independent signal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#condition-on-a-fixed-set-of-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Condition on a fixed set of variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discover-and-decompose-every-locus-genome-wide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discover and decompose every locus genome-wide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gwas-conditional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gwas-conditional
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="gwas-conditional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#region-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stepwise-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stepwise controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gwas-conditional-loci-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gwas-conditional-loci options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-variant-covariates-gwas-variant-covariates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed variant covariates (gwas --variant-covariates)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gwas-conditional-output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gwas-conditional output files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="gwas-conditional output files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#summary-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-round-tsv-emit-per-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-round TSV (--emit-per-round)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-round-parquet-layout-emit-per-round-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-round Parquet layout (--emit-per-round-parquet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gwas-conditional-loci-output-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gwas-conditional-loci output layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyse-an-explicit-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analyse an explicit region
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-whether-a-variant-of-interest-is-an-independent-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check whether a variant of interest is an independent signal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#condition-on-a-fixed-set-of-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Condition on a fixed set of variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discover-and-decompose-every-locus-genome-wide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discover and decompose every locus genome-wide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gwas-conditional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gwas-conditional
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="gwas-conditional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#region-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stepwise-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stepwise controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gwas-conditional-loci-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gwas-conditional-loci options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-variant-covariates-gwas-variant-covariates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed variant covariates (gwas --variant-covariates)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gwas-conditional-output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gwas-conditional output files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="gwas-conditional output files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#summary-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-round-tsv-emit-per-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-round TSV (--emit-per-round)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-round-parquet-layout-emit-per-round-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-round Parquet layout (--emit-per-round-parquet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gwas-conditional-loci-output-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gwas-conditional-loci output layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/gwas-conditional.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="gwas-conditional-stepwise-conditional-analysis"><code>gwas-conditional</code>: stepwise conditional analysis</h1>
+<p>Decomposes a genomic region into <strong>independent association signals</strong> by
+iteratively conditioning on the strongest variant. Within a region, the command
+runs a region-scoped GWAS, selects the lead variant (smallest p-value, ties
+broken by strongest <code>|Z|</code>), adds that lead's per-sample hard-call ALT allele
+count as a covariate, and re-runs — conditioning <strong>cumulatively</strong>
+on all prior leads — until the lead p-value exceeds a stop threshold
+or a maximum number of rounds is reached.</p>
+<p>Conditional analysis helps distinguish multiple association signals at a locus
+from a single signal shared by variants in linkage disequilibrium (LD).
+Statistical fine-mapping is an alternative when the aim is to prioritize likely
+causal variants and quantify uncertainty. Methods such as
+<a href="https://doi.org/10.1111/rssb.12388">SuSiE</a> report variant inclusion probabilities
+and credible sets that account for LD. A lead selected by conditional analysis
+is not necessarily the causal variant.</p>
+<p>Use it when:</p>
+<ul>
+<li>A locus is genome-wide significant and you want to know how many <em>independent</em>
+  signals it contains.</li>
+<li>You want to see whether a coding variant of interest is an independent signal
+  or merely a tag for a nearby lead (<code>--variants-of-interest</code>).</li>
+<li>You need conditioned summary statistics for a region (e.g. for fine-mapping or
+  reporting secondary signals).</li>
+</ul>
+<p><code>gwas-conditional-loci</code> runs the same decomposition on every locus it
+discovers in an existing GWAS output; both subcommands are covered here. For a
+fixed, manually specified set of conditioning variants (no automatic lead
+selection), use <code>gwas --variant-covariates</code> instead — see
+<a href="#fixed-variant-covariates-gwas-variant-covariates">Fixed variant covariates</a>.
+<code>gwas-conditional</code> and <code>gwas-conditional-loci</code> refuse <code>--variant-covariates</code>:
+each round conditions on the leads it selects, so fixed variants would be
+dropped.</p>
+<div class="admonition abstract">
+<p class="admonition-title">At a glance</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>ROAR genotype dataset · phenotype table · <em>optional</em> covariate table · <em>optional</em> LOCO offsets from <a href="../wgr/"><code>wgr</code></a> · region or anchor variant(s) (<code>gwas-conditional</code>) or a prior <a href="../gwas/"><code>gwas</code></a> output (<code>gwas-conditional-loci</code>)</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><code>gwas-conditional</code>: per-region summary TSV · <em>optional</em> per-round TSV / Parquet · run metadata file. <code>gwas-conditional-loci</code>: Hive-partitioned <code>per_round/</code> and <code>summary/</code> Parquet · run metadata file</td>
+</tr>
+<tr>
+<td><strong>Comes before</strong></td>
+<td>Fine-mapping and reporting of secondary signals</td>
+</tr>
+<tr>
+<td><strong>Comes after</strong></td>
+<td><a href="../gwas/"><code>gwas</code></a> · <a href="../wgr/"><code>wgr</code></a></td>
+</tr>
+<tr>
+<td><strong>Reference method</strong></td>
+<td>None compared. Each round is an ordinary <a href="../gwas/"><code>gwas</code></a> run with the selected leads added as covariates</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><code>empiroar.core.GwasConditionalConfig</code> + <code>run_gwas_conditional</code> → <code>empiroar.results.GwasConditionalResults</code> (metadata only) · <code>GwasConditionalLociConfig</code> + <code>run_gwas_conditional_loci</code> (no typed reader)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="quick-start">Quick start</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># Center a 250 kb window on an anchor variant</span>
+empiroar<span class="w"> </span>gwas-conditional<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/conditional<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotypes<span class="w"> </span>Urate<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--anchor-variant<span class="w"> </span>chr4:9930000:G:A<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--flank-bp<span class="w"> </span><span class="m">250000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--p-stop-threshold<span class="w"> </span>5e-8<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-rounds<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--emit-per-round-parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--label-ld
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConfig</span><span class="p">,</span> <span class="n">GwasConditionalConfig</span><span class="p">,</span> <span class="n">run_gwas_conditional</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="n">genetic_data</span><span class="o">=</span><span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="n">phenotype_data</span><span class="o">=</span><span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">&quot;results/conditional&quot;</span><span class="p">,</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Urate&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">GwasConditionalConfig</span><span class="p">(</span>
+    <span class="n">base</span><span class="p">,</span>
+    <span class="n">anchor_variants</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr4:9930000:G:A&quot;</span><span class="p">],</span>
+    <span class="n">flank_bp</span><span class="o">=</span><span class="mi">250_000</span><span class="p">,</span>
+    <span class="n">p_stop_threshold</span><span class="o">=</span><span class="mf">5e-8</span><span class="p">,</span>
+    <span class="n">max_rounds</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">emit_per_round_parquet</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">label_ld</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">run_gwas_conditional</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">,</span> <span class="n">handle</span><span class="o">.</span><span class="n">output_path</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This writes a per-region summary TSV and one per-round Parquet file in a
+<code>conditional_&lt;label&gt;_&lt;pheno&gt;_&lt;chrom&gt;_&lt;start&gt;_&lt;end&gt;_&lt;run_id&gt;/</code> directory under
+<code>results/conditional/</code>. See
+<a href="#outputs">Outputs</a> for the files and <a href="#stepwise-controls">Stepwise controls</a>
+for the options governing successive rounds.</p>
+<h2 id="common-tasks">Common tasks</h2>
+<h3 id="analyse-an-explicit-region">Analyse an explicit region</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">CLI</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># Use an explicit region instead of an anchor</span>
+empiroar<span class="w"> </span>gwas-conditional<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/conditional<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotypes<span class="w"> </span>Urate<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--region<span class="w"> </span>chr4:9680000-10180000<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--p-stop-threshold<span class="w"> </span>5e-8
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConfig</span><span class="p">,</span> <span class="n">GwasConditionalConfig</span><span class="p">,</span> <span class="n">run_gwas_conditional</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/conditional&quot;</span><span class="p">,</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Urate&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">handle</span> <span class="o">=</span> <span class="n">run_gwas_conditional</span><span class="p">(</span>
+    <span class="n">GwasConditionalConfig</span><span class="p">(</span>
+        <span class="n">base</span><span class="p">,</span>
+        <span class="n">regions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr4:9680000-10180000&quot;</span><span class="p">],</span>
+        <span class="n">p_stop_threshold</span><span class="o">=</span><span class="mf">5e-8</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>See <a href="#region-definition">Region definition</a>.</p>
+<h3 id="check-whether-a-variant-of-interest-is-an-independent-signal">Check whether a variant of interest is an independent signal</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">CLI</label><label for="__tabbed_3_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas-conditional<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/conditional<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotypes<span class="w"> </span>Urate<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--anchor-variant<span class="w"> </span>chr4:9930000:G:A<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--flank-bp<span class="w"> </span><span class="m">250000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--p-stop-threshold<span class="w"> </span>5e-8<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-rounds<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--emit-per-round-parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--label-ld<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--variants-of-interest<span class="w"> </span>chr4:9925000:C:T
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConfig</span><span class="p">,</span> <span class="n">GwasConditionalConfig</span><span class="p">,</span> <span class="n">run_gwas_conditional</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="n">genetic_data</span><span class="o">=</span><span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="n">phenotype_data</span><span class="o">=</span><span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">&quot;results/conditional&quot;</span><span class="p">,</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Urate&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">GwasConditionalConfig</span><span class="p">(</span>
+    <span class="n">base</span><span class="p">,</span>
+    <span class="n">anchor_variants</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr4:9930000:G:A&quot;</span><span class="p">],</span>
+    <span class="n">flank_bp</span><span class="o">=</span><span class="mi">250_000</span><span class="p">,</span>
+    <span class="n">p_stop_threshold</span><span class="o">=</span><span class="mf">5e-8</span><span class="p">,</span>
+    <span class="n">max_rounds</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">emit_per_round_parquet</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">label_ld</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">variants_of_interest</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr4:9925000:C:T&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">run_gwas_conditional</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">,</span> <span class="n">handle</span><span class="o">.</span><span class="n">output_path</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>The variant is tracked in every round of the summary (<code>is_variant_of_interest</code>).
+It is added as a conditioning covariate only if independently selected as a lead. See <a href="#stepwise-controls">Stepwise controls</a>.</p>
+<h3 id="condition-on-a-fixed-set-of-variants">Condition on a fixed set of variants</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">CLI</label><label for="__tabbed_4_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotypes<span class="w"> </span>Urate<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--variant-covariates<span class="w"> </span>chr4:9930000:G:A,chr1:100:A:T
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConfig</span>
+
+<span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Urate&quot;</span><span class="p">],</span>
+    <span class="n">variant_covariates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr4:9930000:G:A&quot;</span><span class="p">,</span> <span class="s2">&quot;chr1:100:A:T&quot;</span><span class="p">],</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This is a plain <code>gwas</code> run: no lead is selected and no rounds are run. See
+<a href="#fixed-variant-covariates-gwas-variant-covariates">Fixed variant covariates</a>.</p>
+<h3 id="discover-and-decompose-every-locus-genome-wide">Discover and decompose every locus genome-wide</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">CLI</label><label for="__tabbed_5_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas-conditional-loci<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--gwas-output<span class="w"> </span>results/gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/conditional_loci<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotypes<span class="w"> </span>Urate<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--locus-strategy<span class="w"> </span>fixed-merge<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--buffer-bp<span class="w"> </span><span class="m">500000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--locus-p-threshold<span class="w"> </span>5e-8<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--p-stop-threshold<span class="w"> </span>5e-8<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-rounds<span class="w"> </span><span class="m">10</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConfig</span><span class="p">,</span> <span class="n">GwasConditionalLociConfig</span><span class="p">,</span> <span class="n">run_gwas_conditional_loci</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="n">genetic_data</span><span class="o">=</span><span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="n">phenotype_data</span><span class="o">=</span><span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">&quot;results/conditional_loci&quot;</span><span class="p">,</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Urate&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">GwasConditionalLociConfig</span><span class="p">(</span>
+    <span class="n">base</span><span class="p">,</span>
+    <span class="n">gwas_output</span><span class="o">=</span><span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="n">locus_strategy</span><span class="o">=</span><span class="s2">&quot;fixed-merge&quot;</span><span class="p">,</span>
+    <span class="n">buffer_bp</span><span class="o">=</span><span class="mi">500_000</span><span class="p">,</span>
+    <span class="n">locus_p_threshold</span><span class="o">=</span><span class="mf">5e-8</span><span class="p">,</span>
+    <span class="n">p_stop_threshold</span><span class="o">=</span><span class="mf">5e-8</span><span class="p">,</span>
+    <span class="n">max_rounds</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">run_gwas_conditional_loci</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<span class="c1"># handle.output_path is the resolved run root under which per_round/ and summary/ live.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">,</span> <span class="n">handle</span><span class="o">.</span><span class="n">output_path</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><code>--gwas-output</code> is a prior <code>empiroar gwas</code> output. See
+<a href="#gwas-conditional-loci-options"><code>gwas-conditional-loci</code> options</a> and
+<a href="#gwas-conditional-loci-output-layout">loci output layout</a>.</p>
+<h2 id="inputs">Inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Flag / argument</th>
+<th>Format</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genotypes</td>
+<td><code>--genetic-data</code> / <code>GwasConfig.genetic_data</code></td>
+<td>ROAR dataset from <a href="../convert/"><code>convert</code></a></td>
+<td>Genotypes used for association tests and conditioning covariates.</td>
+</tr>
+<tr>
+<td>Phenotypes</td>
+<td><code>--phenotype-data</code> / <code>GwasConfig.phenotype_data</code></td>
+<td>Wide table, one column per phenotype. A run must resolve to one phenotype. Accepts parquet files / tables and delimited input (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension)</td>
+<td>The single trait to analyze.</td>
+</tr>
+<tr>
+<td>Covariates</td>
+<td><code>--covariate-data</code> / <code>GwasConfig.covariate_data</code></td>
+<td>Numeric or boolean columns only. Accepts parquet files / tables and delimited input (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension)</td>
+<td>Variables to adjust for in each association test.</td>
+</tr>
+<tr>
+<td>LOCO offsets</td>
+<td><code>--loco-root</code> / <code>GwasConfig.loco_root</code></td>
+<td>Output root of <a href="../wgr/"><code>wgr</code></a>; see <a href="../gwas/#loco-integration">GWAS LOCO integration</a>.</td>
+<td>Chromosome-specific predictions for adjusting for genetic background.</td>
+</tr>
+<tr>
+<td>Discovery GWAS (<code>gwas-conditional-loci</code>)</td>
+<td><code>--gwas-output</code> / <code>GwasConditionalLociConfig.gwas_output</code></td>
+<td>Output root of <a href="../gwas/"><code>gwas</code></a></td>
+<td>Existing association results used to identify loci for conditional analysis.</td>
+</tr>
+</tbody>
+</table>
+<p>Formats are described in <a href="../formats/">Input/Output Formats</a>.</p>
+<h2 id="options-reference">Options reference</h2>
+<p><code>gwas-conditional</code> accepts <strong>every</strong> <code>gwas</code> option (genetic data, phenotype,
+covariates, QC, trait type, LOCO, etc.) plus the region and stepwise controls
+below.</p>
+<div class="admonition warning">
+<p class="admonition-title">Single phenotype, single sample set</p>
+<p>Each conditional run analyzes exactly <strong>one phenotype</strong> and
+<strong>one sample set</strong>. Requesting more than one phenotype (<code>--phenotypes</code>) or
+configuring more than one sample set is rejected up front; a config that
+resolves to multiple phenotype columns is rejected at round 0. Run one
+conditional analysis per phenotype/sample set.</p>
+</div>
+<p>In Python, the <code>gwas</code> options go on a <code>GwasConfig</code> passed as <code>base</code>, with
+keyword names that are the flag names with dashes replaced by underscores
+(<code>--loco-root</code> → <code>loco_root</code>; see <a href="../python-api/core/#configs-mirror-cli-flags">Python API</a>).
+The conditional options go on <code>GwasConditionalConfig</code> or
+<code>GwasConditionalLociConfig</code>. Two names differ from the flags:
+<code>--region</code> → <code>regions</code> and <code>--anchor-variant</code> → <code>anchor_variants</code>, both a
+<code>list[str]</code>.</p>
+<p><code>run_gwas_conditional</code> returns a <code>ConditionalRunHandle</code> (<code>run_id</code>,
+<code>output_path</code>, <code>config</code>).</p>
+<h3 id="gwas-conditional"><code>gwas-conditional</code></h3>
+<h4 id="region-definition">Region definition</h4>
+<p>At least one of <code>--region</code> or <code>--anchor-variant</code> is required. Both may be
+combined, and each accepts comma-separated lists (one independent conditional
+analysis is run per resolved region).</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--region &lt;CSV&gt;</code></td>
+<td>-</td>
+<td>Explicit <code>chr:start-end</code> interval(s), comma-separated</td>
+</tr>
+<tr>
+<td><code>--anchor-variant &lt;CSV&gt;</code></td>
+<td>-</td>
+<td>Comma-separated variants (<code>chr:pos:ref:alt</code>) around which to analyze a region extending <code>--flank-bp</code> bases in each direction</td>
+</tr>
+<tr>
+<td><code>--flank-bp &lt;N&gt;</code></td>
+<td>250000</td>
+<td>Distance in base pairs to include on each side of every anchor variant</td>
+</tr>
+</tbody>
+</table>
+<p>The anchor window start is clamped to position 1. <code>--flank-bp</code> only affects
+<code>--anchor-variant</code>; explicit <code>--region</code> intervals are used as given.</p>
+<h4 id="stepwise-controls">Stepwise controls</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--p-stop-threshold &lt;P&gt;</code></td>
+<td>5e-8</td>
+<td>Stop once a round's lead p-value exceeds <code>P</code></td>
+</tr>
+<tr>
+<td><code>--max-rounds &lt;N&gt;</code></td>
+<td>10</td>
+<td>Maximum conditioning rounds per region (round 0 included)</td>
+</tr>
+<tr>
+<td><code>--variants-of-interest &lt;CSV&gt;</code></td>
+<td>-</td>
+<td>Comma-separated variants to track in the summary. They are used for conditioning only if independently selected as leads</td>
+</tr>
+</tbody>
+</table>
+<p>When a round's best eligible p-value exceeds <code>--p-stop-threshold</code>, conditioning
+stops, but that round's results are still reported. Its peak is recorded in
+<code>index_variant</code> and is not marked as <code>is_lead</code> or added as a conditioning
+covariate. The round is not included in the count of conditioned rounds.</p>
+<h4 id="output-controls">Output controls</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--region-label &lt;NAME&gt;</code></td>
+<td>region</td>
+<td>Gene/region label used in output file names</td>
+</tr>
+<tr>
+<td><code>--emit-per-round</code></td>
+<td>off</td>
+<td>Emit the full per-round region statistics as one TSV per round</td>
+</tr>
+<tr>
+<td><code>--emit-per-round-parquet</code></td>
+<td>off</td>
+<td>Emit the full per-round region statistics as a single streaming Parquet file</td>
+</tr>
+<tr>
+<td><code>--label-ld</code></td>
+<td>off</td>
+<td>Annotate every region variant with its LD <code>R2</code> to the round's lead</td>
+</tr>
+</tbody>
+</table>
+<p>The per-region <strong>summary</strong> is always written. The per-round emissions are
+optional and independent; enable one or both. <code>--label-ld</code> populates the <code>R2</code>
+columns in the summary and per-round files.</p>
+<h3 id="gwas-conditional-loci-options"><code>gwas-conditional-loci</code> options</h3>
+<p><code>gwas-conditional-loci</code> accepts every <code>gwas</code> option plus:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--gwas-output &lt;PATH&gt;</code></td>
+<td>required</td>
+<td>Existing GWAS Parquet output root used for locus discovery. Must contain outputs for the target <code>sample_set</code> / <code>phenotype_id</code> / <code>chrom</code> units</td>
+</tr>
+<tr>
+<td><code>--locus-strategy &lt;STRATEGY&gt;</code></td>
+<td>fixed-merge</td>
+<td><code>fixed-merge</code> (fixed ± buffer window per lead, then interval-merge overlaps) or <code>adaptive</code> (fixed window as a floor, then grow outward while contiguous significant signal remains near a boundary)</td>
+</tr>
+<tr>
+<td><code>--buffer-bp &lt;N&gt;</code></td>
+<td>500000</td>
+<td>Half-window (bp) opened on each side of a discovered lead</td>
+</tr>
+<tr>
+<td><code>--extend-gap-bp &lt;N&gt;</code></td>
+<td>500000</td>
+<td>Adaptive only: keep extending a locus boundary while a significant variant lies within this gap (bp) of it</td>
+</tr>
+<tr>
+<td><code>--max-locus-span-bp &lt;N&gt;</code></td>
+<td>10000000</td>
+<td>Adaptive only: hard cap on total locus span (bp)</td>
+</tr>
+<tr>
+<td><code>--locus-p-threshold &lt;P&gt;</code></td>
+<td>5e-8</td>
+<td>Keep variants with <code>p_value &lt;= P</code> during discovery</td>
+</tr>
+<tr>
+<td><code>--p-stop-threshold &lt;P&gt;</code></td>
+<td>5e-8</td>
+<td>Stop conditioning once a locus round's lead p-value exceeds <code>P</code></td>
+</tr>
+<tr>
+<td><code>--max-rounds &lt;N&gt;</code></td>
+<td>10</td>
+<td>Maximum conditioning rounds per locus (round 0 included)</td>
+</tr>
+<tr>
+<td><code>--label-ld</code></td>
+<td>off</td>
+<td>Label every locus variant with its LD <code>r2</code> to the round's lead</td>
+</tr>
+<tr>
+<td><code>--region-label &lt;NAME&gt;</code></td>
+<td>-</td>
+<td>Label prefixed onto every <code>locus_id</code> and used in output names</td>
+</tr>
+</tbody>
+</table>
+<p><code>gwas-conditional-loci</code> has no per-round TSV and no <code>--variants-of-interest</code>.</p>
+<h3 id="fixed-variant-covariates-gwas-variant-covariates">Fixed variant covariates (<code>gwas --variant-covariates</code>)</h3>
+<p>When you already know exactly which variants to condition on (no automatic lead
+selection), pass them to the standard <code>gwas</code> subcommand. Each variant's
+per-sample hard-call ALT allele count is appended as a covariate for every
+association test.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--variant-covariates &lt;CSV&gt;</code></td>
+<td>Fixed conditioning variant(s) <code>chr:pos:ref:alt</code>; repeatable and/or comma-separated</td>
+</tr>
+</tbody>
+</table>
+<p>Variants may span multiple chromosomes. Every variant must exist in
+<code>--genetic-data</code>; a missing variant is a hard error. Unlike <code>gwas-conditional</code>,
+no lead is selected and no rounds are run — the tests are conditioned on exactly
+the variants provided.</p>
+<h2 id="outputs">Outputs</h2>
+<h3 id="gwas-conditional-output-files"><code>gwas-conditional</code> output files</h3>
+<p>Region-specific files are written to a folder labeled as <code>conditional_&lt;label&gt;_&lt;pheno&gt;_&lt;chrom&gt;_&lt;start&gt;_&lt;end&gt;_&lt;run_id&gt;/</code>, in the output location the user provided via the <code>--output</code> argument.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>summary_*.tsv</code></td>
+<td>Trimmed per-region summary: leads + variants of interest, one row per (tracked variant × round)</td>
+</tr>
+<tr>
+<td><code>per_round_*.parquet</code></td>
+<td>Full region statistics for all rounds in one file, keyed by <code>condition_num</code> (only with <code>--emit-per-round-parquet</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Files that are not region-specific are written directly under <code>--output</code> (not in the region subdirectory).</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>per_round_&lt;pheno&gt;_&lt;chrom&gt;_&lt;start&gt;_&lt;run_id&gt;_round&lt;k&gt;.tsv</code></td>
+<td>Full region statistics for round <code>k</code> (only with <code>--emit-per-round</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The run id in the per-round TSV name keeps two runs of the same region into one
+<code>--output</code> from replacing each other's TSVs.</p>
+<h4 id="summary-schema">Summary schema</h4>
+<p>The per-region <code>summary_*.tsv</code> has 19 tab-separated columns, in this order:</p>
+<p><code>sample_set_id, variant_id, rsid, p_value, beta, standard_error,
+phenotype_name, condition_num, is_lead, is_variant_of_interest, lead_round,
+Z_abs, Z, index_variant, regression_type, R2, AAF, MAF, n_non_ref</code></p>
+<ul>
+<li><code>sample_set_id</code> — the single resolved sample set for the run.</li>
+<li><code>variant_id</code> — the variant, <code>chr:pos:ref:alt</code> (the canonical GWAS pipeline id).</li>
+<li><code>rsid</code> — annotation column, emitted empty (see below).</li>
+<li><code>p_value</code>, <code>beta</code>, <code>standard_error</code> — the round's association statistics for
+  this variant.</li>
+<li><code>phenotype_name</code> — the single resolved phenotype for the run.</li>
+<li><code>condition_num</code> — round index (0 = unconditioned).</li>
+<li><code>is_lead</code> — whether this variant was selected <strong>and conditioned on</strong> (an independent signal). The last round of a p-value stop still names its residual peak in <code>index_variant</code>, but that row is not <code>is_lead</code>.</li>
+<li><code>is_variant_of_interest</code> — whether the variant was passed via <code>--variants-of-interest</code>.</li>
+<li><code>lead_round</code> — significance rank of a conditioned lead in its selection round (empty otherwise).</li>
+<li><code>Z_abs</code>, <code>Z</code> — <code>|beta / standard_error|</code> and the signed Z used for lead
+  tie-breaking.</li>
+<li><code>index_variant</code> — this round's peak variant (best remaining eligible signal), including the unconditioned residual of a threshold-stop round.</li>
+<li><code>regression_type</code> — the association test used, written as
+  <code>RegressionType::label()</code> (<code>LinearRegression</code>, <code>ScoreTest</code>,
+  <code>FirthRegression</code>, <code>LogisticRegression</code>, <code>SPA</code>, <code>FisherExact</code>, <code>None</code>).
+  Not the short names <code>linear</code> or <code>score</code>.</li>
+<li><code>R2</code> — LD <code>r2</code> to the round's lead (populated only with <code>--label-ld</code>); the
+  lead's own <code>R2</code> is <code>1</code>.</li>
+<li><code>AAF</code> — ALT allele frequency from the genotype contingency table
+  (<code>n_alt / (n_alt + n_ref)</code>); empty when no alleles are observed.</li>
+<li><code>MAF</code> — minor allele frequency, <code>min(AAF, 1 - AAF)</code>.</li>
+<li><code>n_non_ref</code> — count of non-reference (ALT) alleles observed.</li>
+</ul>
+<p>Annotation columns (<code>rsid</code>, gene consequence, exome frequencies) are emitted
+empty; they require an external annotation input that is out of scope for the
+core engine.</p>
+<h4 id="per-round-tsv-emit-per-round">Per-round TSV (<code>--emit-per-round</code>)</h4>
+<p>One TSV per round (<code>per_round_&lt;pheno&gt;_&lt;chrom&gt;_&lt;start&gt;_&lt;run_id&gt;_round&lt;k&gt;.tsv</code>,
+directly under <code>--output</code>) carrying the full region statistics for that round. It has 10 tab-separated columns:</p>
+<div class="highlight"><pre><span></span><code>variant_id          p_value    beta    standard_error  Z     condition_num  is_lead  index_variant       R2         regression_type
+chr21:35962740:G:A  3.562e-14  0.2134  0.02817         7.58  0              true     chr21:35962740:G:A  1          LinearRegression
+chr21:35958450:G:C  7.835e-10  0.1602  0.02605         6.15  0              false    chr21:35962740:G:A  0.5882     LinearRegression
+chr21:36138900:G:C  1.509e-08  0.1746  0.03085         5.66  0              false    chr21:35962740:G:A  2.986e-05  LinearRegression
+</code></pre></div>
+<h4 id="per-round-parquet-layout-emit-per-round-parquet">Per-round Parquet layout (<code>--emit-per-round-parquet</code>)</h4>
+<p><code>condition_num</code> is a regular leading column (not a directory partition), so a
+single flat file can be filtered to one round or scanned across the whole sweep.
+Each round is flushed as its own row group the moment it completes, keeping peak
+memory bounded to a single round; the file is opened lazily, so a run that emits
+nothing leaves no file behind.</p>
+<p>The flat single-region Parquet has 17 columns (no <code>sample_set_id</code>; <code>locus_id</code> is
+empty for the single-region command). Note it carries <code>chrom</code>/<code>position</code> and a
+populated <code>phenotype_name</code>, which the per-round TSV omits:</p>
+<p><code>locus_id, condition_num, variant_id, chrom, position, phenotype_name, p_value,
+beta, standard_error, Z, is_lead, index_variant, R2, regression_type, AAF, MAF,
+n_non_ref</code></p>
+<table>
+<thead>
+<tr>
+<th>locus_id</th>
+<th>condition_num</th>
+<th>variant_id</th>
+<th>chrom</th>
+<th>position</th>
+<th>phenotype_name</th>
+<th>p_value</th>
+<th>beta</th>
+<th>standard_error</th>
+<th>Z</th>
+<th>is_lead</th>
+<th>index_variant</th>
+<th>R2</th>
+<th>regression_type</th>
+<th>AAF</th>
+<th>MAF</th>
+<th>n_non_ref</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>0</td>
+<td>chr21:35962740:G:A</td>
+<td>chr21</td>
+<td>35962740</td>
+<td>PHENO_1</td>
+<td>3.562e-14</td>
+<td>0.2134</td>
+<td>0.02817</td>
+<td>7.58</td>
+<td>true</td>
+<td>chr21:35962740:G:A</td>
+<td>1</td>
+<td>LinearRegression</td>
+<td>0.1520</td>
+<td>0.1520</td>
+<td>912</td>
+</tr>
+<tr>
+<td></td>
+<td>0</td>
+<td>chr21:35958450:G:C</td>
+<td>chr21</td>
+<td>35958450</td>
+<td>PHENO_1</td>
+<td>7.835e-10</td>
+<td>0.1602</td>
+<td>0.02605</td>
+<td>6.15</td>
+<td>false</td>
+<td>chr21:35962740:G:A</td>
+<td>0.5882</td>
+<td>LinearRegression</td>
+<td>0.1900</td>
+<td>0.1900</td>
+<td>1140</td>
+</tr>
+<tr>
+<td></td>
+<td>1</td>
+<td>chr21:36138900:G:C</td>
+<td>chr21</td>
+<td>36138900</td>
+<td>PHENO_1</td>
+<td>8.921e-09</td>
+<td>0.1757</td>
+<td>0.03056</td>
+<td>5.75</td>
+<td>true</td>
+<td>chr21:36138900:G:C</td>
+<td>1</td>
+<td>LinearRegression</td>
+<td>0.1220</td>
+<td>0.1220</td>
+<td>732</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gwas-conditional-loci-output-layout"><code>gwas-conditional-loci</code> output layout</h3>
+<p>All artifacts land under a per-run root:</p>
+<div class="highlight"><pre><span></span><code>&lt;output&gt;/conditional_loci/{label}_{phenotype}_{sample_set}_{run_id}/
+├── per_round/sample_set_id=&lt;id&gt;/condition_num=&lt;n&gt;/part-*.parquet
+└── summary/sample_set_id=&lt;id&gt;/part-00000000.parquet
+</code></pre></div>
+<ul>
+<li><strong><code>per_round/</code></strong> — hive-partitioned per-round region statistics for every
+  executed round of every locus, keyed inside by the <code>locus_id</code> column. One part
+  file per <code>(locus, round)</code> under the round's <code>condition_num=&lt;n&gt;</code> partition.</li>
+<li><strong><code>summary/</code></strong> — the trimmed independent-lead summary for all loci in one file.
+  Group by <code>locus_id</code> and filter <code>is_lead</code> to list a locus's independent
+  (conditioned) leads. A threshold-stop residual is <code>index_variant</code> of the last
+  round, not <code>is_lead</code>.</li>
+</ul>
+<p><strong><code>summary/</code> Parquet — 20 columns.</strong> Same statistics as the single-region
+Summary TSV, but with leading <code>sample_set_id, locus_id</code> and a different column
+order: the Z pair is <code>Z, Z_abs</code> (the single-region TSV uses <code>Z_abs, Z</code>), and
+<code>regression_type</code> precedes <code>R2</code>:</p>
+<p><code>sample_set_id, locus_id, variant_id, rsid, p_value, beta, standard_error,
+phenotype_name, condition_num, is_lead, is_variant_of_interest, lead_round, Z,
+Z_abs, index_variant, regression_type, R2, AAF, MAF, n_non_ref</code></p>
+<table>
+<thead>
+<tr>
+<th>sample_set_id</th>
+<th>locus_id</th>
+<th>variant_id</th>
+<th>rsid</th>
+<th>p_value</th>
+<th>beta</th>
+<th>standard_error</th>
+<th>phenotype_name</th>
+<th>condition_num</th>
+<th>is_lead</th>
+<th>is_variant_of_interest</th>
+<th>lead_round</th>
+<th>Z</th>
+<th>Z_abs</th>
+<th>index_variant</th>
+<th>regression_type</th>
+<th>R2</th>
+<th>AAF</th>
+<th>MAF</th>
+<th>n_non_ref</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EUR</td>
+<td>chr21_35462740_36462740</td>
+<td>chr21:35962740:G:A</td>
+<td></td>
+<td>3.562e-14</td>
+<td>0.2134</td>
+<td>0.02817</td>
+<td>PHENO_1</td>
+<td>0</td>
+<td>true</td>
+<td>true</td>
+<td>0</td>
+<td>7.58</td>
+<td>7.58</td>
+<td>chr21:35962740:G:A</td>
+<td>LinearRegression</td>
+<td>1</td>
+<td>0.1520</td>
+<td>0.1520</td>
+<td>912</td>
+</tr>
+<tr>
+<td>EUR</td>
+<td>chr21_35462740_36462740</td>
+<td>chr21:36138900:G:C</td>
+<td></td>
+<td>8.921e-09</td>
+<td>0.1757</td>
+<td>0.03056</td>
+<td>PHENO_1</td>
+<td>1</td>
+<td>true</td>
+<td>false</td>
+<td>0</td>
+<td>5.75</td>
+<td>5.75</td>
+<td>chr21:36138900:G:C</td>
+<td>LinearRegression</td>
+<td>1</td>
+<td>0.1220</td>
+<td>0.1220</td>
+<td>732</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>per_round/</code> Parquet — 18 columns.</strong> The flat 17-column per-round layout with a
+leading <code>sample_set_id</code> prepended (both a hive partition key and a column), so
+each part file is self-describing. Files land under
+<code>per_round/sample_set_id=&lt;id&gt;/condition_num=&lt;n&gt;/part-*.parquet</code>:</p>
+<table>
+<thead>
+<tr>
+<th>sample_set_id</th>
+<th>locus_id</th>
+<th>condition_num</th>
+<th>variant_id</th>
+<th>chrom</th>
+<th>position</th>
+<th>phenotype_name</th>
+<th>p_value</th>
+<th>beta</th>
+<th>standard_error</th>
+<th>Z</th>
+<th>is_lead</th>
+<th>index_variant</th>
+<th>R2</th>
+<th>regression_type</th>
+<th>AAF</th>
+<th>MAF</th>
+<th>n_non_ref</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EUR</td>
+<td>chr21_35462740_36462740</td>
+<td>0</td>
+<td>chr21:35962740:G:A</td>
+<td>chr21</td>
+<td>35962740</td>
+<td>PHENO_1</td>
+<td>3.562e-14</td>
+<td>0.2134</td>
+<td>0.02817</td>
+<td>7.58</td>
+<td>true</td>
+<td>chr21:35962740:G:A</td>
+<td>1</td>
+<td>LinearRegression</td>
+<td>0.1520</td>
+<td>0.1520</td>
+<td>912</td>
+</tr>
+<tr>
+<td>EUR</td>
+<td>chr21_35462740_36462740</td>
+<td>0</td>
+<td>chr21:35958450:G:C</td>
+<td>chr21</td>
+<td>35958450</td>
+<td>PHENO_1</td>
+<td>7.835e-10</td>
+<td>0.1602</td>
+<td>0.02605</td>
+<td>6.15</td>
+<td>false</td>
+<td>chr21:35962740:G:A</td>
+<td>0.5882</td>
+<td>LinearRegression</td>
+<td>0.1900</td>
+<td>0.1900</td>
+<td>1140</td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-metadata">Run metadata</h2>
+<p><code>gwas-conditional</code> writes <code>{output}/metadata/gwas_conditional_run__{run_id}.jsonl</code>.
+Use it to check the resolved region and settings for the run. See the
+<a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/gwas_conditional_run_metadata.schema.json">conditional GWAS JSON Schema</a>.</p>
+<p><code>gwas-conditional-loci</code> writes <code>metadata/conditional_loci_run__{run_id}.jsonl</code>
+inside the <a href="#gwas-conditional-loci-output-layout">per-run output root</a>. It has
+no published tool-specific JSON Schema.</p>
+<p>See the <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json">shared envelope schema</a>
+and <a href="../run-metadata/#reading-run-metadata">Reading run metadata</a> for shell and
+Python examples.</p>
+<h2 id="working-with-results">Working with results</h2>
+<p>These are Python-only: the CLI writes files, and the Python package reads
+them.</p>
+<p><code>gwas-conditional</code> summaries stay in their TSV and Parquet files.
+<code>GwasConditionalResults</code> reads the run metadata file only:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConditionalResults</span>
+
+<span class="n">cond</span> <span class="o">=</span> <span class="n">GwasConditionalResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>     <span class="c1"># or .from_path(&quot;results/conditional&quot;)</span>
+<span class="n">meta</span> <span class="o">=</span> <span class="n">cond</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">)</span>
+<span class="n">meta</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">meta</span><span class="o">.</span><span class="n">analysis_specific</span>
+
+<span class="n">per_round</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">scan_parquet</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">handle</span><span class="o">.</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/conditional_*_</span><span class="si">{</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="si">}</span><span class="s2">/per_round_*.parquet&quot;</span><span class="p">)</span>
+<span class="n">round1</span> <span class="o">=</span> <span class="n">per_round</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;condition_num&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</code></pre></div>
+<p><code>gwas-conditional-loci</code> has no typed reader.
+To read the datasets with Polars, point at the resolved run root
+(<code>handle.output_path</code> from the Python SDK):</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+
+<span class="n">root</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">output_path</span>  <span class="c1"># &lt;output&gt;/conditional_loci/{label}_{pheno}_{sset}_{run_id}</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">scan_parquet</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">root</span><span class="si">}</span><span class="s2">/summary&quot;</span><span class="p">,</span> <span class="n">hive_partitioning</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">leads</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;is_lead&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;locus_id&quot;</span><span class="p">,</span> <span class="s2">&quot;variant_id&quot;</span><span class="p">,</span> <span class="s2">&quot;condition_num&quot;</span><span class="p">,</span> <span class="s2">&quot;p_value&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</code></pre></div>
+<p>The reader API that every tool shares is described in
+<a href="../python-api/core/#working-with-results">Python API</a>.</p>
+<h2 id="limits-troubleshooting">Limits &amp; troubleshooting</h2>
+<ul>
+<li><strong>Small fixtures:</strong> if a dataset has no genome-wide (5e-8) signal, relax
+  <code>--p-stop-threshold</code> (e.g. to <code>1e-2</code>) so the stepwise decomposition runs
+  multiple rounds. Real cohorts should use <code>5e-8</code>.</li>
+</ul>
+<p>Write modes follow <a href="../configuration/#write-modes">Write Modes</a>, with these
+specifics:</p>
+<ul>
+<li>The default <code>error-if-exists</code> is not checked against existing GWAS partitions
+  in the output root, because each round runs through the GWAS engine with
+  in-memory result capture. <code>gwas-conditional-loci</code> applies <code>--write-mode</code> once
+  per run to the per-round and summary dataset roots it writes (<code>error-if-exists</code>
+  aborts, <code>overwrite</code> clears this sample set's partitions). <code>gwas-conditional</code>
+  has no existing-output preflight of its own: every region file is named by the
+  run id, the run-metadata sidecar refuses an <code>error-if-exists</code> rerun of a
+  finished run id, and <code>overwrite</code> with a reused run id replaces that run's files
+  in place.</li>
+<li>
+<p><code>append-skip-existing</code> is refused by both commands, because neither has a unit
+  it could skip. It fails before the run-metadata sidecar is written or any
+  input is read, on a fresh <code>--output</code> too:</p>
+<div class="highlight"><pre><span></span><code>gwas-conditional-loci: --write-mode append-skip-existing is not supported
+for a conditional-loci run; supported: error-if-exists, overwrite
+</code></pre></div>
+<p><code>gwas-conditional</code> fails the same way, naming "a conditional region run".</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../gwas/"><code>gwas</code></a>: the association scan each round runs, and <code>--variant-covariates</code></li>
+<li><a href="../wgr/"><code>wgr</code></a>: LOCO offsets for the conditioned rounds</li>
+<li><a href="../ld/#ld-clumping-ld-clump"><code>ld-clump</code></a>: LD-based grouping of GWAS hits, without conditioning</li>
+<li><a href="../cloud-storage/">Cloud storage</a>: remote <code>--output</code> and <code>--gwas-output</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

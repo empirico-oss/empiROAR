@@ -1,0 +1,4919 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/gwas/">
+      
+      
+        <link rel="prev" href="../wgr/">
+      
+      
+        <link rel="next" href="../gwas-conditional/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>gwas - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gwas-genome-wide-association" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              gwas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-loco-offsets-from-wgr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use LOCO offsets from wgr
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-a-subset-of-phenotypes-and-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test a subset of phenotypes and variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-several-ancestries-and-meta-analyse-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run several ancestries and meta-analyse them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-from-and-write-to-google-cloud-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read from and write to Google Cloud Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-spa-instead-of-firth-for-binary-traits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use SPA instead of Firth for binary traits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chromosome-and-variant-list-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chromosome and Variant-List Interaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loco-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LOCO Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LOCO Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chromosome-request-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chromosome Request Resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effective-loco-chromosome-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effective LOCO Chromosome Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#row-filters-and-test-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row filters and test selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi-ancestry-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multi-Ancestry Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-meta-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline Meta-Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inline Meta-Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-relevant-when-using-meta-output-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options relevant when using --meta-output-dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-under-append-skip-existing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline under append-skip-existing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-qc-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant QC Filters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Variant QC Filters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case-count-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case-count gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantitative-sample-floor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantitative sample floor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#row-level-effective-mac-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row-Level Effective-MAC Filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-related-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output-related options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end-of-run-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-of-run summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Working with results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plot-qq-and-manhattan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot QQ and Manhattan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-thousands-of-phenotypes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running thousands of phenotypes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running thousands of phenotypes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setting-a-memory-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setting a memory budget
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#binary-trait-test-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary trait test hierarchy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#binary-trait-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary-trait corrections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Binary-trait corrections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fisher-fallback-ceilings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fisher fallback ceilings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#headline-p-value-and-result-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Headline p-value and result status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outcomes-and-fallback-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outcomes and fallback grid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effect-allele-orientation-alt-centric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effect allele orientation (ALT-centric)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Effect allele orientation (ALT-centric)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fitting-stays-on-stored-alt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fitting stays on stored ALT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-does-alt-equal-the-reference-allele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When does ALT equal the reference allele?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failed-cancelled-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failed / cancelled runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-count-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample-count semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#back-calculating-confidence-intervals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Back-calculating confidence intervals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interpreting-chi_square-and-neg_log10_p_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpreting chi_square and neg_log10_p_value
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limits &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#error-summary-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error summary semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-loco-offsets-from-wgr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use LOCO offsets from wgr
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-a-subset-of-phenotypes-and-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test a subset of phenotypes and variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-several-ancestries-and-meta-analyse-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run several ancestries and meta-analyse them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-from-and-write-to-google-cloud-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read from and write to Google Cloud Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-spa-instead-of-firth-for-binary-traits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use SPA instead of Firth for binary traits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chromosome-and-variant-list-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chromosome and Variant-List Interaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loco-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LOCO Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LOCO Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chromosome-request-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chromosome Request Resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effective-loco-chromosome-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effective LOCO Chromosome Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#row-filters-and-test-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row filters and test selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi-ancestry-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multi-Ancestry Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-meta-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline Meta-Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inline Meta-Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-relevant-when-using-meta-output-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options relevant when using --meta-output-dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-under-append-skip-existing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline under append-skip-existing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-qc-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant QC Filters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Variant QC Filters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case-count-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case-count gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantitative-sample-floor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantitative sample floor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#row-level-effective-mac-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row-Level Effective-MAC Filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-related-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output-related options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end-of-run-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-of-run summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Working with results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plot-qq-and-manhattan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot QQ and Manhattan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-thousands-of-phenotypes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running thousands of phenotypes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running thousands of phenotypes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setting-a-memory-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setting a memory budget
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#binary-trait-test-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary trait test hierarchy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#binary-trait-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary-trait corrections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Binary-trait corrections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fisher-fallback-ceilings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fisher fallback ceilings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#headline-p-value-and-result-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Headline p-value and result status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outcomes-and-fallback-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outcomes and fallback grid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effect-allele-orientation-alt-centric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effect allele orientation (ALT-centric)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Effect allele orientation (ALT-centric)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fitting-stays-on-stored-alt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fitting stays on stored ALT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-does-alt-equal-the-reference-allele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When does ALT equal the reference allele?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failed-cancelled-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failed / cancelled runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-count-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample-count semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#back-calculating-confidence-intervals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Back-calculating confidence intervals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interpreting-chi_square-and-neg_log10_p_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpreting chi_square and neg_log10_p_value
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limits &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#error-summary-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error summary semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/gwas.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="gwas-genome-wide-association"><code>gwas</code>: genome-wide association</h1>
+<p>Test every variant in a ROAR dataset against one or more phenotypes, with LOCO
+offsets and optional inline meta-analysis across ancestries.</p>
+<div class="admonition abstract">
+<p class="admonition-title">At a glance</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>ROAR genotype dataset · phenotype table · <em>optional</em> covariate table · <em>optional</em> LOCO offsets from <a href="../wgr/"><code>wgr</code></a></td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td>Hive-partitioned Parquet (<code>sample_set_id=/phenotype_id=/chrom=</code>) · run metadata file · run log</td>
+</tr>
+<tr>
+<td><strong>Comes before</strong></td>
+<td><a href="../meta/"><code>meta</code></a> · <a href="../ld/#ld-clumping-ld-clump"><code>ld-clump</code></a> · <a href="../gwas-conditional/"><code>gwas-conditional</code></a></td>
+</tr>
+<tr>
+<td><strong>Comes after</strong></td>
+<td><a href="../convert/"><code>convert</code></a> · <a href="../wgr/"><code>wgr</code></a></td>
+</tr>
+<tr>
+<td><strong>Reference method</strong></td>
+<td>Score test with LOCO offsets, plus Firth and SPA corrections for binary traits. Compared against PLINK 2 and REGENIE on constructed fixtures. See <a href="../../references/#whole-genome-regression-and-association-testing">References</a> for the methods.</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><code>empiroar.core.GwasConfig</code> → <code>empiroar.results.GwasResults</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="quick-start">Quick start</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/gwas
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasResults</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">gwas</span> <span class="o">=</span> <span class="n">GwasResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This run uses the supplied <a href="../formats/#covariate-data">covariates</a> and no LOCO offsets. To use offsets from <code>wgr</code>, add <code>--loco-root results/wgr_offsets/</code>. See the <a href="../formats/#phenotype-data">phenotype input schema</a>.</p>
+<p>This writes one Parquet partition per sample set, phenotype, and chromosome
+under <code>results/gwas/</code>. See <a href="#outputs">Outputs</a> for the layout and
+<a href="#working-with-results">Working with results</a> to read it back.</p>
+<p>To inspect one result in Python (<code>empiroar[pandas]</code>), use the <code>gwas</code> reader from the quick start.</p>
+<div class="highlight"><pre><span></span><code><span class="n">row</span> <span class="o">=</span> <span class="n">gwas</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[[</span><span class="s2">&quot;regression_type&quot;</span><span class="p">,</span> <span class="s2">&quot;p_value&quot;</span><span class="p">,</span> <span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="s2">&quot;score_beta&quot;</span><span class="p">]])</span>
+</code></pre></div>
+<p>For binary traits, read <code>regression_type</code> to see which test produced <code>p_value</code> and which effect <code>beta</code> carries. This quick start uses the default Firth correction, so the first row is often not <code>SPA</code>. See the <a href="#binary-trait-test-hierarchy">test hierarchy</a>.</p>
+<h2 id="common-tasks">Common tasks</h2>
+<h3 id="use-loco-offsets-from-wgr">Use LOCO offsets from <code>wgr</code></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">CLI</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>wgr<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotypes<span class="w"> </span>asthma<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/wgr_offsets/
+
+empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotypes<span class="w"> </span>asthma<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--loco-root<span class="w"> </span>results/wgr_offsets/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/gwas_with_loco
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/gwas_with_loco&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;asthma&quot;</span><span class="p">],</span>
+    <span class="n">loco_root</span><span class="o">=</span><span class="s2">&quot;results/wgr_offsets/&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>In Python, <code>loco_root</code> also accepts the <code>WgrResults</code> reader from the
+<a href="../wgr/#quick-start">WGR quick start</a>. Passing it records which run produced
+the offsets.</p>
+<h3 id="test-a-subset-of-phenotypes-and-variants">Test a subset of phenotypes and variants</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">CLI</label><label for="__tabbed_3_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotypes<span class="w"> </span>asthma,copd<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--variant-list<span class="w"> </span>variants.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/gwas
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;asthma&quot;</span><span class="p">,</span> <span class="s2">&quot;copd&quot;</span><span class="p">],</span>
+    <span class="n">variant_list</span><span class="o">=</span><span class="s2">&quot;variants.txt&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><code>--variant-list</code> takes a file or inline IDs and intervals. See
+<a href="#chromosome-and-variant-list-interaction">Chromosome and Variant-List Interaction</a>.</p>
+<h3 id="run-several-ancestries-and-meta-analyse-them">Run several ancestries and meta-analyse them</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">CLI</label><label for="__tabbed_4_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sample-set<span class="w"> </span><span class="nv">pop1</span><span class="o">=</span>pop1.fam<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sample-set<span class="w"> </span><span class="nv">pop2</span><span class="o">=</span>pop2.fam<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--loco-root-override<span class="w"> </span><span class="nv">pop1</span><span class="o">=</span>/data/loco_pop1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--loco-root-override<span class="w"> </span><span class="nv">pop2</span><span class="o">=</span>/data/loco_pop2<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--meta-output-dir<span class="w"> </span>results/meta<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/gwas
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">sample_set</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;pop1&quot;</span><span class="p">:</span> <span class="s2">&quot;pop1.fam&quot;</span><span class="p">,</span> <span class="s2">&quot;pop2&quot;</span><span class="p">:</span> <span class="s2">&quot;pop2.fam&quot;</span><span class="p">},</span>
+    <span class="n">loco_root_override</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;pop1&quot;</span><span class="p">:</span> <span class="s2">&quot;/data/loco_pop1&quot;</span><span class="p">,</span> <span class="s2">&quot;pop2&quot;</span><span class="p">:</span> <span class="s2">&quot;/data/loco_pop2&quot;</span><span class="p">},</span>
+    <span class="n">meta_output_dir</span><span class="o">=</span><span class="s2">&quot;results/meta&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Each sample set gets its own partitions. See <a href="#multi-ancestry-options">Multi-Ancestry Options</a>
+for precedence between CLI flags and a JSONL <code>--sample-set-config</code>, and
+<a href="#inline-meta-analysis">Inline Meta-Analysis</a> for the meta options.</p>
+<h3 id="read-from-and-write-to-google-cloud-storage">Read from and write to Google Cloud Storage</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">CLI</label><label for="__tabbed_5_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>gs://my-bucket/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>gs://my-bucket/gwas-results<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--loco-root<span class="w"> </span>gs://my-bucket/wgr-offsets
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;gs://my-bucket/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;gs://my-bucket/gwas-results&quot;</span><span class="p">,</span>
+    <span class="n">loco_root</span><span class="o">=</span><span class="s2">&quot;gs://my-bucket/wgr-offsets&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Genetic data, output, and LOCO paths accept <code>gs://</code> and <code>s3://</code> URLs. Authentication is
+covered in <a href="../cloud-storage/">Cloud Storage</a>.</p>
+<h3 id="use-spa-instead-of-firth-for-binary-traits">Use SPA instead of Firth for binary traits</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">CLI</label><label for="__tabbed_6_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--binary-correction<span class="w"> </span>spa<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/gwas
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">binary_correction</span><span class="o">=</span><span class="s2">&quot;spa&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><code>--binary-correction spa</code> turns Firth off and needs covariates. On an <code>SPA</code> row, <code>beta</code> is the p-matched effect estimate and <code>score_beta</code> is the original score-test estimate. See
+<a href="#binary-trait-corrections">Binary-trait corrections</a> for which test produces
+the headline p-value.</p>
+<h2 id="inputs">Inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Flag / argument</th>
+<th>Format</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genotypes</td>
+<td><code>--genetic-data</code> / <code>genetic_data</code></td>
+<td>ROAR dataset from <a href="../convert/"><code>convert</code></a>; local paths</td>
+<td>Genotypes of the variants tested for association with each phenotype.</td>
+</tr>
+<tr>
+<td>Phenotypes</td>
+<td><code>--phenotype-data</code> / <code>phenotype_data</code></td>
+<td>Wide table, one column per phenotype. Parquet files or directories: local paths. Delimited input (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension): a single local file</td>
+<td>Traits tested for association with the genetic variants.</td>
+</tr>
+<tr>
+<td>Covariates</td>
+<td><code>--covariate-data</code> / <code>covariate_data</code></td>
+<td>Numeric or boolean columns only. Parquet files or directories: local paths. Delimited input (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension): a single local file</td>
+<td>Variables to adjust for in the association tests, such as age, sex, or ancestry principal components.</td>
+</tr>
+<tr>
+<td>LOCO offsets</td>
+<td><code>--loco-root</code> / <code>loco_root</code></td>
+<td>Output root of <a href="../wgr/"><code>wgr</code></a>; local paths</td>
+<td>Chromosome-specific predictions from WGR used to adjust for genetic effects elsewhere in the genome.</td>
+</tr>
+<tr>
+<td>Sample sets</td>
+<td><code>--sample-set</code>, <code>--sample-set-config</code></td>
+<td><code>.fam</code>-style ID lists or a JSONL config; local files</td>
+<td>Groups of samples to analyze separately, for example different ancestries.</td>
+</tr>
+</tbody>
+</table>
+<p>Formats are described in <a href="../formats/">Input/Output Formats</a>.</p>
+<h2 id="options-reference">Options reference</h2>
+<p>Python keyword arguments have the same names as the CLI flags, with dashes
+replaced by underscores (<code>--loco-root</code> → <code>loco_root</code>). For <code>gwas</code>, repeatable
+<code>ID=VALUE</code> flags become a <code>dict</code> and comma-separated lists become a <code>list</code>.</p>
+<h3 id="required-options">Required Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--genetic-data &lt;PATH&gt;</code></td>
+<td>ROAR genotype dataset read from local paths.</td>
+</tr>
+<tr>
+<td><code>--phenotype-data &lt;PATH&gt;</code></td>
+<td>Phenotype table with one column per trait. Accepts local Parquet files or directories. Delimited input (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension) must be a single local file.</td>
+</tr>
+<tr>
+<td><code>-o, --output &lt;PATH&gt;</code></td>
+<td>Directory for GWAS results, run metadata, and logs; writes to local paths.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="options">Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-t, --threads &lt;NUM&gt;</code></td>
+<td>num_cpus</td>
+<td>Number of analysis threads.</td>
+</tr>
+<tr>
+<td><code>-p, --phenotypes &lt;CSV&gt;</code></td>
+<td>all</td>
+<td>Comma-separated phenotype column names to analyze.</td>
+</tr>
+<tr>
+<td><code>-P, --phenotype-list &lt;FILE&gt;</code></td>
+<td>-</td>
+<td>File listing phenotype column names to analyze, one per line.</td>
+</tr>
+<tr>
+<td><code>-L, --variant-list &lt;FILE_OR_IDS&gt;</code></td>
+<td>all</td>
+<td>Variants to analyze: a file, a comma-separated list of variant IDs and/or genomic intervals, an <code>ld-prune</code> output directory, or one <code>sample_set_id=</code> partition of that directory.</td>
+</tr>
+<tr>
+<td><code>--block-size &lt;N&gt;</code></td>
+<td>20000</td>
+<td>Number of variants processed per block.</td>
+</tr>
+<tr>
+<td><code>--common-carrier-threshold &lt;N&gt;</code></td>
+<td>1000</td>
+<td>Binary traits only. Carrier count (heterozygotes plus alternate homozygotes, not MAC) at or above which a variant is scheduled as its own task. Performance only: results are unchanged. <code>0</code> isolates every variant. Quantitative scans ignore it.</td>
+</tr>
+<tr>
+<td><code>--prefetch-depth &lt;N&gt;</code></td>
+<td>0</td>
+<td>Number of genotype blocks to buffer while analysis runs. <code>0</code> uses 2; <code>1</code> disables background loading.</td>
+</tr>
+<tr>
+<td><code>--prefetch-read-concurrency &lt;N&gt;</code></td>
+<td>0</td>
+<td>Additional threads for loading and decoding genotype blocks. <code>0</code> uses 8; ignored when <code>--prefetch-depth</code> is <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>--phenotype-batch-size &lt;N&gt;</code></td>
+<td>all phenotypes</td>
+<td>Number of phenotypes analyzed per pass through the genotypes. Smaller batches require more passes. With <code>--meta-output-dir</code>, each pass publishes its phenotypes' meta partitions. On glibc Linux, the scan returns freed memory to the OS between passes, on a best-effort basis.</td>
+</tr>
+<tr>
+<td><code>--memory-budget &lt;GiB\|auto&gt;</code></td>
+<td>off</td>
+<td>Pick <code>--phenotype-batch-size</code> from a memory budget; exclusive with it. A budget that cannot fit one phenotype per pass fails before any partition or run-metadata sidecar is written; the run log records the refusal. Refused by <code>gwas-conditional</code> and <code>gwas-conditional-loci</code>. See <a href="#running-thousands-of-phenotypes">Running thousands of phenotypes</a>.</td>
+</tr>
+<tr>
+<td><code>--target-chromosomes &lt;CSV&gt;</code></td>
+<td>all</td>
+<td>Comma-separated chromosomes to analyze. Omit to analyze every chromosome.</td>
+</tr>
+<tr>
+<td><code>--covariate-data &lt;PATH&gt;</code></td>
+<td>none</td>
+<td>Numeric or boolean covariate table. Accepts Parquet files or directories, or local delimited files (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension).</td>
+</tr>
+<tr>
+<td><code>-c, --covariates &lt;CSV&gt;</code></td>
+<td>every non-id column</td>
+<td>Comma-separated covariate column names to include. Names must exist and cannot identify the sample ID column.</td>
+</tr>
+<tr>
+<td><code>--allow-missing-covariates</code></td>
+<td>off</td>
+<td>Exclude samples with missing or non-finite values in the selected covariates instead of stopping with an error.</td>
+</tr>
+<tr>
+<td><code>--variant-covariates &lt;IDS&gt;</code></td>
+<td>none</td>
+<td>Condition every test on fixed variants by adding each variant's per-sample ALT dosage as a covariate column. Repeatable and/or comma-separated <code>chr:pos:ref:alt</code> IDs, possibly on several chromosomes. Every variant must exist in <code>--genetic-data</code>. No lead is selected automatically.</td>
+</tr>
+<tr>
+<td><code>--covariate-preflight-auto-remediate</code></td>
+<td>off</td>
+<td>Screen each phenotype's covariate-only design on its own fit cohort for separation and rank deficiency, skip the unfittable pairs as <code>covariate_preflight_skipped</code>, and drop a covariate level seen once. Binary and quantitative traits.</td>
+</tr>
+<tr>
+<td><code>-T, --trait-type &lt;TYPE&gt;</code></td>
+<td>auto-detect</td>
+<td>Trait type of every phenotype: <code>binary</code> or <code>quantitative</code> (see <a href="../formats/#phenotype-data">Phenotype Data</a>). <code>wgr</code> applies the same rule; pass both commands the same value.</td>
+</tr>
+<tr>
+<td><code>-d, --description &lt;TEXT&gt;</code></td>
+<td>none</td>
+<td>Description to record in the run metadata.</td>
+</tr>
+<tr>
+<td><code>--tags &lt;CSV&gt;</code></td>
+<td>none</td>
+<td>Comma-separated free-form tags recorded in the run metadata. A <code>list[str]</code> in Python.</td>
+</tr>
+<tr>
+<td><code>--sample-id-column &lt;NAME&gt;</code></td>
+<td><code>person_id</code></td>
+<td>Sample-id column in the phenotype and covariate tables.</td>
+</tr>
+<tr>
+<td><code>--working-dir &lt;DIR&gt;</code></td>
+<td><code>/tmp/empiroar/gwas</code></td>
+<td>Local directory for staging.</td>
+</tr>
+<tr>
+<td><code>--num-compaction-workers &lt;N&gt;</code></td>
+<td><code>min(--threads, 16)</code></td>
+<td>Size of the parallel compaction worker pool. Raise it on large machines to bypass the cap.</td>
+</tr>
+<tr>
+<td><code>--resource-profile</code></td>
+<td>off</td>
+<td>Sample resident memory and CPU during the run and record the summary in run metadata.</td>
+</tr>
+<tr>
+<td><code>--resource-profile-interval &lt;SECS&gt;</code></td>
+<td>10.0</td>
+<td>Resource profiling sample interval (seconds).</td>
+</tr>
+<tr>
+<td><code>--resource-profile-output-timeseries &lt;PATH&gt;</code></td>
+<td>-</td>
+<td>Parquet path for the resource-profile time series.</td>
+</tr>
+</tbody>
+</table>
+<p><code>--prefetch-depth</code> overlaps the next block's decode with scoring; <code>0</code> is auto (depth 2), <code>1</code> is synchronous and starts no extra thread, and <code>&gt;= 2</code> is the channel depth. <code>--prefetch-read-concurrency</code> is the size of the decode pool that depth 2 and above use, on top of <code>--threads</code>. It does not promise that many GETs in flight, and at depth 1 decoding stays on the caller thread, one row group at a time.</p>
+<p>Covariate columns must be numeric or boolean (a boolean enters the design matrix as 0/1), and each sample ID may appear on only one row across the covariate files. See <a href="../formats/#covariate-data">Covariate Data</a>.</p>
+<h4 id="chromosome-and-variant-list-interaction">Chromosome and Variant-List Interaction</h4>
+<ul>
+<li>Effective variant scope is the intersection of all active filters.</li>
+<li>If <code>--target-chromosomes</code> is set, only variants on those chromosomes are processed.</li>
+<li>If <code>--variant-list</code> is set, only variants matching the provided variant IDs and/or regional intervals are processed.</li>
+<li>If both are set, a variant must satisfy both conditions (in list and on a target chromosome).</li>
+<li>If <code>--target-chromosomes</code> is not set and a variant list is set, processed chromosomes are exactly the chromosomes represented by the loaded variant list (subject to what exists in the dataset).</li>
+<li>If neither is set, all chromosomes present in the dataset are processed.</li>
+</ul>
+<h3 id="loco-integration">LOCO Integration</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--loco-root &lt;PATH&gt;</code></td>
+<td>Directory containing leave-one-chromosome-out (LOCO) offsets from <code>wgr</code>.</td>
+</tr>
+<tr>
+<td><code>--loco-root-override &lt;ID&gt;=&lt;PATH&gt;</code></td>
+<td>Use a different LOCO directory for the named sample set. Repeat for additional sample sets. Without configured sample sets the run's set is <code>all_samples</code>. Overrides that leave no set of the run with a LOCO root fail the run; with <code>--allow-missing-loco-offsets</code> those sets are recorded as <code>loco_skip</code> instead.</td>
+</tr>
+<tr>
+<td><code>--allow-missing-loco-offsets</code></td>
+<td>Record a requested (sample set, phenotype, chromosome) with no LOCO offset partition, whose partition holds none of the set's samples, or whose sample set has no LOCO root while <code>--loco-root</code> or <code>--loco-root-override</code> configures LOCO for another set (including a batch step of one set that keeps its cohort's overrides), as <code>loco_skip</code> and analyze the rest. Default off: such a gap fails the run before that phenotype batch is scored, and the error lists the missing pairs. Batches scored before the failing one stay written. A partition with fewer finite offsets than <code>--min-qt-samples</code> is <code>loco_skip</code> either way. A <code>sample_set_id=&lt;ID&gt;</code> root passed for a different sample set is always an error.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="chromosome-request-resolution">Chromosome Request Resolution</h4>
+<p><code>--target-chromosomes</code> is resolved once against the dataset's chromosome
+partitions, before any compute, LOCO read, or output write. The resolved list
+drives variant selection, the output write plan, and the LOCO scope.</p>
+<p><code>gwas-conditional-loci</code> applies the named-chromosome rules to the partitions
+of the prior GWAS output it discovers loci from: each named chromosome must
+be present, and an alias spelling of a named chromosome is an error. An empty
+request there still accepts a prior tree whose partitions are not canonical.</p>
+<h4 id="effective-loco-chromosome-scope">Effective LOCO Chromosome Scope</h4>
+<p>LOCO partitions are only read for chromosomes the analysis can actually score.
+The effective scope is resolved once from the genotype dataset's file-map
+metadata (no genotype rows are decoded for this):</p>
+<ul>
+<li>No <code>--target-chromosomes</code>: the scope is the set of chromosomes present in the
+  genetic dataset. A WGR output root with offsets for chromosomes outside the
+  dataset is loaded only for the dataset's chromosomes.</li>
+<li><code>--target-chromosomes</code> set: the scope is exactly the resolved request (see
+  above). Chromosomes in the LOCO root that were not requested are never looked
+  up, and a request that names a chromosome absent from the dataset is refused
+  before the LOCO load.</li>
+<li>A dataset with no chromosomes reads no LOCO partition.</li>
+</ul>
+<p>An inferred scope and an equivalent explicit <code>--target-chromosomes</code> list produce
+identical rows, identities, and counts. Offsets for every analyzed chromosome
+are still required: a sample set whose LOCO root lacks offsets for a dataset
+chromosome fails the run, or is <code>loco_skip</code> for that phenotype under
+<code>--allow-missing-loco-offsets</code>. Each run logs the resolved scope and its origin
+(<code>Effective LOCO chromosome scope: ... (origin: ...)</code>), separately from the
+requested configuration recorded in the run parameter report.</p>
+<p>A planned chromosome the scan never reaches, because no block on it survives the
+variant filters, gets no LOCO null fit and no fit-failure record, and its
+planned work units get only <code>no_results_emitted</code>.</p>
+<h3 id="row-filters-and-test-selection">Row filters and test selection</h3>
+<p><code>empiroar gwas --help</code> groups the flags that decide which rows exist apart from
+the flags that decide how an existing row is tested. Two rules hold:</p>
+<ul>
+<li>A <strong>row filter</strong> removes variants, rows, or whole <code>(sample set, phenotype)</code>
+  work units. It never changes a surviving row's statistics.</li>
+<li>A <strong>test-selection</strong> flag chooses the test for a row that is emitted either
+  way. It never removes a row.</li>
+</ul>
+<p>Row filters, under <code>Row filters</code> in <code>--help</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Removes</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--variant-list</code>, <code>--target-chromosomes</code></td>
+<td>variants outside the list or chromosomes</td>
+<td><a href="#options">Options</a></td>
+</tr>
+<tr>
+<td><code>--min-mac</code>, <code>--max-mac</code>, <code>--min-maf</code>, <code>--max-maf</code>, <code>--max-missing</code> and their <code>-override</code> forms</td>
+<td>variants, per sample set, before any test</td>
+<td><a href="#variant-qc-filters">Variant QC Filters</a></td>
+</tr>
+<tr>
+<td><code>--min-case-count</code>, <code>--min-control-count</code> and their <code>-override</code> forms</td>
+<td>a binary <code>(sample set, phenotype)</code> before its null fit</td>
+<td><a href="#case-count-gate">Case-count gate</a></td>
+</tr>
+<tr>
+<td><code>--min-qt-samples</code></td>
+<td>a quantitative pair or row with too few samples</td>
+<td><a href="#quantitative-sample-floor">Quantitative sample floor</a></td>
+</tr>
+<tr>
+<td><code>--min-effective-mac-filter</code>, <code>--max-effective-mac-filter</code></td>
+<td>emitted rows outside the effective-MAC bounds</td>
+<td><a href="#row-level-effective-mac-filter">Row-Level Effective-MAC Filter</a></td>
+</tr>
+</tbody>
+</table>
+<p>Test selection, under <code>Test selection</code> in <code>--help</code>, is the table below. For
+the order the engine applies these in, see
+<a href="#binary-trait-test-hierarchy">Binary trait test hierarchy</a>.</p>
+<h3 id="test-selection">Test selection</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--binary-correction &lt;C&gt;</code></td>
+<td><code>firth</code></td>
+<td>Corrections applied to a binary score test: <code>firth</code>, <code>spa</code>, or <code>none</code>. See <a href="#binary-trait-corrections">Binary-trait corrections</a>. Python: <code>binary_correction="spa"</code>.</td>
+</tr>
+<tr>
+<td><code>--firth-threshold &lt;N&gt;</code></td>
+<td>0.05</td>
+<td>Apply Firth regression to binary-trait associations with a score-test p-value below this threshold, in <code>(0, 1]</code>. Read only when <code>--binary-correction</code> is <code>firth</code>. <code>0</code> is rejected: choose <code>--binary-correction none</code> or <code>spa</code> to run without Firth.</td>
+</tr>
+<tr>
+<td><code>--fet-min-cell-count &lt;N&gt;</code></td>
+<td>0 (off)</td>
+<td>A binary row whose called 2×2 table has a cell below this count takes Fisher's exact test and skips score, Firth, and SPA. The row is still emitted. Quantitative traits ignore this option.</td>
+</tr>
+<tr>
+<td><code>--spa-pthresh &lt;N&gt;</code></td>
+<td>0.05</td>
+<td>Significance threshold for attempting SPA correction. Read only when <code>--binary-correction</code> is <code>spa</code>. Smaller p-value thresholds restrict correction to stronger associations. Must be between 0 and 1, excluding both endpoints. A closed z gate stays a score row and does not consult the Fisher fallback.</td>
+</tr>
+<tr>
+<td><code>--fet-max-mac &lt;N&gt;</code></td>
+<td>100</td>
+<td>Inclusive effective-MAC ceiling for the shared SPA/Firth Fisher fallback. <code>0</code> disables this route. See <a href="#fisher-fallback-ceilings">Fisher fallback ceilings</a>.</td>
+</tr>
+<tr>
+<td><code>--fet-max-emcc &lt;X&gt;</code></td>
+<td>3</td>
+<td>Inclusive expected-min-cell ceiling for the shared SPA/Firth Fisher fallback. <code>0</code> disables this route. See <a href="#fisher-fallback-ceilings">Fisher fallback ceilings</a>.</td>
+</tr>
+<tr>
+<td><code>--firth-sparse-mac-threshold &lt;N&gt;</code></td>
+<td>50</td>
+<td>MAC threshold that selects the sparse Firth solver (binary traits). Chooses the solver only; it is not a Fisher fallback ceiling.</td>
+</tr>
+<tr>
+<td><code>--consistent-test-type-across-sample-sets</code></td>
+<td>off</td>
+<td>Use one test type for a phenotype across sample sets. Forces Firth on the work that can fit it; see <a href="#error-summary-semantics">Error summary semantics</a>.</td>
+</tr>
+<tr>
+<td><code>--consistent-test-type-across-sample-sets-mcc &lt;N&gt;</code></td>
+<td>5</td>
+<td>Cell-count bound of the cross-sample-set trigger, logged as <code>MCC &lt; N</code> in the resolved strategy.</td>
+</tr>
+<tr>
+<td><code>--consistent-test-type-across-sample-sets-mac &lt;N&gt;</code></td>
+<td>100</td>
+<td>Allele-count bound of the cross-sample-set trigger, logged as <code>MAC &gt; N</code> in the resolved strategy.</td>
+</tr>
+<tr>
+<td><code>--consistent-test-type-p-threshold &lt;P&gt;</code></td>
+<td><code>--firth-threshold</code></td>
+<td>P-value bound of the cross-sample-set trigger, logged as <code>p &lt; P</code> in the resolved strategy.</td>
+</tr>
+<tr>
+<td><code>--always-fisher-exact</code></td>
+<td>off</td>
+<td>Also compute Fisher's exact p-value in <code>fe_p_value</code> alongside regression results. This test does not adjust for covariates or LOCO offsets.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="multi-ancestry-options">Multi-Ancestry Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--sample-set &lt;ID&gt;=&lt;FILE&gt;</code></td>
+<td>Define a named sample set using a <code>.fam</code>-style local sample ID file. Repeat for additional sample sets.</td>
+</tr>
+<tr>
+<td><code>--sample-set-config &lt;FILE&gt;</code></td>
+<td>JSONL file defining sample sets and their analysis settings.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Precedence Rules</strong>:</p>
+<ul>
+<li>CLI <code>--sample-set</code> definitions take priority over JSONL <code>--sample-set-config</code> when the same sample set ID exists</li>
+<li>LOCO offset priority: CLI <code>--loco-root-override</code> &gt; JSONL <code>loco_offsets_root</code> field &gt; CLI <code>--loco-root</code></li>
+<li>This allows using a JSONL config as a base while overriding specific sample sets or LOCO paths via CLI</li>
+<li>When CLI <code>--sample-set</code> only provides a path, JSONL fields like <code>loco_offsets_root</code> and <code>variant_qc</code> are preserved</li>
+</ul>
+<h3 id="inline-meta-analysis">Inline Meta-Analysis</h3>
+<p>When a run has at least one sample set, <code>--meta-output-dir</code> enables streaming
+IVW meta-analysis on a background worker as GWAS results are produced. The meta
+output is independent of <code>--output</code> and partitioned by <code>(phenotype_id, chrom)</code>.
+This is the same aggregation as the offline <a href="../meta/"><code>meta</code></a> command; see that
+page for aggregator math, the output schema, and drop-counter semantics.</p>
+<h4 id="options-relevant-when-using-meta-output-dir">Options relevant when using <code>--meta-output-dir</code></h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--meta-output-dir &lt;PATH&gt;</code></td>
+<td>none</td>
+<td>Directory for inline meta-analysis results in Parquet format. Requires at least one sample set.</td>
+</tr>
+<tr>
+<td><code>--meta-method &lt;ID&gt;</code></td>
+<td><code>IVW_FE</code></td>
+<td>Meta-analysis method: fixed effects (<code>IVW_FE</code>) or random effects (<code>IVW_RE_DL</code>).</td>
+</tr>
+<tr>
+<td><code>--meta-min-cohorts &lt;N&gt;</code></td>
+<td>2</td>
+<td>Minimum number of cohorts contributing usable results for a variant to appear in the meta-analysis. Minimum 1; <code>0</code> is a clap error. The default of 2 skips a variant present in only one cohort. With 1, single-cohort rows are emitted. A Firth row's stored SE is replaced by <code>|beta|/sqrt(chi_square)</code> before pooling, so single-cohort identity is against that contribution SE.</td>
+</tr>
+<tr>
+<td><code>--meta-min-mcc &lt;N&gt;</code></td>
+<td>0</td>
+<td>Minimum cell count required for a cohort result to enter the meta-analysis. <code>0</code> disables this filter. See <a href="../meta/"><code>meta</code></a>.</td>
+</tr>
+<tr>
+<td><code>--meta-min-mac &lt;N&gt;</code></td>
+<td>100</td>
+<td>Minimum minor allele count required for a cohort result to enter the meta-analysis. <code>0</code> disables this filter. See <a href="../meta/"><code>meta</code></a>.</td>
+</tr>
+<tr>
+<td><code>--meta-regression-types &lt;LIST&gt;</code></td>
+<td><code>LogisticRegression,FirthRegression,ScoreTest,SPA,LinearRegression</code></td>
+<td>Comma-separated test types to include in meta-analysis. Fisher's exact results are excluded unless <code>FisherExact</code> is added.</td>
+</tr>
+<tr>
+<td><code>--meta-min-cohort-mcc &lt;N&gt;</code></td>
+<td>5</td>
+<td>Minimum cell count for including a cohort result, applied to all test types. <code>0</code> disables this filter. Same as <code>meta --min-cohort-mcc</code>.</td>
+</tr>
+<tr>
+<td><code>--meta-require-all-cohorts</code></td>
+<td>off</td>
+<td>Report a meta-analysis result only when every configured cohort contributes a usable result, including cohorts skipped by sample-count filters.</td>
+</tr>
+<tr>
+<td><code>--meta-compaction-workers &lt;N&gt;</code></td>
+<td>2</td>
+<td>Number of parallel workers combining meta-analysis output files by chromosome.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="inline-under-append-skip-existing">Inline under <code>append-skip-existing</code></h4>
+<ul>
+<li>A meta failure fails the run, including a meta partition that cannot be
+  compacted. The meta partitions not yet committed are rolled back.</li>
+<li>A GWAS failure aborts the meta output the same way: a meta partition is never
+  published without every sample set's rows. A chromosome publishes its
+  partitions phenotype by phenotype, each in every sample set, so a cancel
+  during publication leaves whole phenotypes published.</li>
+<li>Under <code>append-skip-existing</code>, existing meta partitions are skipped. A missing
+  meta partition is streamed only if the run computes its GWAS partition for
+  every sample set. Otherwise, meta reads the completed GWAS output and pools
+  every sample set, including empty contributions from sets that did not write
+  a partition. If GWAS output is already complete, no genotype scan is needed.
+  When meta needs to read existing GWAS output, the run is refused if
+  <code>--output-schema</code> omits any column it needs.</li>
+<li>With <code>--meta-require-all-cohorts</code>, the run refuses a missing meta partition
+  whose GWAS partitions exist in some sample sets but not others. Run standalone
+  <a href="../meta/"><code>meta</code></a> over the completed GWAS output instead.</li>
+</ul>
+<h3 id="variant-qc-filters">Variant QC Filters</h3>
+<p>Sample-set-scoped variant filters are applied upstream of every association kernel. HWE filtering is not available.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--min-mac &lt;N&gt;</code></td>
+<td>Exclude variants with a minor allele count below this value in the sample set.</td>
+</tr>
+<tr>
+<td><code>--min-case-count &lt;N&gt;</code></td>
+<td>Skip binary traits with fewer than this many cases in the analyzed sample set. <code>0</code> disables this filter; quantitative traits are unaffected.</td>
+</tr>
+<tr>
+<td><code>--min-control-count &lt;N&gt;</code></td>
+<td>Skip binary traits with fewer than this many controls in the analyzed sample set. <code>0</code> disables this filter; quantitative traits are unaffected.</td>
+</tr>
+<tr>
+<td><code>--min-qt-samples &lt;N&gt;</code></td>
+<td>Minimum samples with complete data for quantitative-trait analysis. Also sets the minimum number of samples with LOCO offsets for all traits. Default: 3; must be at least 1.</td>
+</tr>
+<tr>
+<td><code>--max-mac &lt;N&gt;</code></td>
+<td>Exclude variants with a minor allele count above this value in the sample set.</td>
+</tr>
+<tr>
+<td><code>--min-maf &lt;F&gt;</code></td>
+<td>Exclude variants with a minor allele frequency below this value in the sample set. Range: 0 to 0.5.</td>
+</tr>
+<tr>
+<td><code>--max-maf &lt;F&gt;</code></td>
+<td>Exclude variants with a minor allele frequency above this value in the sample set. Range: 0 to 0.5.</td>
+</tr>
+<tr>
+<td><code>--max-missing &lt;F&gt;</code></td>
+<td>Exclude variants with a missing-genotype fraction above this value in the sample set. Range: 0 to 1.</td>
+</tr>
+<tr>
+<td><code>--variant-list &lt;FILE_OR_IDS&gt;</code></td>
+<td>Variants to retain in each sample set: a file, a comma-separated list of IDs and/or intervals, an <code>ld-prune</code> output directory, or one <code>sample_set_id=</code> partition of that directory.</td>
+</tr>
+<tr>
+<td><code>--min-mac-override &lt;ID&gt;=&lt;N&gt;</code></td>
+<td>Override the minimum minor allele count for the named sample set. Repeat for additional sample sets.</td>
+</tr>
+<tr>
+<td><code>--min-case-count-override &lt;ID&gt;=&lt;N&gt;</code></td>
+<td>Override the minimum case count for the named sample set. <code>0</code> disables its case-count filter. Repeat for additional sample sets.</td>
+</tr>
+<tr>
+<td><code>--min-control-count-override &lt;ID&gt;=&lt;N&gt;</code></td>
+<td>Override the minimum control count for the named sample set. <code>0</code> disables its control-count filter. Repeat for additional sample sets.</td>
+</tr>
+<tr>
+<td><code>--max-mac-override &lt;ID&gt;=&lt;N&gt;</code></td>
+<td>Override the maximum minor allele count for the named sample set. Repeat for additional sample sets.</td>
+</tr>
+<tr>
+<td><code>--min-maf-override &lt;ID&gt;=&lt;F&gt;</code></td>
+<td>Override the minimum minor allele frequency for the named sample set. Repeat for additional sample sets.</td>
+</tr>
+<tr>
+<td><code>--max-maf-override &lt;ID&gt;=&lt;F&gt;</code></td>
+<td>Override the maximum minor allele frequency for the named sample set. Repeat for additional sample sets.</td>
+</tr>
+<tr>
+<td><code>--max-missing-override &lt;ID&gt;=&lt;F&gt;</code></td>
+<td>Override the maximum missing-genotype fraction for the named sample set. Repeat for additional sample sets.</td>
+</tr>
+<tr>
+<td><code>--variant-list-override &lt;ID&gt;=&lt;FILE_OR_IDS&gt;</code></td>
+<td>Replace the global variant list for the named sample set. Repeat for additional sample sets.</td>
+</tr>
+</tbody>
+</table>
+<p><code>--min-case-count</code>, <code>--min-control-count</code>, and their overrides are not variant filters. See <a href="#case-count-gate">Case-count gate</a>. <code>--min-qt-samples</code> is not a variant filter. See <a href="#quantitative-sample-floor">Quantitative sample floor</a>.</p>
+<p><strong>Precedence (per sample set, per filter knob)</strong>:</p>
+<ol>
+<li>Per-sample-set CLI override (<code>--&lt;knob&gt;-override &lt;ID&gt;=&lt;VALUE&gt;</code>)</li>
+<li>Sample-set JSONL <code>variant_qc</code> field</li>
+<li>Global CLI default (<code>--&lt;knob&gt; &lt;VALUE&gt;</code>)</li>
+<li>Unset (no constraint)</li>
+</ol>
+<p>For variant-list selection specifically, a sample-set list given by CLI or JSONL
+completely replaces the global <code>--variant-list</code> for that sample set. The two
+lists are not intersected or merged.</p>
+<p><code>--variant-list</code> accepts:</p>
+<ul>
+<li>a file path containing one variant ID per line, or</li>
+<li>an inline comma-separated list containing variant IDs and/or intervals such as <code>chr21:100:A:T,chr21:200:G:C,chr1:1000-2000</code>, or</li>
+<li>an <code>ld-prune</code> output directory, or one <code>sample_set_id=</code> partition of that directory. The global <code>--variant-list</code> refuses a root that holds more than one sample set and names the partitions. Passing that same root to each set (<code>--variant-list-override ID=&lt;root&gt;</code>, or the same path in that set's JSONL <code>variant_qc.variant_list</code>) selects that set's partition. See <a href="../ld/#using-prune-output-as-a-variant-list">Using prune output as a variant list</a>; the run records the source under <code>inputs.variant_list_sources</code>.</li>
+</ul>
+<p>Regional interval format:</p>
+<ul>
+<li><code>chrom:start-end</code> (inclusive), for example <code>chr1:1000-2000</code> or <code>2:30000-40000</code>.</li>
+<li>Chromosome aliases are canonicalized (for example <code>2</code> -&gt; <code>chr2</code>, <code>X</code> -&gt; <code>chrX</code>).</li>
+</ul>
+<p>JSONL <code>variant_qc</code> example:</p>
+<div class="highlight"><pre><span></span><code>{&quot;sample_set_id&quot;:&quot;pop1&quot;,&quot;sample_set_ids&quot;:&quot;/data/pop1.fam&quot;,&quot;variant_qc&quot;:{&quot;min_mac&quot;:5,&quot;max_missing&quot;:0.05}}
+{&quot;sample_set_id&quot;:&quot;pop2&quot;,&quot;sample_set_ids&quot;:&quot;/data/pop2.fam&quot;,&quot;variant_qc&quot;:{&quot;min_mac&quot;:10}}
+</code></pre></div>
+<p>JSONL <code>variant_qc</code> can also include a sample-set-specific list:</p>
+<div class="highlight"><pre><span></span><code>{&quot;sample_set_id&quot;:&quot;pop1&quot;,&quot;sample_set_ids&quot;:&quot;/data/pop1.fam&quot;,&quot;variant_qc&quot;:{&quot;variant_list&quot;:&quot;/data/pop1_variants.txt&quot;}}
+{&quot;sample_set_id&quot;:&quot;pop2&quot;,&quot;sample_set_ids&quot;:&quot;/data/pop2.fam&quot;,&quot;variant_qc&quot;:{&quot;variant_list&quot;:&quot;/data/pop2_variants.txt&quot;,&quot;min_mac&quot;:10}}
+</code></pre></div>
+<h4 id="case-count-gate">Case-count gate</h4>
+<p><code>--min-case-count &lt;N&gt;</code> and <code>--min-control-count &lt;N&gt;</code> set the minimum numbers of cases and controls needed to analyze a binary phenotype in each sample set. If either count is below its minimum, that phenotype is skipped for that sample set on all chromosomes. A count equal to the minimum is accepted; <code>0</code> disables the corresponding minimum.</p>
+<p>Counts include samples with genotype data, a non-missing phenotype, and usable covariates when covariates are supplied. They are calculated before samples with missing LOCO predictions are excluded, so they can differ from the counts in individual variant results. With <code>--allow-missing-covariates</code>, samples with missing or non-finite covariates are excluded from these counts too.</p>
+<p>Use <code>--min-case-count-override SAMPLE_SET=N</code> or <code>--min-control-count-override SAMPLE_SET=N</code> to replace the corresponding minimum for one sample set. For example, <code>--min-case-count 100 --min-case-count-override AFR=50</code> requires at least 100 cases in other sample sets and 50 in <code>AFR</code>. Case and control overrides are independent. If the same override is supplied more than once for a sample set, the last value is used. An override of <code>0</code> disables that minimum for the named sample set; an unrecognized sample-set ID has no effect.</p>
+<p>Skipped analyses produce no result files. Use the <a href="#run-metadata">run metadata</a>
+to check the observed case and control counts in the <code>insufficient_cases</code>
+diagnostic, which also covers insufficient controls. These skips do not
+themselves make the command fail, even if every analysis is skipped.</p>
+<p>These checks happen before LOCO predictions are loaded: no predictions are required for a skipped analysis. Analyses that meet the case and control minimums still need sufficient LOCO coverage when LOCO is enabled. Replay meta-analysis that requests a fully skipped sample set still reports an error; see <a href="../meta/">meta</a>.</p>
+<p>The thresholds apply only to binary phenotypes. With automatic trait detection, constant columns (including all-zero or all-one columns) and all-missing columns are treated as quantitative. Use <code>--trait-type binary</code> to apply these checks to such binary phenotypes. Explicit <code>--trait-type quantitative</code> cannot be combined with either minimum or its overrides, even when set to <code>0</code>.</p>
+<p><code>gwas-conditional</code> and <code>gwas-conditional-loci</code> also accept these thresholds. If an analysis does not meet them, the conditional round produces no rows and stops; conditional run metadata does not include the <code>insufficient_cases</code> diagnostic.</p>
+<h4 id="quantitative-sample-floor">Quantitative sample floor</h4>
+<p><code>--min-qt-samples &lt;N&gt;</code> is the minimum complete-sample count for a quantitative (sample set, phenotype) pair and the minimum called samples for a quantitative variant row. The default is 3, matching intercept-only PLINK linear regression: more samples than the intercept and the genotype. <code>0</code> is rejected at parse time. Binary association kernels ignore the flag, so combining it with <code>--trait-type binary</code> changes nothing (the binary Fisher fallback for <code>valid_count &lt; 10</code> is independent of it), and combining it with <code>--trait-type quantitative</code> is valid.</p>
+<p>The count uses ancestry membership, a finite phenotype, and a finite covariate
+row. A pair below the floor writes no partition and does not fail the run.
+Check the <a href="#run-metadata">run metadata</a> for a <code>quantitative_sample_floor</code>
+diagnostic. A per-variant called-count miss writes no row and is not reported
+individually.</p>
+<p>The same value is the LOCO coverage floor for both binary and quantitative pairs: a pair with fewer finite offsets than the floor is <code>loco_skip</code> before a fit. A binary pair that clears this floor can still fail the binary null model, which requires 10 valid samples; that miss is <code>standard_null_model_fit_failed</code>, not a sample-floor diagnostic.</p>
+<p>Residual degrees of freedom of <code>y ~ Q + g</code> remain a separate gate: <code>n - rank(Q) - 1 &gt;= 1</code>. A pair that clears <code>--min-qt-samples</code> and fails that gate still emits no row, and a constant genotype (<code>s_gg &lt; 1e-12</code>) still emits nothing. <code>--min-case-count</code> and <code>--min-control-count</code> stay binary-only, and there is no per-sample-set override of <code>--min-qt-samples</code>.</p>
+<h3 id="row-level-effective-mac-filter">Row-Level Effective-MAC Filter</h3>
+<p>These bounds are applied per emitted <code>(variant, phenotype, sample_set)</code> row after the valid-sample intersection is built for that row (post phenotype missingness, LOCO coverage, and variant genotype missingness effects).</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--min-effective-mac-filter &lt;N&gt;</code></td>
+<td>1</td>
+<td>Exclude association results with a minor allele count below this value among the samples used for that result. <code>0</code> disables this filter.</td>
+</tr>
+<tr>
+<td><code>--max-effective-mac-filter &lt;N&gt;</code></td>
+<td>none</td>
+<td>Exclude association results with a minor allele count above this value among the samples used for that result.</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>This filter is distinct from pre-kernel sample-set QC (<code>min_mac</code>, <code>min_maf</code>, etc.).</li>
+<li>Both this row-level filter and MAC QC are sample-set-scoped; the difference is stage and cohort semantics:<ul>
+<li><code>--min-mac</code>: pre-kernel, variant-level, minor allele count.</li>
+<li><code>--min-effective-mac-filter</code> / <code>--max-effective-mac-filter</code>: post-intersection, row-level effective MAC over the samples that actually enter that emitted row.</li>
+</ul>
+</li>
+<li>Check the <a href="#run-metadata">run metadata</a> for counts of rows dropped by this filter.</li>
+</ul>
+<h2 id="outputs">Outputs</h2>
+<h3 id="output-related-options">Output-related options</h3>
+<p>Output is always Hive-partitioned on by sample set ID, phenotype ID, and chrom.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--write-mode &lt;MODE&gt;</code></td>
+<td>error-if-exists</td>
+<td>How to handle existing result partitions: <code>error-if-exists</code>, <code>overwrite</code>, or <code>append-skip-existing</code>.</td>
+</tr>
+<tr>
+<td><code>--output-schema &lt;COLS&gt;</code></td>
+<td>all columns</td>
+<td><strong>Advanced usage</strong>: Comma-separated columns to write. Partition keys are implied by the path. A subset must include the columns listed under <a href="#output-schema">Output schema</a> unless <code>--output-schema-allow-partial</code> is set. Useful for limiting the total output size by dropping unneeded columns before write</td>
+</tr>
+<tr>
+<td><code>--output-schema-allow-partial</code></td>
+<td>off</td>
+<td>Let <code>--output-schema</code> omit the columns a reader needs to interpret a p-value. Identity columns stay required. A file written this way can carry a p-value with no test, allele, or effect.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="output-schema">Output schema</h3>
+<p><strong>Parquet Schema</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>genetic_entity_id</code></td>
+<td>String</td>
+<td>Genetic entity identifier</td>
+</tr>
+<tr>
+<td><code>phenotype_id</code></td>
+<td>String</td>
+<td>Phenotype identifier</td>
+</tr>
+<tr>
+<td><code>sample_set_id</code></td>
+<td>String</td>
+<td>Sample set/ancestry identifier</td>
+</tr>
+<tr>
+<td><code>chrom</code></td>
+<td>String</td>
+<td>Chromosome</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td>UInt32</td>
+<td>Genomic position</td>
+</tr>
+<tr>
+<td><code>effect_allele</code></td>
+<td>String</td>
+<td>Allele <code>beta</code>, the odds ratios, and <code>n_alt_*</code> are relative to. Null when the genotype shard had no <code>ref</code>/<code>alt</code> (a legacy shard, or an RSID with no allele columns). Never parsed from <code>genetic_entity_id</code>.</td>
+</tr>
+<tr>
+<td><code>other_allele</code></td>
+<td>String</td>
+<td>Allele the effect is contrasted with. Null in the same cases as <code>effect_allele</code>.</td>
+</tr>
+<tr>
+<td><code>p_value</code></td>
+<td>Float64, nullable</td>
+<td>Headline p-value of the terminal test. Null when that value is non-finite, and when <code>error_kind</code> describes the terminal test: a Fisher salvage of a failed regression, or a Firth kind left on a <code>FirthRegression</code> row. A finished terminal test keeps its headline when the kind describes a different method (Fisher-only route, converged Firth after a failed SPA correction, score row whose correction did not replace the score test). A requested SPA correction that failed while the score p-value is below <code>--spa-pthresh</code> is not a finished score test: the headline is null and the score p-value stays in <code>score_p_value</code>. Not NaN.</td>
+</tr>
+<tr>
+<td><code>score_p_value</code></td>
+<td>Float64</td>
+<td>Score test p-value</td>
+</tr>
+<tr>
+<td><code>spa_p_value</code></td>
+<td>Float64</td>
+<td>SPA-corrected p-value, floored at <code>1e-308</code></td>
+</tr>
+<tr>
+<td><code>firth_p_value</code></td>
+<td>Float64</td>
+<td>Firth-corrected p-value</td>
+</tr>
+<tr>
+<td><code>fe_p_value</code></td>
+<td>Float64</td>
+<td>Fisher's exact test p-value</td>
+</tr>
+<tr>
+<td><code>chi_square</code></td>
+<td>Float64</td>
+<td>1-df chi-square of the test named in <code>regression_type</code>. On <code>SPA</code>, the chi-square whose 1-df tail is the unfloored SPA p, computed in log space. Null for Fisher, and for a non-finite headline other than a <code>spa_correction_failed</code> score row below <code>--spa-pthresh</code>, which keeps the score test's U²/V. See the outcomes grid.</td>
+</tr>
+<tr>
+<td><code>neg_log10_p_value</code></td>
+<td>Float64</td>
+<td><code>-log10</code> of the emitted headline, computed in log space so it stays finite when <code>p_value</code> underflows. Null whenever the emitted headline <code>p_value</code> is null.</td>
+</tr>
+<tr>
+<td><code>error_details</code></td>
+<td>String</td>
+<td>Error details for failed tests</td>
+</tr>
+<tr>
+<td><code>error_kind</code></td>
+<td>String, nullable</td>
+<td>Machine-readable kind naming the problem with the row, such as <code>spa_correction_failed</code>. Null when the row has none. See <a href="#error-summary-semantics">Error summary semantics</a>.</td>
+</tr>
+<tr>
+<td><code>score_beta</code></td>
+<td>Float32</td>
+<td>Score-test estimate <code>U/V</code>. Unchanged when SPA replaces headline <code>beta</code>.</td>
+</tr>
+<tr>
+<td><code>firth_beta</code></td>
+<td>Float32</td>
+<td>Firth regression beta coefficient. The Firth MLE.</td>
+</tr>
+<tr>
+<td><code>score_odds_ratio</code></td>
+<td>Float32</td>
+<td><code>exp(U/V)</code>. Not <code>exp(beta)</code> on an SPA row.</td>
+</tr>
+<tr>
+<td><code>firth_odds_ratio</code></td>
+<td>Float32</td>
+<td>Firth regression odds ratio</td>
+</tr>
+<tr>
+<td><code>contingency_odds_ratio</code></td>
+<td>Float32</td>
+<td>Contingency table odds ratio</td>
+</tr>
+<tr>
+<td><code>odds_ratio</code></td>
+<td>Float32</td>
+<td>Headline odds ratio of <code>regression_type</code>. <code>exp(beta)</code> on <code>SPA</code>. The contingency cross-product on <code>FisherExact</code>. Otherwise the Firth odds ratio when Firth converged, else <code>exp(U/V)</code>, else the contingency odds ratio.</td>
+</tr>
+<tr>
+<td><code>beta</code></td>
+<td>Float32</td>
+<td>Headline effect of <code>regression_type</code>. On <code>FisherExact</code>, <code>ln</code> of the contingency odds ratio, which is ±infinity when that ratio is 0 or infinite, and null when that ratio is absent. A promoted Fisher row does not keep a score or Firth beta. On <code>FirthRegression</code>, the Firth beta. On <code>SPA</code>, the p-matched effect <code>sgn(U) * sqrt(chi_square_SPA) * SE</code> (<code>score_beta</code> still holds <code>U/V</code>). On a score row, <code>U/V</code>.</td>
+</tr>
+<tr>
+<td><code>standard_error</code></td>
+<td>Float32</td>
+<td>Null on <code>FisherExact</code>. Score SE <code>1/sqrt(V)</code> on score and SPA rows. On a converged <code>FirthRegression</code> row, this is <code>|beta| / sqrt(chi_square)</code> when chi-square is above <code>1e-8</code> and that width is a positive finite f32. At or below that floor, the row stays when the curvature standard error is positive and finite. An inversion above the floor that is not a positive finite f32 is a non-convergence: no Firth headline and no standard error. A non-finite curvature standard error is a non-convergence.</td>
+</tr>
+<tr>
+<td><code>regression_type</code></td>
+<td>String</td>
+<td>Type of regression used</td>
+</tr>
+<tr>
+<td><code>n_alt_cases</code></td>
+<td>UInt32</td>
+<td><code>effect_allele</code> count in cases</td>
+</tr>
+<tr>
+<td><code>n_alt_controls</code></td>
+<td>UInt32</td>
+<td><code>effect_allele</code> count in controls</td>
+</tr>
+<tr>
+<td><code>n_ref_cases</code></td>
+<td>UInt32</td>
+<td><code>other_allele</code> count in cases</td>
+</tr>
+<tr>
+<td><code>n_ref_controls</code></td>
+<td>UInt32</td>
+<td><code>other_allele</code> count in controls</td>
+</tr>
+<tr>
+<td><code>n_samples</code></td>
+<td>UInt32</td>
+<td>Per-row valid sample intersection: |cohort − pheno.missing − loco_missing(pheno, chr) − variant.missings|</td>
+</tr>
+<tr>
+<td><code>n_cases</code></td>
+<td>UInt32</td>
+<td>Cases in the per-row valid intersection (0 for quantitative traits)</td>
+</tr>
+<tr>
+<td><code>n_controls</code></td>
+<td>UInt32</td>
+<td>Controls in the per-row valid intersection (0 for quantitative traits)</td>
+</tr>
+<tr>
+<td><code>n_alt_alleles</code></td>
+<td>UInt32</td>
+<td>Total <code>effect_allele</code> count (BT: case/control table sum; QT: genotype-bucket derived)</td>
+</tr>
+<tr>
+<td><code>n_ref_alleles</code></td>
+<td>UInt32</td>
+<td>Total <code>other_allele</code> count (BT: case/control table sum; QT: genotype-bucket derived)</td>
+</tr>
+<tr>
+<td><code>aaf</code></td>
+<td>Float32</td>
+<td>Called-only <code>effect_allele</code> frequency: <code>n_alt_alleles / (n_alt_alleles + n_ref_alleles)</code>. Null when the denominator is 0. Float32, so a frequency near 0 or 1 loses precision the integer counts still have.</td>
+</tr>
+<tr>
+<td><code>aaf_cases</code></td>
+<td>Float32</td>
+<td><code>effect_allele</code> frequency in cases: <code>n_alt_cases / (n_alt_cases + n_ref_cases)</code>. Null when <code>n_cases</code> is 0.</td>
+</tr>
+<tr>
+<td><code>aaf_controls</code></td>
+<td>Float32</td>
+<td><code>effect_allele</code> frequency in controls: <code>n_alt_controls / (n_alt_controls + n_ref_controls)</code>. Null when <code>n_controls</code> is 0.</td>
+</tr>
+<tr>
+<td><code>min_cell_count</code></td>
+<td>UInt32</td>
+<td>BT: minimum 2x2 contingency cell; QT: minimum genotype bucket count (<code>ref_hom</code>, <code>het</code>, <code>alt_hom</code>)</td>
+</tr>
+<tr>
+<td><code>n_gt_missing</code></td>
+<td>UInt32</td>
+<td>Genotype-only missing samples surviving every other intersection: |(cohort − pheno.missing − loco_missing(pheno, chr)) ∩ variant.missings|. This column always counts them. The score mean-imputes them to the per-SNP average (REGENIE Step 2 semantics) when the usable-weight gate retains every called carrier. When that gate drops a called carrier, those missing calls are scored as dosage 0. The sample stays in the null fit.</td>
+</tr>
+<tr>
+<td><code>forced_firth</code></td>
+<td>Boolean, nullable</td>
+<td>Outcome of the cross-sample-set forced-Firth reprocess (<code>--consistent-test-type-across-sample-sets</code>). <code>true</code>: Firth was forced and produced the headline. <code>false</code>: the row was selected for forced Firth but Firth did not produce the headline (Fisher's exact replaced it, or the Firth reprocess failed). Null: the row was never selected, or the feature is off. Only binary Firth rows are ever selected, so quantitative rows are always null.</td>
+</tr>
+<tr>
+<td><code>forced_firth_attempted</code></td>
+<td>Boolean, nullable</td>
+<td><code>true</code> when the row was selected for forced Firth, whether or not Firth produced the headline. Always set together with <code>forced_firth</code>. Null in the same cases as <code>forced_firth</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="end-of-run-summary">End-of-run summary</h3>
+<p>When GWAS finishes and writes its run metadata file, the log prints a summary
+just before <code>Wrote gwas run metadata to {path}</code>. This example uses automatic
+trait detection over two sample sets:</p>
+<div class="highlight"><pre><span></span><code>GWAS completed: 12 results in 86.65ms
+Results exported successfully to: /tmp/x/out
+GWAS run summary:
+  strategy: trait type auto-detect; correction Firth when the score p-value is below 0.05, then Fisher&#39;s exact replaces Firth when the minor allele count is at most 100 and the expected smallest cell is at most 3; fewer than 50 minor alleles uses the sparse Firth solver (details: &quot;GWAS resolved test strategy:&quot; at the start of the log)
+  binary: 2 pairs (1 phenotype, 2 sample sets), 6 rows (ScoreTest 6)
+  quantitative: 2 pairs (1 phenotype, 2 sample sets), 6 rows (LinearRegression 6)
+Wrote gwas run metadata to /tmp/x/out/metadata/gwas_run__mixed-summary.jsonl
+</code></pre></div>
+<p>The following lines are printed only when their count is non-zero:</p>
+<div class="highlight"><pre><span></span><code>  variant QC rejected, summed over sample sets: min_mac 90, max_missing 40
+  row effective-MAC filter dropped (rows): below_min 12
+  exceptions: 117 rows in 2 scopes (score_computation 17, spa_correction_failed 100)
+  failures (pairs): &lt;kind&gt; &lt;n&gt;
+  diagnostics (pairs): insufficient_cases 3
+</code></pre></div>
+<p><code>other</code> counts written rows whose <code>regression_type</code> has no counter, such as
+<code>None</code>, so the per-type counts plus <code>other</code> equal the group's rows.
+Exceptions count rows; a scope is one (sample set, phenotype, chromosome).
+Failures and diagnostics count distinct (sample set, phenotype) pairs, so a
+gated pair counts once however many chromosomes the run covers. The QC
+rejections are summed over sample sets, so a variant rejected in two sample
+sets counts twice.
+<code>insufficient_cases</code> is the <a href="#case-count-gate">case-count gate</a>. A run that
+wrote no rows prints <code>rows written: 0</code>.</p>
+<p>With <code>--meta-output-dir</code>, the inline meta-analysis prints its own block and
+metadata line first. Its optional line is
+<code>cohort rows not pooled: min_mac 2004, no_usable_se 11</code>.</p>
+<div class="highlight"><pre><span></span><code>Meta-analysis run summary:
+  3 variants written
+Wrote meta_ivw_fe run metadata to /tmp/x/meta/metadata/meta_ivw_fe__meta-summary.jsonl
+GWAS run summary:
+  ...
+</code></pre></div>
+<p>When GWAS writes a failed run metadata file, the log prints
+<code>Wrote failed gwas run metadata to {path}</code>. If the test strategy was resolved,
+the one-line <code>GWAS strategy: ...</code> follows. The metadata records the error text
+in <code>analysis_specific.error_message</code>.</p>
+<p>The log summary does not list individual phenotypes. Use run metadata for
+per-phenotype counts.</p>
+<h2 id="run-metadata">Run metadata</h2>
+<p>GWAS writes <code>{output}/metadata/gwas_run__{run_id}.jsonl</code>. Use it to check the
+resolved test strategy, per-phenotype row counts, or why a phenotype produced
+no rows. Test counts use each row's headline test (<code>regression_type</code>), even
+when the row also carries p-values from other tests.</p>
+<p>See the <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/gwas_run_metadata.schema.json">GWAS JSON Schema</a>
+and <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json">shared envelope schema</a>.
+Inline meta-analysis (<code>--meta-output-dir</code>) writes <a href="../meta/#run-metadata">its own run metadata</a>
+under that directory, using the
+<a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/meta_run_metadata.schema.json">meta-analysis JSON Schema</a>.
+See <a href="../run-metadata/#reading-run-metadata">Reading run metadata</a> for shell and
+Python examples.</p>
+<h2 id="working-with-results">Working with results</h2>
+<p>These are Python-only: the CLI writes files, and the Python package reads
+them.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasResults</span><span class="p">,</span> <span class="n">phenotypes</span><span class="p">,</span> <span class="n">sample_sets</span>
+
+<span class="n">gwas</span> <span class="o">=</span> <span class="n">GwasResults</span><span class="o">.</span><span class="n">from_path</span><span class="p">(</span><span class="s2">&quot;results/gwas&quot;</span><span class="p">)</span>  <span class="c1"># or GwasResults.from_run(handle)</span>
+
+<span class="n">top</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">gwas</span><span class="o">.</span><span class="n">results</span>
+    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">phenotypes</span><span class="p">(</span><span class="s2">&quot;asthma&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">sample_sets</span><span class="p">(</span><span class="s2">&quot;pop1&quot;</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;p_value&quot;</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">top</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">1_000</span><span class="p">)</span>                   <span class="c1"># needs empiroar[pandas]</span>
+
+<span class="k">for</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">gwas</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">to_records</span><span class="p">():</span>  <span class="c1"># one run metadata file per run</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">run_id</span><span class="p">,</span> <span class="n">meta</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+</code></pre></div>
+<p><code>filter</code> and <code>sort</code> are lazy. Partition filters (<code>phenotypes</code>, <code>sample_sets</code>,
+<code>chroms</code>) only open the files they need. The reader API that every tool
+shares is described in <a href="../python-api/core/#working-with-results">Python API</a>.</p>
+<h3 id="plot-qq-and-manhattan">Plot QQ and Manhattan</h3>
+<p>The <code>empiroar[viz]</code> extra draws QQ plots with genomic-control lambdas
+and Manhattan plots straight from a results accessor, for example in a Jupyter
+notebook:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasResults</span><span class="p">,</span> <span class="n">phenotypes</span><span class="p">,</span> <span class="n">sample_sets</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.integrations.viz.qq</span><span class="w"> </span><span class="kn">import</span> <span class="n">qq_plot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.integrations.viz.manhattan</span><span class="w"> </span><span class="kn">import</span> <span class="n">manhattan_plot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.integrations.viz.lambdas</span><span class="w"> </span><span class="kn">import</span> <span class="n">gc_lambda</span>
+
+<span class="n">gwas</span> <span class="o">=</span> <span class="n">GwasResults</span><span class="o">.</span><span class="n">from_path</span><span class="p">(</span><span class="s2">&quot;gs://my-bucket/gwas-results&quot;</span><span class="p">)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">gwas</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">phenotypes</span><span class="p">(</span><span class="s2">&quot;asthma&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">sample_sets</span><span class="p">(</span><span class="s2">&quot;pop1&quot;</span><span class="p">))</span>
+
+<span class="n">qq_plot</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>                                  <span class="c1"># figure + lambda table</span>
+<span class="n">qq_plot</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">maf_bins</span><span class="o">=</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">))</span>    <span class="c1"># one series and lambda per MAF stratum</span>
+<span class="n">manhattan_plot</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">annotate_top</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>          <span class="c1"># labels the 10 strongest loci</span>
+<span class="n">median_lambda</span> <span class="o">=</span> <span class="n">gc_lambda</span><span class="p">(</span><span class="n">res</span><span class="p">)</span><span class="o">.</span><span class="n">lambda_gc</span><span class="p">()</span>
+</code></pre></div>
+<ul>
+<li>Each plot covers one phenotype in one sample set; a source spanning several
+  is refused with a message naming the values found.</li>
+<li>Lambda at quantile q is <span class="arithmatex">\( \chi^2_{1,\mathrm{isf}}(p_{(q)}) / \chi^2_{1,\mathrm{isf}}(q) \)</span>,
+  where <span class="arithmatex">\(p_{(q)}\)</span> is the empirical q-quantile of the p-values and
+  <span class="arithmatex">\(\chi^2_{1,\mathrm{isf}}\)</span> is the inverse survival function of a 1-df
+  chi-square; q = 0.5 is the usual median lambda. MAF strata use
+  <code>min(aaf, 1 - aaf)</code>, and a stratum with fewer than 100 variants reports <code>n/a</code>.</li>
+<li>Only the columns a plot needs are read, one batch at a time. Variants with p
+  below <code>keep_all_below</code> (default <code>1e-3</code>) are drawn individually and the null
+  bulk is thinned, so a 10-million-variant phenotype draws in about a second.</li>
+<li>Plots use the headline <code>p_value</code>; pass <code>p_column="spa_p_value"</code> (or any other
+  p-value column) to plot a specific test instead. Meta-analysis results
+  (<code>MetaResults</code>) are recognised and use <code>meta_p_value</code>.</li>
+<li>Pass <code>ax=</code> to draw into your own matplotlib axes, for example to put a QQ
+  plot beside a Manhattan plot.</li>
+</ul>
+<h3 id="running-thousands-of-phenotypes">Running thousands of phenotypes</h3>
+<p>By default <code>gwas</code> scores every selected phenotype in one pass through the
+genotypes. Each phenotype holds per-sample state for the whole pass, so memory
+grows with the phenotype count. To bound it, score the phenotypes in batches:
+each batch is one more pass through the genotypes.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">CLI</label><label for="__tabbed_7_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--memory-budget<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/gwas
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">memory_budget</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><code>--phenotype-batch-size &lt;N&gt;</code> scores <code>N</code> phenotypes per pass. It is not
+  checked against memory.</li>
+<li><code>--memory-budget &lt;GiB|auto&gt;</code> picks the largest batch whose estimated peak
+  fits the budget. It accepts a plain decimal number of GiB (<code>48</code>, <code>12.5</code>),
+  optionally followed by <code>G</code> or <code>GiB</code>, and Python also accepts a number.
+  <code>auto</code> is 90% of the memory the process can use: the cgroup limit when one
+  is set, otherwise physical RAM. A size must be below 17179869184 GiB
+  (2^64 bytes), including after the decimal is rounded; <code>auto</code> has no bound.</li>
+<li>The two flags are exclusive. With neither, the run is one pass.</li>
+<li><code>gwas-conditional</code> and <code>gwas-conditional-loci</code> refuse <code>--memory-budget</code>:
+  they score one phenotype per region round.</li>
+</ul>
+<p>The batch size and the phenotype order change only how many passes the run
+makes. Binary-trait rows are exactly equal at every batch size and order.
+Quantitative rows are equal up to rounding, because traits with different
+missingness share one walk over each variant's carriers: statistics differ by
+about 1e-10 relative (measured over 8 million rows), and the single-precision
+<code>beta</code> and <code>standard_error</code> can differ in the last bit. For the same reason, a
+variant whose genotype is within rounding of the covariate span can be skipped
+at one batch size and written at another.</p>
+<h4 id="setting-a-memory-budget">Setting a memory budget</h4>
+<p>Under <code>--memory-budget</code> the run logs one <code>Phenotype slices:</code> line before it
+starts: the batch size, the most passes it can make, and the estimated peak
+broken into its parts. A run with either flag then logs a <code>Phenotype slice
+plan:</code> line once its existing outputs are checked: the batch size, the
+phenotypes that still have partitions to write, and the passes over them.</p>
+<p>Use <a href="#run-metadata">run metadata</a> to compare the planned batch size with the
+passes the scan actually made. When <code>--resource-profile</code> is set, the sampled
+scan peak excludes setup. If a budgeted run failed before choosing a batch size,
+check its <a href="../run-metadata/#envelope-fields">effective parameters</a> for the
+requested budget.</p>
+<p>The <code>--memory-budget</code> estimate adds up a fixed process cost; the covariate
+matrix; the decoded genotype blocks the prefetch queue holds (<code>--prefetch-depth</code>
+plus two, or one at depth 1, never more than the run plans); the whole row
+groups the block being decoded reads at once (decoded on the pool sized by
+<code>--prefetch-read-concurrency</code>); per-thread scoring scratch (two dense design
+matrices per thread for binary-trait Firth); per-phenotype bookkeeping for each
+sample set and chromosome; and, per phenotype in a batch, its values and fitted
+state, its LOCO offsets for one chromosome, and its staged result rows. The
+total is multiplied by an allocator factor of 5/4 (printed as <code>allocator factor
+5/4</code>), and each part is rounded up to a whole byte. The block sizes come from
+the row-group footers of every planned genotype file, which a budgeted run reads
+before the scan starts, so setup time grows with the number of genotype files,
+notably on a remote store.</p>
+<p>The setup pass that reads phenotype availability runs before any scan state
+exists and is estimated on its own. Under <code>--memory-budget</code>, the budget also
+caps the phenotype-file metadata that pass holds; when the cap is below what the
+pass would hold, the run warns how many phenotype files do not fit, how much
+metadata it still holds, and at most how many extra times the files are opened.
+An <code>append-skip-existing</code> resume is charged as if every selected phenotype were
+still to run, so it can pick a smaller batch than a fresh run over only the
+remaining phenotypes would.</p>
+<p>If the budget cannot fit one phenotype per batch, or cannot fit the availability
+pass, the run fails before it writes any partition or run-metadata sidecar; the
+run log records the refusal, and the error names the budget and every part of
+the estimate. Any other error in a budgeted run, such as an unreadable input or
+a genotype footer that cannot be read, is recorded as a failed run, as without
+the flag. When the budget fits fewer than two phenotypes per thread, some
+workers can sit idle, and the run logs a line saying so.</p>
+<p>The estimate is conservative but has not been checked against measured peaks
+(the decision line and the refusal say so). A budget below the real peak can
+still run out of memory, and a budget above it can pick smaller batches than
+needed.</p>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="binary-trait-test-hierarchy">Binary trait test hierarchy</h3>
+<p>Binary-trait (BT) association rows can run multiple statistical methods in
+sequence (score test, SPA correction, Firth regression, Fisher's exact test).
+Each row ends with exactly one <strong>terminal</strong> <code>regression_type</code> that identifies
+which method produced the headline <code>p_value</code>. Run metadata counts that terminal
+method only; intermediate attempts are not double-counted.</p>
+<p>Terminal <code>regression_type</code> values for BT rows:</p>
+<ul>
+<li><code>ScoreTest</code> — score-test p-value is the headline result</li>
+<li><code>SPA</code> — SPA-corrected p-value is the headline result. SPA success replaces headline <code>beta</code> with the p-matched effect <code>sgn(U) * sqrt(chi_square_SPA) * SE</code> and leaves <code>score_beta</code> as <code>U/V</code>.</li>
+<li><code>FirthRegression</code> — Firth regression p-value is the headline result</li>
+<li><code>FisherExact</code> — Fisher's exact p-value is the headline result</li>
+</ul>
+<p>Quantitative traits use <code>LinearRegression</code> instead; the sections below apply
+only to BT analysis.</p>
+<h3 id="binary-trait-corrections">Binary-trait corrections</h3>
+<p><code>--binary-correction</code> alone decides which correction a binary score row may
+receive. Thresholds only tune a correction that was selected; they never turn
+one on or off.</p>
+<table>
+<thead>
+<tr>
+<th><code>--binary-correction</code></th>
+<th>SPA</th>
+<th>Firth</th>
+<th>Needs covariates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>firth</code> (default)</td>
+<td>off</td>
+<td>when <code>score_p_value &lt; --firth-threshold</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>spa</code></td>
+<td>when the score <code>\|z\|</code> meets <code>--spa-pthresh</code></td>
+<td>off</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>off</td>
+<td>off</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><code>spa</code> needs <code>--covariate-data</code> or <code>--variant-covariates</code>; the
+run is refused otherwise. <code>--variant-covariates</code> counts because those dosages
+become design columns. <code>--covariates</code> alone does not: it only names columns
+inside <code>--covariate-data</code>. Neither correction is applied to quantitative traits,
+regardless of the requested setting, and an explicit <code>--binary-correction</code> is
+reported as inert. An explicit <code>--firth-*</code> flag when Firth is not selected, or <code>--spa-*</code>
+flag when SPA is not selected, is reported as inert too.</p>
+<p>Firth runs when <code>score_p_value</code> is below <code>--firth-threshold</code>. SPA mode applies
+SPA after the score test when the score z-statistic meets <code>--spa-pthresh</code>; a
+closed z gate stays a score row and does not consult the Fisher fallback below.
+<code>--fet-min-cell-count</code> routes before the score test when it is greater than <code>0</code>.</p>
+<h4 id="fisher-fallback-ceilings">Fisher fallback ceilings</h4>
+<p>Fisher's exact replaces a triggered Firth or SPA correction when effective MAC
+is at most <code>--fet-max-mac</code> (default 100) and the expected min cell is at most
+<code>--fet-max-emcc</code> (default 3). Both ceilings are inclusive; <code>0</code> on either
+disables the fallback. The expected-cell check compares
+<code>numerator &lt;= bound * n</code>. Called min cell count is not part of the decision.
+The cross-ancestry Firth reprocess is forced on eligible work and is not gated
+by these ceilings.</p>
+<ul>
+<li>The effective MAC is <code>min(n_alt_alleles, n_ref_alleles)</code> on the row's emitted
+  contingency table, the same count <code>--min-effective-mac-filter</code> uses. The
+  table's <code>n</code> is phenotype-eligible samples minus genotype-missing calls. A
+  heterozygote contributes one allele and an alternate homozygote two, and the
+  minor allele is whichever end is scarce, so an ALT-major variant counts REF
+  copies. A zero-weight sample that still has a called genotype stays in the
+  table and in this count.</li>
+<li>The expected min cell is
+  <code>min(cases, controls) * min(ALT alleles, REF alleles) / genotyped samples</code>,
+  with two alleles per sample in the case arm. Prevalence above 50% swaps the
+  scarce arm and gives the same value.</li>
+</ul>
+<p>A skip emits Fisher's exact (<code>regression_skipped_low_sample_bound</code>,
+<code>OkWithCaveat</code>) and does not attempt the correction. It is terminal: it does not
+continue to Firth. The skip detail prints the table count as <code>effective MAC</code>.</p>
+<p>The startup log prints a resolved-strategy block after the parameter banner:
+routing, correction, SPA, the Fisher companion column, LOCO, inline meta, and
+consistent-test-type. An explicit flag that this configuration ignores is listed
+there and emitted as a warning, with the condition that would make it take
+effect. The same object is <code>analysis_specific.resolved_strategy</code>.</p>
+<h4 id="headline-p-value-and-result-status">Headline p-value and result status</h4>
+<p>The emitted <code>p_value</code> column is null when the in-memory headline is non-finite, or when <code>error_kind</code> describes the terminal <code>regression_type</code>. A kept headline with a kind set is <code>OkWithCaveat</code>, a kept headline with no kind is <code>Ok</code>, and a null headline is <code>Failed</code>. <code>regression_skipped_low_sample_bound</code> does not describe <code>FisherExact</code>, so a Fisher skip stays rankable, and a <code>spa_correction_failed</code> score row keeps its headline when the score p is at or above <code>--spa-pthresh</code>. Conditional lead selection still excludes every <code>FisherExact</code> row and every row with an <code>error_kind</code>.</p>
+<h4 id="outcomes-and-fallback-grid">Outcomes and fallback grid</h4>
+<p>The headline p-value is the <code>p_value</code> column. Plots, ranking, and meta-analysis use that column. A blank headline means the row had a problem and should not be ranked. The problem is named in <code>error_kind</code>.</p>
+<p>Beta, standard error, and odds ratio stay on the row and describe the test named in <code>regression_type</code>. Chi-square stays only on a withheld SPA failure, where it is the score test's U²/V. A Firth failure and <code>firth_null_model_unavailable</code> clear chi-square. A blank headline is not a ranking signal.</p>
+<p>Each method also keeps its own p-value column (<code>score_p_value</code>, <code>spa_p_value</code>, <code>firth_p_value</code>, <code>fe_p_value</code>); none of them is the headline. A score test that does not reach the <code>--spa-pthresh</code> bar is a finished score test, and under <code>spa</code>, <code>--firth-threshold</code> does not decide a SPA failure's headline.</p>
+<table>
+<thead>
+<tr>
+<th>What you ran</th>
+<th>What happened</th>
+<th>Reported test</th>
+<th>Headline p-value</th>
+<th>Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Score only (<code>--binary-correction none</code>).</td>
+<td>The score test succeeds.</td>
+<td><code>ScoreTest</code></td>
+<td>Score p-value, including values below 0.05.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Firth on (<code>firth</code>).</td>
+<td>Score p-value is at or above the Firth threshold.</td>
+<td><code>ScoreTest</code></td>
+<td>Score p-value.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Firth on.</td>
+<td>Score p-value is below the Firth threshold. Firth succeeds.</td>
+<td><code>FirthRegression</code></td>
+<td>Firth p-value.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Firth on. The row is inside both <code>--fet-max-mac</code> and <code>--fet-max-emcc</code>.</td>
+<td>Score p-value is below the Firth threshold. Firth fails. Fisher's exact is in <code>fe_p_value</code>: the companion with <code>--always-fisher-exact</code>, otherwise computed for this row.</td>
+<td><code>FisherExact</code></td>
+<td>Blank. The Fisher p-value stays in <code>fe_p_value</code>. The score p-value stays in <code>score_p_value</code>.</td>
+<td>The Firth failure kind, such as <code>firth_non_convergence</code>.</td>
+</tr>
+<tr>
+<td>Firth on, with <code>--always-fisher-exact</code>. The row is outside either ceiling, or either ceiling is <code>0</code>.</td>
+<td>Score p-value is below the Firth threshold. Firth fails. <code>fe_p_value</code> is present, and the row is not promoted.</td>
+<td><code>FirthRegression</code></td>
+<td>Blank. The score p-value stays in <code>score_p_value</code>. The Fisher p-value stays in <code>fe_p_value</code>.</td>
+<td>The Firth failure kind, such as <code>firth_non_convergence</code>.</td>
+</tr>
+<tr>
+<td>Firth on, without <code>--always-fisher-exact</code>. The row is outside either ceiling, or either ceiling is <code>0</code>.</td>
+<td>Score p-value is below the Firth threshold. Firth fails. Fisher's exact is not computed.</td>
+<td><code>FirthRegression</code></td>
+<td>Blank. The score p-value stays in <code>score_p_value</code>.</td>
+<td>The Firth failure kind, such as <code>firth_non_convergence</code>.</td>
+</tr>
+<tr>
+<td>Firth on.</td>
+<td>Score p-value is below the Firth threshold. The Firth model could not be fit.</td>
+<td><code>ScoreTest</code></td>
+<td>Blank. The score p-value stays in <code>score_p_value</code>.</td>
+<td><code>firth_null_model_unavailable</code></td>
+</tr>
+<tr>
+<td>SPA on, Firth off (<code>spa</code>).</td>
+<td>The score statistic is not large enough to try SPA.</td>
+<td><code>ScoreTest</code></td>
+<td>Score p-value.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SPA on, Firth off (<code>spa</code>).</td>
+<td>SPA succeeds.</td>
+<td><code>SPA</code></td>
+<td>SPA p-value, floored at <code>1e-308</code>.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SPA on, Firth off (<code>spa</code>).</td>
+<td>SPA fails. The score p-value is below <code>--spa-pthresh</code>.</td>
+<td><code>ScoreTest</code></td>
+<td>Blank. The score p-value stays in <code>score_p_value</code>.</td>
+<td><code>spa_correction_failed</code></td>
+</tr>
+<tr>
+<td>SPA on, Firth off (<code>spa</code>).</td>
+<td>SPA fails. The score p-value is at <code>--spa-pthresh</code>, or above it.</td>
+<td><code>ScoreTest</code></td>
+<td>Score p-value.</td>
+<td><code>spa_correction_failed</code></td>
+</tr>
+<tr>
+<td>Too few samples, or a cell count below <code>--fet-min-cell-count</code>.</td>
+<td>Fisher's exact test runs instead of regression.</td>
+<td><code>FisherExact</code></td>
+<td>Fisher p-value.</td>
+<td>— for a sparse table. <code>fisher_fallback_insufficient_samples_for_regression</code> when there are too few samples.</td>
+</tr>
+<tr>
+<td>The null model is missing, and <code>--always-fisher-exact</code> is on.</td>
+<td>No regression runs.</td>
+<td><code>FisherExact</code></td>
+<td>Blank. The Fisher p-value stays in <code>fe_p_value</code>.</td>
+<td><code>fisher_fallback_no_null_model_available</code></td>
+</tr>
+<tr>
+<td>The null model is rejected.</td>
+<td>No regression runs.</td>
+<td><code>FisherExact</code> when <code>--always-fisher-exact</code> is on. Otherwise the work writes no rows.</td>
+<td>Blank. The Fisher p-value stays in <code>fe_p_value</code>.</td>
+<td><code>fisher_fallback_degenerate_null_model</code></td>
+</tr>
+<tr>
+<td><code>--always-fisher-exact</code> is on. The row is inside both <code>--fet-max-mac</code> and <code>--fet-max-emcc</code>.</td>
+<td>The score test has too little information. The score p-value cannot be computed. A companion <code>fe_p_value</code> is present.</td>
+<td><code>FisherExact</code></td>
+<td>Blank. The Fisher p-value stays in <code>fe_p_value</code>.</td>
+<td><code>score_insufficient_information</code></td>
+</tr>
+<tr>
+<td><code>--always-fisher-exact</code> is on. The row is outside either ceiling, or either ceiling is <code>0</code>.</td>
+<td>The score test has too little information. The score p-value cannot be computed. A companion <code>fe_p_value</code> is present, and the row is not promoted.</td>
+<td><code>ScoreTest</code></td>
+<td>Blank. The Fisher p-value stays in <code>fe_p_value</code>.</td>
+<td><code>score_insufficient_information</code></td>
+</tr>
+<tr>
+<td><code>--always-fisher-exact</code> is off.</td>
+<td>The score test has too little information. The score p-value cannot be computed. No companion <code>fe_p_value</code>, so no promotion, inside or outside the ceilings.</td>
+<td><code>ScoreTest</code></td>
+<td>Blank.</td>
+<td><code>score_insufficient_information</code></td>
+</tr>
+<tr>
+<td>The score test fails numerically.</td>
+<td>The score p-value cannot be computed.</td>
+<td><code>FisherExact</code>; Fisher's exact is computed for the row with or without <code>--always-fisher-exact</code>, inside or outside the ceilings.</td>
+<td>Blank. The Fisher p-value stays in <code>fe_p_value</code>.</td>
+<td><code>score_computation</code></td>
+</tr>
+</tbody>
+</table>
+<p>An SPA tail below the double range is not an SPA failure. The row is <code>SPA</code>, its <code>p_value</code> is <code>1e-308</code>, and its <code>neg_log10_p_value</code> comes from the SPA chi-square.</p>
+<p>A Firth or SPA success still leaves the score numbers in <code>score_p_value</code>, <code>score_beta</code>, and <code>score_odds_ratio</code>.</p>
+<p><code>--always-fisher-exact</code> stores a companion Fisher p-value in <code>fe_p_value</code>. That number does not become the headline. For a regression failure inside both <code>--fet-max-mac</code> and <code>--fet-max-emcc</code> it changes the reported test to <code>FisherExact</code>, and the headline stays blank; outside the ceilings, or with either ceiling at <code>0</code>, the reported test stays the one that failed. Without <code>--always-fisher-exact</code>, a failed Firth fit inside both ceilings gets Fisher's exact computed for that row alone and the same relabel; no other row computes it. A score computation error (<code>score_computation</code>) is the exception: it always computes Fisher's exact and reports <code>FisherExact</code> with a blank headline, with or without <code>--always-fisher-exact</code>. An SPA failure whose score p-value is below <code>--spa-pthresh</code> is the exception: the reported test stays <code>ScoreTest</code>, the headline stays blank, and the Fisher p-value stays in <code>fe_p_value</code>.</p>
+<h4 id="effect-allele-orientation-alt-centric">Effect allele orientation (ALT-centric)</h4>
+<p>Every allele-oriented output field is reported relative to <code>effect_allele</code>,
+which for an <code>"alt"</code> run is the dataset's stored ALT (the ROAR <code>alt</code> of the
+tested row). <code>other_allele</code> is the ROAR <code>ref</code>. Concretely:</p>
+<ul>
+<li><code>score_beta</code>, <code>firth_beta</code> (and the internal score effect) are the log-odds
+  (BT) or additive (QT) effect of <strong>each additional copy of <code>effect_allele</code></strong>.</li>
+<li><code>score_odds_ratio</code>, <code>firth_odds_ratio</code>, and <code>contingency_odds_ratio</code> are
+  <code>effect_allele</code>-vs-<code>other_allele</code> odds ratios.</li>
+<li>The contingency cells (<code>n_alt_cases</code>, <code>n_alt_controls</code>, <code>n_ref_cases</code>,
+  <code>n_ref_controls</code>) and the allele totals (<code>n_alt_alleles</code>, <code>n_ref_alleles</code>)
+  count <code>effect_allele</code> in the <code>n_alt_*</code> fields and <code>other_allele</code> in the
+  <code>n_ref_*</code> fields. <code>aaf</code>, <code>aaf_cases</code>, and <code>aaf_controls</code> are frequencies of
+  that same <code>effect_allele</code>.</li>
+</ul>
+<p><code>effect_allele</code> and <code>other_allele</code> are copied from the ROAR row after
+orientation. They are null when that row had no stored labels: a legacy shard
+missing <code>ref</code>/<code>alt</code>, an RSID-keyed dataset whose parquet has no allele
+columns, or the metadata-free streaming path. The CPRA id is not parsed to
+fill them. After <code>--reference</code>, the id's alleles can differ from the stored
+labels, so the id is not a source of truth.</p>
+<p>The allele orientation for the run is recorded in the <a href="#run-metadata">run metadata</a>.</p>
+<h5 id="fitting-stays-on-stored-alt">Fitting stays on stored ALT</h5>
+<p>Score, SPA, and dense Firth fit the stored hard-call ALT allele count (<code>0</code>
+reference homozygote, <code>1</code> heterozygote, <code>2</code> alternate homozygote), and every
+emitted effect, odds ratio, and count is per copy of stored ALT. Sparse Firth
+and SPA walk the rare allele internally when the stored ALT frequency on the
+regression cohort is above 0.5, but restore the stored-ALT sign before the row
+is written. The score statistic and its variance are not serialized.</p>
+<h5 id="when-does-alt-equal-the-reference-allele">When does ALT equal the reference allele?</h5>
+<p>The ALT allele equals the genome reference base only when the ROAR dataset was
+built with <code>convert --reference &lt;FASTA&gt;</code> and reference-unaligned variants were
+dropped (<code>reference_unaligned_variants = "drop"</code>). Without a reference, "ALT" is
+the encoded non-reference label from ingest, not a genome-anchored REF. See
+<a href="../convert/"><code>convert</code></a> for alignment metadata and unaligned-variant handling.</p>
+<h4 id="failed-cancelled-runs">Failed / cancelled runs</h4>
+<ul>
+<li>A run cancelled by an interrupt or SIGTERM (a Spot preemption, for example)
+  writes its metadata file with <code>status: failed</code> and rolls back every partition it
+  had not committed. What stays is the committed partitions of the chromosomes
+  it had left, each complete. A partition whose compaction was still running
+  when the signal arrived is rolled back and written again on resume. The
+  default <code>error-if-exists</code> refuses a rerun into them; rerun with
+  <code>--write-mode append-skip-existing</code> to keep them and write only the missing
+  ones. With inline meta, that resume also replays each meta partition the
+  signal left uncommitted, including one whose sample sets were only partly
+  committed.</li>
+<li>A run that fails for any other reason is not rolled back. Its committed
+  partitions stay and are complete, but it can also leave partitions it
+  published without committing them, and those can be incomplete. Its inline
+  meta output, if any, keeps only committed partitions. Resume with
+  <code>append-skip-existing</code> only after a cancel or SIGTERM, after an inline meta
+  failure whose error names that resume, or after the dataset error below;
+  after another failure, rerun with <code>--write-mode overwrite</code>.</li>
+</ul>
+<p>The <a href="#run-metadata">run metadata</a> records variant selection and QC provenance.</p>
+<h4 id="sample-count-semantics">Sample-count semantics</h4>
+<p><code>n_samples</code> and <code>n_gt_missing</code> are defined against the per-row
+<strong>phenotype-eligible cohort</strong>:</p>
+<div class="highlight"><pre><span></span><code>phenotype_eligible_cohort
+  = master_samples                  (all sample IDs in the genotype data)
+  ∩ ancestry(sample_set)            (when --sample-set is provided)
+  ∩ covariate_present               (has a covariate row and every used covariate is finite)
+  − phenotype.missing               (BT) / ∩ qt_present (QT)
+  ∩ loco_present(pheno, chr)        (when LOCO offsets are loaded)
+</code></pre></div>
+<p>This is the largest sample set the regression could consider for a given
+<code>(sample_set, phenotype, chromosome)</code>; let <code>phenotype_base_count</code> be its
+cardinality. Per-row invariants:</p>
+<ul>
+<li><code>n_samples + n_gt_missing = phenotype_base_count</code></li>
+<li><code>n_samples = | phenotype_eligible_cohort − variant.missings |</code></li>
+<li><code>n_gt_missing = | phenotype_eligible_cohort ∩ variant.missings |</code>
+  (only genotype-missing samples; phenotype- and LOCO-missing samples are
+  excluded from the cohort itself, not double-counted here)</li>
+<li><code>2 * n_cases = n_alt_cases + n_ref_cases</code> and the analogous control identity</li>
+<li>For quantitative traits, <code>n_cases = n_controls = 0</code></li>
+<li>For quantitative traits, <code>n_alt_alleles + n_ref_alleles = 2 * n_samples</code>
+  and <code>min_cell_count = min(ref_hom, het, alt_hom)</code> over the QT-valid cohort</li>
+<li><code>aaf = n_alt_alleles / (n_alt_alleles + n_ref_alleles)</code>. The denominator is
+  twice the called count, <code>2 * n_samples</code>, for both binary and quantitative
+  rows: called samples, not the phenotype-present cohort. It is null only when
+  that denominator is 0, so a monomorphic row is <code>0.0</code> or <code>1.0</code>, not null. It is
+  <code>Float32</code>, so compare the counts when a frequency near 0 or 1 matters.</li>
+<li><code>aaf</code> is called-only. Filling each missing call with the called mean of the
+  <code>{0,1,2}</code> hard-call counts and dividing by the phenotype-present cohort is an
+  identity with called-only <code>aaf</code>. The score mean-imputes those samples when the
+  usable-weight gate retains every called carrier; this column does not count
+  them. REGENIE's <code>A1FREQ_CONTROLS</code> is not comparable to the control frequency
+  here; rebuild one from <code>A1FREQ</code>, <code>A1FREQ_CASES</code>, <code>N</code>, <code>N_CASES</code>, and
+  <code>N_CONTROLS</code>.</li>
+<li><code>aaf_cases</code> and <code>aaf_controls</code> use the matching contingency cells and are
+  null when <code>n_cases</code> or <code>n_controls</code> is 0, which covers every quantitative row.
+  The cells, and therefore <code>aaf</code>, use the valid intersection
+  (<code>eligible cohort − variant.missings</code>), not the nonzero-weight-gated sample
+  set the regression may fit on.</li>
+<li>This is not the variant-qc <code>aaf</code>. That column is <code>ac / (2 * n_not_missing)</code>
+  over <code>sample_set.samples − missings</code>, is <code>Float64</code>, is <code>0.0</code> rather than
+  null when there are no calls, and ignores phenotype-missing, LOCO, and
+  <code>qt_present</code>. A GWAS row's <code>aaf</code> is per <code>(sample_set, phenotype, chrom)</code>.</li>
+</ul>
+<p>These values are path-independent: Fisher-fallback, score-test, and
+Firth-fallback rows for the same variant report identical sample counts.
+<code>phenotype_base_count</code> matches the per-(sample-set, phenotype)
+<code>intersected_sample_count</code> in the run metadata sidecar when LOCO covers every
+cohort sample.</p>
+<p>When LOCO covers only a subset of cohort samples for a
+<code>(sample_set, phenotype, chromosome)</code>, the run logs a warning and records a
+<code>partial_loco_coverage</code> diagnostic. The dropped samples are excluded from the
+eligible cohort, so they reduce <code>n_samples</code> for every row of that partition
+without inflating <code>n_gt_missing</code>, which is genotype-only.</p>
+<h2 id="back-calculating-confidence-intervals">Back-calculating confidence intervals</h2>
+<p>Confidence intervals are not written. For linear regression, derive a 95% Wald
+interval downstream as <code>beta ± 1.96 * standard_error</code>. For a logistic Firth row
+the same formula is <code>exp(beta ± 1.96 * standard_error)</code> on the odds-ratio scale;
+because <code>standard_error</code> is <code>|beta| / sqrt(chi_square)</code> on most Firth rows (see
+its column description), that is a test-inverted interval, and a Wald interval
+on the rows that keep the curvature standard error. On <code>regression_type = SPA</code>,
+<code>beta / standard_error</code> matches the SPA z and <code>standard_error</code> is the score SE
+<code>1/sqrt(V)</code>, so the same formula is a test-inverted interval around the SPA z,
+not a likelihood interval and not an interval around <code>U/V</code>. <code>odds_ratio</code> is
+<code>exp(beta)</code> there, while <code>score_odds_ratio</code> keeps <code>exp(U/V)</code>. None of these is a
+profile confidence interval.</p>
+<h2 id="interpreting-chi_square-and-neg_log10_p_value">Interpreting <code>chi_square</code> and <code>neg_log10_p_value</code></h2>
+<p><code>neg_log10_p_value</code> is null whenever the emitted headline is null. Otherwise it is derived as shown below, so a floored <code>p_value</code> does not collapse the ranking of the strongest hits.</p>
+<table>
+<thead>
+<tr>
+<th>Terminal <code>regression_type</code></th>
+<th><code>chi_square</code></th>
+<th><code>neg_log10_p_value</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ScoreTest</code></td>
+<td>U²/V</td>
+<td>from <code>chi_square</code></td>
+</tr>
+<tr>
+<td><code>FirthRegression</code></td>
+<td>likelihood-ratio statistic</td>
+<td>from <code>chi_square</code></td>
+</tr>
+<tr>
+<td><code>LinearRegression</code></td>
+<td>Wald z² (<code>None</code> when <code>se</code> is too small to form z)</td>
+<td>from <code>chi_square</code>, else from <code>p_value</code></td>
+</tr>
+<tr>
+<td><code>SPA</code></td>
+<td>1-df chi-square whose tail is the unfloored SPA p (p-equivalent, not the saddlepoint statistic)</td>
+<td>from <code>chi_square</code></td>
+</tr>
+<tr>
+<td><code>FisherExact</code></td>
+<td>null</td>
+<td><code>-log10(p_value)</code>, or the 2x2 table when <code>p_value</code> underflowed</td>
+</tr>
+<tr>
+<td>non-finite in-memory <code>p_value</code>, other than a withheld SPA failure</td>
+<td>null</td>
+<td>null</td>
+</tr>
+<tr>
+<td><code>ScoreTest</code> with <code>spa_correction_failed</code> and a non-finite headline</td>
+<td>U²/V (the score test that ran)</td>
+<td>null</td>
+</tr>
+<tr>
+<td><code>error_kind</code> describes the terminal test</td>
+<td>unchanged (method statistic)</td>
+<td>null</td>
+</tr>
+<tr>
+<td><code>error_kind</code> names a different method</td>
+<td>unchanged (method statistic)</td>
+<td>from the emitted headline</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits-troubleshooting">Limits &amp; troubleshooting</h2>
+<ul>
+<li><strong>Missing rows for a phenotype?</strong> Read <code>analysis_specific.error_summary</code> in
+  the run metadata (<a href="#error-summary-semantics">Error summary semantics</a>).</li>
+<li><strong>Covariate errors?</strong> See <a href="../formats/#covariate-data">Covariate Data</a>.
+  <code>--allow-missing-covariates</code> drops incomplete samples instead of failing.</li>
+<li><strong>A quantitative phenotype wrote nothing?</strong> It may have fewer complete
+  samples than <code>--min-qt-samples</code>. See
+  <a href="#quantitative-sample-floor">Quantitative sample floor</a>.</li>
+<li><strong><code>error-if-exists</code> refused the run?</strong> A partition the run planned to write
+  already exists.</li>
+<li><strong>Missing genotypes?</strong> <code>n_gt_missing</code> counts genotype-missing samples in the
+  eligible cohort.</li>
+</ul>
+<h3 id="error-summary-semantics">Error summary semantics</h3>
+<p>Use the <a href="#run-metadata">run metadata</a> error summary to find the affected sample
+set, phenotype, and chromosome. For rows with <code>error_kind</code> set, the headline
+<code>p_value</code> is null if that kind describes the terminal test; method-specific
+p-values are unchanged.</p>
+<p>A binary phenotype with no cases or no controls among the samples its null
+model would be fit on (the sample set, minus samples with a missing phenotype
+or a non-finite covariate) is recorded as <code>degenerate_null_model</code> on every
+chromosome. That happens before any null model fit and before LOCO coverage is
+checked, and the pair is not scored. It writes no partition, including under
+<code>--always-fisher-exact</code>. Its planned work units also get <code>no_results_emitted</code>.
+When a phenotype falls below an active case or control minimum, it is
+recorded as <code>insufficient_cases</code> instead (see <a href="#case-count-gate">Case-count gate</a>).
+If the configured minimums allow a phenotype with no cases or no controls
+through, it is recorded as <code>degenerate_null_model</code>.</p>
+<p>The same kind is recorded when the standard null fit leaves no model a score
+test can use: it separates the response completely, the response it sees is
+constant after LOCO trimming, or it converges but keeps almost no information.
+The last happens when covariates or LOCO offsets push most fitted
+probabilities to 0 or 1, as an overfit Level 1 model can in a small cohort. A
+score test on such a fit has a near-zero variance, so a variant with no
+association can report a p-value at the <code>1e-308</code> floor. A converged fit is
+rejected when either of these holds:</p>
+<ul>
+<li><code>information_ratio</code>, the sum of the null-fit weights <code>p(1-p)</code> divided by
+  <code>n * pi * (1 - pi)</code> for case fraction <code>pi</code>, is below 0.1. That denominator is
+  what an intercept-only fit carries.</li>
+<li><code>collapsed_weight_share</code>, the share of samples whose weight is below 1% of
+  <code>pi * (1 - pi)</code>, is above 0.5.</li>
+</ul>
+<p>The detail also reports the largest <code>|eta|</code> (LOCO offset included) and the
+largest standardized covariate coefficient <code>|beta_j| * sd(x_j)</code>. Neither is a
+rejection criterion: healthy designs with strong covariates reach both values
+too.</p>
+<p>A rejected fit is recorded once per work unit in the run metadata and logged
+once as a warning. No score test and no Firth fit run on it. What is written
+depends on <code>--always-fisher-exact</code>:</p>
+<ul>
+<li>Off (the default): the work writes no rows. Its planned work units also get
+  <code>no_results_emitted</code>.</li>
+<li>On: the work writes Fisher-only rows. Fisher's exact test never uses the null
+  model, so its p-value stays valid. Each row has <code>regression_type =
+  FisherExact</code>, <code>error_kind = fisher_fallback_degenerate_null_model</code>, a null
+  headline <code>p_value</code> and <code>neg_log10_p_value</code>, and the Fisher number in
+  <code>fe_p_value</code>. The run metadata counts those rows as exceptions of that kind,
+  next to the work unit's <code>degenerate_null_model</code> failure. Anything that
+  ranks the headline (plots, meta-analysis, clumping) skips these rows. Fisher
+  is unadjusted for covariates and offsets, so read <code>fe_p_value</code> within a
+  single-ancestry sample set.</li>
+</ul>
+<p>Without LOCO, the null model is shared across chromosomes, so the record
+covers every chromosome. Under LOCO, only the chromosome whose fit was rejected
+is affected.</p>
+<p><code>--consistent-test-type-across-sample-sets</code> forces Firth only on work that can
+fit it: a work unit whose standard or Firth null model is missing neither
+triggers the cross-ancestry pass nor is reprocessed by it. With
+<code>--binary-correction spa</code> or <code>none</code>, Firth does not run, so no cross-ancestry
+pass runs and the run logs a warning.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../wgr/"><code>wgr</code></a>: generates the LOCO offsets</li>
+<li><a href="../meta/"><code>meta</code></a>: offline meta-analysis, aggregator math</li>
+<li><a href="../gwas-conditional/"><code>gwas-conditional</code></a>: conditional analysis on lead variants</li>
+<li><a href="https://rgcgithub.github.io/regenie/overview/#step-2-single-variant-association-testing">REGENIE Step 2: single-variant association testing</a>: association testing with LOCO predictions and binary-trait corrections; empiROAR has its own test-selection and output rules.</li>
+<li><a href="https://doi.org/10.1093/biomet/80.1.27">Firth (1993)</a>: bias reduction by penalized likelihood, the basis of Firth correction.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5501775/">Dey et al. (2017)</a>: saddlepoint approximation for binary-trait association tests with unbalanced case/control counts.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

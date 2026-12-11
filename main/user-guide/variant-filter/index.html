@@ -1,0 +1,3003 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/variant-filter/">
+      
+      
+        <link rel="prev" href="../convert/">
+      
+      
+        <link rel="next" href="../variant-qc/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>variant-filter - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#variant-filter-filter-variants-and-samples" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              variant-filter
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#filter-to-specific-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filter to specific samples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remove-related-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remove related samples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-variants-above-a-minor-allele-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep variants above a minor allele count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-variants-an-ld-prune-run-retained" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the variants an ld-prune run retained
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combine-sample-and-variant-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combine sample and variant filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-filtering-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample Filtering Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-qc-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant QC Filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selecting-a-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting a region
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Format
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output Format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metadatajson-schema-variant-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        metadata.json schema (variant-filter)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#field-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field descriptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concurrent-writes-to-a-shared-output-prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrent writes to a shared output prefix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limits &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#semantics-and-caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semantics and caveats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#filter-to-specific-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filter to specific samples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remove-related-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remove related samples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-variants-above-a-minor-allele-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep variants above a minor allele count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-variants-an-ld-prune-run-retained" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the variants an ld-prune run retained
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combine-sample-and-variant-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combine sample and variant filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-filtering-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample Filtering Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-qc-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant QC Filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selecting-a-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting a region
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Format
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output Format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metadatajson-schema-variant-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        metadata.json schema (variant-filter)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#field-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field descriptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concurrent-writes-to-a-shared-output-prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrent writes to a shared output prefix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limits &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#semantics-and-caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semantics and caveats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/variant-filter.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="variant-filter-filter-variants-and-samples"><code>variant-filter</code>: filter variants and samples</h1>
+<p>Write a new ROAR dataset from an existing one, keeping only the samples and
+variants that pass sample lists and variant QC thresholds.</p>
+<div class="admonition abstract">
+<p class="admonition-title">At a glance</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>ROAR genotype dataset · <em>optional</em> sample lists · <em>optional</em> variant list</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td>ROAR dataset (<code>chrom=</code> partitioned Parquet + <code>metadata.json</code> with filter provenance) · run log. No run metadata file.</td>
+</tr>
+<tr>
+<td><strong>Comes before</strong></td>
+<td><a href="../king/"><code>king</code></a> · <a href="../pca/"><code>pca</code></a> · <a href="../wgr/"><code>wgr</code></a> · <a href="../gwas/"><code>gwas</code></a></td>
+</tr>
+<tr>
+<td><strong>Comes after</strong></td>
+<td><a href="../convert/"><code>convert</code></a> · <a href="../variant-qc/"><code>variant-qc</code></a> · <a href="../king/"><code>king</code></a> (to drop related samples)</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><code>empiroar.core.VariantFilterConfig</code> → <code>empiroar.results.RoarDataset</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="quick-start">Quick start</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>variant-filter<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--input<span class="w"> </span>full_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>filtered_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include-samples<span class="w"> </span>european_samples.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--min-mac<span class="w"> </span><span class="m">20</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">VariantFilterConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoarDataset</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">VariantFilterConfig</span><span class="p">(</span>
+    <span class="s2">&quot;full_dataset&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;filtered_dataset&quot;</span><span class="p">,</span>
+    <span class="n">include_samples</span><span class="o">=</span><span class="s2">&quot;european_samples.txt&quot;</span><span class="p">,</span>
+    <span class="n">min_mac</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">filtered</span> <span class="o">=</span> <span class="n">RoarDataset</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This writes a ROAR dataset with the listed samples and the variants with minor
+allele count of at least 20 to <code>filtered_dataset/</code>. See <a href="#outputs">Outputs</a>
+for the filter provenance it records.</p>
+<h2 id="common-tasks">Common tasks</h2>
+<h3 id="filter-to-specific-samples">Filter to specific samples</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">CLI</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>variant-filter<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-i<span class="w"> </span>full_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>european_subset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include-samples<span class="w"> </span>european_samples.txt
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">VariantFilterConfig</span><span class="p">(</span>
+    <span class="s2">&quot;full_dataset&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;european_subset&quot;</span><span class="p">,</span>
+    <span class="n">include_samples</span><span class="o">=</span><span class="s2">&quot;european_samples.txt&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="remove-related-samples">Remove related samples</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">CLI</label><label for="__tabbed_3_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>variant-filter<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-i<span class="w"> </span>full_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>unrelated<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--exclude-samples<span class="w"> </span>related_samples.txt
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">VariantFilterConfig</span><span class="p">(</span>
+    <span class="s2">&quot;full_dataset&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;unrelated&quot;</span><span class="p">,</span>
+    <span class="n">exclude_samples</span><span class="o">=</span><span class="s2">&quot;related_samples.txt&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>A <a href="../king/#get-a-list-of-unrelated-samples"><code>king --king-cutoff</code></a> run gives
+the samples to keep or drop.</p>
+<h3 id="keep-variants-above-a-minor-allele-count">Keep variants above a minor allele count</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">CLI</label><label for="__tabbed_4_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>variant-filter<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-i<span class="w"> </span>full_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>common_variants<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--min-mac<span class="w"> </span><span class="m">20</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">VariantFilterConfig</span><span class="p">(</span><span class="s2">&quot;full_dataset&quot;</span><span class="p">,</span> <span class="s2">&quot;common_variants&quot;</span><span class="p">,</span> <span class="n">min_mac</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="keep-the-variants-an-ld-prune-run-retained">Keep the variants an ld-prune run retained</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">CLI</label><label for="__tabbed_5_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>variant-filter<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-i<span class="w"> </span>full_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>pruned<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--variant-list<span class="w"> </span>prune_out
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">VariantFilterConfig</span><span class="p">(</span><span class="s2">&quot;full_dataset&quot;</span><span class="p">,</span> <span class="s2">&quot;pruned&quot;</span><span class="p">,</span> <span class="n">variant_list</span><span class="o">=</span><span class="s2">&quot;prune_out&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><code>prune_out</code> is an <code>ld-prune</code> output root, or one <code>sample_set_id=</code> partition of
+it. See <a href="#variant-list">Variant list</a>.</p>
+<h3 id="combine-sample-and-variant-filters">Combine sample and variant filters</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">CLI</label><label for="__tabbed_6_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>variant-filter<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-i<span class="w"> </span>full_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>filtered<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include-samples<span class="w"> </span>cases.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--min-maf<span class="w"> </span><span class="m">0</span>.01<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-missing<span class="w"> </span><span class="m">0</span>.05
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">VariantFilterConfig</span><span class="p">(</span>
+    <span class="s2">&quot;full_dataset&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;filtered&quot;</span><span class="p">,</span>
+    <span class="n">include_samples</span><span class="o">=</span><span class="s2">&quot;cases.txt&quot;</span><span class="p">,</span>
+    <span class="n">min_maf</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+    <span class="n">max_missing</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Use <code>--qc-samples</code> to compute the QC metrics on a different sample subset. See
+<a href="#variant-qc-filters">Variant QC Filters</a>.</p>
+<h2 id="inputs">Inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Flag / argument</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genotypes</td>
+<td><code>-i, --input</code> / <code>input</code></td>
+<td>Roar dataset from <a href="../convert/"><code>convert</code></a></td>
+</tr>
+<tr>
+<td>Samples to keep</td>
+<td><code>--include-samples</code> / <code>include_samples</code></td>
+<td>FAM (column 2) or one id per line</td>
+</tr>
+<tr>
+<td>Samples to drop</td>
+<td><code>--exclude-samples</code> / <code>exclude_samples</code></td>
+<td>FAM (column 2) or one id per line</td>
+</tr>
+<tr>
+<td>QC samples</td>
+<td><code>--qc-samples</code> / <code>qc_samples</code></td>
+<td>FAM (column 2) or one id per line</td>
+</tr>
+<tr>
+<td>Variants</td>
+<td><code>--variant-list</code> / <code>variant_list</code></td>
+<td>A file of variant ids, an <code>ld-prune</code> output root, or one <code>sample_set_id=</code> partition of it</td>
+</tr>
+<tr>
+<td>Regions</td>
+<td><code>--region</code> / <code>region</code></td>
+<td>Genomic intervals to keep, inline or in a file</td>
+</tr>
+</tbody>
+</table>
+<p>Formats are described in <a href="../formats/">Input/Output Formats</a>.</p>
+<h2 id="options-reference">Options reference</h2>
+<p>Python keyword arguments have the same names as the CLI flags, with dashes
+replaced by underscores (<code>--min-mac</code> → <code>min_mac</code>). <code>input</code> and <code>output</code> are
+the first two positional arguments.</p>
+<h3 id="required-options">Required Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i, --input &lt;PATH&gt;</code></td>
+<td>Path to input ROAR dataset.</td>
+</tr>
+<tr>
+<td><code>-o, --output &lt;PATH&gt;</code></td>
+<td>Path for output filtered dataset.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sample-filtering-options">Sample Filtering Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--include-samples &lt;FILE&gt;</code></td>
+<td>Keep only samples listed in file.</td>
+</tr>
+<tr>
+<td><code>--exclude-samples &lt;FILE&gt;</code></td>
+<td>Remove samples listed in file.</td>
+</tr>
+</tbody>
+</table>
+<p>When both are specified, only listed inclusion samples are retained, and any samples also listed for exclusion are removed.</p>
+<h3 id="variant-qc-filters">Variant QC Filters</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--variant-list &lt;PATH&gt;</code></td>
+<td>Include only these variants: a file of ids, an <code>ld-prune</code> output root, or one <code>sample_set_id=&lt;id&gt;</code> partition of it (see below).</td>
+</tr>
+<tr>
+<td><code>--region &lt;REGIONS&gt;</code></td>
+<td>Include only variants inside these intervals (see below).</td>
+</tr>
+<tr>
+<td><code>--min-mac &lt;N&gt;</code></td>
+<td>Minimum minor allele count; variants below this count are removed</td>
+</tr>
+<tr>
+<td><code>--max-mac &lt;N&gt;</code></td>
+<td>Maximum minor allele count; variants above this count are removed</td>
+</tr>
+<tr>
+<td><code>--min-maf &lt;F&gt;</code></td>
+<td>Minimum minor allele frequency; variants below this frequency are removed</td>
+</tr>
+<tr>
+<td><code>--max-maf &lt;F&gt;</code></td>
+<td>Maximum minor allele frequency; variants above this frequency are removed</td>
+</tr>
+<tr>
+<td><code>--max-missing &lt;F&gt;</code></td>
+<td>Maximum fraction of missing genotypes per variant (0.0–1.0); variants above this fraction are removed</td>
+</tr>
+<tr>
+<td><code>--min-hwe &lt;F&gt;</code></td>
+<td>Minimum Hardy–Weinberg equilibrium p-value; variants below this p-value or without an available HWE p-value are removed</td>
+</tr>
+<tr>
+<td><code>--qc-samples &lt;FILE&gt;</code></td>
+<td>Samples used to calculate variant QC metrics. Defaults to the output samples. Listed samples may be outside <code>--include-samples</code>, but samples in <code>--exclude-samples</code> are excluded from QC.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="variant-list">Variant list</h3>
+<p><code>--variant-list</code> takes one of three values:</p>
+<ul>
+<li>A file of variant ids, one per line (see <a href="../formats/#variant-list-files">Variant List Files</a>).</li>
+<li>An <code>ld-prune</code> output root, e.g. <code>prune_out</code>. The <code>prune.in</code> files its runs
+  recorded are read for every chromosome. The root must hold one sample set.</li>
+<li>One partition of a root, e.g. <code>prune_out/sample_set_id=eur</code>. Use this when
+  the prune run had several sample sets; a multi-set root is refused with a
+  message that lists the partition paths.</li>
+</ul>
+<p>The list is resolved before the output is prepared, so a missing path or a
+multi-set root fails without touching an <code>--write-mode overwrite</code> target. The
+run logs one line with the runs read, the id count, and an order-independent
+digest of the ids:</p>
+<div class="highlight"><pre><span></span><code>variant list --variant-list &#39;single&#39; for sample set all_samples: run run-a 2 chromosomes; 20 ids, digest 00426c9b2d1eb7b8
+</code></pre></div>
+<p>A list file that names no variant on some of the input's chromosomes gets a
+warning naming them. <code>variant-filter</code> has no chromosome flag, so pass a list
+that covers every chromosome you want to keep. <code>metadata.json</code> records the
+value you passed as <code>variant_list_file</code>; the digest appears only in the log.</p>
+<p>Filtering an <code>ld-prune</code> root once freezes that variant set: the output dataset
+is unaffected by later writes to the <code>ld-prune</code> root. See
+<a href="../ld/#using-prune-output-as-a-variant-list">Using prune output as a variant list</a>
+for write-mode behavior and the errors for unfinished chromosomes.</p>
+<h3 id="selecting-a-region">Selecting a region</h3>
+<p><code>--region</code> accepts comma-separated <code>chr:start-end</code> intervals (1-based and
+inclusive), or a file containing intervals. Chromosome names are canonicalized
+(<code>6</code> and <code>chr6</code> both work). Blank lines and <code>#</code> comments are skipped; a line can
+contain several comma-separated intervals.</p>
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>variant-filter<span class="w"> </span>-i<span class="w"> </span>full_dataset<span class="w"> </span>-o<span class="w"> </span>mhc<span class="w"> </span>--region<span class="w"> </span>chr6:28510120-33480577
+empiroar<span class="w"> </span>variant-filter<span class="w"> </span>-i<span class="w"> </span>full_dataset<span class="w"> </span>-o<span class="w"> </span>panel<span class="w"> </span>--region<span class="w"> </span>regions.txt
+</code></pre></div>
+<p>The reader prunes row groups by their stored position ranges. Within decoded
+row groups, rows outside every interval count toward <code>rejected_by_region</code>.
+With <code>--variant-list</code>, a variant must be listed and lie inside an interval.</p>
+<h3 id="output-options">Output Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-t, --threads &lt;NUM&gt;</code></td>
+<td>num_cpus</td>
+<td>Number of threads</td>
+</tr>
+<tr>
+<td><code>-d, --description &lt;TEXT&gt;</code></td>
+<td>-</td>
+<td>Description for output dataset</td>
+</tr>
+<tr>
+<td><code>--rows-per-batch &lt;N&gt;</code></td>
+<td>1000</td>
+<td>Rows per parquet batch</td>
+</tr>
+<tr>
+<td><code>--batches-per-file &lt;N&gt;</code></td>
+<td>10</td>
+<td>Batches per parquet file</td>
+</tr>
+<tr>
+<td><code>--genotype-compression &lt;CODEC&gt;</code></td>
+<td>zstd</td>
+<td>Codec for the <code>genotypes</code> column: <code>zstd</code>, <code>uncompressed</code>, <code>snappy</code>. See <a href="../formats/#parquet-writer-settings">Parquet writer settings</a></td>
+</tr>
+<tr>
+<td><code>--write-mode &lt;MODE&gt;</code></td>
+<td>error-if-exists</td>
+<td>Output conflict handling (<code>error-if-exists</code>, <code>overwrite</code>, <code>append-skip-existing</code>)</td>
+</tr>
+<tr>
+<td><code>--resource-profile</code></td>
+<td>false</td>
+<td>Enable lightweight resource profiling</td>
+</tr>
+<tr>
+<td><code>--resource-profile-interval &lt;SECS&gt;</code></td>
+<td>10.0</td>
+<td>Sampling interval (seconds) when profiling is enabled</td>
+</tr>
+<tr>
+<td><code>--resource-profile-output-timeseries &lt;PATH&gt;</code></td>
+<td>-</td>
+<td>Parquet file for the full time series of resource-usage measurements.</td>
+</tr>
+</tbody>
+</table>
+<p><code>append-skip-existing</code> in <code>variant-filter</code> is chromosome-partition scoped: if output already contains files for <code>chrom=&lt;X&gt;</code>, new rows for that chromosome are skipped.</p>
+<h2 id="outputs">Outputs</h2>
+<h3 id="output-format">Output Format</h3>
+<p>Creates a new ROAR dataset with <code>metadata.json</code> including full filter provenance.</p>
+<h4 id="metadatajson-schema-variant-filter"><code>metadata.json</code> schema (<code>variant-filter</code>)</h4>
+<p><code>variant-filter</code> writes standard dataset metadata plus filter provenance and run metrics:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;total_sample_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12345</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;total_entity_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">67890</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;sample_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;sample_1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;sample_2&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Filtered dataset&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;file_mappings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;chrom&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;chr1&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;min_pos&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;max_pos&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;file_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;chrom=chr1/part-0.parquet&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;package_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.3.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;last_updated_utc&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-05-01T12:00:00Z&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;duration_seconds&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">42.37</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;resource_profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;mem_resident_min_gib&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.23</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;mem_resident_max_gib&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.34</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;mem_resident_mean_gib&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.78</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;cpu_min_pct&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">12.0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;cpu_max_pct&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">790.0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;cpu_mean_pct&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">412.0</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;filter_provenance&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;source_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;full_dataset&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;original_sample_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;filtered_sample_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12345</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;include_samples_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;european_samples.txt&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;include_samples_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">13000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;exclude_samples_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;exclude_samples_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;variant_qc_criteria&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;min_mac&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;max_mac&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;min_maf&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;max_maf&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;max_missing&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;min_hwe&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;variant_list_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;variant_list_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;regions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;chr1:1-5000000&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;qc_samples_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;variant_filter_stats&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;total_input&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;passed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">67890</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;rejected_by_invalid_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;rejected_by_variant_list&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;rejected_by_mac&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">120000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;rejected_by_maf&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">700000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;rejected_by_missingness&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">111000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;rejected_by_hwe&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;rejected_by_region&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1100</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;filtered_at_utc&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-05-01T12:00:00Z&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;package_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.3.0&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h4 id="field-descriptions">Field descriptions</h4>
+<ul>
+<li><code>duration_seconds</code>: total wall-clock runtime for the command.</li>
+<li><code>resource_profile</code>: summary of process RSS memory and CPU over sampled points; <code>null</code> when profiling is disabled.</li>
+<li><code>filter_provenance</code>: reproducibility record of input, sample filters, QC thresholds, and rejection counters.</li>
+<li><code>variant_filter_stats</code>: per-reason counts for variants removed by the configured filters. <code>rejected_by_invalid_id</code> is always 0.</li>
+<li><code>variant_filter_stats.rejected_by_region</code>: decoded rows outside every interval. Pruned row groups do not contribute to this count. Older metadata reads as zero.</li>
+<li><code>variant_qc_criteria.regions</code>: canonical <code>chr:start-end</code> intervals, present when a region was specified.</li>
+<li><code>file_mappings</code>: chromosome/position ranges mapped to parquet part files, used for efficient downstream reads.</li>
+</ul>
+<h2 id="run-metadata">Run metadata</h2>
+<p><code>variant-filter</code> does not write a run metadata file. It records filter
+provenance in the output dataset's <a href="#metadatajson-schema-variant-filter"><code>metadata.json</code></a>.</p>
+<h2 id="working-with-results">Working with results</h2>
+<p><code>RoarDataset.summary</code> reads the dataset's <code>metadata.json</code>. The filter provenance is not
+on the typed record, so read it from the file:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">upath</span><span class="w"> </span><span class="kn">import</span> <span class="n">UPath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoarDataset</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">RoarDataset</span><span class="o">.</span><span class="n">from_path</span><span class="p">(</span><span class="s2">&quot;filtered_dataset&quot;</span><span class="p">)</span>   <span class="c1"># or RoarDataset.from_run(handle)</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">summary</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="o">.</span><span class="n">total_sample_count</span><span class="p">,</span> <span class="n">summary</span><span class="o">.</span><span class="n">total_entity_count</span><span class="p">)</span>
+
+<span class="c1"># Inspect exactly which IDs variant-filter retained, without reading genotypes.</span>
+<span class="n">retained</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">variants</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;genetic_entity_id&quot;</span><span class="p">])</span>
+
+<span class="n">raw</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">UPath</span><span class="p">(</span><span class="s2">&quot;filtered_dataset/metadata.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">raw</span><span class="p">[</span><span class="s2">&quot;filter_provenance&quot;</span><span class="p">][</span><span class="s2">&quot;variant_filter_stats&quot;</span><span class="p">]</span>
+</code></pre></div>
+<p>Region selection, filtering, sorting and conversion to Arrow, pandas, Polars and
+Spark are described in <a href="../convert/#working-with-results">Working with results</a>.</p>
+<p>Pass the reader, rather than its path, to the next tool so the downstream
+config records which run produced its input. See
+<a href="../python-api/core/#chain-one-tool-into-the-next">Python API</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="concurrent-writes-to-a-shared-output-prefix">Concurrent writes to a shared output prefix</h3>
+<p><code>variant-filter</code> uses the same claim and compare-and-swap mechanism as <code>convert</code>, so concurrent
+writes to one output prefix either merge cleanly or <strong>fail loud</strong>; they never silently corrupt
+output. The mechanism, the write-mode behaviour under concurrency, and the supported filesystems
+are described in <a href="../convert/#write-mode-behavior-under-concurrency">Concurrent multi-process convert</a>.</p>
+<p><code>variant-filter</code> has no <code>--chromosomes</code> or dedicated chromosome fan-out mode.
+The claim guard makes a second writer on the same chromosome fail cleanly.
+<code>--write-mode overwrite</code> clears the output directory (except <code>logs/</code>) before
+writing and is single-writer only; two overwriters on one prefix are unsafe.
+The input and output roots must be separate trees, in every <code>--write-mode</code>.
+An output that equals the input, aliases it (including <code>./</code> and a symlink),
+contains it, or sits inside it is refused before anything is cleared or
+written. Write the filtered dataset to a different <code>--output</code>.</p>
+<h2 id="limits-troubleshooting">Limits &amp; troubleshooting</h2>
+<ul>
+<li><strong>A second writer fails with <code>chromosome &lt;x&gt; already being written by another process</code>:</strong>
+  another <code>variant-filter</code> holds that chromosome's <code>.claim</code>. <code>variant-filter</code>
+  does not support concurrent writes to the same chromosome.</li>
+<li><strong>A re-run under <code>append-skip-existing</code> errors on existing claims:</strong> the claims
+  persist even after success. Use a fresh output prefix to avoid existing claims.</li>
+<li><strong><code>filter_provenance</code> does not match a chromosome's settings:</strong> several
+  writers committed to one prefix with different filters. See below.</li>
+</ul>
+<h3 id="semantics-and-caveats">Semantics and caveats</h3>
+<ul>
+<li><strong>Filter provenance is last-writer-wins.</strong> <code>metadata.json</code> holds a single <code>filter_provenance</code>
+  record, so with several processes on one prefix it is whichever writer committed last. It is
+  unambiguous only when every writer applied the <strong>same</strong> filters; do not use it to tell
+  per-chromosome filter settings apart.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../convert/"><code>convert</code></a>: filter while converting PLINK or ROAR input</li>
+<li><a href="../variant-qc/"><code>variant-qc</code></a>: compute the per-variant QC metrics before choosing thresholds</li>
+<li><a href="../king/"><code>king</code></a>: find related samples to exclude</li>
+<li><a href="../python-api/core/">Python API</a>: run and chain tools from Python</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

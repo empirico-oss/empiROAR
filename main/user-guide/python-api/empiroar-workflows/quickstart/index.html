@@ -1,0 +1,2483 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/python-api/empiroar-workflows/quickstart/">
+      
+      
+        <link rel="prev" href="../../core/">
+      
+      
+        <link rel="next" href="../usage/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Quickstart - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#empiroar-workflows-quickstart" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Quickstart
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-gwas-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run GWAS locally
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run GWAS locally">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuring-run-state-and-workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuring run state and workspaces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-batched-gwas-on-google-cloud-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run batched GWAS on Google Cloud Batch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synchronous-vs-asynchronous-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronous vs. asynchronous execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Synchronous vs. asynchronous execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#synchronous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronous
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asynchronous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asynchronous
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspect-runs-from-another-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect runs from another process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieve-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieve results
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-gwas-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run GWAS locally
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run GWAS locally">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuring-run-state-and-workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuring run state and workspaces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-batched-gwas-on-google-cloud-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run batched GWAS on Google Cloud Batch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synchronous-vs-asynchronous-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronous vs. asynchronous execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Synchronous vs. asynchronous execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#synchronous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronous
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asynchronous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asynchronous
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspect-runs-from-another-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect runs from another process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieve-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieve results
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/python-api/empiroar-workflows/quickstart.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="empiroar-workflows-quickstart">empiroar-workflows quickstart</h1>
+<p><code>empiroar-workflows</code> plans and runs Empiroar commands locally or as Google
+Cloud Batch jobs through one session-scoped surface. <code>get_session_context()</code>
+returns a <code>SessionContext</code> whose <code>tools</code> registry holds one handle per
+generated tool; a handle creates frozen run specs from the real generated
+config constructor and executes them — <code>run</code> blocks until every step is
+terminal, <code>submit</code> coordinates on a background thread. The examples use GWAS,
+but the same handle and calls work with WGR, Convert, and every other
+generated tool.</p>
+<h2 id="install">Install</h2>
+<p>Install the native bindings and workflow package. Local execution also
+requires the <code>empiroar</code> executable on <code>PATH</code> — but only then: sessions,
+handles, specs, and planning never resolve the binary, so the
+missing-binary error surfaces only when a run actually falls back to local
+execution.</p>
+<div class="highlight"><pre><span></span><code><span class="go">pip install empiroar empiroar-workflows</span>
+<span class="go">empiroar --version</span>
+</code></pre></div>
+<p>The examples below are alternatives. Use a fresh output path each time you
+execute a run; every non-dry run automatically receives its own run-state
+directory under the session's configured state backend.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Concurrency management</strong>: automatic queuing of jobs to keep costs and resource usage predictable</li>
+<li><strong>Cloud compute support</strong>: currently supports GCP Batch (available on All-of-Us Researcher Workbench), with planned support for AWS Batch</li>
+<li><strong>Execution metadata</strong>: automatically captures rich, inspectable metadata for every tool execution, enabling audit needs and sophisticated historical analysis</li>
+</ul>
+<h2 id="run-gwas-locally">Run GWAS locally</h2>
+<p><code>get_session_context()</code> composes the default session with a durable JSON
+state backend; the local subprocess invoker is the last-resolution default
+and is constructed lazily at execution time, so each planned step runs as a
+local <code>empiroar</code> subprocess once the run executes. A bare config plans
+exactly one unchanged step.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_session_context</span>
+
+<span class="n">local_config</span> <span class="o">=</span> <span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="n">genetic_data</span><span class="o">=</span><span class="s2">&quot;/data/study/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="n">phenotype_data</span><span class="o">=</span><span class="s2">&quot;/data/study/phenotypes.parquet&quot;</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">&quot;/data/results/gwas-local&quot;</span><span class="p">,</span>
+    <span class="n">sample_set</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;all&quot;</span><span class="p">:</span> <span class="s2">&quot;/data/study/all.samples&quot;</span><span class="p">},</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;height&quot;</span><span class="p">],</span>
+    <span class="n">target_chromosomes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr1&quot;</span><span class="p">],</span>
+    <span class="n">write_mode</span><span class="o">=</span><span class="s2">&quot;error-if-exists&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">()</span>
+
+<span class="c1"># Compose the frozen spec through the handle -- calling it accepts</span>
+<span class="c1"># exactly the arguments GwasConfig(...) accepts -- then block until the</span>
+<span class="c1"># run is terminal:</span>
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">tools</span><span class="o">.</span><span class="n">gwas</span><span class="p">(</span>
+    <span class="n">genetic_data</span><span class="o">=</span><span class="s2">&quot;/data/study/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="n">phenotype_data</span><span class="o">=</span><span class="s2">&quot;/data/study/phenotypes.parquet&quot;</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">&quot;/data/results/gwas-local&quot;</span><span class="p">,</span>
+    <span class="n">sample_set</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;all&quot;</span><span class="p">:</span> <span class="s2">&quot;/data/study/all.samples&quot;</span><span class="p">},</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;height&quot;</span><span class="p">],</span>
+    <span class="n">target_chromosomes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr1&quot;</span><span class="p">],</span>
+    <span class="n">write_mode</span><span class="o">=</span><span class="s2">&quot;error-if-exists&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># Or execute the raw config through the handle, the same blocking way:</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">tools</span><span class="o">.</span><span class="n">gwas</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">local_config</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">steps</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</code></pre></div>
+<p>A raw list of configs works the same way: each config becomes its own step
+under an index key (<code>gwas-00000</code>, <code>gwas-00001</code>, …) as long as every config is
+the same generated type and writes the same output path. Raw configs and
+specs of one tool mix freely in one call.</p>
+<h3 id="configuring-run-state-and-workspaces">Configuring run state and workspaces</h3>
+<p>The session owns one reusable <strong>state backend</strong>, configured at session
+construction, never per call. Two built-in backends exist:</p>
+<ul>
+<li><strong><code>JsonRunStateBackend(state_dir=...)</code></strong> (the default) stores one run-state
+  directory per run under a local state root: <code>&lt;state_dir&gt;/&lt;run_id&gt;/</code> with
+  <code>run.json</code>, <code>steps/</code>, and <code>.tmp/</code>. Every non-dry run gets a fresh run ID
+  and the backend reserves the directory atomically — an existing directory
+  is never deleted or overwritten, and a duplicate ID raises
+  <code>FileExistsError</code>.</li>
+<li><strong><code>InMemoryRunStateBackend()</code></strong> keeps run state in memory only: no state
+  directory, no filesystem effect, and runs are visible only to the same
+  backend instance for the current process's lifetime (there is no eviction
+  and no cross-process inspection).</li>
+</ul>
+<p>Three ways to hold a session over these backends:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">InMemoryRunStateBackend</span><span class="p">,</span>
+    <span class="n">JsonRunStateBackend</span><span class="p">,</span>
+    <span class="n">SessionContext</span><span class="p">,</span>
+    <span class="n">get_session_context</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Default durable JSON state under the default state root:</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">()</span>
+
+<span class="c1"># Durable JSON state under an explicit root. The factory caches one</span>
+<span class="c1"># context per backend value, so two calls with equal backends return the</span>
+<span class="c1"># same context and share its invoker defaults:</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">(</span>
+    <span class="n">state_backend</span><span class="o">=</span><span class="n">JsonRunStateBackend</span><span class="p">(</span><span class="s2">&quot;/data/workflow-state&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># Process-local in-memory state (tests, throwaway runs): construct the</span>
+<span class="c1"># session directly. The factory&#39;s process-lifetime cache would keep the</span>
+<span class="c1"># in-memory run state alive forever, so in-memory backends are never</span>
+<span class="c1"># passed to get_session_context.</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">SessionContext</span><span class="p">(</span><span class="n">state_backend</span><span class="o">=</span><span class="n">InMemoryRunStateBackend</span><span class="p">())</span>
+</code></pre></div>
+<p>Run state persisted by this release uses schema version 3.</p>
+<p>Local subprocess logs are independent of state. <code>SubprocessInvoker</code> owns its
+own <strong>workspace root</strong> (<code>workspace_dir=...</code>, defaulting to
+<code>/tmp/.empiroar/workflows/subprocess-workspaces</code>) and reserves
+<code>&lt;workspace_dir&gt;/&lt;run_id&gt;/&lt;encoded-step-key&gt;/{stdout.log, stderr.log}</code> per
+step; the state backend choice never changes where processes run or logs are
+written. To run locally with an explicit workspace, set the invoker as a
+default (or pass it to one call):</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonRunStateBackend</span><span class="p">,</span> <span class="n">get_session_context</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows.invokers.local.subprocess</span><span class="w"> </span><span class="kn">import</span> <span class="n">SubprocessInvoker</span>
+
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">(</span>
+    <span class="n">state_backend</span><span class="o">=</span><span class="n">JsonRunStateBackend</span><span class="p">(</span><span class="s2">&quot;/data/workflow-state&quot;</span><span class="p">),</span>
+    <span class="n">invoker</span><span class="o">=</span><span class="n">SubprocessInvoker</span><span class="p">(</span><span class="n">workspace_dir</span><span class="o">=</span><span class="s2">&quot;/tmp/gwas-workspaces&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><code>invoker=</code> is installed with <code>ctx.set_default_invoker(...)</code> on the cached
+context, so it replaces the session default for every holder of that context.
+Omitting it leaves the current default untouched (a session with no default
+runs the <code>empiroar</code> found on <code>PATH</code>).</p>
+<p>There is no per-call <code>state_dir</code> argument: state is configured once on the
+session, and every non-dry run gets a fresh run ID. Dry runs (<code>dry_run=True</code>)
+bypass the backend and register nothing.</p>
+<h2 id="run-batched-gwas-on-google-cloud-batch">Run batched GWAS on Google Cloud Batch</h2>
+<p><code>ctx.tools.gwas(...)</code> returns a batchable GWAS spec; <code>.batched(...)</code>
+attaches the validated <code>GwasBatching</code> options (sample sets, phenotypes,
+chromosomes) to a new frozen spec, and running it executes exactly the
+validated split. <code>GcpBatchInvoker</code> submits one Google Cloud Batch job
+per planned step.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">GcpBatchInvoker</span><span class="p">,</span> <span class="n">JsonRunStateBackend</span><span class="p">,</span> <span class="n">get_session_context</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows.invokers.gcp.batch</span><span class="w"> </span><span class="kn">import</span> <span class="n">GoogleBatchOverrides</span>
+
+<span class="n">invoker</span> <span class="o">=</span> <span class="n">GcpBatchInvoker</span><span class="p">(</span>
+    <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-central1&quot;</span><span class="p">,</span>
+    <span class="n">machine_type</span><span class="o">=</span><span class="s2">&quot;n2-standard-8&quot;</span><span class="p">,</span>
+    <span class="n">overrides</span><span class="o">=</span><span class="n">GoogleBatchOverrides</span><span class="p">(</span>
+        <span class="n">project_id</span><span class="o">=</span><span class="s2">&quot;analysis-project&quot;</span><span class="p">,</span>
+        <span class="n">docker_image</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">&quot;us-central1-docker.pkg.dev/analysis-project/empiroar/&quot;</span>
+            <span class="s2">&quot;empiroar@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef&quot;</span>
+        <span class="p">),</span>
+        <span class="n">service_account</span><span class="o">=</span><span class="s2">&quot;empiroar-batch@analysis-project.iam.gserviceaccount.com&quot;</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">(</span>
+    <span class="n">state_backend</span><span class="o">=</span><span class="n">JsonRunStateBackend</span><span class="p">(</span><span class="s2">&quot;/var/lib/empiroar/runs&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># One frozen spec carrying the config, then the validated batching</span>
+<span class="c1"># options attached fluently (.batched accepts the GwasBatching fields):</span>
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">tools</span><span class="o">.</span><span class="n">gwas</span><span class="p">(</span>
+    <span class="n">genetic_data</span><span class="o">=</span><span class="s2">&quot;gs://study-data/genotypes.roar&quot;</span><span class="p">,</span>
+    <span class="n">phenotype_data</span><span class="o">=</span><span class="s2">&quot;gs://study-data/phenotypes.parquet&quot;</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">&quot;gs://analysis-results/gwas/run-42&quot;</span><span class="p">,</span>
+    <span class="n">sample_set</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;AFR&quot;</span><span class="p">:</span> <span class="s2">&quot;gs://study-data/afr.samples&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EUR&quot;</span><span class="p">:</span> <span class="s2">&quot;gs://study-data/eur.samples&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">phenotypes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;height&quot;</span><span class="p">,</span> <span class="s2">&quot;bmi&quot;</span><span class="p">],</span>
+    <span class="n">target_chromosomes</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chr1&quot;</span><span class="p">,</span> <span class="s2">&quot;chr2&quot;</span><span class="p">],</span>
+    <span class="c1"># Batches keep this mode; disjoint planned partitions share one output root.</span>
+    <span class="n">write_mode</span><span class="o">=</span><span class="s2">&quot;error-if-exists&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">batched</span><span class="p">(</span>
+    <span class="n">sample_sets_per_batch</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">phenotypes_per_batch</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">chroms_per_batch</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">run</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">invoker</span><span class="o">=</span><span class="n">invoker</span><span class="p">,</span> <span class="n">max_concurrency</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">print_progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">step_key</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">backend_id</span><span class="p">)</span>
+</code></pre></div>
+<p>This example plans eight Batch jobs: two sample sets by two phenotypes by two
+chromosomes. <code>.batched(...)</code> validates immediately through the real
+<code>GwasBatching</code> model and replaces any options already set on the spec; the plan
+and the run are exactly what <code>GwasBatching(...).split(config)</code> would produce —
+<code>spec.planned_steps()</code> shows the keyed steps before executing. A batched spec
+runs only by itself, so it cannot be mixed into a list with other configs or
+specs. Before running it:</p>
+<ul>
+<li>Configure Application Default Credentials for the submitting process.</li>
+<li>Grant the caller Batch Job Editor permissions and permission to act as the
+  runtime service account.</li>
+<li>Use a digest-pinned image containing <code>empiroar</code> at
+  <code>/usr/local/bin/empiroar</code>.</li>
+<li>Ensure the runtime service account can read the inputs and write the output.</li>
+</ul>
+<p>The workflow does not upload data or rewrite paths. Workflow state remains in
+the local state backend's root; only the GWAS inputs, outputs, and Batch
+execution are remote.</p>
+<h2 id="synchronous-vs-asynchronous-execution">Synchronous vs. asynchronous execution</h2>
+<h3 id="synchronous">Synchronous</h3>
+<p><code>run</code> — on a spec or a raw-config handle call — plans, submits, and monitors
+the run in the calling thread. It returns only after every step is terminal.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonRunStateBackend</span><span class="p">,</span> <span class="n">get_session_context</span>
+
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">(</span>
+    <span class="n">state_backend</span><span class="o">=</span><span class="n">JsonRunStateBackend</span><span class="p">(</span><span class="s2">&quot;/data/workflow-state&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># Runs until all steps complete before returning</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">tools</span><span class="o">.</span><span class="n">gwas</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">max_concurrency</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">print_progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># This will always print a terminal state</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">get_status</span><span class="p">())</span>
+</code></pre></div>
+<p>Ordinary command failures are recorded on <code>run.steps</code>; they do not make <code>run</code>
+raise. Inspect each step before treating the output as complete.</p>
+<h3 id="asynchronous">Asynchronous</h3>
+<p><code>submit</code> performs planning and validation synchronously, then coordinates the
+run on a non-daemon background thread and returns immediately. </p>
+<p>This can be useful when running jobs in parallel using a cloud-backed invoker.</p>
+<p>Use <code>get_status()</code> for snapshots and <code>poll_for_completion()</code> to wait.</p>
+<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonRunStateBackend</span><span class="p">,</span> <span class="n">get_session_context</span>
+
+<span class="n">gcp_invoker</span> <span class="o">=</span> <span class="n">GcpBatchInvoker</span><span class="p">(</span>
+    <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-central1&quot;</span><span class="p">,</span>
+    <span class="n">machine_type</span><span class="o">=</span><span class="s2">&quot;n2-standard-8&quot;</span><span class="p">,</span>
+    <span class="n">overrides</span><span class="o">=</span><span class="n">GoogleBatchOverrides</span><span class="p">(</span>
+        <span class="n">project_id</span><span class="o">=</span><span class="s2">&quot;analysis-project&quot;</span><span class="p">,</span>
+        <span class="n">docker_image</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">&quot;us-central1-docker.pkg.dev/analysis-project/empiroar/&quot;</span>
+            <span class="s2">&quot;empiroar@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef&quot;</span>
+        <span class="p">),</span>
+        <span class="n">service_account</span><span class="o">=</span><span class="s2">&quot;empiroar-batch@analysis-project.iam.gserviceaccount.com&quot;</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">(</span>
+    <span class="n">state_backend</span><span class="o">=</span><span class="n">JsonRunStateBackend</span><span class="p">(</span><span class="s2">&quot;/data/workflow-state/gwas-async&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">runs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">config</span> <span class="ow">in</span> <span class="n">config_list</span><span class="p">:</span>
+    <span class="n">runs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">tools</span><span class="o">.</span><span class="n">gwas</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">invoker</span><span class="o">=</span><span class="n">gcp_invoker</span><span class="p">,</span> <span class="n">max_concurrency</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">get_status</span><span class="p">())</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># tail=True renders each step&#39;s live log (last 100 lines, following)</span>
+        <span class="c1"># alongside the wait; the drain finishes before this returns.</span>
+        <span class="n">run</span><span class="o">.</span><span class="n">poll_for_completion</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">poll_interval</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">tail</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">break</span>
+    <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+        <span class="c1"># A timeout ends only this wait; the workflow keeps running.</span>
+        <span class="c1"># Viewing never cancels execution.</span>
+        <span class="k">pass</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;final status:&quot;</span><span class="p">,</span> <span class="n">run</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+    <span class="n">step</span><span class="o">.</span><span class="n">print_logs</span><span class="p">(</span><span class="n">tail</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">follow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Asynchronous execution is in-process, not detached. The Python process must
+remain alive until coordination finishes. Interrupting
+`poll_for_completion()` stops only that wait and does not cancel the run —
+to stop a submitted run, request cooperative cancellation ([Cancel a
+run](#cancel-a-run)).
+
+## Cancel a run
+
+`run.cancel()` records a durable cancellation request on the run&#39;s state
+backend and wakes the run&#39;s coordinator when one is live in this process.
+It is a *request*, not terminal proof: `cancel` returns as soon as the
+request is recorded, without waiting for terminal status, so poll
+afterwards and inspect the result:
+
+```python
+run = ctx.tools.gwas.submit(local_config, max_concurrency=4)
+
+run.cancel()                        # graceful request; then observe:
+run.poll_for_completion()
+print(&quot;final status:&quot;, run.status.value)
+</code></pre></div></p>
+<p>Three outcomes are possible, and only polling distinguishes them:</p>
+<ul>
+<li><strong>A live coordinator in this process</strong> is woken promptly, stops submitting
+  queued steps (recorded <code>cancelled</code> without ever being submitted), and
+  cancels active steps through the same graceful shutdown an interrupt
+  uses. A step that finishes first keeps its real terminal evidence.</li>
+<li><strong>A live coordinator in another process</strong> observes the request on its next
+  control poll of the state backend and performs the same shutdown. Because
+  no coordinator is registered in this process, <code>cancel()</code> emits a
+  <code>RuntimeWarning</code> — the request <em>was</em> persisted, and the warning exists
+  only because v1 cannot tell this case from a dead coordinator.</li>
+<li><strong>No live coordinator anywhere</strong> (the submitting process died) leaves the
+  request durably recorded but honored by nobody: any already-submitted
+  remote work is orphaned and still needs operator cleanup — for Google
+  Batch steps, cancel them in the console using the persisted <code>backend_id</code>.</li>
+</ul>
+<p>Cancelling a run that is already terminal is a no-op that records nothing.
+<code>run.cancel(force=True)</code> escalates the request; see the usage guide's
+<a href="../usage/#cancel-a-run">Cancel a run</a> section for force semantics per
+backend — Google Batch has no kill operation stronger than a cancellation
+request, so force reissues the request rather than forcing remote
+termination.</p>
+<h2 id="inspect-runs-from-another-process">Inspect runs from another process</h2>
+<p>Another process can inspect the persisted state without controlling the run.
+Every read goes through a session composed over the same state root:</p>
+<ul>
+<li><strong>Typed session lookup</strong>: <code>ctx.get_run(run_id, tool=ctx.tools.gwas)</code> goes
+  through the session's state backend, validates the ID, and returns a
+  <code>ToolRun[GwasResults]</code> whose projections are read-only (plus the narrow
+  <code>cancel()</code> request method) only when the persisted tool identity
+  matches the supplied handle's tool.</li>
+<li><strong>Untyped session lookup</strong>: <code>ctx.get_run(run_id)</code> resolves the tool identity
+  from the persisted run state itself, so the view is untyped
+  (<code>ToolRun[Any]</code>). <code>get_results()</code> follows <code>open_results</code>: KING returns
+  <code>None</code>, and LD pruning returns <code>LdPruneResults</code>. PCA, projection, and GRM
+  are also <code>None</code> there —
+  open <code>PcaResults</code>, <code>PcaProjectResults</code>, or <code>GrmResults</code> from
+  <code>run.output_path</code> for their metadata readers. A run recording an unknown
+  tool name stays inspectable and only <code>get_results()</code> raises.</li>
+<li><strong>Listing</strong>: <code>ctx.get_runs()</code> returns every published run on the backend as
+  one immutable <code>RunGroup</code> in the backend's own discovery order — v1 promises
+  no sorting.</li>
+</ul>
+<p>Lookups only observe persisted state. A looked-up run can still <em>request</em>
+cooperative cancellation — <code>observed.cancel()</code> records the request on the shared state
+backend exactly like an in-process cancel, a live coordinator in any process
+honors it on its next control poll, and the <code>RuntimeWarning</code> above is
+emitted when no coordinator is registered in the requesting process:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonRunStateBackend</span><span class="p">,</span> <span class="n">get_session_context</span>
+
+<span class="c1"># The submitting process shares the run ID it received (run.run_id); the</span>
+<span class="c1"># monitoring process composes its own session over the same state root.</span>
+<span class="n">run_id</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">run_id</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">(</span>
+    <span class="n">state_backend</span><span class="o">=</span><span class="n">JsonRunStateBackend</span><span class="p">(</span><span class="s2">&quot;/data/workflow-state/gwas-async&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># Typed lookup through the same configured backend:</span>
+<span class="n">observed</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get_run</span><span class="p">(</span><span class="n">run_id</span><span class="p">,</span> <span class="n">tool</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">tools</span><span class="o">.</span><span class="n">gwas</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">observed</span><span class="o">.</span><span class="n">get_status</span><span class="p">())</span>
+<span class="n">observed</span><span class="o">.</span><span class="n">poll_for_completion</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">3600.0</span><span class="p">,</span> <span class="n">poll_interval</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+
+<span class="c1"># Untyped lookup: the recorded tool identity selects the results reader:</span>
+<span class="n">observed</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get_run</span><span class="p">(</span><span class="n">run_id</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">observed</span><span class="o">.</span><span class="n">tool_name</span><span class="p">)</span>
+</code></pre></div>
+<p>List the runs published on the state root — and keep a typed view with the
+handle selector:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolRunStatus</span>
+
+<span class="n">group</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get_runs</span><span class="p">()</span>                          <span class="c1"># RunGroup[Any]</span>
+<span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">group</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">run_id</span><span class="p">,</span> <span class="n">run</span><span class="o">.</span><span class="n">tool_name</span><span class="p">,</span> <span class="n">run</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+<span class="n">gwas_runs</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get_runs</span><span class="p">(</span><span class="n">tool</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">tools</span><span class="o">.</span><span class="n">gwas</span><span class="p">)</span>   <span class="c1"># RunGroup[GwasResults]</span>
+<span class="n">succeeded</span> <span class="o">=</span> <span class="n">gwas_runs</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="n">ToolRunStatus</span><span class="o">.</span><span class="n">SUCCEEDED</span><span class="p">)</span>
+<span class="n">current</span> <span class="o">=</span> <span class="n">succeeded</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span>                   <span class="c1"># same run IDs, reloaded state</span>
+</code></pre></div>
+<p><code>refresh()</code> reloads exactly the group's own run IDs; a fresh <code>ctx.get_runs()</code>
+call is what discovers runs published after the snapshot was taken. A run
+published but corrupt is skipped with one <code>RuntimeWarning</code> naming the run;
+empty and partial reservations never appear in listing at all.</p>
+<h2 id="retrieve-results">Retrieve results</h2>
+<p><code>get_results()</code> opens the result root recorded in the run with the tool's
+typed reader — a <code>GwasResults</code> for GWAS. It does not verify that the run
+succeeded, so check the run and step statuses first.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">phenotypes</span>
+
+<span class="n">run</span><span class="o">.</span><span class="n">poll_for_completion</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">run</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span> <span class="o">!=</span> <span class="s2">&quot;succeeded&quot;</span><span class="p">:</span>
+    <span class="n">failed</span> <span class="o">=</span> <span class="p">[</span><span class="n">step</span><span class="o">.</span><span class="n">step_key</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">steps</span> <span class="k">if</span> <span class="n">step</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">&quot;failed&quot;</span><span class="p">]</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;GWAS did not succeed; failed steps: </span><span class="si">{</span><span class="n">failed</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">get_results</span><span class="p">()</span>
+<span class="n">top_hits</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">results</span>
+    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">phenotypes</span><span class="p">(</span><span class="s2">&quot;height&quot;</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;p_value&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">streaming</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">hit</span> <span class="ow">in</span> <span class="n">top_hits</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">hit</span><span class="p">)</span>
+</code></pre></div>
+<p><code>get_results()</code> follows <code>open_results</code>. KING returns <code>None</code>. LD pruning
+returns <code>LdPruneResults</code>.
+PCA, projection, and GRM return <code>None</code> from that call too, even though
+<code>PcaResults</code>, <code>PcaProjectResults</code>, and <code>GrmResults</code> can be opened from
+<code>run.output_path</code>. Convert export modes (<code>to != "roar"</code>) execute but have
+no typed reader either: <code>get_results()</code> raises a clear <code>ValueError</code>
+instead of opening a <code>RoarDataset</code>. Read their artifacts directly from
+<code>run.output_path</code>; see the
+<a href="../usage/#convert-export-runs-have-no-typed-reader">usage guide</a>.</p>
+<p>Results can also be retrieved from a run looked up through the session:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonRunStateBackend</span><span class="p">,</span> <span class="n">get_session_context</span>
+
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">get_session_context</span><span class="p">(</span>
+    <span class="n">state_backend</span><span class="o">=</span><span class="n">JsonRunStateBackend</span><span class="p">(</span><span class="s2">&quot;/data/workflow-state/gwas-async&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">reopened</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get_run</span><span class="p">(</span><span class="n">run_id</span><span class="p">)</span>
+<span class="n">reopened</span><span class="o">.</span><span class="n">poll_for_completion</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">3600.0</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">reopened</span><span class="o">.</span><span class="n">get_results</span><span class="p">()</span>
+</code></pre></div>
+<p>See <a href="../usage/">the full usage guide</a> for invoker defaults and precedence,
+state backend configuration, raw config lists, failure inspection,
+interruption behavior, retrieving results, and
+the complete Google Cloud Batch prerequisite checklist.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

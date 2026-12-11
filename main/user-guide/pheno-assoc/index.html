@@ -1,0 +1,4543 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/pheno-assoc/">
+      
+      
+        <link rel="prev" href="../gwas-conditional/">
+      
+      
+        <link rel="next" href="../meta/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>pheno-assoc - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pheno-assoc-phenotypephenotype-association" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              pheno-assoc
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-selected-columns-with-covariates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test selected columns with covariates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-beta-in-raw-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep beta in raw units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-a-phenotype-on-phenotype-all-by-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run a phenotype-on-phenotype all-by-all
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report-separation-and-non-convergence-as-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report separation and non-convergence as failures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drop-covariates-that-make-the-design-unfittable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drop covariates that make the design unfittable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skip-regressions-that-a-correlation-already-rules-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skip regressions that a correlation already rules out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-to-google-cloud-storage-with-resource-profiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write to Google Cloud Storage with resource profiling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#column-typing-both-axes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Column typing (both axes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predictor-data-predictor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predictor data (--predictor-data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#response-data-response-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response data (--response-data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covariate-data-covariate-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Covariate data (--covariate-data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results-parquet-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results parquet schema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results parquet schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p-value-underflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P-value underflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beta-scales-and-estimator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        beta scales and estimator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#self-pairs-are-skipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-pairs are skipped
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covariate-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Covariate handling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Covariate handling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#self-covariate-exclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-covariate exclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#degenerate-covariate-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Degenerate covariate sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identifiability-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identifiability tolerance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correlation-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correlation definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-axis-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-axis normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-scale-of-beta-under-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scale of beta under normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#separation-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separation detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correlation-preflight-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correlation preflight gate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Correlation preflight gate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#or-semantics-one-dissenting-statistic-keeps-the-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OR semantics: one dissenting statistic keeps the pair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-thresholds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing thresholds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-declined-row-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a declined row contains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precedence-separation-and-degeneracy-decide-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precedence: separation and degeneracy decide first
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limits &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#error-kinds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error kinds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-selected-columns-with-covariates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test selected columns with covariates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-beta-in-raw-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep beta in raw units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-a-phenotype-on-phenotype-all-by-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run a phenotype-on-phenotype all-by-all
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report-separation-and-non-convergence-as-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report separation and non-convergence as failures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drop-covariates-that-make-the-design-unfittable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drop covariates that make the design unfittable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skip-regressions-that-a-correlation-already-rules-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skip regressions that a correlation already rules out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-to-google-cloud-storage-with-resource-profiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write to Google Cloud Storage with resource profiling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#column-typing-both-axes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Column typing (both axes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predictor-data-predictor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predictor data (--predictor-data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#response-data-response-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response data (--response-data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covariate-data-covariate-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Covariate data (--covariate-data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results-parquet-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results parquet schema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results parquet schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p-value-underflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P-value underflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beta-scales-and-estimator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        beta scales and estimator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#self-pairs-are-skipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-pairs are skipped
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covariate-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Covariate handling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Covariate handling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#self-covariate-exclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-covariate exclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#degenerate-covariate-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Degenerate covariate sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identifiability-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identifiability tolerance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correlation-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correlation definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-axis-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-axis normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-scale-of-beta-under-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scale of beta under normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#separation-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separation detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correlation-preflight-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correlation preflight gate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Correlation preflight gate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#or-semantics-one-dissenting-statistic-keeps-the-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OR semantics: one dissenting statistic keeps the pair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-thresholds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing thresholds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-declined-row-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a declined row contains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precedence-separation-and-degeneracy-decide-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precedence: separation and degeneracy decide first
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limits &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#error-kinds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error kinds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/pheno-assoc.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="pheno-assoc-phenotypephenotype-association"><code>pheno-assoc</code>: phenotype–phenotype association</h1>
+<p>Fit a covariate-adjusted regression and correlation for every (predictor,
+response) pair in a grid of phenotypes, for example Olink proteins against
+binary or quantitative traits.</p>
+<p>Each output row carries the regression estimate together with unadjusted and
+covariate-adjusted correlation statistics. Unlike <a href="../gwas/"><code>gwas</code></a> and
+<a href="../wgr/"><code>wgr</code></a>, <code>pheno-assoc</code> reads <strong>wide phenotype tables</strong> directly, with
+no ROAR conversion step.</p>
+<div class="admonition abstract">
+<p class="admonition-title">At a glance</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Wide predictor table · wide response table · <em>optional</em> covariate table (Parquet, or local CSV/TSV)</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td>Hive-partitioned Parquet (<code>sample_set_id=/response_id=</code>) · run metadata file · run log</td>
+</tr>
+<tr>
+<td><strong>Comes before</strong></td>
+<td>No empiROAR tool consumes the output; read it back with <code>PhenoAssocResults</code></td>
+</tr>
+<tr>
+<td><strong>Comes after</strong></td>
+<td>Phenotype and covariate preparation (no <a href="../convert/"><code>convert</code></a> step)</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><code>empiroar.core.PhenoAssocConfig</code> → <code>empiroar.results.PhenoAssocResults</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Built with the <code>pheno-analysis</code> cargo feature, which is on by default in
+<code>empiroar-cli</code>; released binaries, the Docker image and wheels include it.</p>
+<h2 id="quick-start">Quick start</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--predictor-data<span class="w"> </span>data/proteins/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--response-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/pheno-assoc
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">PhenoAssocConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">PhenoAssocResults</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">PhenoAssocConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/proteins/&quot;</span><span class="p">,</span> <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span> <span class="s2">&quot;results/pheno-assoc&quot;</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">PhenoAssocResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This is an intercept-only run over every non-id column of both tables. It
+writes one Parquet partition per sample set and response under
+<code>results/pheno-assoc/</code>. See <a href="#outputs">Outputs</a> for the layout and
+<a href="#working-with-results">Working with results</a> to read it back.</p>
+<h2 id="common-tasks">Common tasks</h2>
+<h3 id="test-selected-columns-with-covariates">Test selected columns with covariates</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">CLI</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>-t<span class="w"> </span><span class="m">8</span><span class="w"> </span>pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictor-data<span class="w"> </span>data/proteins/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--response-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--covariates<span class="w"> </span>age,sex<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictors<span class="w"> </span>prot_a,prot_b,prot_c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--responses<span class="w"> </span>qt_trait,bt_trait<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>results/pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sample-id-column<span class="w"> </span>person_id<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sample-set-id<span class="w"> </span>all_samples<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--block-size<span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--min-samples<span class="w"> </span><span class="m">30</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">handle</span> <span class="o">=</span> <span class="n">PhenoAssocConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/proteins/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/pheno-assoc&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">covariates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">,</span> <span class="s2">&quot;sex&quot;</span><span class="p">],</span>
+    <span class="n">predictors</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;prot_a&quot;</span><span class="p">,</span> <span class="s2">&quot;prot_b&quot;</span><span class="p">,</span> <span class="s2">&quot;prot_c&quot;</span><span class="p">],</span>
+    <span class="n">responses</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;qt_trait&quot;</span><span class="p">,</span> <span class="s2">&quot;bt_trait&quot;</span><span class="p">],</span>
+    <span class="n">sample_id_column</span><span class="o">=</span><span class="s2">&quot;person_id&quot;</span><span class="p">,</span>
+    <span class="n">sample_set_id</span><span class="o">=</span><span class="s2">&quot;all_samples&quot;</span><span class="p">,</span>
+    <span class="n">block_size</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">min_samples</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+    <span class="n">threads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Omit <code>--covariate-data</code> for an intercept-only design, or a column flag to use
+every non-id column of that input. Python has no <code>predictor_list</code> / <code>response_list</code>: pass the ids as
+<code>predictors=[...]</code> / <code>responses=[...]</code> lists. See
+<a href="#options-reference">Options reference</a>.</p>
+<h3 id="keep-beta-in-raw-units">Keep <code>beta</code> in raw units</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">CLI</label><label for="__tabbed_3_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictor-data<span class="w"> </span>data/proteins/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--response-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--covariates<span class="w"> </span>age,sex,PC1,PC2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictors<span class="w"> </span>prot_001,prot_002<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--responses<span class="w"> </span>T2D,BMI<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--normalize-predictors<span class="w"> </span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--normalize-responses<span class="w"> </span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>results/pheno-assoc
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">PhenoAssocConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/proteins/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/pheno-assoc&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">covariates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">,</span> <span class="s2">&quot;sex&quot;</span><span class="p">,</span> <span class="s2">&quot;PC1&quot;</span><span class="p">,</span> <span class="s2">&quot;PC2&quot;</span><span class="p">],</span>
+    <span class="n">predictors</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;prot_001&quot;</span><span class="p">,</span> <span class="s2">&quot;prot_002&quot;</span><span class="p">],</span>
+    <span class="n">responses</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;T2D&quot;</span><span class="p">,</span> <span class="s2">&quot;BMI&quot;</span><span class="p">],</span>
+    <span class="n">normalize_predictors</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">normalize_responses</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Restricting columns and disabling normalization on both axes keeps <code>beta</code> in
+raw units. See <a href="#options-reference">Normalization options</a>.</p>
+<h3 id="run-a-phenotype-on-phenotype-all-by-all">Run a phenotype-on-phenotype all-by-all</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">CLI</label><label for="__tabbed_4_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictor-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--response-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--normalize-predictors<span class="w"> </span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--normalize-responses<span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>results/pheno-assoc
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">PhenoAssocConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/pheno-assoc&quot;</span><span class="p">,</span>
+    <span class="n">normalize_predictors</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">normalize_responses</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Here the predictor axis is already rank-inverse-normalized upstream, so only
+the response axis is standardized. Pairs of a column with itself are skipped.</p>
+<h3 id="report-separation-and-non-convergence-as-failures">Report separation and non-convergence as failures</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">CLI</label><label for="__tabbed_5_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictor-data<span class="w"> </span>data/proteins/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--response-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--logistic-ols-fallback<span class="w"> </span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>results/pheno-assoc
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">PhenoAssocConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/proteins/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/pheno-assoc&quot;</span><span class="p">,</span>
+    <span class="n">logistic_ols_fallback</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This surfaces separation and non-convergence as failure rows instead of an OLS
+fallback. See <a href="#error-kinds">Error kinds</a>.</p>
+<h3 id="drop-covariates-that-make-the-design-unfittable">Drop covariates that make the design unfittable</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">CLI</label><label for="__tabbed_6_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictor-data<span class="w"> </span>data/proteins/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--response-data<span class="w"> </span>data/biomarkers.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--covariate-preflight-auto-remediate<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>results/pheno-assoc
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">PhenoAssocConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/proteins/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/biomarkers.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/pheno-assoc&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">covariate_preflight_auto_remediate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Screening is decided per response. Without it, one duplicated or constant
+covariate column fails every pair for the affected response with
+<code>singular_design</code>. See <a href="#drop-covariates-that-make-the-design-unfittable">Covariate screening example</a>.</p>
+<h3 id="skip-regressions-that-a-correlation-already-rules-out">Skip regressions that a correlation already rules out</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">CLI</label><label for="__tabbed_7_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictor-data<span class="w"> </span>data/proteins/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--response-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--covariate-data<span class="w"> </span>data/covariates.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--correlation-gate-adjusted-p<span class="w"> </span><span class="m">0</span>.10<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>results/pheno-assoc
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">PhenoAssocConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/proteins/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/pheno-assoc&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;data/covariates.parquet&quot;</span><span class="p">,</span>
+    <span class="n">correlation_gate_adjusted_p</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>The gate is lossy and its safe threshold depends on grid size. Read
+<a href="#options-reference">correlation gate options</a> before enabling it.
+On the CLI a bare <code>--correlation-gate-*</code> flag means <code>0.10</code>. Python has no bare
+form, so pass the threshold explicitly.</p>
+<h3 id="write-to-google-cloud-storage-with-resource-profiling">Write to Google Cloud Storage with resource profiling</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">CLI</label><label for="__tabbed_8_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>-t<span class="w"> </span><span class="m">16</span><span class="w"> </span>pheno-assoc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--predictor-data<span class="w"> </span>gs://bucket/olink/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--response-data<span class="w"> </span>gs://bucket/responses/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--covariate-data<span class="w"> </span>gs://bucket/covariates/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>gs://bucket/pheno_assoc/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--resource-profile<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tags<span class="w"> </span>benchmark,v1
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">PhenoAssocConfig</span><span class="p">(</span>
+    <span class="s2">&quot;gs://bucket/olink/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;gs://bucket/responses/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;gs://bucket/pheno_assoc/&quot;</span><span class="p">,</span>
+    <span class="n">covariate_data</span><span class="o">=</span><span class="s2">&quot;gs://bucket/covariates/&quot;</span><span class="p">,</span>
+    <span class="n">resource_profile</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;benchmark&quot;</span><span class="p">,</span> <span class="s2">&quot;v1&quot;</span><span class="p">],</span>
+    <span class="n">threads</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Use this for performance baselines. The CPU and memory summary is recorded in
+the run metadata.</p>
+<h2 id="inputs">Inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Flag / argument</th>
+<th>Format</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predictors</td>
+<td><code>--predictor-data</code> / <code>predictor_data</code></td>
+<td>Wide table. Parquet files or directories: local paths. Delimited input (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension): a single local file</td>
+<td>Variables whose associations with the responses are tested.</td>
+</tr>
+<tr>
+<td>Responses</td>
+<td><code>--response-data</code> / <code>response_data</code></td>
+<td>Wide table. Parquet files or directories: local paths. Delimited input (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension): a single local file</td>
+<td>Traits modeled as outcomes in each association test.</td>
+</tr>
+<tr>
+<td>Covariates</td>
+<td><code>--covariate-data</code> / <code>covariate_data</code></td>
+<td>Numeric or boolean columns only. Parquet files or directories: local paths. Delimited input (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or no extension): a single local file</td>
+<td>Variables to adjust for when fitting each association.</td>
+</tr>
+<tr>
+<td>Column lists</td>
+<td><code>--predictor-list</code>, <code>--response-list</code></td>
+<td>One column id per line (CLI only).</td>
+<td>Predictor or response columns to include in the analysis.</td>
+</tr>
+</tbody>
+</table>
+<p>All three inputs use the <strong>wide</strong> layout: one row per sample, one column per
+trait, plus a shared sample-id column. A directory is parquet-only, and remote
+delimited files are rejected. See <a href="../formats/">formats</a>.</p>
+<p>In every <code>--write-mode</code>, <code>--output</code> must be a separate tree from
+<code>--predictor-data</code>, <code>--response-data</code>, and <code>--covariate-data</code>. An output that
+equals one of those inputs, aliases it, contains it, or sits inside it is
+refused before anything is cleared. <code>overwrite</code> otherwise clears the output
+root except <code>logs/</code>.</p>
+<h3 id="shared-layout">Shared layout</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;sample_id_column&gt;</code></td>
+<td>yes</td>
+<td>Sample identifier (default column name: <code>person_id</code>; GWAS-style tables often use <code>eid</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;trait_1&gt;</code> … <code>&lt;trait_n&gt;</code></td>
+<td>per selection</td>
+<td>Trait values for that input role</td>
+</tr>
+</tbody>
+</table>
+<p>Samples are intersected across predictor, response, and covariate inputs on the
+shared id column. Only the <strong>master intersection cohort</strong> is analyzed; per-pair
+complete-case counts can be smaller when individual traits have missing values.</p>
+<p>Null/missing cells are treated as sample-level missingness for that column.</p>
+<h3 id="column-typing-both-axes">Column typing (both axes)</h3>
+<p>Both axes are <strong>auto-typed</strong> per column using the same binary/quantitative
+detection as GWAS phenotype loading. Binary columns are never z-scored on either
+axis, since rescaling a 0/1 indicator would destroy its case/control reading and
+put its coefficient in non-interpretable units.</p>
+<p>Only the <strong>response</strong> type selects the regression model. A binary predictor
+enters the design as a 0/1 numeric column and does not change the model.</p>
+<h3 id="predictor-data-predictor-data">Predictor data (<code>--predictor-data</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Column typing</td>
+<td>Auto-detected <strong>binary or quantitative</strong>; reported per row in <code>predictor_type</code></td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Protein levels, biomarkers, quantitative exposures, binary exposures</td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td>Quantitative predictors are z-scored when <code>--normalize-predictors true</code>; binary predictors never are. Independent of the response axis</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>All columns except the sample-id column, unless <code>--predictors</code> / <code>--predictor-list</code> restricts the set</td>
+</tr>
+</tbody>
+</table>
+<p>For a binary predictor, <code>beta</code> is the difference in the response between the two
+groups (case minus control), and <code>n_predictor_cases</code> / <code>n_predictor_controls</code>
+report its split over the pair's complete-case cohort.</p>
+<p>Example (one parquet file under the directory):</p>
+<table>
+<thead>
+<tr>
+<th>person_id</th>
+<th>prot_signal</th>
+<th>prot_noise</th>
+<th>ever_smoked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>s1</td>
+<td>0.025</td>
+<td>0.841</td>
+<td>1</td>
+</tr>
+<tr>
+<td>s2</td>
+<td>0.05</td>
+<td>0.909</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="response-data-response-data">Response data (<code>--response-data</code>)</h3>
+<p>The response type selects the regression model:</p>
+<table>
+<thead>
+<tr>
+<th>Detected type</th>
+<th>Regression model</th>
+<th><code>test_type</code> column</th>
+<th>Normalization when <code>--normalize-responses true</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binary (0/1)</td>
+<td>Logistic IRLS</td>
+<td><code>logistic</code></td>
+<td>not z-scored</td>
+</tr>
+<tr>
+<td>Quantitative</td>
+<td>OLS</td>
+<td><code>linear</code></td>
+<td>z-scored</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<table>
+<thead>
+<tr>
+<th>person_id</th>
+<th>qt_response</th>
+<th>bt_response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s0</td>
+<td>1.02</td>
+<td>0</td>
+</tr>
+<tr>
+<td>s1</td>
+<td>1.55</td>
+<td>0</td>
+</tr>
+<tr>
+<td>s2</td>
+<td>2.08</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>When logistic IRLS fails and <code>--logistic-ols-fallback true</code> (default), the
+row is emitted from an OLS fit on the 0/1 response with
+<code>error_kind = logistic_ols_fallback</code>. <code>test_type</code> stays <code>logistic</code>, but a row
+that reports an estimate sets <code>estimator = linear_probability</code>. See
+<a href="#separation-detection">Separation detection</a> and
+<a href="#beta-scales-and-estimator"><code>beta</code> scales and <code>estimator</code></a>. Each axis is
+normalized independently; see <a href="#per-axis-normalization">Per-axis normalization</a>.</p>
+<h3 id="covariate-data-covariate-data">Covariate data (<code>--covariate-data</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Column typing</td>
+<td>Numeric or boolean covariates (boolean enters as 0/1) aligned to the master sample order. A requested string column, including numeric values stored as strings, is an error at validation.</td>
+</tr>
+<tr>
+<td>Omitted</td>
+<td>Intercept-only design (no <code>--covariate-data</code>)</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>All columns except the sample-id column and id aliases (<code>eid</code>, <code>person_id</code>, <code>FID</code>, <code>IID</code>, <code>master_index</code>, <code>master_idx</code>, <code>sample_id</code>, <code>id</code>, <code>index</code>), unless <code>--covariates</code> restricts the set. A requested name that is absent, or that is a sample-id alias, is an error.</td>
+</tr>
+<tr>
+<td>Incomplete samples</td>
+<td>Default: error if a predictor∩response sample has no covariate row or a non-finite used covariate. <code>--allow-missing-covariates</code> drops those samples from the master cohort before fitting.</td>
+</tr>
+<tr>
+<td>Duplicate sample IDs</td>
+<td>A sample ID on more than one covariate row, within one file or across the files of a covariate directory, is an error; deduplicate the covariate data before running.</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<table>
+<thead>
+<tr>
+<th>person_id</th>
+<th>age</th>
+<th>sex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s0</td>
+<td>45.0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>s1</td>
+<td>52.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>s2</td>
+<td>38.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<p>See also <a href="../formats/#phenotype-data">phenotype data</a>. pheno-assoc defaults to
+<code>person_id</code> but accepts any name via <code>--sample-id-column</code>.</p>
+<h2 id="options-reference">Options reference</h2>
+<p>Python keyword arguments have the same names as the CLI flags, with dashes
+replaced by underscores (<code>--min-samples</code> → <code>min_samples</code>). Comma-separated
+lists become a <code>list</code>, and <code>&lt;BOOL&gt;</code> flags take <code>True</code> / <code>False</code>. The table
+names the Python argument for each flag. See
+<a href="../python-api/core/#configs-mirror-cli-flags">Python API</a> for the shared rules.</p>
+<table>
+<thead>
+<tr>
+<th>CLI flag</th>
+<th>Python (<code>PhenoAssocConfig</code>)</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--predictor-data &lt;PATH&gt;</code></td>
+<td><code>predictor_data</code></td>
+<td><em>(required)</em></td>
+<td>Wide predictor table: parquet file or directory, or a local <code>.csv</code> / <code>.tsv</code> / <code>.txt</code> / extensionless delimited file</td>
+</tr>
+<tr>
+<td><code>--response-data &lt;PATH&gt;</code></td>
+<td><code>response_data</code></td>
+<td><em>(required)</em></td>
+<td>Wide response table: parquet file or directory, or a local <code>.csv</code> / <code>.tsv</code> / <code>.txt</code> / extensionless delimited file</td>
+</tr>
+<tr>
+<td><code>-o, --output &lt;PATH&gt;</code></td>
+<td><code>output</code></td>
+<td><em>(required)</em></td>
+<td>Output root (local, <code>gs://</code>, or <code>s3://</code>)</td>
+</tr>
+<tr>
+<td><code>--covariate-data &lt;PATH&gt;</code></td>
+<td><code>covariate_data</code></td>
+<td><code>None</code></td>
+<td>Covariate table: parquet file or directory, or a local <code>.csv</code> / <code>.tsv</code> / <code>.txt</code> / extensionless delimited file; omitted ⇒ intercept-only</td>
+</tr>
+<tr>
+<td><code>--predictors &lt;CSV&gt;</code></td>
+<td><code>predictors</code></td>
+<td>all non-id</td>
+<td>Predictor column subset</td>
+</tr>
+<tr>
+<td><code>--predictor-list &lt;FILE&gt;</code></td>
+<td><em>(CLI only)</em></td>
+<td>—</td>
+<td>File of predictor ids (one per line)</td>
+</tr>
+<tr>
+<td><code>--responses &lt;CSV&gt;</code></td>
+<td><code>responses</code></td>
+<td>all non-id</td>
+<td>Response column subset</td>
+</tr>
+<tr>
+<td><code>--response-list &lt;FILE&gt;</code></td>
+<td><em>(CLI only)</em></td>
+<td>—</td>
+<td>File of response ids (one per line)</td>
+</tr>
+<tr>
+<td><code>--covariates &lt;CSV&gt;</code></td>
+<td><code>covariates</code></td>
+<td>every non-id column</td>
+<td>Covariate column subset. A missing name, or a sample-id alias, is an error.</td>
+</tr>
+<tr>
+<td><code>--sample-id-column &lt;NAME&gt;</code></td>
+<td><code>sample_id_column</code></td>
+<td><code>person_id</code></td>
+<td>Shared sample id column across all inputs</td>
+</tr>
+<tr>
+<td><code>--sample-set-id &lt;ID&gt;</code></td>
+<td><code>sample_set_id</code></td>
+<td><code>all_samples</code></td>
+<td>Cohort label recorded on every result row</td>
+</tr>
+<tr>
+<td><code>--block-size &lt;N&gt;</code></td>
+<td><code>block_size</code></td>
+<td><code>512</code></td>
+<td>Predictor/response columns loaded per streamed block (memory bound)</td>
+</tr>
+<tr>
+<td><code>--min-samples &lt;N&gt;</code></td>
+<td><code>min_samples</code></td>
+<td>floor <code>3</code></td>
+<td>Minimum samples with complete data for each predictor–response pair. Pairs with fewer samples produce an error row</td>
+</tr>
+<tr>
+<td><code>--normalize-predictors &lt;BOOL&gt;</code></td>
+<td><code>normalize_predictors</code></td>
+<td><code>true</code></td>
+<td>z-score quantitative predictor columns (binary columns are never z-scored)</td>
+</tr>
+<tr>
+<td><code>--normalize-responses &lt;BOOL&gt;</code></td>
+<td><code>normalize_responses</code></td>
+<td><code>true</code></td>
+<td>z-score quantitative response columns; the only axis that changes <code>beta</code>'s units</td>
+</tr>
+<tr>
+<td><code>--logistic-ols-fallback &lt;BOOL&gt;</code></td>
+<td><code>logistic_ols_fallback</code></td>
+<td><code>true</code></td>
+<td>Fall back to OLS on 0/1 responses when logistic IRLS fails</td>
+</tr>
+<tr>
+<td><code>--allow-missing-covariates</code></td>
+<td><code>allow_missing_covariates</code></td>
+<td><code>false</code></td>
+<td>Exclude samples present in both predictor and response inputs if they lack a covariate row or have a missing or non-finite selected covariate. Without this flag, incomplete covariates cause an error.</td>
+</tr>
+<tr>
+<td><code>--covariate-preflight-auto-remediate</code></td>
+<td><code>covariate_preflight_auto_remediate</code></td>
+<td><code>false</code></td>
+<td>Drop covariate columns that make the design unfittable, per response; see <a href="#drop-covariates-that-make-the-design-unfittable">Covariate screening example</a></td>
+</tr>
+<tr>
+<td><code>--output-min-p &lt;FLOAT&gt;</code></td>
+<td><code>output_min_p</code></td>
+<td><code>2.225e-308</code></td>
+<td>Smallest p-value to report; see <a href="#p-value-underflow">P-value underflow</a></td>
+</tr>
+<tr>
+<td><code>--correlation-gate-adjusted-p [FLOAT]</code></td>
+<td><code>correlation_gate_adjusted_p</code></td>
+<td>off</td>
+<td>Skip the regression for a pair whose <strong>covariate-adjusted</strong> correlation <code>p &gt;= T</code>. The strongest term. Declines nothing on a run without covariates. Omitted = off; bare flag = <code>0.10</code> — see <a href="#options-reference">correlation gate options</a></td>
+</tr>
+<tr>
+<td><code>--correlation-gate-unadjusted-p [FLOAT]</code></td>
+<td><code>correlation_gate_unadjusted_p</code></td>
+<td>off</td>
+<td>Same, on the <strong>unadjusted</strong> Pearson <code>p</code>. Available for effectively every pair, so this is the term to use when a run may have no covariates. Omitted = off; bare flag = <code>0.10</code></td>
+</tr>
+<tr>
+<td><code>--correlation-gate-fisher-p [FLOAT]</code></td>
+<td><code>correlation_gate_fisher_p</code></td>
+<td>off</td>
+<td>Same, on the 2×2 <strong>Fisher's exact</strong> <code>p</code> (binary×binary pairs only). <strong>Lossy alone</strong> — combine it with a correlation term. Omitted = off; bare flag = <code>0.10</code></td>
+</tr>
+<tr>
+<td><code>--write-mode &lt;MODE&gt;</code></td>
+<td><code>write_mode</code></td>
+<td><code>error-if-exists</code></td>
+<td><code>error-if-exists</code>, <code>overwrite</code>, <code>append-skip-existing</code>; see <a href="../configuration/#write-modes">Write modes</a></td>
+</tr>
+<tr>
+<td><code>--tags &lt;CSV&gt;</code></td>
+<td><code>tags</code></td>
+<td><code>None</code></td>
+<td>Free-form run tags stored in metadata</td>
+</tr>
+<tr>
+<td><code>--description &lt;TEXT&gt;</code></td>
+<td><code>description</code></td>
+<td><code>None</code></td>
+<td>Operator description stored on the envelope</td>
+</tr>
+<tr>
+<td><code>--resource-profile</code></td>
+<td><code>resource_profile</code></td>
+<td><code>false</code></td>
+<td>Record CPU/memory summary in run metadata</td>
+</tr>
+<tr>
+<td><code>--resource-profile-interval &lt;SEC&gt;</code></td>
+<td><code>resource_profile_interval</code></td>
+<td><code>10.0</code></td>
+<td>Profiling sample interval</td>
+</tr>
+<tr>
+<td><code>--resource-profile-output-timeseries &lt;PATH&gt;</code></td>
+<td><code>resource_profile_output_timeseries</code></td>
+<td><code>None</code></td>
+<td>Parquet file for the full time series of resource-usage measurements</td>
+</tr>
+<tr>
+<td><code>-t, --threads &lt;N&gt;</code></td>
+<td><code>threads</code></td>
+<td>all cores</td>
+<td>Number of worker threads</td>
+</tr>
+</tbody>
+</table>
+<p>Omit <code>--predictors</code>, <code>--responses</code> or <code>--covariates</code> to use all non-id columns.</p>
+<p>List files (<code>--predictor-list</code>, <code>--response-list</code>) are alternatives to the
+comma-separated column flags: one trimmed column id per line. <code>#</code> starts a
+comment, including mid-line, and the text before it is the id. <code>//</code> is not a
+comment. A FAM row is not split: <code>FAM1 IND1 0 0 1 -9</code> is the column id
+<code>FAM1 IND1 0 0 1 -9</code>, and <code>COL1 # note</code> is <code>COL1</code>.</p>
+<h2 id="outputs">Outputs</h2>
+<h3 id="output-layout">Output layout</h3>
+<p>Results are <strong>Hive-partitioned parquet</strong> under <code>--output</code>:</p>
+<div class="highlight"><pre><span></span><code>&lt;output&gt;/
+  metadata/
+    pheno_assoc_run__&lt;run_id&gt;.jsonl
+  sample_set_id=&lt;SAMPLE_SET&gt;/
+    response_id=&lt;RESPONSE_ID&gt;/
+      &lt;run_id&gt;-part-001.parquet
+</code></pre></div>
+<p>Partition keys are <code>(sample_set_id, response_id)</code>. Each run writes one
+<code>&lt;run_id&gt;-part-001.parquet</code> file per partition, however many streamed blocks
+contributed rows. Readers return the union of all files in a partition; see
+<a href="../run-metadata/#result-file-names">Result file names</a>. </p>
+<p>Partition column values live in the directory path only, not in the parquet
+payload. A partition-aware read (<code>PhenoAssocResults</code>, PyArrow or Polars hive
+scanning) surfaces <code>sample_set_id</code> and <code>response_id</code>; reading one file in
+isolation does not. Prefer the typed reader.</p>
+<p>One row is written per (predictor, response, sample set) pair, except
+self-pairs. A grid of <code>P</code> predictors and <code>R</code> responses produces
+<code>P × R − |P ∩ R|</code> rows, including error rows for failed pairs, where <code>P ∩ R</code> is
+the set of column ids present on both axes. See
+<a href="#self-pairs-are-skipped">Self-pairs</a>.</p>
+<h3 id="results-parquet-schema">Results parquet schema</h3>
+<p>Columns are listed in schema order: identifiers, headline estimate, counts,
+provenance, diagnostics.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Nullable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>response_id</code></td>
+<td>String</td>
+<td>no</td>
+<td>Response column name <em>(partition key, path only)</em></td>
+</tr>
+<tr>
+<td><code>predictor_id</code></td>
+<td>String</td>
+<td>no</td>
+<td>Predictor column name</td>
+</tr>
+<tr>
+<td><code>sample_set_id</code></td>
+<td>String</td>
+<td>no</td>
+<td>Cohort label (<code>--sample-set-id</code>) <em>(partition key, path only)</em></td>
+</tr>
+<tr>
+<td><code>p_value</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Two-sided p-value for <code>beta</code></td>
+</tr>
+<tr>
+<td><code>beta</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Predictor coefficient (log-odds scale for logistic; group mean difference for a binary predictor)</td>
+</tr>
+<tr>
+<td><code>standard_error</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Standard error of <code>beta</code></td>
+</tr>
+<tr>
+<td><code>n_samples</code></td>
+<td>UInt32</td>
+<td>no</td>
+<td>Complete-case cohort size for this pair</td>
+</tr>
+<tr>
+<td><code>n_response_cases</code></td>
+<td>UInt32</td>
+<td>yes</td>
+<td>Response case count; null for a quantitative response</td>
+</tr>
+<tr>
+<td><code>n_response_controls</code></td>
+<td>UInt32</td>
+<td>yes</td>
+<td>Response control count; null for a quantitative response</td>
+</tr>
+<tr>
+<td><code>test_type</code></td>
+<td>String</td>
+<td>no</td>
+<td><code>linear</code> or <code>logistic</code>: the model the <strong>response type</strong> dictated. Stamped before any fit runs, so it is present on fitted, gate-declined and failure rows alike, and does <strong>not</strong> change when a logistic fit falls back to OLS</td>
+</tr>
+<tr>
+<td><code>estimator</code></td>
+<td>String</td>
+<td>yes</td>
+<td>The solver that produced <code>beta</code>, and therefore its scale: <code>logistic_irls</code>, <code>ols</code>, or <code>linear_probability</code>. Null exactly when no estimate is reported, so <code>estimator IS NOT NULL</code> ⟺ <code>beta IS NOT NULL</code>. <strong>Stratify <code>beta</code> on this column, not on <code>test_type</code></strong>; see <a href="#beta-scales-and-estimator"><code>beta</code> scales and <code>estimator</code></a></td>
+</tr>
+<tr>
+<td><code>response_type</code></td>
+<td>String</td>
+<td>no</td>
+<td><code>binary</code> or <code>quantitative</code>: the response's detected type. <strong>Count response types on this column</strong>, not on <code>test_type</code></td>
+</tr>
+<tr>
+<td><code>predictor_type</code></td>
+<td>String</td>
+<td>no</td>
+<td><code>binary</code> or <code>quantitative</code>: the predictor's detected type</td>
+</tr>
+<tr>
+<td><code>odds_ratio</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td><code>exp(beta)</code>, populated exactly when <code>estimator = logistic_irls</code>; null for both OLS paths and for every row with no fit</td>
+</tr>
+<tr>
+<td><code>test_statistic</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Wald z-statistic</td>
+</tr>
+<tr>
+<td><code>fisher_p</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Two-sided Fisher's exact p on the pair's <strong>unadjusted</strong> 2×2 table. Populated for every binary×binary pair, whether or not a <a href="#correlation-preflight-gate">gate</a> is configured; null when either axis is quantitative. On a separated row it locates the empty cell rather than measuring an association; see <a href="#precedence-separation-and-degeneracy-decide-first">Precedence</a></td>
+</tr>
+<tr>
+<td><code>n_predictor_cases</code></td>
+<td>UInt32</td>
+<td>yes</td>
+<td>Predictor case count; null for a quantitative predictor</td>
+</tr>
+<tr>
+<td><code>n_predictor_controls</code></td>
+<td>UInt32</td>
+<td>yes</td>
+<td>Predictor control count; null for a quantitative predictor</td>
+</tr>
+<tr>
+<td><code>r_unadjusted</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Pearson r (predictor vs response)</td>
+</tr>
+<tr>
+<td><code>r2_unadjusted</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Squared unadjusted correlation</td>
+</tr>
+<tr>
+<td><code>p_unadjusted</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>p-value for unadjusted correlation</td>
+</tr>
+<tr>
+<td><code>r_adjusted</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Partial correlation after covariate adjustment</td>
+</tr>
+<tr>
+<td><code>r2_adjusted</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Squared adjusted correlation</td>
+</tr>
+<tr>
+<td><code>p_adjusted</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>p-value for adjusted correlation</td>
+</tr>
+<tr>
+<td><code>response_mean</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Response column's pre-normalization mean over non-missing samples</td>
+</tr>
+<tr>
+<td><code>response_sd</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Response column's pre-normalization sample SD (ddof = 1); what undoes <code>--normalize-responses</code></td>
+</tr>
+<tr>
+<td><code>predictor_mean</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Predictor column's pre-normalization mean over non-missing samples</td>
+</tr>
+<tr>
+<td><code>predictor_sd</code></td>
+<td>Float64</td>
+<td>yes</td>
+<td>Predictor column's pre-normalization sample SD (ddof = 1); what undoes <code>--normalize-predictors</code></td>
+</tr>
+<tr>
+<td><code>error_kind</code></td>
+<td>String</td>
+<td>yes</td>
+<td>Stable snake_case failure/exception kind (see <a href="#error-kinds">Error kinds</a>)</td>
+</tr>
+<tr>
+<td><code>error_details</code></td>
+<td>String</td>
+<td>yes</td>
+<td>Human-readable detail when <code>error_kind</code> is set</td>
+</tr>
+</tbody>
+</table>
+<p>Whether an axis was z-scored is not a column. It follows from the run's
+<code>--normalize-*</code> settings (recorded in the run metadata), the row's
+<code>predictor_type</code> / <code>response_type</code> (binary axes are never z-scored) and
+<code>error_kind</code> (a constant column fails as <code>constant_predictor</code> /
+<code>constant_response</code> / <code>degenerate_response</code>). The four <code>*_mean</code> / <code>*_sd</code>
+columns describe the column, not what the run did, so they are present on an
+unnormalized run too.</p>
+<p>Case and control counts are taken over the pair's own complete-case cohort, so
+<code>n_*_cases + n_*_controls == n_samples</code> whenever that axis is binary. Estimate
+columns are null when the pair could not be fit (<code>error_kind</code> set, no finite
+estimate). An exception row still carries estimates, except an exact-fit
+<code>logistic_ols_fallback</code>, which keeps the label and nulls the rankable numerics,
+including <code>estimator</code>.</p>
+<h4 id="p-value-underflow">P-value underflow</h4>
+<p>A two-sided tail probability can be smaller than <code>f64</code> can represent: once <code>|t|</code>
+exceeds roughly 38 at genome-scale degrees of freedom the survival function
+evaluates to exactly <code>0</code> (a Pearson <code>r</code> of <code>0.212</code> over <code>43,872</code> samples has a
+true p-value near <code>7.3e-441</code>). A reported <code>0</code> breaks <code>-log10(p)</code> plots and any
+consumer that divides by a p-value, so <code>--output-min-p</code> floors what is reported.
+It defaults to the smallest <em>normal</em> <code>f64</code>, <code>2.2250738585072014e-308</code>, because
+subnormals below it carry fewer significand bits and several readers flush them
+to zero. This mirrors PLINK 2's
+<a href="https://www.cog-genomics.org/plink/2.0/other#output_min_p"><code>--output-min-p</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Floored?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p_value</code>, <code>p_unadjusted</code>, <code>p_adjusted</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>beta</code>, <code>standard_error</code>, <code>test_statistic</code></td>
+<td>no, always exact</td>
+</tr>
+<tr>
+<td><code>r_unadjusted</code>, <code>r2_unadjusted</code>, <code>r_adjusted</code>, <code>r2_adjusted</code></td>
+<td>no, always exact</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A p-value exactly at the floor means "at most this". The true value is
+  recoverable in log space from the unclamped <code>test_statistic</code> and the degrees
+  of freedom.</li>
+<li>The effective floor is recorded under <code>parameters.output_min_p</code> in the run
+  metadata.</li>
+<li>Null p-values are never floored, so "no test was run" stays distinguishable
+  from "an extremely significant result".</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Perfect fits report the floor, with an infinite <code>test_statistic</code></p>
+<p>When the response is an exact affine function of the predictor (a duplicated
+or unit-rescaled phenotype paired against itself), <code>standard_error</code>
+collapses to <code>~0</code> and <code>test_statistic = beta / standard_error</code> diverges. The
+row reports <code>test_statistic</code> as <code>±inf</code> (signed by <code>beta</code>), <code>p_value</code> at the
+floor, and <code>beta</code> as the exact slope, consistent with <code>r = 1</code> and <code>p</code> at the
+floor in the correlation columns. Treat <code>±inf</code> as "perfect fit, no residual
+variance", not as a measurement.</p>
+</div>
+<h4 id="beta-scales-and-estimator"><code>beta</code> scales and <code>estimator</code></h4>
+<p><code>beta</code> is not on one scale across the output. Three estimators can produce it,
+and <code>estimator</code> names which one did:</p>
+<table>
+<thead>
+<tr>
+<th><code>estimator</code></th>
+<th><code>beta</code> is</th>
+<th><code>odds_ratio</code></th>
+<th>Reached when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>logistic_irls</code></td>
+<td>log-odds</td>
+<td><code>exp(beta)</code></td>
+<td>Binary response, IRLS converged</td>
+</tr>
+<tr>
+<td><code>ols</code></td>
+<td>response units (response-SD if z-scored)</td>
+<td>null</td>
+<td>Quantitative response</td>
+</tr>
+<tr>
+<td><code>linear_probability</code></td>
+<td>probability difference</td>
+<td>null</td>
+<td>Binary response, IRLS failed recoverably, <code>--logistic-ols-fallback true</code>, and the OLS fit has residual error</td>
+</tr>
+<tr>
+<td><em>(null)</em></td>
+<td>null (no estimate reported)</td>
+<td>null</td>
+<td>Gate decline, separation with no fallback, an exact-fit logistic OLS fallback, constant axis, below <code>--min-samples</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>test_type</code> cannot make this distinction: a converged logistic row and a
+linear-probability fallback row both report <code>test_type = logistic</code> while their
+<code>beta</code>s are on different scales. A run with a high separation rate can put a
+large fraction of its rows on the probability scale, so pooling <code>beta</code> without
+filtering on <code>estimator</code> silently mixes scales.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- log-odds coefficients only (equivalently: odds_ratio IS NOT NULL)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">estimator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;logistic_irls&#39;</span>
+
+<span class="c1">-- how much of the run is on each scale</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">estimator</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">estimator</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title"><code>estimator</code> is not a complete scale key</p>
+<p>Within <code>ols</code> and <code>logistic_irls</code>, <code>beta</code> is also per-SD on each quantitative
+axis that was z-scored (both default <code>true</code>); <code>estimator</code> does not capture
+that. Binary axes are never z-scored. The four moment columns return such a
+<code>beta</code> to raw units:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- raw response units per raw predictor unit, both axes normalized</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">beta</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">predictor_sd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">response_sd</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">beta_raw</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="p">...</span>
+</code></pre></div>
+<p>Multiply by <code>response_sd</code> and divide by <code>predictor_sd</code>, each only if that
+axis was normalized. Both pairs are column-scoped, so <code>beta</code> stays on one
+unit across the matrix; see
+<a href="#the-scale-of-beta-under-normalization">The scale of <code>beta</code> under normalization</a>.</p>
+</div>
+<h2 id="run-metadata">Run metadata</h2>
+<p><code>pheno-assoc</code> writes <code>{output}/metadata/pheno_assoc_run__{run_id}.jsonl</code>.
+It has no published tool-specific JSON Schema. See the
+<a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json">shared envelope schema</a>
+for common fields.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputs</code></td>
+<td>Resolved predictor/response/covariate/output paths</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td><code>block_size</code>, <code>min_samples</code>, <code>normalize_predictors</code>, <code>normalize_responses</code>, <code>logistic_ols_fallback</code>, <code>covariate_preflight_auto_remediate</code>, <code>output_min_p</code>, <code>correlation_gate</code>, <code>allow_missing_covariates</code>, <code>sample_id_column</code>, <code>write_mode</code>, thread count, covariate list. <code>correlation_gate</code> is present only when a gate term was configured</td>
+</tr>
+<tr>
+<td><code>total_results_count</code></td>
+<td>Rows written</td>
+</tr>
+<tr>
+<td><code>n_predictors</code>, <code>n_responses</code></td>
+<td>Resolved <em>requested</em> column counts</td>
+</tr>
+<tr>
+<td><code>n_responses_fit</code></td>
+<td>Response columns actually visited: <code>n_responses</code> less the partitions <code>append-skip-existing</code> pruned. Equal to <code>n_responses</code> in every other write mode</td>
+</tr>
+<tr>
+<td><code>sample_sets[]</code></td>
+<td>Per cohort: intersected sample count, results count, <code>pair_model_counts</code> (<code>linear</code> / <code>logistic</code>)</td>
+</tr>
+<tr>
+<td><code>timing</code></td>
+<td>Wall-clock splits: <code>load_seconds</code>, <code>fit_seconds</code>, <code>write_seconds</code>, <code>total_seconds</code></td>
+</tr>
+<tr>
+<td><code>exception_summary</code></td>
+<td>Aggregated exception/failure counts by kind</td>
+</tr>
+<tr>
+<td><code>covariate_remediations[]</code></td>
+<td>Per response where preflight screening dropped columns: <code>response_id</code>, <code>dropped_covariates</code>, <code>reason</code> (<code>low_contrast</code> / <code>rank_deficiency</code> / <code>separation</code>), <code>outcome</code> (<code>remediated</code> / <code>unrescuable</code>). Omitted when empty</td>
+</tr>
+<tr>
+<td><code>self_covariate_exclusions</code></td>
+<td>Column id → excluded covariate name, for every pair axis that is itself a covariate. Omitted when empty</td>
+</tr>
+<tr>
+<td><code>n_self_pairs_skipped</code></td>
+<td>Pairs skipped because predictor and response are the same column, counted over the pairs this run visited. Omitted when zero</td>
+</tr>
+</tbody>
+</table>
+<p><code>total_results_count = n_predictors × n_responses_fit − n_self_pairs_skipped</code>.
+<code>parameters.covariate_preflight_auto_remediate</code> disambiguates an empty
+<code>covariate_remediations</code> list: screening ran and found nothing to drop, versus
+screening never ran.</p>
+<h2 id="working-with-results">Working with results</h2>
+<p>These are Python-only: the CLI writes files, and the Python package reads them.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">PhenoAssocResults</span><span class="p">,</span>
+    <span class="n">PhenoAssocResultRecord</span><span class="p">,</span>
+    <span class="n">PhenoAssocRunMetadata</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">PhenoAssocResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>  <span class="c1"># or PhenoAssocResults.from_path(&quot;results/pheno-assoc&quot;)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">to_records</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">PhenoAssocResultRecord</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">predictor_id</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">response_id</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">p_adjusted</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">p_value</span><span class="p">)</span>
+
+<span class="n">meta</span><span class="p">:</span> <span class="n">PhenoAssocRunMetadata</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">analysis_specific</span><span class="o">.</span><span class="n">total_results_count</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">analysis_specific</span><span class="o">.</span><span class="n">exception_summary</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">analysis_specific</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">fit_seconds</span><span class="p">)</span>
+</code></pre></div>
+<p><code>config.run()</code> returns a typed handle with <code>tool</code>, <code>run_id</code>, <code>output_path</code> and
+the <code>config</code> you passed. It carries identity only; counts and tallies live in
+the metadata envelope read back through <code>PhenoAssocResults</code>. Without a handle,
+use <code>next(PhenoAssocResults.from_path("results/pheno-assoc/").metadata.to_records())</code>.</p>
+<p>The reader API every tool shares (filters, sorting, DataFrames) is in
+<a href="../python-api/core/#working-with-results">Python API</a>, and the envelope fields are described in
+<a href="../run-metadata/">Run Metadata</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="self-pairs-are-skipped">Self-pairs are skipped</h3>
+<p>Always on; no flag. A pair whose predictor and response are the same column id
+(exact, case-sensitive match) is skipped and no row is emitted. For a
+phenotype-phenotype all-by-all over one table, every column is on the diagonal.</p>
+<p>There is no model to fit: regressing a column on itself gives <code>r = 1</code>, zero
+residual variance and a p-value pinned at the <code>--output-min-p</code> floor, which is
+indistinguishable by schema from a real, overwhelmingly significant
+association. An error row would falsely assert that a fit was attempted and
+failed, so the skip is reported as a count (<code>n_self_pairs_skipped</code>, see
+<a href="#run-metadata">Run metadata</a>). Only the diagonal is removed: the reverse
+ordering of a pair is a different fit and is always kept. This differs from
+<a href="#self-covariate-exclusion">self-covariate exclusion</a>, which narrows the design
+of a pair whose axes are different columns and still emits an estimate.</p>
+<div class="admonition warning">
+<p class="admonition-title">Row-count contract</p>
+<p>A <code>P × R</code> grid yields <code>P × R − |P ∩ R|</code> rows, so a fully overlapping
+<code>N × N</code> all-by-all writes <code>N² − N</code> rows (9,120 rather than 9,216 for
+<code>N = 96</code>). Reconcile against the metadata:</p>
+<div class="highlight"><pre><span></span><code><span class="n">handle</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">PhenoAssocResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">)</span><span class="o">.</span><span class="n">analysis_specific</span>
+<span class="k">assert</span> <span class="p">(</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">total_results_count</span> <span class="o">+</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">n_self_pairs_skipped</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="o">==</span> <span class="n">a</span><span class="o">.</span><span class="n">n_predictors</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">n_responses_fit</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Use <code>n_responses_fit</code>, not <code>n_responses</code>. They differ only under
+<code>append-skip-existing</code>, which prunes already-written response partitions
+before any data is read, so a pruned response contributes neither a row nor
+a diagonal skip.</p>
+</div>
+<h3 id="covariate-handling">Covariate handling</h3>
+<p>Two independent mechanisms can narrow the covariate design. <strong>Preflight
+screening decides first</strong> (per response, shared by every predictor fitted
+against it); <strong>self-covariate exclusion</strong> then filters that result per pair.</p>
+<h4 id="self-covariate-exclusion">Self-covariate exclusion</h4>
+<p>Always on; no flag. When a pair's predictor or response is itself one of the
+covariates (exact, case-sensitive name), that covariate is excluded from the
+design for that pair only. Other pairs keep the full covariate set.</p>
+<table>
+<thead>
+<tr>
+<th>Collision</th>
+<th>Without exclusion</th>
+<th>With exclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predictor is a covariate</td>
+<td>Predictor residual collapses to ~0 ⇒ <code>constant_predictor</code> <strong>failure</strong>, no estimate</td>
+<td>Finite estimate, identical to omitting that covariate from <code>--covariates</code></td>
+</tr>
+<tr>
+<td>Response is a covariate</td>
+<td>Response residual collapses to ~0 ⇒ <code>degenerate_response</code> <strong>failure</strong>, no estimate and a null <code>r_adjusted</code></td>
+<td>Correct estimate, <code>r_adjusted</code> restored</td>
+</tr>
+</tbody>
+</table>
+<p>Affected rows carry <code>error_kind = self_covariate_excluded</code> (an exception, so the
+row still carries estimates), and the metadata records the mapping under
+<code>self_covariate_exclusions</code>. Dropping the covariate gains one residual degree of
+freedom, so the standard error and p-value match a run that never listed it.</p>
+<p>A row carries exactly one <code>error_kind</code>. When a self-excluded pair also triggers
+an OLS fallback, the row reports <code>logistic_ols_fallback</code>, because that caveat
+changes how the estimate must be read. The exclusion stays recoverable from
+<code>self_covariate_exclusions</code>, and <code>exception_summary</code> still counts it.</p>
+<h4 id="degenerate-covariate-sets">Degenerate covariate sets</h4>
+<p>A covariate set can be unfittable regardless of the variable under test, for
+example a duplicated or constant column that makes <code>[1, covariates…]</code> rank
+deficient. Left alone this fails every pair for the affected response with
+<code>singular_design</code>. Pass <code>--covariate-preflight-auto-remediate</code> (off by default)
+to screen the design and drop the offending columns instead.</p>
+<p>Screening is decided per response column, because fittability depends on which
+samples enter the fit and separation depends on the response values:</p>
+<table>
+<thead>
+<tr>
+<th>Response type</th>
+<th>What runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantitative</td>
+<td>A covariate level seen once, then the rank-revealing phase. The separation test needs a binary response.</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td>A covariate level seen once, then rank <strong>and</strong> separation, the same path GWAS uses.</td>
+</tr>
+</tbody>
+</table>
+<p>The cohort is the samples where the covariates are valid and that response is
+non-missing. Predictor missingness is deliberately not applied, so all
+predictors fitted against a response share one decision. A cohort with no more
+rows than design columns is left alone (that case belongs to <code>--min-samples</code>).
+Dropped columns are logged at WARN and recorded per response in
+<code>covariate_remediations</code>.</p>
+<p>Screening only remediates covariates. A degenerate predictor still fails with
+<code>constant_predictor</code>, and a response the surviving covariates explain in full
+still fails with <code>degenerate_response</code>.</p>
+<h4 id="identifiability-tolerance">Identifiability tolerance</h4>
+<p>Both degeneracy guards compare an axis's residual variation against that axis's
+own total variation. An axis is rejected when</p>
+<div class="highlight"><pre><span></span><code>residual_ss &lt;= centered_ss * n * f64::EPSILON
+</code></pre></div>
+<p>where <code>centered_ss = Σ(v − v̄)²</code>. An axis whose own <code>centered_ss</code> is
+indistinguishable from the rounding error of computing it (a raw-constant
+column at any magnitude) is rejected first. Two consequences:</p>
+<ul>
+<li><strong>The verdict is invariant to units, and to offset while the shifted column is
+  representable.</strong> Near an offset of <code>1e16</code> the spacing between adjacent doubles
+  reaches <code>2</code>, so a <code>sd = 1</code> column is quantized away by the storage of <code>v + c</code>
+  before any tolerance rule sees it. That boundary does not move with cohort
+  size.</li>
+<li><strong>There is a resolution floor at <code>1 − R² ≈ n · f64::EPSILON</code>.</strong> An axis
+  explained by the covariates to better than that precision (about
+  <code>R² &gt; 1 − 1.1e-10</code> at <code>n = 500 000</code>) is reported as degenerate, since no
+  slope can be recovered above the residualization's rounding error.</li>
+</ul>
+<h3 id="correlation-definitions">Correlation definitions</h3>
+<p><code>r_adjusted</code> is a <strong>partial</strong> correlation: both the predictor and the response
+are residualized on the covariate design, and the two residual vectors are
+correlated (Frisch–Waugh). It is deliberately not a semi-partial (<em>part</em>)
+correlation, which residualizes only one axis:</p>
+<div class="highlight"><pre><span></span><code>r_semipartial = r_partial * sqrt(1 - R2(y|Z))
+</code></pre></div>
+<p>where <code>R2(y|Z)</code> is the share of the un-residualized axis's variance explained
+by the covariate design. This is the most common source of apparent
+disagreement with another tool. A partial correlation is consistent with its
+own p-value and with the regression t statistic,
+<code>t = r_adjusted * sqrt(df / (1 - r_adjusted^2))</code>, which should track
+<code>beta / standard_error</code> for the same row. If another implementation's
+<code>r_adjusted</code> implies a <code>t</code> that contradicts its own p-value, or differs from
+pheno-assoc by a constant ratio across every pair sharing the residualized axis,
+it is reporting a semi-partial.</p>
+<p><code>odds_ratio</code> is <code>exp(beta)</code> and is populated only for converged logistic fits.
+Do not line it up against a linear row's <code>beta</code>; they are on different scales.</p>
+<h3 id="per-axis-normalization">Per-axis normalization</h3>
+<p>The two axes are normalized independently. <code>--normalize-predictors</code> and
+<code>--normalize-responses</code> each control z-scoring of the quantitative columns on
+their own axis; binary columns are never z-scored. Both default to <code>true</code>. They
+are separate flags because the axes are symmetric wide inputs that often arrive
+on different scales (for example one axis already rank-inverse-normalized
+upstream).</p>
+<p>Only <code>beta</code> and <code>standard_error</code> (by the same factor) move:</p>
+<table>
+<thead>
+<tr>
+<th><code>--normalize-predictors</code></th>
+<th><code>--normalize-responses</code></th>
+<th>Units of <code>beta</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td>response units per predictor unit</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td>response units per predictor SD</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td>response SD per predictor unit</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td><code>true</code></td>
+<td>response SD per predictor SD</td>
+</tr>
+</tbody>
+</table>
+<p><code>p_value</code>, <code>test_statistic</code> and the correlation columns are scale-invariant
+under all four settings, so per-axis control is a units decision, not a
+statistical one.</p>
+<h3 id="the-scale-of-beta-under-normalization">The scale of <code>beta</code> under normalization</h3>
+<p>Each quantitative axis is z-scored with that column's mean and SD over <strong>all
+non-missing samples in the master intersection cohort</strong>, reported as
+<code>predictor_mean</code> / <code>predictor_sd</code> and <code>response_mean</code> / <code>response_sd</code>. Each pair
+is fit on its own smaller complete-case cohort. Master scoping is deliberate:
+these columns belong to the column, not the pair, so they are the same on every
+row that column appears in, which keeps <code>beta</code> comparable across rows. With a
+per-pair divisor, one predictor (LDL, raw SD 200/40) tested against three
+responses with different missingness and the same true raw effect would give
+<code>beta</code>s of 1.90 / 1.98 / 1.80 instead of 2.00 / 2.00 / 2.00, so sorting by
+<code>beta</code> would partly sort by data-collection artifact.</p>
+<ul>
+<li>Master scoping is the only choice that inverts the z-score exactly:
+  <code>beta / predictor_sd</code> (and <code>* response_sd</code>) recovers the raw coefficient.</li>
+<li>Only the SD divisor is observable, since the intercept absorbs any constant
+  shift. The means are reported for provenance.</li>
+<li>Because dividing before subsetting equals dividing after, <code>beta</code> is exactly
+  the cohort estimate expressed per master SD: <code>beta_z = beta_raw * sd_master</code>.</li>
+</ul>
+<p>A tool that z-scores per pair reports a slightly different <code>beta</code> but agrees on
+the t statistic and p-value. Pass <code>--normalize-predictors false</code> /
+<code>--normalize-responses false</code> to keep an axis in raw units and remove the
+difference. Because the moments describe the column, they do not reveal a pair
+whose cohort is unrepresentative of the master cohort.</p>
+<h3 id="separation-detection">Separation detection</h3>
+<p>When both axes of a pair are binary, separation is decided before the solver
+runs, from the 2×2 cross-tab over the pair's complete-case cohort. An <strong>empty
+cell</strong> means the predictor perfectly separates the response on that side: the
+maximum-likelihood estimate diverges and no finite Wald estimate exists. The
+pair is reported as separated instead of being fitted, and <code>error_details</code>
+carries all four cell counts. This also removes the most expensive fits, since
+binary-trait cost is dominated by IRLS iterations and separated pairs are the
+ones that run to the cap.</p>
+<ul>
+<li>It applies <strong>only when both axes are binary</strong>. A quantitative axis has no 2×2
+  table, so IRLS decides as usual.</li>
+<li><strong>Quasi-separation is not rejected.</strong> A thin but non-empty cell has a finite
+  MLE and is fitted normally.</li>
+<li><strong>A constant axis is not separation.</strong> An empty margin keeps its more
+  specific <code>constant_response</code> / <code>constant_predictor</code> diagnosis.</li>
+</ul>
+<p>The check honours <code>--logistic-ols-fallback</code> as an IRLS-detected separation
+does, so under the default it yields a <code>logistic_ols_fallback</code> row. When that
+fallback is itself an exact fit (the 0/1 response is a deterministic function of
+the 0/1 predictor), the row keeps the label, the separation detail, the
+case/control counts and <code>fisher_p</code>, and nulls <code>beta</code>, <code>standard_error</code>,
+<code>p_value</code>, <code>test_statistic</code>, <code>estimator</code> and the correlation columns. The
+alternative numerics (<code>beta = 1</code>, <code>se = 0</code>, <code>r = 1</code>, p at the floor) would sort
+above every real association. A separated table with real OLS residual
+(predictor = 1 only on controls, for example) still reports the finite
+probability-scale slope. This is distinct from the per-response screening in
+<a href="#degenerate-covariate-sets">Degenerate covariate sets</a>, which tests whether
+the covariate design separates the response.</p>
+<h3 id="correlation-preflight-gate">Correlation preflight gate</h3>
+<p><strong>Off by default, and lossy: read the tradeoff before enabling it.</strong></p>
+<p>Every statistic the gate reads is already computed before a pair's regression
+runs (the unadjusted and adjusted correlations and, for binary×binary pairs,
+Fisher's exact p), so the gate costs comparisons and decides whether the far
+more expensive regression is worth running. Three independent thresholds, each
+off unless set:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Statistic</th>
+<th>Available for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--correlation-gate-adjusted-p T</code></td>
+<td><code>p_adjusted</code>: covariate-adjusted (partial) correlation</td>
+<td>pairs on a run <strong>with covariates</strong></td>
+</tr>
+<tr>
+<td><code>--correlation-gate-unadjusted-p T</code></td>
+<td><code>p_unadjusted</code>: raw Pearson correlation</td>
+<td>effectively every pair</td>
+</tr>
+<tr>
+<td><code>--correlation-gate-fisher-p T</code></td>
+<td><code>fisher_p</code>: two-sided Fisher's exact on the 2×2</td>
+<td>binary×binary pairs only</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1"># Start here: report everything, gate nothing.</span>
+empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span>...
+
+<span class="c1"># The strongest single term. Declines nothing on a run without covariates.</span>
+empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span>...<span class="w"> </span>--correlation-gate-adjusted-p<span class="w"> </span><span class="m">0</span>.10
+
+<span class="c1"># All three OR&#39;d: any one dissenting statistic keeps the pair.</span>
+empiroar<span class="w"> </span>pheno-assoc<span class="w"> </span>...<span class="w"> </span>--correlation-gate-adjusted-p<span class="w"> </span><span class="m">0</span>.10<span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span>--correlation-gate-unadjusted-p<span class="w"> </span><span class="m">0</span>.10<span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span>--correlation-gate-fisher-p<span class="w"> </span><span class="m">0</span>.10
+</code></pre></div>
+<p>Thresholds are on p-values, not correlation magnitudes, because a fixed <code>|r|</code>
+cut means different evidence per pair once complete-case counts differ. A gate
+changes only whether a fit runs, never what it computes: rows it does not touch
+are bit-identical to an ungated run. Both the logistic and the linear path are
+gated. A logistic decline avoids up to 50 IRLS passes while a linear decline
+avoids one direct solve, so expect a smaller speedup on quantitative responses.</p>
+<h4 id="or-semantics-one-dissenting-statistic-keeps-the-pair">OR semantics: one dissenting statistic keeps the pair</h4>
+<p>A pair is declined only when <strong>every configured term that has a value for it</strong>
+agrees there is nothing to find; any single term below its threshold earns the
+fit. A gate on the marginal 2×2 alone discards pairs whose marginal table is
+null while the adjusted fit is significant, which is exactly what one
+dissenting term rescues. A term whose statistic is unavailable for a pair is
+skipped, not counted as agreement.</p>
+<div class="admonition warning">
+<p class="admonition-title">A gate with nothing to read declines nothing</p>
+<p>If none of the configured terms has a value for a pair, the pair is
+<strong>fitted</strong>. The practical case is <code>--correlation-gate-adjusted-p</code> on a run
+with <strong>no covariates</strong>: there is no adjustment to read, so the gate declines
+nothing at all, a full-cost run that looks configured. The <code>p_adjusted</code>
+column is still populated on such a run (an intercept-only design's adjusted
+columns carry its unadjusted values), but the gate deliberately does not
+read it, so a non-null <code>p_adjusted</code> is not evidence that an adjusted gate
+could act. Add <code>--correlation-gate-unadjusted-p</code> if the run may be
+covariate-free. To check, compare <code>parameters.correlation_gate</code> in the
+metadata against the declined-row count: a configured gate with no
+<code>preflight_screened</code> rows is this situation.</p>
+</div>
+<h4 id="choosing-thresholds">Choosing thresholds</h4>
+<p>The safe threshold is a property of the grid, not of the method: a wider
+predictor axis surfaces more real associations, so a threshold that is lossless
+on a small grid can discard findings on a large one.</p>
+<ul>
+<li><strong>Sweep offline from an ungated run.</strong> <code>p_adjusted</code>, <code>p_unadjusted</code> and
+  <code>fisher_p</code> are always output columns, so an ungated run already holds each
+  statistic next to the <code>p_value</code> a gate would have discarded. When sweeping
+  <code>fisher_p</code>, exclude separated and constant-axis rows (<code>error_kind</code> identifies
+  them), because the gate never reads it there.</li>
+<li><strong>Starting point:</strong> about <code>0.25</code> on adjusted-p for grids of tens of thousands
+  of pairs or more; lower values may discard findings. Lowering a threshold does
+  not make a gate safer.</li>
+<li><strong>With covariates</strong>, use <code>--correlation-gate-adjusted-p</code>. Adding the other two
+  declines fewer pairs and buys no extra recall.</li>
+<li><strong>Without covariates</strong>, use <code>--correlation-gate-unadjusted-p</code>, optionally with
+  <code>--correlation-gate-fisher-p</code>.</li>
+<li><strong><code>--correlation-gate-fisher-p</code> alone can discard real findings.</strong> It is exact
+  on small cell counts, so combine it with a correlation term, where OR
+  semantics let it contribute without deciding alone.</li>
+<li>A threshold of exactly <code>1.0</code> is in range (only an exactly-null statistic is
+  declined), unlike <code>--output-min-p</code>, where <code>1.0</code> is rejected.</li>
+</ul>
+<h4 id="what-a-declined-row-contains">What a declined row contains</h4>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error_kind</code></td>
+<td><code>preflight_screened</code></td>
+</tr>
+<tr>
+<td><code>error_details</code></td>
+<td>each statistic that voted, its value, and the threshold it cleared; a term with no value is omitted, not listed as null</td>
+</tr>
+<tr>
+<td><code>p_adjusted</code>, <code>p_unadjusted</code>, <code>fisher_p</code></td>
+<td>present where the pair has them, the evidence for the decision</td>
+</tr>
+<tr>
+<td><code>r_unadjusted</code>, <code>r2_unadjusted</code>, <code>r_adjusted</code>, <code>r2_adjusted</code></td>
+<td>present</td>
+</tr>
+<tr>
+<td><code>n_samples</code>, <code>n_*_cases</code>, <code>n_*_controls</code></td>
+<td>present, so the 2×2 is reconstructible</td>
+</tr>
+<tr>
+<td><code>response_type</code>, <code>predictor_type</code>, <code>response_mean</code>, <code>response_sd</code>, <code>predictor_mean</code>, <code>predictor_sd</code></td>
+<td>present (column properties)</td>
+</tr>
+<tr>
+<td><code>p_value</code>, <code>beta</code>, <code>standard_error</code>, <code>odds_ratio</code>, <code>test_statistic</code>, <code>estimator</code></td>
+<td>null; no model ran</td>
+</tr>
+</tbody>
+</table>
+<p>The gate never produces an OLS fallback: a declined pair is one we chose not to
+estimate. <code>exception_summary</code> and the per-row <code>error_kind</code> aggregate declined
+rows as diagnostics, not failures.</p>
+<h4 id="precedence-separation-and-degeneracy-decide-first">Precedence: separation and degeneracy decide first</h4>
+<p>The gate is consulted only for pairs no stronger verdict claims:</p>
+<table>
+<thead>
+<tr>
+<th>Cross-tab</th>
+<th><code>error_kind</code></th>
+<th><code>p_value</code></th>
+<th><code>fisher_p</code></th>
+<th>Fitted?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No 2×2 (a quantitative axis)</td>
+<td>from fit or gate</td>
+<td>from fit</td>
+<td>null</td>
+<td>gate decides on the correlation terms</td>
+</tr>
+<tr>
+<td>Constant axis (empty margin)</td>
+<td><code>constant_*</code></td>
+<td>null</td>
+<td><code>1.0</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td>Complete separation (empty cell)</td>
+<td><code>separation</code> / <code>logistic_ols_fallback</code></td>
+<td>null / finite OLS p, or null when the OLS fit is exact</td>
+<td>present</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Any term below its threshold</td>
+<td>from fit</td>
+<td>from fit</td>
+<td>present if binary×binary</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Every available term at or above its threshold</td>
+<td><code>preflight_screened</code></td>
+<td>null</td>
+<td>present if binary×binary</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>No configured term available</td>
+<td>from fit</td>
+<td>from fit</td>
+<td>present if binary×binary</td>
+<td><strong>yes</strong> (fails open)</td>
+</tr>
+</tbody>
+</table>
+<p><code>fisher_p</code> is reported on every binary×binary row, but the gate's Fisher term is
+withheld for two degenerate shapes:</p>
+<ul>
+<li><strong>A separated table's Fisher p is bimodal.</strong> <code>(0, 1, 100, 900)</code> gives exactly
+  <code>1.0</code>; the mirrored <code>(100, 100, 0, 900)</code> gives <code>6.4e-86</code>. A gate reading it
+  would give one condition two different <code>error_kind</code>s depending on which side
+  the empty cell sits. As a reported value, a tiny <code>fisher_p</code> beside
+  <code>error_kind = separation</code> (or a <code>logistic_ols_fallback</code> row whose
+  <code>error_details</code> names perfect separation) says where the empty cell is, not
+  that the association is estimable.</li>
+<li><strong>A constant axis has <code>fisher_p</code> exactly <code>1.0</code>.</strong> Since <code>1.0 &gt;= T</code> for every
+  threshold, a gate reading it would relabel every constant-axis pair as
+  declined and replace the precise <code>constant_*</code> diagnosis.</li>
+</ul>
+<p>Quasi-separated pairs are ordinary estimates and are gateable. To read
+<code>fisher_p</code> as evidence, filter out both separation labels:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">fisher_p</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">error_kind</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">&#39;separation&#39;</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">error_kind</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">&#39;logistic_ols_fallback&#39;</span>
+</code></pre></div>
+<p>Fisher's exact is computed for every binary×binary pair so that <code>fisher_p</code>
+describes the pair rather than what a gate did; its cost is well under 1% of fit
+time, and the correlation terms are free because the correlation columns are
+always computed.</p>
+<h2 id="limits-troubleshooting">Limits &amp; troubleshooting</h2>
+<ul>
+<li><strong>Every pair for one response fails with <code>singular_design</code>:</strong> a duplicated
+  or constant covariate column. Pass <code>--covariate-preflight-auto-remediate</code>;
+  see <a href="#drop-covariates-that-make-the-design-unfittable">Covariate screening example</a>.</li>
+<li><strong><code>insufficient_samples</code> rows:</strong> the pair's complete-case cohort is below
+  <code>--min-samples</code>.</li>
+<li><strong>No <code>separation</code> or <code>non_convergence</code> rows despite separated pairs:</strong> the
+  default OLS fallback absorbs them as <code>logistic_ols_fallback</code>. Pass
+  <code>--logistic-ols-fallback false</code>.</li>
+<li><strong>A configured gate declined nothing:</strong> <code>--correlation-gate-adjusted-p</code> on a
+  run without covariates. See
+  <a href="#options-reference">correlation gate options</a>.</li>
+<li><strong>Fewer rows than <code>P × R</code>:</strong> self-pairs are skipped.</li>
+</ul>
+<h3 id="error-kinds">Error kinds</h3>
+<table>
+<thead>
+<tr>
+<th><code>error_kind</code></th>
+<th>Disposition</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>logistic_ols_fallback</code></td>
+<td>exception</td>
+<td>Logistic IRLS failed; OLS fallback ran. Rankable numerics are null when that fallback is an exact fit (complete separation of a 0/1 response by a 0/1 predictor); otherwise the row carries the finite probability-scale estimate</td>
+</tr>
+<tr>
+<td><code>self_covariate_excluded</code></td>
+<td>exception</td>
+<td>The predictor or response is itself a covariate; that covariate was excluded for this pair</td>
+</tr>
+<tr>
+<td><code>insufficient_samples</code></td>
+<td>failure</td>
+<td>Complete-case cohort below <code>--min-samples</code> (or too small to fit)</td>
+</tr>
+<tr>
+<td><code>constant_predictor</code></td>
+<td>failure</td>
+<td>No variation in predictor (or collinear with covariates) over the cohort</td>
+</tr>
+<tr>
+<td><code>constant_response</code></td>
+<td>failure</td>
+<td>No variation in response over the cohort (e.g. all 0 or all 1 for logistic)</td>
+</tr>
+<tr>
+<td><code>degenerate_response</code></td>
+<td>failure</td>
+<td>No <em>residual</em> variation in the response after covariate adjustment, so no slope is identifiable. Covers a raw-constant quantitative response and a response that varies but is fully explained by the covariates</td>
+</tr>
+<tr>
+<td><code>separation</code></td>
+<td>failure</td>
+<td>Perfect/quasi separation in logistic fit (no fallback). Detected by IRLS (weight collapse) or, for a binary predictor against a binary response, up front from the 2×2 table; see <a href="#separation-detection">Separation detection</a></td>
+</tr>
+<tr>
+<td><code>non_convergence</code></td>
+<td>failure</td>
+<td>Iterative fit did not converge (no fallback)</td>
+</tr>
+<tr>
+<td><code>singular_design</code></td>
+<td>failure</td>
+<td>Rank-deficient design matrix</td>
+</tr>
+<tr>
+<td><code>preflight_screened</code></td>
+<td>diagnostic</td>
+<td>The <a href="#correlation-preflight-gate">correlation preflight gate</a> declined the pair, so no model ran. Every estimate is null and <code>error_details</code> names each statistic with its threshold. Emitted on both the logistic and the linear path</td>
+</tr>
+</tbody>
+</table>
+<p>Exception rows carry estimates, except an exact-fit <code>logistic_ols_fallback</code> row,
+which keeps the label and nulls the rankable numerics. Failure rows have null
+estimates. A <strong>diagnostic</strong> row also has null estimates but is not a failure:
+nothing was attempted and nothing went wrong. It is counted in
+<code>diagnostics_per_kind</code> / <code>work_units_with_diagnostics</code> rather than
+<code>work_units_with_failures</code>, so a run that declines most of its grid does not
+read as one that failed most of it.</p>
+<p><code>separation</code> and <code>non_convergence</code> only appear with
+<code>--logistic-ols-fallback false</code>; under the default, an IRLS failure surfaces as
+the <code>logistic_ols_fallback</code> exception.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../gwas/"><code>gwas</code></a>: variant–phenotype association over a ROAR dataset</li>
+<li><a href="../commands/">Commands</a>: every subcommand and its global flags</li>
+<li><a href="../formats/#phenotype-data">Input/Output Formats</a>: wide phenotype table conventions</li>
+<li><a href="../python-api/core/">Python API</a>: configs, running tools, and the shared results reader</li>
+<li><a href="../run-metadata/">Run Metadata</a>: common metadata fields shared by every tool</li>
+<li><a href="https://doi.org/10.1080/01621459.1963.10480682">Lovell (1963)</a>: the Frisch–Waugh–Lovell result underlying covariate residualization for linear regression. The adjusted correlation uses residuals of both axes.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

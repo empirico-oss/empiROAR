@@ -1,0 +1,2854 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/run-metadata/">
+      
+      
+        <link rel="prev" href="../python-api/empiroar-workflows/usage/">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Run Metadata - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#run-metadata" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Run Metadata
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-sidecar-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the run metadata file is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#document-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Document shape
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Document shape">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#envelope-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common metadata fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-specific-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis-specific metadata
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis-specific metadata">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variant-list-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant-list sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result-file-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result file names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading run metadata
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading run metadata">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versioning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-contributors-adding-an-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For contributors: adding an analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-sidecar-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the run metadata file is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#document-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Document shape
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Document shape">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#envelope-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common metadata fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-specific-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis-specific metadata
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analysis-specific metadata">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variant-list-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant-list sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result-file-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result file names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading run metadata
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading run metadata">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versioning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-contributors-adding-an-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For contributors: adding an analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/run-metadata.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="run-metadata">Run metadata</h1>
+<p>The analyses in the <a href="#analysis-catalog">catalog</a> write one <strong>run metadata file</strong>
+next to their results. It records the run ID, annotations, tool version,
+machine, completion status, inputs, parameters, and summary counts. This file
+lets you find and interpret a run without opening its result tables.</p>
+<p>This page explains the metadata format shared by these analyses. The per-command pages
+describe each command's result files.</p>
+<h2 id="where-the-sidecar-is">Where the run metadata file is</h2>
+<div class="highlight"><pre><span></span><code>{output_root}/metadata/{prefix}__{run_id}.jsonl
+{output_root}/logs/{command}_run__{run_id}.log
+</code></pre></div>
+<ul>
+<li>One file per run, one JSON object on one line.</li>
+<li><code>{prefix}</code> identifies the analysis (see <a href="#analysis-catalog">the catalog</a>); the
+  <code>__</code> separator is part of the name.</li>
+<li>The CLI generates a UUID for each run by default and uses the same ID in the
+  run metadata file and log.</li>
+<li><code>{output_root}</code> is usually the command's <code>--output</code>. The exceptions are in the
+  catalog.</li>
+</ul>
+<p>Run metadata files are written under the result root,
+subject to the command's output restrictions.</p>
+<p>For example, if <code>ld-prune</code> runs with <code>--output /results/ld-prune</code> and generates
+the ID <code>8bf76aa8-e6d7-4cea-a244-bc8945145320</code>, it writes
+<code>/results/ld-prune/metadata/ld_prune_run__8bf76aa8-e6d7-4cea-a244-bc8945145320.jsonl</code>
+and <code>/results/ld-prune/logs/ld_prune_run__8bf76aa8-e6d7-4cea-a244-bc8945145320.log</code>.</p>
+<h2 id="document-shape">Document shape</h2>
+<p>The metadata document has common fields describing the run and an
+<code>analysis_specific</code> object containing results and settings for that analysis.
+The common fields are shared by all analyses; <code>analysis_specific</code> contains
+the fields unique to each analysis.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;metadata_schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;parameter_resolution&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r2_threshold&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;parameter&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;origin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;explicit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cli&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;analysis_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ld-prune&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;run_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;8bf76aa8-e6d7-4cea-a244-bc8945145320&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;created_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-01-01T00:00:00Z&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;output_root&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/results/ld-prune&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;duration_seconds&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">12.5</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tool_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.3.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;git_commit_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc123def456&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;machine_info&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;os&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;linux&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;arch&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;x86_64&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;num_cpus&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;cpu_info&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;blas_backend&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Intel MKL (static)&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;total_ram_gb&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">64.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;ukb&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;eur&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EUR pruning for PCA&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ok&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;analysis_specific&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;genetic_data_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/data/cohort.roar&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;output_dir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/results/ld-prune&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;r2_threshold&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;window_kb&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;window_variants&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;...&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;sample_sets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;sample_set_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EUR&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;total_input&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;total_kept&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;...&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="envelope-fields">Common metadata fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Always present</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata_schema_version</code></td>
+<td>yes</td>
+<td>Always <code>3</code>. Readers reject documents without it.</td>
+</tr>
+<tr>
+<td><code>analysis_type</code></td>
+<td>yes</td>
+<td>Which analysis wrote the document (for example <code>gwas</code>, <code>ld-prune</code>, <code>meta_ivw_fe</code>).</td>
+</tr>
+<tr>
+<td><code>run_id</code></td>
+<td>yes</td>
+<td>The run's id; also the suffix of the file name.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>yes</td>
+<td>RFC 3339 time the run started.</td>
+</tr>
+<tr>
+<td><code>output_root</code></td>
+<td>yes</td>
+<td>Output directory containing this run's <code>metadata/</code> folder.</td>
+</tr>
+<tr>
+<td><code>duration_seconds</code></td>
+<td>yes</td>
+<td>Wall-clock seconds from run start to the run metadata file write: setup, input loading, compute, and output finalization. For a failed run, the time until the failure.</td>
+</tr>
+<tr>
+<td><code>tool_version</code>, <code>git_commit_hash</code></td>
+<td>yes</td>
+<td>The empiROAR build that ran.</td>
+</tr>
+<tr>
+<td><code>machine_info</code></td>
+<td>yes</td>
+<td>OS, architecture, CPU count and model, BLAS backend, total RAM.</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>yes</td>
+<td>From <code>--tags</code>; <code>[]</code> when none were given.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>From <code>--description</code>; absent when not given.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>yes</td>
+<td><code>ok</code>, <code>completed_with_failures</code>, or <code>failed</code>. See <a href="#status">Status</a>.</td>
+</tr>
+<tr>
+<td><code>error_totals</code></td>
+<td>no</td>
+<td>Counts of analysis tasks with exceptions, failures, or diagnostics, grouped by kind. Reported by GWAS, WGR, pheno-assoc, and pairwise MR. Details are in <code>analysis_specific.error_summary</code>.</td>
+</tr>
+<tr>
+<td><code>resource_profile</code></td>
+<td>no</td>
+<td>Memory and CPU summary. Present when <code>--resource-profile</code> was set.</td>
+</tr>
+<tr>
+<td><code>parameter_resolution</code></td>
+<td>yes</td>
+<td>Effective parameter values and inputs, including whether they were supplied explicitly, defaulted, or derived. Present even for failed runs; <code>[]</code> if none were recorded. The startup log displays the same information, grouped into parameters and inputs and sorted by name.</td>
+</tr>
+<tr>
+<td><code>analysis_specific</code></td>
+<td>yes</td>
+<td>Settings, summary counts, and other details specific to the analysis; documented in its schema.</td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>parameter_resolution</code> entry has <code>name</code>, <code>kind</code> (<code>parameter</code> or <code>input</code>),
+<code>value</code> (any JSON value), and <code>origin</code> (<code>explicit</code>, <code>default</code>, or <code>derived</code>).
+<code>source</code> (<code>cli</code> or <code>python</code>) is present only when <code>origin</code> is <code>explicit</code>.
+<code>derived_from</code> (parent names, in stored order) is present only when <code>origin</code>
+is <code>derived</code>.</p>
+<p>GWAS also writes <code>analysis_specific.resolved_strategy</code>. That object states the
+path the run will take (score versus Fisher's exact, Firth versus SPA, LOCO,
+inline meta, consistent-test-type) and lists explicit flags the resolved
+configuration ignored, in CLI spelling (<code>--firth-threshold</code>). The startup log
+prints the trait type, the first test, and the correction after the parameter
+banner. It adds a feature line only when that feature is on, or when it was
+requested and could not run. A default-off feature stays in this object and is
+omitted from the log. The log warns on each inert flag.
+When <code>--trait-type</code> is omitted, the block says <code>auto-detect</code> and states the
+binary path; a quantitative cohort is resolved only after phenotypes load, so
+that startup block is the binary default rather than the path the rows will
+take.</p>
+<p>GWAS writes <code>analysis_specific.scheduling</code> when <code>--phenotype-batch-size</code> or
+<code>--memory-budget</code> was given. A run with neither flag omits the key. The object has three
+parts, each present under its own rule:</p>
+<ul>
+<li><code>estimated</code> is the decision made before the scan. It is present whenever
+  <code>scheduling</code> is, even if the run failed or had nothing to scan. The one
+  exception is a <code>--memory-budget</code> run that failed before its budget was
+  decided, for example on an unreadable input; that
+  failed sidecar has no <code>scheduling</code>.<ul>
+<li><code>source</code>: <code>explicit</code> (<code>--phenotype-batch-size</code>), <code>budget</code>
+  (<code>--memory-budget</code> with a size), or <code>auto</code> (<code>--memory-budget auto</code>).</li>
+<li><code>width</code>: the width chosen. This is the <code>--phenotype-batch-size</code> value,
+  or the widest slice the budget fits over every resolved phenotype. It
+  is not clamped to the phenotypes with unwritten partitions.</li>
+<li>For <code>budget</code> and <code>auto</code> only: <code>budget_bytes</code>, <code>baseline_bytes</code>,
+  <code>per_phenotype_bytes</code>, and <code>availability_pass_bytes</code>. All include the
+  allocator factor. The estimated scan peak is exactly
+  <code>baseline_bytes + width * per_phenotype_bytes</code>. The run's estimated
+  peak is the larger of that and <code>availability_pass_bytes</code>, the setup
+  pass that reads phenotype availability. An explicit width is not
+  estimated, so it has none of the four.</li>
+</ul>
+</li>
+<li><code>executed</code> describes the completed scan over phenotypes with partitions to
+  write. It is absent if the run failed or planned no slices.<ul>
+<li><code>width</code>: the chosen width clamped to those phenotypes.</li>
+<li><code>slice_count</code>: at least 1.</li>
+<li><code>genotype_passes</code>: the slices that decoded a genotype block. It is below
+  <code>slice_count</code> when a slice's phenotypes load no value or have no block
+  on a planned chromosome.</li>
+</ul>
+</li>
+<li><code>observed</code> is present only beside <code>executed</code>, with <code>--resource-profile</code>.
+  It is absent if the run decoded no blocks, even when the sampler ran.
+  <code>peak_rss_bytes</code> is the envelope's <code>resource_profile.mem_resident_max_gib</code> in bytes. The
+  sampler runs from the end of setup (inputs opened, phenotype availability read, existing
+  partitions checked) through the scan, compaction, and inline meta replay,
+  and takes its first sample when it starts. The availability pass is not
+  sampled, so <code>peak_rss_bytes</code> is a lower bound on the peak of that window,
+  not of the whole run.</li>
+</ul>
+<p><code>parameter_resolution</code> has a <code>memory_budget</code> entry only when <code>--memory-budget</code>
+was given (<code>48GiB</code> or <code>auto</code>).
+That entry is how a budgeted run that failed before its budget was decided,
+and so has no <code>scheduling</code>, still names its budget.</p>
+<p>A budgeted run, and a later run with <code>--phenotype-batch-size 2</code> and
+<code>--write-mode append-skip-existing</code> when only one phenotype has unwritten
+partitions:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;scheduling&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;estimated&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;budget&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;budget_bytes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">439157680</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;baseline_bytes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">439134168</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;per_phenotype_bytes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">15675</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;availability_pass_bytes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">439114145</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;executed&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;slice_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;genotype_passes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;scheduling&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;estimated&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;explicit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;executed&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;slice_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;genotype_passes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Each GWAS <code>analysis_specific.sample_sets[]</code> entry can carry <code>phenotype_stats</code>,
+one object per phenotype, sorted by <code>phenotype_id</code>. An entry has
+<code>phenotype_id</code>, <code>results_count</code>, <code>n_score_tests</code>, <code>n_spa_tests</code>,
+<code>n_firth_regressions</code>, <code>n_fisher_exact</code>, <code>n_fisher_exact_by_route</code>, and
+<code>n_linear_regressions</code>; every key is always written. The counters use the same
+terminal <code>regression_type</code> buckets as the sample set's <code>regression_stats</code>, and
+<code>n_fisher_exact_by_route</code> has the same five fields (<code>few_samples</code>,
+<code>called_cell</code>, <code>sparse_correction</code>, <code>failed_fit</code>, <code>no_null_model</code>).
+<code>results_count</code> counts every row written for the phenotype, including rows
+whose <code>regression_type</code> has no counter. <code>phenotype_stats</code> is absent when the
+sample set wrote no rows, and on a document written before the field. The
+end-of-run summary in the GWAS log does not list phenotypes; this field is
+where the per-phenotype counts are.</p>
+<p>GWAS writes <code>analysis_specific.error_message</code> only on a <code>failed</code> run. It holds
+the text of the error that ended the run. A run that finished omits it.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasResults</span>
+
+<span class="n">meta</span> <span class="o">=</span> <span class="n">GwasResults</span><span class="o">.</span><span class="n">from_path</span><span class="p">(</span><span class="s2">&quot;/results/gwas&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">run_id</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">stats</span> <span class="ow">in</span> <span class="n">meta</span><span class="o">.</span><span class="n">analysis_specific</span><span class="o">.</span><span class="n">sample_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">phenotype_stats</span> <span class="ow">or</span> <span class="p">[]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">phenotype_id</span><span class="p">,</span> <span class="n">stats</span><span class="o">.</span><span class="n">results_count</span><span class="p">,</span> <span class="n">stats</span><span class="o">.</span><span class="n">n_fisher_exact</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">meta</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">&quot;failed&quot;</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">analysis_specific</span><span class="o">.</span><span class="n">error_message</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="analysis-specific-metadata">Analysis-specific metadata</h3>
+<p>Analysis-specific metadata is placed under the <code>analysis_specific</code> key. This object always has the following keys at a minimum:</p>
+<ul>
+<li>inputs</li>
+<li>parameters</li>
+</ul>
+<p>Most tools include additional summary statistics under the <code>analysis_specific</code> key:</p>
+<table>
+<thead>
+<tr>
+<th>Analysis</th>
+<th>Summary fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gwas, wgr</td>
+<td><code>sample_sets</code> (per-cohort counts and timings), <code>global_sample_intersection</code>, <code>error_summary</code>, and the variant-filtering blocks. GWAS <code>parameters.output_columns</code> lists the columns a subset run wrote, in catalog order, including the Hive partition keys. Absent means every column that version writes. <code>parameters.min_case_count</code>, <code>parameters.min_case_count_overrides</code>, <code>parameters.min_control_count</code>, and <code>parameters.min_control_count_overrides</code> are omitted when unset. <code>parameters.min_qt_samples</code> is the quantitative complete-sample floor (default 3). GWAS <code>gated_sample_sets</code> lists ancestries whose every requested binary phenotype was declined, and is omitted when empty. GWAS <code>scheduling</code> records the phenotype slice width chosen before the scan, the slices it ran, and the sampled peak; it is omitted unless <code>--phenotype-batch-size</code> or <code>--memory-budget</code> was given (see above). GWAS <code>sample_sets[].phenotype_stats</code> holds per-phenotype row counts, and <code>error_message</code> is written on a failed run (see above).</td>
+</tr>
+<tr>
+<td>ld</td>
+<td><code>summary</code> (pair counts) and <code>skipped_partitions</code> (sharded chromosomes left unread)</td>
+</tr>
+<tr>
+<td>ld-prune</td>
+<td><code>sample_sets</code> (kept / pruned per sample set and chromosome; each chromosome row records the <code>prune_in_path</code> / <code>prune_out_path</code> / <code>clusters_path</code> receipts it actually wrote, relative to the metadata document's <code>output_root</code>, empty when nothing was written) and <code>skipped_partitions</code></td>
+</tr>
+<tr>
+<td>ld-clump</td>
+<td><code>units</code> (one entry per sample set and phenotype; a skipped unit has an empty <code>parquet_path</code>) and <code>skipped_units</code></td>
+</tr>
+<tr>
+<td>pca, pca-project, grm</td>
+<td><code>summary</code> (samples, components or markers, variants used)</td>
+</tr>
+<tr>
+<td>meta</td>
+<td><code>cohorts</code>, counters, <code>error_message</code> on failure</td>
+</tr>
+<tr>
+<td>variant-qc</td>
+<td><code>summary</code>: <code>n_variants_processed</code>, <code>n_metric_rows</code> (rows computed), <code>n_sample_sets</code>, <code>processing_time_ms</code>, <code>rows_written</code> and <code>skipped_partitions</code> (the write outcome; a skipped partition is not in <code>rows_written</code>)</td>
+</tr>
+<tr>
+<td>sample-qc</td>
+<td><code>summary</code>: <code>n_variants_processed</code>, <code>n_variants_complemented</code> (rows whose hom-alt calls are implicit), <code>n_variants_without_alleles</code>, <code>variants_by_allele_type</code>, <code>n_sample_sets</code>, <code>rows_written</code>, <code>skipped_sample_sets</code>, <code>processing_time_ms</code>, and the accumulator plan (<code>accumulator_slots</code>, <code>accumulator_slot_bytes</code>, <code>memory_budget_bytes</code>, <code>memory_budget_source</code>)</td>
+</tr>
+<tr>
+<td>multicombo</td>
+<td><code>summary</code>: <code>n_combos</code>, <code>n_written</code>, <code>n_skipped_absent</code>, <code>n_skipped_multiallelic_swap</code> (a variant stored only swapped at a split multiallelic site; the two skip counts sum to the summary line's skipped count), <code>n_remapped</code>, <code>n_terms_swapped</code>, <code>n_palindromic_swap</code>, <code>n_conditions_dropped</code>, <code>n_high_null</code>, and the first 100 names in <code>skipped_absent_names</code>, <code>remapped_names</code>, <code>high_null_names</code>. Remap counts cover written combos only, and <code>n_remapped</code> counts combos, not terms; high-null is more than 10% of samples null. Present on the <code>failed</code> sidecar of a run whose every combo was skipped; that run writes no dataset, and under <code>--write-mode overwrite</code> it removes the earlier one, so <code>{output}</code> holds only the manifest and run files. Per-combo detail is in <code>{output}/_empiroar/multicombo_manifest.parquet</code>.</td>
+</tr>
+<tr>
+<td>gwas-conditional, pheno-assoc, pairwise MR</td>
+<td>See the <a href="#analysis-catalog">analysis catalog</a> for schema and Python reader availability. Conditional run metadata does not record case-count skips.</td>
+</tr>
+</tbody>
+</table>
+<p>The loaded GWAS variant-id vector is never copied into the run metadata file payload,
+<code>parameter_resolution</code>, or the run log. A GWAS variant filter records a path
+when the list was a file, or <code>inline</code> when it was not, plus the loaded count.</p>
+<h4 id="variant-list-sources">Variant-list sources</h4>
+<p><code>inputs.variant_list_sources</code> records which variant list each analysis sample
+set read, one entry per sample set. <code>pca</code> and <code>grm</code> write it when <code>--variants</code>
+is given. <code>gwas</code> writes it when <code>--variant-list</code> is given, including a
+per-sample-set <code>--variant-list-override</code>. <code>wgr</code> writes it when
+<code>--variants</code> or a cohort allowlist is given. It is omitted otherwise.
+<code>variant-filter</code> writes no run sidecar, so its dataset <code>metadata.json</code> keeps
+only the value passed. Each entry has these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analysis_sample_set_id</code></td>
+<td>The analysis sample set the entry served. <code>all_samples</code> for a GWAS or WGR run with one implicit cohort. Omitted for a single-cohort command that has no sample-set id (<code>pca</code>, <code>grm</code>).</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>file</code> (a variant-list file), <code>prune_root</code> (an <code>ld-prune</code> output root), <code>prune_partition</code> (one <code>sample_set_id=</code> partition of that root), or <code>inline</code> (ids passed directly).</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>The value the user passed. Inline ids are never recorded; their <code>path</code> is <code>inline</code>.</td>
+</tr>
+<tr>
+<td><code>partition_sample_set_id</code></td>
+<td>The <code>ld-prune</code> partition read. Omitted for a file or inline ids.</td>
+</tr>
+<tr>
+<td><code>owner_run_ids</code></td>
+<td>The <code>ld-prune</code> runs whose receipts were read, sorted. Omitted when empty (a file or inline ids).</td>
+</tr>
+<tr>
+<td><code>resolved_file_count</code></td>
+<td>Files read: 1 for a file, the receipt count for a prune source, 0 for inline ids.</td>
+</tr>
+<tr>
+<td><code>id_count</code></td>
+<td>Distinct variant ids after deduplication.</td>
+</tr>
+<tr>
+<td><code>id_digest</code></td>
+<td>A digest of the deduplicated ids that does not depend on their order.</td>
+</tr>
+</tbody>
+</table>
+<p><code>id_digest</code> is 16 lowercase hex characters, zero-padded. To compute it, take
+the FNV-1a-64 hash of each deduplicated id's UTF-8 bytes (offset basis
+<code>0xcbf29ce484222325</code>, prime <code>0x100000001b3</code>) and add the hashes as unsigned
+64-bit integers, letting the sum wrap. An empty list gives
+<code>0000000000000000</code>. Two runs with the same <code>path</code> but different digests read
+different lists, for example because a later <code>ld-prune</code> run changed the root.</p>
+<p>Analysis schemas reference the entry as
+<code>run_metadata_envelope.schema.json#/$defs/VariantListSourceProvenance</code>. Python
+reads it as <code>VariantListSourceProvenance</code> from
+<code>empiroar.results.records.metadata</code>.</p>
+<h2 id="status">Status</h2>
+<table>
+<thead>
+<tr>
+<th><code>status</code></th>
+<th>What happened</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok</code></td>
+<td>The run finished without recorded task failures. Informational diagnostics, including skipped analyses, may still be present.</td>
+<td>Use the results.</td>
+</tr>
+<tr>
+<td><code>completed_with_failures</code></td>
+<td>The run finished, but at least one work unit failed (<code>error_totals.work_units_with_failures &gt; 0</code>). Results exist for the rest.</td>
+<td>Inspect <code>analysis_specific.error_summary</code> before using the results.</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>The run hit an error after its id was assigned. <code>analysis_specific</code> holds the inputs and configured parameters; summary fields are empty or absent. With a new run ID, a rerun refused by an existing-output check inside the session gets its own failed metadata file and leaves the earlier document intact. A GWAS failure also records the error text in <code>analysis_specific.error_message</code>.</td>
+<td>Read the error in the run log, and for GWAS in <code>analysis_specific.error_message</code>. For existing-output conflicts, see <a href="../configuration/#write-modes">Write modes</a>.</td>
+</tr>
+<tr>
+<td>no run metadata file</td>
+<td>The run failed before opening its metadata session, the command writes no run metadata file, or the process was killed before the terminal write. For example, <code>grm</code> can refuse existing output before writing metadata.</td>
+<td>Check the command's exit status and any run log. A missing file is not the same as <code>status=failed</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>A metadata file can describe a failed run; check <code>status</code> before using the results.</p>
+<p>An <code>insufficient_cases</code> diagnostic does not change <code>status</code>. <code>gwas</code> and <code>wgr</code>
+record it when <code>--min-case-count</code> or <code>--min-control-count</code> skips a binary
+(sample set, phenotype) pair. The diagnostic includes the observed <code>n_cases</code> and <code>n_controls</code>, identified
+by <code>payload_kind: case_count_gate</code>. <code>threshold</code> and
+<code>threshold_source</code> (<code>global</code> or <code>override</code>) are the case threshold and are
+omitted when the case side did not fire. <code>gate</code> is <code>case</code>, <code>control</code>, or
+<code>both</code>, and may be omitted. A control skip also stores <code>min_control_count</code> and
+<code>min_control_count_source</code>. <code>kind</code> stays <code>insufficient_cases</code>; a consumer that
+matches <code>kind</code> against a private list of known strings will not recognize it.
+WGR writes one record per skipped pair. GWAS writes one per genetic chromosome,
+with the same payload. Conditional-analysis metadata does not record this diagnostic.</p>
+<p>A GWAS <code>loco_skip</code> failure carries a payload (<code>payload_kind</code> <code>loco_skip</code>) whose
+<code>cause</code> says why the pair had no usable LOCO offsets. <code>partition_absent</code> and
+<code>search_path_empty</code> are missing offsets: the sample set has no partition for
+the phenotype on a required chromosome, or nothing under its LOCO search path
+matched any requested pair (or the set has no LOCO root while other sets in the
+run have one, even when the case gate leaves those sets nothing to load). <code>no_sample_overlap</code> is also a missing offset: the partitions exist,
+but on a required chromosome none of the set's samples appears in them, as when
+the offsets are keyed on other sample ids. By default a missing offset
+fails the run, so these three causes appear only under <code>--allow-missing-loco-offsets</code>
+(<code>parameters.allow_missing_loco_offsets</code>). <code>below_min_samples</code> is a sparse
+partition: every partition exists, but fewer samples than <code>--min-qt-samples</code>
+have a finite offset. It is recorded, with or without the flag, and does not
+fail the run.</p>
+<p>GWAS <code>analysis_specific.gated_sample_sets</code> is an array of
+<code>{sample_set_id, n_pairs}</code>. An entry means every requested binary phenotype in
+that ancestry was declined, so the LOCO offset load for that ancestry was
+skipped. <code>n_pairs</code> is at least 1. The field is omitted when no ancestry was
+fully gated. It is stored directly under <code>analysis_specific</code>, separate from
+<code>error_summary</code>. WGR does not write this field.</p>
+<h2 id="result-file-names">Result file names</h2>
+<p>Partitioned result tables are written as Hive directories
+(<code>sample_set_id=&lt;ID&gt;/phenotype_id=&lt;ID&gt;/chrom=&lt;CHR&gt;/</code> and similar). Each
+partition a run writes holds one file named after the run:</p>
+<div class="highlight"><pre><span></span><code>&lt;partition&gt;/&lt;run_id&gt;-part-001.parquet
+</code></pre></div>
+<p><code>&lt;run_id&gt;</code> is the run ID recorded in the sidecar beside the partitions. The file
+name identifies the run that wrote it without opening the file or the metadata. <code>001</code>
+is the part index, zero-padded to at least three digits, and always <code>001</code> today.
+<code>gwas</code>, <code>meta</code> (standalone and inline <code>--meta-output-dir</code>, using the meta
+session's own run id), <code>pheno-assoc</code>, <code>experimental mr</code> (both tables carry the
+same session run id) write this layout.</p>
+<p>Several runs can write into one output root, and a partition can hold files
+from different runs, for example partitions an earlier <code>append-skip-existing</code>
+run wrote. Readers treat every <code>*.parquet</code> file in a partition directory as part
+of that partition: the typed results readers (<code>GwasResults</code>, <code>MetaResults</code>,
+<code>PhenoAssocResults</code>, <code>MrResults</code>, and so on) and any Hive-partitioned parquet
+reader (PyArrow, Polars, DuckDB) return the union of all files. Metadata
+lookup is separate: <code>results.metadata.get(run_id)</code> addresses one run's sidecar
+and does not filter the rows read, so selecting one run's rows is not a
+file-name operation. To keep runs apart, write each to its own <code>--output</code>.</p>
+<p>No write mode adds one run's file beside another run's inside a partition it
+writes: <code>error-if-exists</code> refuses a planned partition that already exists,
+<code>append-skip-existing</code> leaves it untouched and writes only the missing ones, and
+<code>overwrite</code> replaces it.</p>
+<h2 id="analysis-catalog">Analysis catalog</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th><code>analysis_type</code></th>
+<th>File name</th>
+<th><code>output_root</code></th>
+<th>Python reader</th>
+<th>Schema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gwas</code></td>
+<td><code>gwas</code></td>
+<td><code>gwas_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>GwasResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/gwas_run_metadata.schema.json">GWAS</a></td>
+</tr>
+<tr>
+<td><code>gwas-conditional</code></td>
+<td><code>gwas-conditional</code></td>
+<td><code>gwas_conditional_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>GwasConditionalResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/gwas_conditional_run_metadata.schema.json">Conditional GWAS</a></td>
+</tr>
+<tr>
+<td><code>gwas-conditional-loci</code></td>
+<td><code>gwas_conditional_loci</code></td>
+<td><code>conditional_loci_run__{id}.jsonl</code></td>
+<td><code>{output}/conditional_loci/{label}_{pheno}_{sample_set}_{id}</code> (the run root the entry point returns)</td>
+<td>—</td>
+<td>No published schema</td>
+</tr>
+<tr>
+<td><code>wgr</code></td>
+<td><code>wgr</code></td>
+<td><code>wgr_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>WgrResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/wgr_run_metadata.schema.json">WGR</a></td>
+</tr>
+<tr>
+<td><code>meta</code> (and inline <code>gwas --meta-output-dir</code>)</td>
+<td><code>meta_ivw_fe</code> or <code>meta_ivw_re_dl</code></td>
+<td><code>meta_ivw_fe__{id}.jsonl</code> or <code>meta_ivw_re_dl__{id}.jsonl</code></td>
+<td><code>--output</code> (or <code>--meta-output-dir</code>)</td>
+<td><code>MetaResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/meta_run_metadata.schema.json">Meta-analysis</a></td>
+</tr>
+<tr>
+<td><code>pheno-assoc</code></td>
+<td><code>pheno_assoc</code></td>
+<td><code>pheno_assoc_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>PhenoAssocResults</code></td>
+<td>No published schema</td>
+</tr>
+<tr>
+<td><code>experimental mr</code></td>
+<td><code>causal_pairwise_mr</code></td>
+<td><code>causal_pairwise_mr__{id}.jsonl</code></td>
+<td>the run root (<code>--output</code>)</td>
+<td><code>MrResults</code></td>
+<td>No published schema</td>
+</tr>
+<tr>
+<td><code>experimental gwas-filter</code></td>
+<td><code>gwas_filter</code></td>
+<td><code>gwas_filter_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>GwasFilterResults</code></td>
+<td>No published schema</td>
+</tr>
+<tr>
+<td><code>experimental hail-filter</code></td>
+<td><code>hail_filter</code></td>
+<td><code>hail_filter_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td>—</td>
+<td>No published schema</td>
+</tr>
+<tr>
+<td><code>experimental finemap-susiex</code></td>
+<td><code>finemap_susiex</code></td>
+<td><code>finemap_susiex_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>SusiexResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/finemap_susiex_run_metadata.schema.json">SuSiEx</a></td>
+</tr>
+<tr>
+<td><code>experimental multicombo</code></td>
+<td><code>multicombo</code></td>
+<td><code>multicombo_run__{id}.jsonl</code></td>
+<td><code>--output</code> (the composite roar dataset)</td>
+<td><code>MulticomboResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/multicombo_run_metadata.schema.json">Multicombo</a></td>
+</tr>
+<tr>
+<td><code>ld</code></td>
+<td><code>ld</code></td>
+<td><code>ld_run__{id}.jsonl</code></td>
+<td>parent directory of a single-file <code>--output</code>; the directory itself when partitioned</td>
+<td><code>LdPairsResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/ld_run_metadata.schema.json">LD</a></td>
+</tr>
+<tr>
+<td><code>ld-prune</code></td>
+<td><code>ld-prune</code></td>
+<td><code>ld_prune_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>LdPruneResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/ld_prune_run_metadata.schema.json">LD pruning</a></td>
+</tr>
+<tr>
+<td><code>ld-clump</code></td>
+<td><code>ld-clump</code></td>
+<td><code>ld_clump_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>LdClumpResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/ld_clump_run_metadata.schema.json">LD clumping</a></td>
+</tr>
+<tr>
+<td><code>pca</code></td>
+<td><code>pca</code></td>
+<td><code>pca_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>PcaResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/pca_run_metadata.schema.json">PCA</a></td>
+</tr>
+<tr>
+<td><code>pca-project</code></td>
+<td><code>pca-project</code></td>
+<td><code>pca_project_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>PcaProjectResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/pca_project_run_metadata.schema.json">PCA projection</a></td>
+</tr>
+<tr>
+<td><code>grm</code></td>
+<td><code>grm</code></td>
+<td><code>grm_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>GrmResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/grm_run_metadata.schema.json">GRM</a></td>
+</tr>
+<tr>
+<td><code>variant-qc</code></td>
+<td><code>variant-qc</code></td>
+<td><code>variant_qc_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>VariantQcResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/variant_qc_run_metadata.schema.json">Variant QC</a></td>
+</tr>
+<tr>
+<td><code>sample-qc</code></td>
+<td><code>sample-qc</code></td>
+<td><code>sample_qc_run__{id}.jsonl</code></td>
+<td><code>--output</code></td>
+<td><code>SampleQcResults</code></td>
+<td><a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/sample_qc_run_metadata.schema.json">Sample QC</a></td>
+</tr>
+</tbody>
+</table>
+<p>Each tool-specific schema has a <code>$ref</code> to the
+<a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json">shared envelope schema</a>.
+To validate a run's metadata, register the shared schema alongside the
+tool-specific schema.</p>
+<p><code>convert</code>, <code>variant-filter</code>, <code>sample</code>, and <code>burden</code> write a dataset catalog
+(<code>metadata.json</code> inside the ROAR dataset); run-level metadata recording will be added in a future release. <code>king</code>,
+<code>grm-gather</code> and <code>otel-trace</code> write no run metadata.</p>
+<h2 id="reading-run-metadata">Reading run metadata</h2>
+<h3 id="python">Python</h3>
+<p>Use the <code>run_id</code> on the handle returned by <code>config.run()</code> to read that run's
+metadata.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">PcaConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">PcaResults</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">PcaConfig</span><span class="p">(</span>
+    <span class="s2">&quot;/data/cohort.roar&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;/results/pca&quot;</span><span class="p">,</span>
+    <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;ancestry-v1&quot;</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Ancestry PCs for the EUR cohort&quot;</span><span class="p">,</span>
+    <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;ukb&quot;</span><span class="p">,</span> <span class="s2">&quot;eur&quot;</span><span class="p">],</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">PcaResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+<span class="n">meta</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">)</span>  <span class="c1"># typed PcaRunMetadata</span>
+<span class="n">meta</span><span class="o">.</span><span class="n">status</span>  <span class="c1"># &quot;ok&quot;</span>
+<span class="n">meta</span><span class="o">.</span><span class="n">analysis_specific</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">k</span>
+<span class="n">meta</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>  <span class="c1"># the document exactly as written</span>
+
+<span class="n">results</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">list_files</span><span class="p">()</span>  <span class="c1"># every run metadata file of this analysis under the root</span>
+</code></pre></div>
+<ul>
+<li><code>metadata.get(run_id)</code> raises <code>FileNotFoundError</code> when no run metadata file exists for
+  that id. For meta, it looks for both methods' files and raises <code>ValueError</code> if
+  both exist for one id.</li>
+<li><code>to_dict()</code> reproduces the document key for key; keys the writer left out are
+  also absent.</li>
+<li>Readers raise <code>ValueError</code> on documents without <code>metadata_schema_version: 3</code> and <code>parameter_resolution</code>.</li>
+<li>For <code>experimental mr</code>, a run that failed before writing any table has no
+  <code>mr_results/</code> directory: use <code>MrResults.from_path(run_root).metadata.get(run_id)</code>.</li>
+</ul>
+<h3 id="shell">Shell</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Status of every run under an output</span>
+<span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>/results/ld-prune/metadata/*.jsonl<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;[.run_id, .status, .created_at] | @tsv&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$f</span><span class="s2">&quot;</span>
+<span class="k">done</span>
+
+<span class="c1"># Parameters of one run</span>
+jq<span class="w"> </span><span class="s1">&#39;.analysis_specific.parameters&#39;</span><span class="w"> </span>/results/ld-prune/metadata/ld_prune_run__8bf76aa8-e6d7-4cea-a244-bc8945145320.jsonl
+</code></pre></div>
+<h2 id="versioning">Versioning</h2>
+<ul>
+<li><code>metadata_schema_version</code> is <code>3</code> for every analysis; readers reject other
+  versions.</li>
+<li>The schemas are strict: a document with an extra key fails validation. The
+  Python readers ignore unknown keys when reading, so a newer writer does not
+  break an older reader, but a test in the repository fails if the Python
+  dataclasses stop reading a field the Rust writer emits.</li>
+</ul>
+<h2 id="for-contributors-adding-an-analysis">For contributors: adding an analysis</h2>
+<ol>
+<li>Define a <code>RunKind</code> constant next to the payload type:
+   <code>pub const MY_RUN: RunKind = RunKind::new("my-analysis", "my_analysis_run");</code></li>
+<li>
+<p>Open the session as soon as the run id and output root are known, with the
+   command's result write mode, and run the work through it:</p>
+<div class="highlight"><pre><span></span><code><span class="n">RunSession</span><span class="p">::</span><span class="n">open</span><span class="p">(</span><span class="n">MY_RUN</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">annotations</span><span class="p">.</span><span class="n">clone</span><span class="p">(),</span><span class="w"> </span><span class="n">output_root</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">write_mode</span><span class="p">)</span><span class="o">?</span>
+<span class="w">    </span><span class="p">.</span><span class="n">run</span><span class="p">(</span>
+<span class="w">        </span><span class="o">|</span><span class="n">session</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">do_work</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="n">run_id</span><span class="p">())</span><span class="o">?</span><span class="p">;</span>
+<span class="w">            </span><span class="nb">Ok</span><span class="p">((</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">RunReport</span><span class="p">::</span><span class="n">ok</span><span class="p">(</span><span class="n">payload</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="o">&amp;</span><span class="n">result</span><span class="p">)))))</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="o">||</span><span class="w"> </span><span class="n">payload</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="nb">None</span><span class="p">),</span><span class="w"> </span><span class="c1">// infallible, no I/O</span>
+<span class="w">    </span><span class="p">)</span>
+</code></pre></div>
+<p><code>RunSession::run</code> is the only writer. Return <code>RunReport::failed(payload)</code>
+when the work finished but the run failed as a whole, and attach
+<code>with_error_totals</code> / <code>with_resource_profile</code> as needed.
+3. Flatten <code>RunAnnotationArgs</code> into the command's clap args and convert with
+   <code>RunAnnotations::try_from(&amp;args.annotations)?</code>.
+4. Add <code>crates/empiroar/schemas/&lt;analysis&gt;_run_metadata.schema.json</code> that
+   <code>$ref</code>s the metadata document schema and sets <code>additionalProperties: false</code>.
+5. Add completed and failed golden run metadata files through
+   <code>empiroar-run-metadata-conformance</code> (regenerate with
+   <code>EMPIROAR_UPDATE_RUN_METADATA_FIXTURES=1</code>), a Python reader with the matching
+   prefix, and register the kind in <code>crates/pyo3-empiroar/src/run_metadata.rs</code> so
+   <code>test_schema_alignment.py</code> checks the prefix.</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

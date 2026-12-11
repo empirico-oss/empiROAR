@@ -1,0 +1,2976 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.empiroar.io/main/user-guide/meta/">
+      
+      
+        <link rel="prev" href="../pheno-assoc/">
+      
+      
+        <link rel="next" href="../../references/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/penguin-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>meta - Empiroar Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/branding.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#meta-ivw-meta-analysis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Empiroar Docs" class="md-header__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Empiroar Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              meta
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Empiroar Docs" class="md-nav__button md-logo" aria-label="Empiroar Docs" data-md-component="logo">
+      
+  <img src="../../assets/penguin-light.svg" alt="logo">
+
+    </a>
+    Empiroar Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/empirico-oss/empiroar" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/standard-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installing-from-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input/Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dosage vs Hard Calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-api/empiroar-workflows/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data preparation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    convert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variant-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    variant-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sample-qc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ld / ld-prune / ld-clump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatedness & structure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relatedness & structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../king/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    king
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pca / pca-project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wgr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    wgr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwas-conditional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gwas-conditional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pheno-assoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pheno-assoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-association
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Post-association
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pool-with-random-effects-for-a-cohort-subset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pool with random effects for a cohort subset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meta-analyse-inline-during-a-multi-ancestry-gwas-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meta-analyse inline during a multi-ancestry GWAS run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#also-pool-fishers-exact-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Also pool Fisher's exact rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-from-and-write-to-google-cloud-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read from and write to Google Cloud Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#offline-replay-empiroar-meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offline replay: empiroar meta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Offline replay: empiroar meta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-streaming-empiroar-gwas-meta-output-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline streaming: empiroar gwas --meta-output-dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write modes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Write modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#after-a-failed-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After a failed run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output layout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output layout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parquet-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parquet schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pool-with-random-effects-for-a-cohort-subset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pool with random effects for a cohort subset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meta-analyse-inline-during-a-multi-ancestry-gwas-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meta-analyse inline during a multi-ancestry GWAS run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#also-pool-fishers-exact-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Also pool Fisher's exact rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-from-and-write-to-google-cloud-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read from and write to Google Cloud Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#offline-replay-empiroar-meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offline replay: empiroar meta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Offline replay: empiroar meta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-streaming-empiroar-gwas-meta-output-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline streaming: empiroar gwas --meta-output-dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write modes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Write modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#after-a-failed-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After a failed run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output layout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output layout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parquet-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parquet schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working with results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/empirico-oss/empiroar/edit/master/docs/user-guide/meta.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="meta-ivw-meta-analysis"><code>meta</code>: IVW meta-analysis</h1>
+<p>Aggregates per-cohort GWAS summary statistics into a pooled meta-analysis using
+inverse-variance weighting (IVW). Two aggregators are available: fixed-effect
+(<code>IVW_FE</code>) and DerSimonian-Laird random-effects (<code>IVW_RE_DL</code>).</p>
+<p>There are two entry points that share the same aggregators, output schema, and
+run metadata contract:</p>
+<ul>
+<li><strong>Offline replay</strong> (<code>empiroar meta</code>): reads an existing partitioned GWAS
+  Parquet tree and aggregates it into a meta output tree.</li>
+<li><strong>Inline streaming</strong> (<code>empiroar gwas --meta-output-dir</code>): runs the meta
+  aggregation on a background worker as a GWAS run streams its
+  results, writing meta Parquet alongside the GWAS output.</li>
+</ul>
+<p>Inline and offline paths are verified to produce identical row values. Both
+treat a row with a null or empty <code>effect_allele</code> as a non-contributor and take
+the lowest contributing cohort's allele as the reference. Replay row order inside a <code>(phenotype_id, chrom)</code>
+file follows <code>(position, genetic_entity_id)</code> and can differ from inline order.</p>
+<div class="admonition abstract">
+<p class="admonition-title">At a glance</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>A partitioned <a href="../gwas/"><code>gwas</code></a> output tree with two or more sample sets (replay), or a multi-cohort <code>gwas</code> run (inline)</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td>Hive-partitioned Parquet (<code>phenotype_id=/chrom=</code>) · run metadata file (<code>meta_ivw_fe__</code> / <code>meta_ivw_re_dl__</code>)</td>
+</tr>
+<tr>
+<td><strong>Comes before</strong></td>
+<td><a href="../ld/#ld-clumping-ld-clump"><code>ld-clump</code></a> · <a href="../gwas-conditional/"><code>gwas-conditional</code></a></td>
+</tr>
+<tr>
+<td><strong>Comes after</strong></td>
+<td><a href="../gwas/"><code>gwas</code></a></td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><code>empiroar.core.MetaConfig</code> → <code>empiroar.results.MetaResults</code> (inline: <code>GwasConfig(meta_output_dir=...)</code>)</td>
+</tr>
+<tr>
+<td><strong>Reference method</strong></td>
+<td>PLINK 1.9 <code>--meta-analysis</code>, on oracle fixtures</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="quick-start">Quick start</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>meta<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--gwas-output<span class="w"> </span>results/gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/meta<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--meta-method<span class="w"> </span>IVW_FE
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetaConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetaResults</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">MetaConfig</span><span class="p">(</span><span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span> <span class="s2">&quot;results/meta&quot;</span><span class="p">,</span> <span class="n">meta_method</span><span class="o">=</span><span class="s2">&quot;IVW_FE&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">meta</span> <span class="o">=</span> <span class="n">MetaResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This pools every <code>sample_set_id=*</code> cohort in <code>results/gwas/</code> with fixed-effect
+IVW and writes one partition per phenotype and chromosome under
+<code>results/meta/</code>. See <a href="#outputs">Outputs</a>.</p>
+<h2 id="common-tasks">Common tasks</h2>
+<h3 id="pool-with-random-effects-for-a-cohort-subset">Pool with random effects for a cohort subset</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">CLI</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># Random-effects replay for a cohort subset, requiring all cohorts</span>
+empiroar<span class="w"> </span>meta<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--gwas-output<span class="w"> </span>results/gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/meta_re<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--meta-method<span class="w"> </span>IVW_RE_DL<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--cohorts<span class="w"> </span>EUR,AFR,EAS<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--require-all-cohorts
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">MetaConfig</span><span class="p">(</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/meta_re&quot;</span><span class="p">,</span>
+    <span class="n">meta_method</span><span class="o">=</span><span class="s2">&quot;IVW_RE_DL&quot;</span><span class="p">,</span>
+    <span class="n">cohorts</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;EUR&quot;</span><span class="p">,</span> <span class="s2">&quot;AFR&quot;</span><span class="p">,</span> <span class="s2">&quot;EAS&quot;</span><span class="p">],</span>
+    <span class="n">require_all_cohorts</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>See <a href="#options">Options</a> for the available meta-analysis methods.</p>
+<h3 id="meta-analyse-inline-during-a-multi-ancestry-gwas-run">Meta-analyse inline during a multi-ancestry GWAS run</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">CLI</label><label for="__tabbed_3_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># Inline meta as part of a multi-ancestry GWAS run</span>
+empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>data/genotypes<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-data<span class="w"> </span>data/pheno.parquet<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sample-set<span class="w"> </span><span class="nv">EUR</span><span class="o">=</span>eur.fam<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sample-set<span class="w"> </span><span class="nv">AFR</span><span class="o">=</span>afr.fam<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--meta-output-dir<span class="w"> </span>results/meta<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--meta-min-cohorts<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GwasConfig</span>
+
+<span class="n">GwasConfig</span><span class="p">(</span>
+    <span class="s2">&quot;data/genotypes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;data/pheno.parquet&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="n">sample_set</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;EUR&quot;</span><span class="p">:</span> <span class="s2">&quot;eur.fam&quot;</span><span class="p">,</span> <span class="s2">&quot;AFR&quot;</span><span class="p">:</span> <span class="s2">&quot;afr.fam&quot;</span><span class="p">},</span>
+    <span class="n">meta_output_dir</span><span class="o">=</span><span class="s2">&quot;results/meta&quot;</span><span class="p">,</span>
+    <span class="n">meta_min_cohorts</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Inline meta options are the <code>--meta-*</code> flags on <code>gwas</code>; see
+<a href="../gwas/#inline-meta-analysis">Inline meta-analysis</a>.</p>
+<h3 id="also-pool-fishers-exact-rows">Also pool Fisher's exact rows</h3>
+<p>Adding <code>FisherExact</code> admits eligible log odds ratios to inverse-variance pooling. Each contribution needs a finite effect and a usable standard error.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">CLI</label><label for="__tabbed_4_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># Replay that also pools Fisher&#39;s exact rows. The default leaves them out.</span>
+empiroar<span class="w"> </span>meta<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--gwas-output<span class="w"> </span>results/gwas<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>results/meta_with_fisher<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--regression-types<span class="w"> </span>LogisticRegression,FirthRegression,ScoreTest,SPA,LinearRegression,FisherExact
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">MetaConfig</span><span class="p">(</span>
+    <span class="s2">&quot;results/gwas&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;results/meta_with_fisher&quot;</span><span class="p">,</span>
+    <span class="n">regression_types</span><span class="o">=</span><span class="s2">&quot;LogisticRegression,FirthRegression,ScoreTest,SPA,LinearRegression,FisherExact&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><code>regression_types</code> is one comma-separated string in Python, not a list.</p>
+<h3 id="read-from-and-write-to-google-cloud-storage">Read from and write to Google Cloud Storage</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">CLI</label><label for="__tabbed_5_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>empiroar<span class="w"> </span>meta<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--gwas-output<span class="w"> </span>gs://my-bucket/gwas-results<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>gs://my-bucket/meta-results<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--meta-method<span class="w"> </span>IVW_FE
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">MetaConfig</span><span class="p">(</span>
+    <span class="s2">&quot;gs://my-bucket/gwas-results&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;gs://my-bucket/meta-results&quot;</span><span class="p">,</span>
+    <span class="n">meta_method</span><span class="o">=</span><span class="s2">&quot;IVW_FE&quot;</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="inputs">Inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Flag / argument</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GWAS results (replay)</td>
+<td><code>--gwas-output</code> / <code>gwas_output</code></td>
+<td>Output root of <a href="../gwas/"><code>gwas</code></a>. A <code>GwasResults</code> reader is also accepted in Python</td>
+</tr>
+<tr>
+<td>Cohorts</td>
+<td><code>--cohorts</code> / <code>cohorts</code></td>
+<td><code>sample_set_id</code> values, in <code>direction</code> slot order; default all</td>
+</tr>
+</tbody>
+</table>
+<p>Formats are described in <a href="../formats/">Input/Output Formats</a>.</p>
+<h2 id="options-reference">Options reference</h2>
+<p>Python keyword arguments have the same names as the CLI flags, with dashes
+replaced by underscores (<code>--meta-method</code> → <code>meta_method</code>). Comma-separated
+lists become a <code>list</code>, except <code>--regression-types</code>, which stays one
+comma-separated string. Inline options are <code>GwasConfig</code> keywords
+(<code>--meta-output-dir</code> → <code>meta_output_dir</code>).</p>
+<h3 id="offline-replay-empiroar-meta">Offline replay: <code>empiroar meta</code></h3>
+<h4 id="required-options">Required Options</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--gwas-output &lt;PATH&gt;</code></td>
+<td>GWAS output root to replay. Hive layout <code>sample_set_id=*/phenotype_id=*/chrom=*/*.parquet</code>, or <code>sample_set_id=*/chrom=*/phenotype_id=*/*.parquet</code>. Replay reads only a <code>*.parquet</code> directly in a directory at that depth; deeper parquet is ignored.</td>
+</tr>
+<tr>
+<td><code>-o, --output &lt;PATH&gt;</code></td>
+<td>Meta output root. Partitioned by <code>(phenotype_id, chrom)</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The GWAS input and meta output may live under different roots (and, on GCS,
+different buckets); each is bound to its own storage backend.</p>
+<h4 id="options">Options</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--meta-method &lt;ID&gt;</code></td>
+<td><code>IVW_FE</code></td>
+<td>Aggregator id: <code>IVW_FE</code> or <code>IVW_RE_DL</code></td>
+</tr>
+<tr>
+<td><code>--cohorts &lt;CSV&gt;</code></td>
+<td>all <code>sample_set_id=*</code></td>
+<td>Cohorts to pool, in <code>direction</code> slot order.</td>
+</tr>
+<tr>
+<td><code>--min-cohorts &lt;N&gt;</code></td>
+<td>2</td>
+<td>Minimum contributing cohorts before a variant row is emitted. Minimum 1 (<code>0</code> is a clap error).</td>
+</tr>
+<tr>
+<td><code>--regression-types &lt;LIST&gt;</code></td>
+<td><code>LogisticRegression,FirthRegression,ScoreTest,SPA,LinearRegression</code></td>
+<td>Tests that may enter the pool. Fisher's exact is left out; add <code>FisherExact</code> to include it.</td>
+</tr>
+<tr>
+<td><code>--min-cohort-mcc &lt;N&gt;</code></td>
+<td>5</td>
+<td>Minimum <code>min_cell_count</code> for a cohort row to enter the pool. <code>0</code> admits every row.</td>
+</tr>
+<tr>
+<td><code>--min-mcc &lt;N&gt;</code></td>
+<td>0</td>
+<td>Minimum <code>min_cell_count</code> for an otherwise poolable row. Inclusive. <code>0</code> admits every non-negative count.</td>
+</tr>
+<tr>
+<td><code>--min-mac &lt;N&gt;</code></td>
+<td>100</td>
+<td>Minimum minor allele count, <code>min(n_alt_alleles, n_ref_alleles)</code>, for an otherwise poolable row. Inclusive. <code>0</code> disables the gate.</td>
+</tr>
+<tr>
+<td><code>--require-all-cohorts</code></td>
+<td>off</td>
+<td>Require every configured cohort to contribute to every emitted row.</td>
+</tr>
+<tr>
+<td><code>--allow-missing-headline-columns</code></td>
+<td>off</td>
+<td>Pool a GWAS file that wrote neither <code>p_value</code> nor <code>error_kind</code>. Refused by default, because a salvage beta would enter the pool as a finished headline.</td>
+</tr>
+<tr>
+<td><code>--threads &lt;N&gt;</code></td>
+<td>CPU count</td>
+<td>Worker budget.</td>
+</tr>
+<tr>
+<td><code>--compaction-workers &lt;N&gt;</code></td>
+<td><code>min(8, threads)</code></td>
+<td>Compaction workers. An explicit value wins, including an explicit <code>2</code>.</td>
+</tr>
+<tr>
+<td><code>--target-chromosomes &lt;CSV&gt;</code></td>
+<td>all</td>
+<td>Chromosome filter. Names are canonicalized (<code>1</code> becomes <code>chr1</code>) and matched verbatim against the <code>chrom=</code> directories of the GWAS output, so a tree with bare <code>chrom=1</code> directories does not match <code>chr1</code>. Names no cohort wrote are logged and skipped; it is an error only when none match</td>
+</tr>
+<tr>
+<td><code>--phenotypes &lt;CSV&gt;</code></td>
+<td>all</td>
+<td>Target phenotypes (comma-separated)</td>
+</tr>
+<tr>
+<td><code>-P, --phenotype-list &lt;FILE&gt;</code></td>
+<td>-</td>
+<td>File with phenotype IDs (one per line)</td>
+</tr>
+<tr>
+<td><code>--working-dir &lt;PATH&gt;</code></td>
+<td><code>/tmp/empiroar/meta</code></td>
+<td>Staging directory for pre-compaction Parquet, and for a merge spill</td>
+</tr>
+<tr>
+<td><code>--write-mode &lt;MODE&gt;</code></td>
+<td>error-if-exists</td>
+<td>Handling of existing planned <code>(phenotype_id, chrom)</code> partitions; see <a href="#write-modes">Write modes</a></td>
+</tr>
+<tr>
+<td><code>--tags &lt;CSV&gt;</code></td>
+<td>-</td>
+<td>Tags recorded in run metadata</td>
+</tr>
+<tr>
+<td><code>--description &lt;TEXT&gt;</code></td>
+<td>-</td>
+<td>Operator description on the envelope</td>
+</tr>
+<tr>
+<td><code>--resource-profile</code></td>
+<td>off</td>
+<td>Capture a resource-utilization summary</td>
+</tr>
+<tr>
+<td><code>--resource-profile-interval &lt;SEC&gt;</code></td>
+<td>10.0</td>
+<td>Sampling interval for resource profiling</td>
+</tr>
+<tr>
+<td><code>--resource-profile-output-timeseries &lt;PATH&gt;</code></td>
+<td>-</td>
+<td>Write the full resource time series to this path</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inline-streaming-empiroar-gwas-meta-output-dir">Inline streaming: <code>empiroar gwas --meta-output-dir</code></h3>
+<p>The inline flags listed below belong to <code>gwas</code> and are documented in
+<a href="../gwas/#inline-meta-analysis">Inline meta-analysis</a>.</p>
+<h3 id="write-modes">Write modes</h3>
+<p>Meta output is partitioned by <code>(phenotype_id, chrom)</code>, and <code>--write-mode</code>
+governs exactly the partitions a run plans to write, never the whole output
+root. Both meta paths enforce the same semantics before any result is computed;
+the general rules are in <a href="../configuration/#write-modes">Write modes</a>. For meta:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Behavior against an existing planned partition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error-if-exists</code></td>
+<td>Refuse before result rows are read, naming the conflicting partitions. A run whose planned partitions are disjoint from what the root holds still succeeds. (default)</td>
+</tr>
+<tr>
+<td><code>overwrite</code></td>
+<td>Delete each planned partition first; partitions outside the plan, <code>metadata/</code>, and the output root stay.</td>
+</tr>
+<tr>
+<td><code>append-skip-existing</code></td>
+<td>Leave every existing planned partition byte-identical and write only the missing ones. Replay does not read GWAS result rows from skipped groups. When every planned partition exists, the run finishes <code>ok</code> without compute.</td>
+</tr>
+</tbody>
+</table>
+<p>Refusal and skipping avoid result-row reads of a skipped group, not all input
+access: replay lists the GWAS tree (never parsing <code>metadata/</code> or <code>logs/</code>, and
+never reading a GWAS sidecar) and may read parquet footers before the
+write-mode decision. If listing the output root fails (an auth error, a
+throttled bucket), the run exits with an error rather than treating the output
+as empty. A run cannot append into a partition another run wrote, because the
+result sink merge-compacts within a partition. Reuse a completed partition with
+<code>overwrite</code>, or write independent versions to a separate <code>--output</code>.</p>
+<h4 id="after-a-failed-run">After a failed run</h4>
+<p>Replay publishes each <code>(phenotype_id, chrom)</code> partition when its group
+finishes, not at the end of the run. A failed run writes its sidecar with
+<code>status: failed</code> and the error in <code>analysis_specific.error_message</code>.</p>
+<ul>
+<li>A group that fails, or that another group's failure stops, deletes the rows
+  it already staged. The run still publishes the partitions of groups that
+  finished, and each published partition is complete.</li>
+<li>If a failed group's staged rows cannot be deleted, the run aborts, the error
+  names that partition, and every partition the run published is rolled back.</li>
+<li>An interrupt (Ctrl-C) also rolls back: staged rows are removed and every
+  partition the run published is restored to what the run found.</li>
+</ul>
+<p>Inline meta commits each partition it publishes, so a published inline
+partition is complete; a meta failure fails the GWAS run and rolls back
+uncommitted meta partitions, and a GWAS failure rolls them back too. See
+<a href="../gwas/#inline-meta-analysis">Inline Meta-Analysis</a>.</p>
+<h2 id="outputs">Outputs</h2>
+<h3 id="output-layout">Output layout</h3>
+<div class="highlight"><pre><span></span><code>&lt;output&gt;/
+  metadata/
+    meta_ivw_fe__&lt;UUID&gt;.jsonl        # or meta_ivw_re_dl__&lt;UUID&gt;.jsonl
+  phenotype_id=asthma/
+    chrom=chr1/
+      &lt;run_id&gt;-part-001.parquet
+    chrom=chr2/
+      ...
+</code></pre></div>
+<p>Each run writes one parquet file per partition, for both
+standalone and inline runs; readers union all files in a partition and all run metadata files. See
+<a href="../run-metadata/#result-file-names">Result file names</a>.</p>
+<h4 id="parquet-schema">Parquet schema</h4>
+<p>Partitioned by <code>(phenotype_id, chrom)</code>. Column naming mirrors the GWAS schema
+where columns overlap.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>genetic_entity_id</code></td>
+<td>String</td>
+<td>Genetic entity identifier</td>
+</tr>
+<tr>
+<td><code>phenotype_id</code></td>
+<td>String</td>
+<td>Phenotype identifier (partition column)</td>
+</tr>
+<tr>
+<td><code>chrom</code></td>
+<td>String</td>
+<td>Chromosome (partition column)</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td>UInt32</td>
+<td>Base-pair position</td>
+</tr>
+<tr>
+<td><code>meta_method</code></td>
+<td>String</td>
+<td>Aggregator id (<code>IVW_FE</code> or <code>IVW_RE_DL</code>)</td>
+</tr>
+<tr>
+<td><code>meta_beta</code></td>
+<td>Float32</td>
+<td>Pooled effect estimate</td>
+</tr>
+<tr>
+<td><code>meta_se</code></td>
+<td>Float32</td>
+<td>Pooled standard error</td>
+</tr>
+<tr>
+<td><code>meta_z</code></td>
+<td>Float32</td>
+<td>Pooled z-statistic (<code>meta_beta / meta_se</code>)</td>
+</tr>
+<tr>
+<td><code>meta_p_value</code></td>
+<td>Float64</td>
+<td>Two-sided pooled p-value</td>
+</tr>
+<tr>
+<td><code>meta_q</code></td>
+<td>Float64</td>
+<td>Cochran heterogeneity p-value (<code>Q</code> in PLINK <code>.meta</code>)</td>
+</tr>
+<tr>
+<td><code>meta_i2</code></td>
+<td>Float64</td>
+<td>I² heterogeneity percentage (<code>I</code> in PLINK <code>.meta</code>)</td>
+</tr>
+<tr>
+<td><code>n_studies</code></td>
+<td>UInt16</td>
+<td>Number of cohorts that contributed a usable beta/SE pair</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>String</td>
+<td>Per-cohort effect direction in declared order: <code>+</code>, <code>-</code>, or <code>?</code></td>
+</tr>
+<tr>
+<td><code>cohorts_included</code></td>
+<td>String</td>
+<td>Comma-separated list of contributing cohort ids</td>
+</tr>
+<tr>
+<td><code>regression_types</code></td>
+<td>String</td>
+<td>Comma-joined sorted set of regression types observed across cohorts</td>
+</tr>
+<tr>
+<td><code>consistent_test_type</code></td>
+<td>Boolean</td>
+<td>True when every contributing cohort used the same regression type</td>
+</tr>
+<tr>
+<td><code>meta_mcc</code></td>
+<td>UInt32</td>
+<td>Minimum <code>min_cell_count</code> across cohorts that entered the pool. A row below <code>--min-cohort-mcc</code> or <code>--min-mcc</code> is not included.</td>
+</tr>
+<tr>
+<td><code>meta_mac</code></td>
+<td>UInt32</td>
+<td>Minimum of per-cohort minor-allele counts across cohorts that entered the pool. A row below <code>--min-mac</code> is not included.</td>
+</tr>
+<tr>
+<td><code>n_samples_total</code></td>
+<td>UInt32</td>
+<td>Sum of per-cohort sample counts</td>
+</tr>
+<tr>
+<td><code>n_cases_total</code></td>
+<td>UInt32</td>
+<td>Sum of per-cohort case counts (0 for QT)</td>
+</tr>
+<tr>
+<td><code>n_controls_total</code></td>
+<td>UInt32</td>
+<td>Sum of per-cohort control counts (0 for QT)</td>
+</tr>
+<tr>
+<td><code>n_alt_alleles_total</code></td>
+<td>UInt32</td>
+<td>Sum of per-cohort alternate allele counts</td>
+</tr>
+<tr>
+<td><code>n_ref_alleles_total</code></td>
+<td>UInt32</td>
+<td>Sum of per-cohort reference allele counts</td>
+</tr>
+</tbody>
+</table>
+<p>When <code>consistent_test_type</code> is false, the pooled estimate mixes standard errors
+from different estimators; treat the pooled p-value with caution and consult
+<code>regression_types</code>. The default <code>--regression-types</code> keeps <code>FisherExact</code> out of
+that mix, but a run that names it can still mix it with a regression.</p>
+<h2 id="run-metadata">Run metadata</h2>
+<p>Meta-analysis writes <code>meta_ivw_fe__{run_id}.jsonl</code> (fixed effects) or
+<code>meta_ivw_re_dl__{run_id}.jsonl</code> (random effects) under <code>{output}/metadata/</code>.
+Inline meta-analysis writes to <code>--meta-output-dir</code> and has its own run ID.
+Use the drop counters to see why cohort rows were not pooled. Some counters
+overlap: for example, Fisher's exact and Firth rows dropped for lack of a
+usable standard error already count toward <code>n_dropped_no_usable_se</code>.</p>
+<p>See the <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/meta_run_metadata.schema.json">meta-analysis JSON Schema</a>,
+the <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json">shared envelope schema</a>,
+and <a href="../run-metadata/#reading-run-metadata">Reading run metadata</a> for shell and
+Python examples.</p>
+<h2 id="working-with-results">Working with results</h2>
+<p>These are Python-only: the CLI writes files, and the Python package reads
+them.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">empiroar.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetaResults</span><span class="p">,</span> <span class="n">phenotypes</span><span class="p">,</span> <span class="n">chroms</span>
+
+<span class="n">meta</span> <span class="o">=</span> <span class="n">MetaResults</span><span class="o">.</span><span class="n">from_run</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>  <span class="c1"># or MetaResults.from_path(&quot;results/meta&quot;)</span>
+
+<span class="n">top</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">meta</span><span class="o">.</span><span class="n">results</span>
+    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">phenotypes</span><span class="p">(</span><span class="s2">&quot;asthma&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">chroms</span><span class="p">(</span><span class="s2">&quot;chr1&quot;</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;meta_p_value&quot;</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">top</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">1_000</span><span class="p">)</span>                   <span class="c1"># needs empiroar[pandas]</span>
+
+<span class="n">run_metadata</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">run_id</span><span class="p">)</span>  <span class="c1"># IVW_FE or IVW_RE_DL run metadata file</span>
+<span class="n">run_metadata</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">run_metadata</span><span class="o">.</span><span class="n">analysis_specific</span>
+</code></pre></div>
+<p>Partition filters (<code>phenotypes</code>, <code>chroms</code>) only open the files they need;
+meta output has no <code>sample_set_id</code> partition. The QQ and Manhattan helpers in
+<a href="../gwas/#plot-qq-and-manhattan"><code>gwas</code></a> recognise <code>MetaResults</code> and plot
+<code>meta_p_value</code>. The reader API that every tool shares is described in
+<a href="../python-api/core/#working-with-results">Python API</a>.</p>
+<h2 id="limits-troubleshooting">Limits &amp; troubleshooting</h2>
+<ul>
+<li><strong>A variant is missing from the meta output?</strong> Fewer than <code>--min-cohorts</code>
+  cohorts contributed a usable beta/SE pair, or a cohort row was dropped by a
+  gate. Check the drop counters in <a href="#run-metadata">Run metadata</a>.</li>
+<li><strong>Duplicate cohort rows disagree?</strong> Check whether replay is reading output
+  from different GWAS runs. When duplicates are present, replay keeps the row
+  with the smallest standard error, then the smallest beta.</li>
+<li><strong>Alleles do not line up across cohorts?</strong> Meta does not harmonize alleles.
+  Cohorts must share an identical <code>chr:pos:ref:alt</code> encoding, and a contributing
+  cohort whose <code>effect_allele</code> differs from the lowest contributing cohort's   is
+  not pooled.</li>
+<li><strong>Replay refused a file without <code>p_value</code> or <code>error_kind</code>?</strong> Pass
+  <code>--allow-missing-headline-columns</code>, or re-run GWAS so those columns are
+  written.</li>
+<li><strong><code>error-if-exists</code> refused the run?</strong> A planned <code>(phenotype_id, chrom)</code>
+  partition already exists. See <a href="#write-modes">Write modes</a>.</li>
+<li><strong>A cohort is missing from a sample set skipped by
+  <a href="../gwas/#case-count-gate"><code>--min-case-count</code></a>?</strong> That sample set writes no
+  GWAS partition, so replay <code>--cohorts</code> naming it follows the absent-cohort
+  rules. Inline meta does not shrink
+  <code>n_cohorts</code>; <code>--meta-require-all-cohorts</code> treats the set as absent, while
+  <code>--meta-min-cohorts</code> still admits a variant with enough remaining cohorts.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../gwas/"><code>gwas</code></a>: produces the per-cohort results, and runs meta inline</li>
+<li><a href="../cloud-storage/">Cloud Storage</a>: remote <code>--gwas-output</code>, <code>--output</code>, and <code>--meta-output-dir</code></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2922887/">Willer, Li, and Abecasis (2010), METAL</a>: fixed-effect inverse-variance meta-analysis, as used by <code>IVW_FE</code>. See <a href="https://genome.sph.umich.edu/wiki/METAL_Documentation#Selecting_an_Analysis_Scheme">METAL’s <code>SCHEME STDERR</code></a> for the corresponding analysis scheme.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/3802833/">DerSimonian and Laird (1986)</a>: the random-effects estimator used by <code>IVW_RE_DL</code>.</li>
+<li><a href="https://www.cog-genomics.org/plink/1.9/postproc#meta">PLINK 1.9 meta-analysis</a>: the fixed-effect and random-effects implementation used for comparison. Variant matching and allele handling differ between the tools.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4173011/">Feng et al. (2014), RAREMETAL</a> and <a href="https://genome.sph.umich.edu/wiki/RAREMETAL">software documentation</a>: related methods for single-variant and gene-level meta-analysis using score statistics and between-variant covariance. This differs from the beta/standard-error pooling implemented by <code>empiroar meta</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.sections", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "stable"], "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
