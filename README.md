@@ -201,6 +201,6 @@ Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 empiROAR is released under the [MIT License](LICENSE). Copyright (c) 2026 Empirico Inc. and its contributors. Third-party license notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 [docs]: https://docs.empiroar.io
-[quickstart]: https://d3gcr3xvm5y9jx.cloudfront.net/quickstart.html
-[format]: https://d3gcr3xvm5y9jx.cloudfront.net/format.html
-[paper]: https://d3gcr3xvm5y9jx.cloudfront.net/paper.html
+[quickstart]: https://empiroar.io/quickstart
+[format]: https://empiroar.io/format
+[paper]: https://empiroar.io/paper
