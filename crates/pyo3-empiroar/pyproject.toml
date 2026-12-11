@@ -44,14 +44,14 @@ empiroar = "empiroar.core._cli:main"
 
 [project.optional-dependencies]
 pandas = ["pandas>=2.0"]
-polars = ["polars>=1.31"]
+polars = ["polars>=2.2.0"]
 pyspark = ["pyspark>=3.5.3"]
 viz = ["empiroar-viz"]
 simulation = ["empiroar-simulation"]
 workflows = ["empiroar-workflows"]
 all = [
     "pandas>=2.0",
-    "polars>=1.31",
+    "polars>=2.2.0",
     "pyspark>=3.5.3",
     "empiroar-viz",
     "empiroar-workflows"
