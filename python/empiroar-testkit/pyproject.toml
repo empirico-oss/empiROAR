@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[project]
+name = "empiroar-testkit"
+dynamic = ["version", "dependencies"]
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+testkit = "empiroar.testkit.cli.main:main"
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.uv-dynamic-versioning]
+vcs = "git"
+style = "pep440"
+bump = true
+fallback-version = "0.0.0"
+
+[tool.hatch.metadata.hooks.uv-dynamic-versioning]
+dependencies = [
+    "empiroar=={{ version }}",
+    "polars>=1.0",
+    "deltalake>=0.22",
+    "dagster==1.13.7",
+    "dagster-dg-cli==1.13.7",
+    "dagster-webserver==1.13.7",
+    "tenacity>=9.1.4,<10.0.0",
+    "pydantic-settings>=2.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "universal-pathlib>=0.3.10",
+    "s3fs>=2024.6.0",
+    "gcsfs>=2024.6.0",
+]
+
+[tool.uv.sources]
+empiroar = { workspace = true }
+
+# Ships as a top-level member of the PEP 420 `empiroar` workspace
+[tool.hatch.build.targets.wheel]
+packages = ["empiroar"]

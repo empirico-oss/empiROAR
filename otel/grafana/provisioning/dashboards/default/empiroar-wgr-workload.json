@@ -1,0 +1,526 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (gram_strategy, phase) (empiroar_wgr_phase_duration_seconds_sum{run_id=~\"$run_id\", sample_set_id=~\"$sample_set_id\", gram_strategy=~\"$gram_strategy\", phase=~\"$wgr_phase\"})",
+          "legendFormat": "{{gram_strategy}}/{{phase}}",
+          "refId": "A"
+        }
+      ],
+      "title": "WGR phase runtime",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (gram_strategy, stage, phase) (empiroar_wgr_hotloop_duration_seconds_sum{run_id=~\"$run_id\", sample_set_id=~\"$sample_set_id\", gram_strategy=~\"$gram_strategy\", stage=~\"$wgr_stage\", phase=~\"$wgr_hotloop_phase\"})",
+          "legendFormat": "{{gram_strategy}}/{{stage}}/{{phase}}",
+          "refId": "A"
+        }
+      ],
+      "title": "WGR hot-loop runtime",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (gram_strategy, metric) (empiroar_wgr_level0_memory_bytes_sum{run_id=~\"$run_id\", sample_set_id=~\"$sample_set_id\", gram_strategy=~\"$gram_strategy\", metric=~\"retained_predictions_bytes|matrix_pool_in_use_bytes|matrix_pool_cached_bytes|peak_estimated_working_set_bytes\"})",
+          "legendFormat": "{{gram_strategy}}/{{metric}}",
+          "refId": "A"
+        }
+      ],
+      "title": "WGR L0 memory bytes",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (gram_strategy) (empiroar_wgr_level0_object_count_sum{run_id=~\"$run_id\", sample_set_id=~\"$sample_set_id\", gram_strategy=~\"$gram_strategy\", metric=\"retained_block_count\"})",
+          "legendFormat": "{{gram_strategy}}/retained_block_count",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (gram_strategy, metric) (empiroar_wgr_level0_counter_total{run_id=~\"$run_id\", sample_set_id=~\"$sample_set_id\", gram_strategy=~\"$gram_strategy\", metric=~\"matrix_pool_hit_count|matrix_pool_miss_count\"})",
+          "legendFormat": "{{gram_strategy}}/{{metric}}",
+          "refId": "B"
+        }
+      ],
+      "title": "WGR L0 object and pool counters",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "id": 5,
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (gram_strategy, phase) (empiroar_wgr_level0_block_duration_seconds_sum{run_id=~\"$run_id\", sample_set_id=~\"$sample_set_id\", gram_strategy=~\"$gram_strategy\", phase=~\"$wgr_block_phase\"})",
+          "legendFormat": "{{gram_strategy}}/{{phase}}",
+          "refId": "A"
+        }
+      ],
+      "title": "WGR L0 block runtime breakdown",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 24
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "1000 * (sum by (gram_strategy, phase) (empiroar_wgr_level0_block_duration_seconds_sum{run_id=~\"$run_id\", sample_set_id=~\"$sample_set_id\", gram_strategy=~\"$gram_strategy\", phase=~\"$wgr_block_phase\"}) / clamp_min(sum by (gram_strategy, phase) (empiroar_wgr_level0_block_duration_seconds_count{run_id=~\"$run_id\", sample_set_id=~\"$sample_set_id\", gram_strategy=~\"$gram_strategy\", phase=~\"$wgr_block_phase\"}), 1))",
+          "legendFormat": "{{gram_strategy}}/{{phase}} avg ms/block",
+          "refId": "A"
+        }
+      ],
+      "title": "WGR L0 avg ms per block by phase",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": [
+    "empiroar",
+    "wgr"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": ".*",
+          "value": ".*"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(empiroar_wgr_phase_duration_seconds_sum, run_id)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "run_id",
+        "multi": false,
+        "name": "run_id",
+        "options": [],
+        "query": {
+          "query": "label_values(empiroar_wgr_phase_duration_seconds_sum, run_id)",
+          "refId": "Prometheus-run-id"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": ".*",
+          "value": ".*"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(empiroar_wgr_phase_duration_seconds_sum, sample_set_id)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "sample_set_id",
+        "multi": false,
+        "name": "sample_set_id",
+        "options": [],
+        "query": {
+          "query": "label_values(empiroar_wgr_phase_duration_seconds_sum, sample_set_id)",
+          "refId": "Prometheus-sample-set-id"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": ".*",
+          "value": ".*"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(empiroar_wgr_phase_duration_seconds_sum, gram_strategy)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "gram_strategy",
+        "multi": false,
+        "name": "gram_strategy",
+        "options": [],
+        "query": {
+          "query": "label_values(empiroar_wgr_phase_duration_seconds_sum, gram_strategy)",
+          "refId": "Prometheus-gram-strategy"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": ".*",
+          "value": ".*"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(empiroar_wgr_phase_duration_seconds_sum, phase)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "wgr_phase",
+        "multi": false,
+        "name": "wgr_phase",
+        "options": [],
+        "query": {
+          "query": "label_values(empiroar_wgr_phase_duration_seconds_sum, phase)",
+          "refId": "Prometheus-wgr-phase"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": ".*",
+          "value": ".*"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(empiroar_wgr_hotloop_duration_seconds_sum, stage)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "wgr_stage",
+        "multi": false,
+        "name": "wgr_stage",
+        "options": [],
+        "query": {
+          "query": "label_values(empiroar_wgr_hotloop_duration_seconds_sum, stage)",
+          "refId": "Prometheus-wgr-stage"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": ".*",
+          "value": ".*"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(empiroar_wgr_hotloop_duration_seconds_sum, phase)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "wgr_hotloop_phase",
+        "multi": false,
+        "name": "wgr_hotloop_phase",
+        "options": [],
+        "query": {
+          "query": "label_values(empiroar_wgr_hotloop_duration_seconds_sum, phase)",
+          "refId": "Prometheus-wgr-hotloop-phase"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": ".*",
+          "value": ".*"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(empiroar_wgr_level0_block_duration_seconds_sum, phase)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "wgr_block_phase",
+        "multi": false,
+        "name": "wgr_block_phase",
+        "options": [],
+        "query": {
+          "query": "label_values(empiroar_wgr_level0_block_duration_seconds_sum, phase)",
+          "refId": "Prometheus-wgr-block-phase"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Empiroar WGR Workload",
+  "uid": "empiroar-wgr",
+  "version": 3,
+  "weekStart": ""
+}

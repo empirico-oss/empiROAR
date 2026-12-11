@@ -1,0 +1,85 @@
+name: Provision ARM BLAS static archives
+description: >-
+  Provisions the checksum-pinned Debian bookworm arm64 static
+  OpenBLAS/LAPACK, gfortran and gcc archives (libopenblas.a, libgfortran.a,
+  libgcc.a) that the aarch64 wheel builds link statically. Downloads are
+  verified against the committed SHA256 pins before extraction, and the
+  normalized tree is cached across runs: a cache hit is re-validated
+  against the recorded per-file digests, so a corrupt or stale tree is
+  re-provisioned rather than used. Exposes lib-dir/fingerprint outputs and
+  exports OPENBLAS_LIB_DIR / OPENBLAS_PROVISION_ID for the build steps and
+  for rust-cache keying. Only aarch64-unknown-linux-gnu is supported;
+  callers must invoke this action only for that target.
+
+inputs:
+  build_target:
+    description: >-
+      Rust target triple the archives are provisioned for. Only
+      aarch64-unknown-linux-gnu is supported; anything else fails clearly.
+    required: true
+
+outputs:
+  lib-dir:
+    description: >-
+      Absolute path of the normalized static-archive directory. Also
+      exported to the job environment as OPENBLAS_LIB_DIR.
+    value: ${{ steps.provision.outputs.lib-dir }}
+  fingerprint:
+    description: >-
+      Provisioning fingerprint covering the pin-manifest bytes and the
+      provisioning layout; use it to key downstream caches. Also exported
+      to the job environment as OPENBLAS_PROVISION_ID.
+    value: ${{ steps.provision.outputs.fingerprint }}
+
+runs:
+  using: composite
+  steps:
+    # Fail before any cache is touched: a wrong target would otherwise
+    # create a junk cache key before the provisioning step rejects it.
+    - name: Validate build target
+      shell: bash
+      env:
+        BUILD_TARGET: ${{ inputs.build_target }}
+      run: |
+        set -euo pipefail
+        if [ "$BUILD_TARGET" != "aarch64-unknown-linux-gnu" ]; then
+          echo "::error::provision-arm-blas supports build_target 'aarch64-unknown-linux-gnu' only; received '$BUILD_TARGET'" >&2
+          exit 1
+        fi
+
+    # Keyed by the pinned bytes themselves (manifest + helper) plus the
+    # target and layout, mirroring the Zig cache convention. No
+    # restore-keys: a broader fallback could restore a stale provisioning
+    # tree provisioned under different pins, and the helper's digest
+    # validation is the only accepted warm path anyway.
+    - name: Restore provisioned ARM BLAS archives
+      id: blas-cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/empiroar-arm-blas/aarch64-unknown-linux-gnu
+        key: arm-blas-aarch64-unknown-linux-gnu-layout-v1-${{ hashFiles('.github/actions/provision-arm-blas/pins.json', '.github/scripts/provision_arm_blas.py') }}
+
+    # Runs on cache hits and misses alike: on a hit the helper validates
+    # every recorded digest (no network), and only a fully valid tree is
+    # accepted; anything else is re-provisioned from the pinned sources.
+    - name: Provision ARM BLAS static archives
+      id: provision
+      shell: bash
+      env:
+        BUILD_TARGET: ${{ inputs.build_target }}
+      run: |
+        set -euo pipefail
+        dest="${HOME}/.cache/empiroar-arm-blas/${BUILD_TARGET}"
+        summary="$(python3 .github/scripts/provision_arm_blas.py --dest "$dest")"
+        lib_dir="$(printf '%s' "$summary" | python3 -c 'import json,sys; print(json.load(sys.stdin)["lib_dir"])')"
+        fingerprint="$(printf '%s' "$summary" | python3 -c 'import json,sys; print(json.load(sys.stdin)["fingerprint"])')"
+        {
+          echo "lib-dir=$lib_dir"
+          echo "fingerprint=$fingerprint"
+        } >> "$GITHUB_OUTPUT"
+        # The shared public contract consumed by the openblas shim and the
+        # rust-cache env-vars keying (OPENBLAS_PROVISION_ID especially).
+        {
+          echo "OPENBLAS_LIB_DIR=$lib_dir"
+          echo "OPENBLAS_PROVISION_ID=$fingerprint"
+        } >> "$GITHUB_ENV"

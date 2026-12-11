@@ -1,0 +1,32 @@
+name: Drop the runner's preinstalled Rust toolchain
+description: >-
+  Uninstalls the `stable` toolchain the runner image ships, so Swatinem/rust-cache keys on the
+  repo's pinned toolchain alone. Run it after the pinned toolchain is installed and before
+  the rust-cache step.
+
+runs:
+  using: composite
+  steps:
+    # rust-cache hashes every installed rustup toolchain (src/config.ts
+    # getRustVersions), not only the override. ubuntu-latest-m ships a stable
+    # toolchain beside the pinned toolchain the caller installs, and that stable
+    # version changes whenever the runner image is rebuilt. Each rebuild changes the
+    # cache key's environment hash, so the next run finds no cache and builds every
+    # dependency cold. The coverage job also tracked that version in its reported
+    # totals: image 20261116.202 (stable 1.100.0) reported regions 90.57% (run
+    # 44589421000) and image 20261111.196 (stable 1.99.1) reported 67.07% (run
+    # 44638307352).
+    # Uninstalling stable makes the key follow the pinned toolchain. The override
+    # stays active; cargo still uses the pinned toolchain.
+    - name: Drop the runner's preinstalled Rust toolchain
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Read the list before matching. `grep -q` exits at the first hit and
+        # would SIGPIPE rustup under pipefail.
+        toolchains=$(rustup toolchain list)
+        if grep -q '^stable' <<<"$toolchains"; then
+          rustup toolchain uninstall stable
+        fi
+        rustc --version
+        rustup toolchain list

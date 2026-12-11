@@ -1,0 +1,81 @@
+[package]
+name = "empiroar-causal-inference"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lints.clippy]
+# `too_many_arguments` is deliberately not allowed here: that allow
+# is what removed the pushback on a nine-argument `HarmonizedInstruments::new`,
+# which accepted transposed beta/se pairs and returned a 10x wrong estimate. With
+# the role-grouped constructor nothing in the crate trips the lint, so it is left
+# on to guard the five method tracks still to be written. Re-allowing it crate-wide
+# is not the fix for a wide signature; grouping the arguments by role is.
+type_complexity = "allow"
+
+# Every dependency the phased plan needs is declared here up front, so the
+# parallel method tracks (IVW/Egger, median/mode, cML, EILLS, MR2G) never have
+# to touch this file and cannot conflict with each other in it.
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+# For `ParquetFileLoader` alone, which is the one shared local-file-versus-object-store
+# dispatch for a parquet read. The trait-correlation reader needs exactly that, and
+# re-deriving it here would be a second definition of how a remote path is opened.
+# Already in the graph via `empiroar-sumstats`, so this costs no compile time.
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-regression = { path = "../empiroar-regression" }
+empiroar-results = { path = "../empiroar-results" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-sumstats = { path = "../empiroar-sumstats" }
+arrow = "59.0.0"
+log = "0.4"
+ndarray = { version = "0.17.2", features = ["rayon"] }
+num_cpus = "1.13"
+parquet = { version = "59.0.0", features = ["object_store"] }
+# Bootstrap inference (median/mode SEs, cML-DP, EILLS CIs, the MR2G
+# matrix-normal parametric bootstrap) is seeded and reproducible, so the RNG is
+# a first-class dependency rather than a test-only one.
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+# Chi-square (Cochran's Q), normal quantiles for bootstrap percentile intervals,
+# and the distributions the likelihood-based estimators need.
+statrs = "0.17"
+# Required by `empiroar_runtime::span_block!`, which expands to `::tracing` and
+# `::tracing_opentelemetry` paths in the caller's crate whenever
+# `empiroar-runtime/otel` is on. A crate that invokes the macro must therefore
+# carry both deps behind its own `otel` feature; see the `[features]` note.
+tracing = { version = "0.1", optional = true }
+tracing-opentelemetry = { version = "0.32", optional = true }
+
+[features]
+# `runner` calls `span_block!`, so this crate needs the same otel wiring every
+# other span-emitting crate has. Without it, turning otel on anywhere in the
+# workspace enabled `empiroar-runtime/otel` by feature unification, the macro
+# expanded to its tracing form, and this crate failed to compile with E0432 /
+# E0433 on `tracing_opentelemetry` and `tracing` — which made
+# `cargo build -p empiroar --features otel` and any `--all-features` build fail
+# outright. CI builds neither, so nothing caught it.
+otel = [
+    "empiroar-runtime/otel",
+    "empiroar-results/otel",
+    "dep:tracing",
+    "dep:tracing-opentelemetry",
+]
+
+[dev-dependencies]
+approx = "0.5.1"
+empiroar-run-metadata-conformance = { path = "../empiroar-run-metadata-conformance" }
+tempfile = "3.8"
+# The storage-policy contract test binaries and the in-crate metadata
+# consumption test only, shaping `Sourced<u32>` budgets the way the
+# composition root's acceptance would — the same test-only,
+# no-production-edge allowance the other migrated crates record.
+empiroar-settings = { path = "../empiroar-settings" }

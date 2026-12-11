@@ -1,0 +1,82 @@
+[package]
+name = "empiroar-storage"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+# `output_spool` stages a remote write to a local temp file so a format that
+# must seek back to patch its header (BGEN's variant count) can still target
+# an object store.
+tempfile = "3.8"
+empiroar-core = { path = "../empiroar-core" }
+# Type-only dependency: the storage-runtime owner records the
+# worker budget together with its settings provenance (`Source`/`Sourced`) so
+# a conflicting request can report safe source labels, and entry points can
+# preflight their resolved `runtime.storage_workers` snapshot field directly.
+# This crate never *reads* process settings here — no environment access, no
+# resolver call, no document discovery — it only consumes provenance it is
+# handed (the same boundary `empiroar-runtime` already applies for logging).
+empiroar-settings = { path = "../empiroar-settings" }
+async-trait = "0.1"
+bytes = "1.11.1"
+# For `clap::ValueEnum` on `RemoteAccess`, following the convention `empiroar-core`
+# already sets for `BimRefAllele`: the CLI vocabulary is derived beside the
+# semantics it selects rather than duplicated in `args.rs` and mapped back. clap is
+# already in the workspace graph, so this resolves to no new build.
+clap = { version = "4.6.0", features = ["derive"] }
+croaring = "2.2.0"
+fs4 = "0.12"
+futures = "0.3"
+glob = "0.3.2"
+serde_json = "1.0.140"
+log = "0.4"
+object_store = { version = "0.13", features = ["gcp", "aws"] }
+once_cell = "1.20"
+percent-encoding = "2.1"
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls-native-roots",
+    "http2",
+] }
+serde = { version = "1.0", features = ["derive"] }
+tokio = { version = "1.44", features = [
+    # `fs` is what lets a staged upload read its source a part at a time on the
+    # runtime rather than blocking a worker on `std::fs` inside an async block.
+    "fs",
+    "io-util",
+    "rt",
+    "rt-multi-thread",
+    "time",
+] }
+
+[features]
+default = []
+# Request-level accounting for object-store reads: bytes fetched, GET count split
+# into range vs whole-object, LIST count with the keys those LISTs returned, and
+# HEAD count -- per named phase. Off by default; when disabled every profiling
+# type is a ZST with `#[inline(always)]` no-op methods and the store decorator is
+# not inserted at all, so call sites need no `cfg` gates and the instrumentation
+# compiles away entirely. Intended to be removed once the read-path work it
+# measures has landed; see the `s3_io_profiling` module docs.
+#
+# It lives in this crate rather than in a reader crate because this is the single
+# owner of object-store construction, and every LIST and HEAD on the read path is
+# issued by `ObjectStoreBackend`.
+s3-io-profiling = []
+# `ObjectStoreBackend::over_store`: a backend over a caller-supplied store, for
+# tests over `object_store::memory::InMemory`. Production builds a backend only
+# from a URI, so the store and the bucket it serves cannot disagree.
+test-util = []
+
+[dev-dependencies]
+empiroar-storage = { path = ".", features = ["test-util"] }
+croaring = "2.2.0"
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+futures = "0.3"
+object_store = { version = "0.13", features = ["gcp", "aws"] }
+tempfile = "3.8"

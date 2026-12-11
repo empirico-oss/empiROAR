@@ -1,0 +1,40 @@
+# Export-only config: receives OTLP from app + hostmetrics, writes to files.
+# Use with docker-export.yml for the export phase (no Tempo/Prometheus).
+#
+# hostmetrics: Reports the system the collector container sees. On Linux Docker,
+# this is typically the HOST machine (your computer) because /proc/stat and
+# /proc/meminfo are not namespaced. On Docker Desktop (Mac/Windows), it reports
+# the Linux VM that runs containers—so "the machine running the containers."
+# It does NOT report the collector container's own CPU/memory in isolation.
+# To verify: check metric labels (e.g. host.name) or compare with `top` on the host.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+  hostmetrics:
+    scrapers:
+      cpu: {}
+      memory: {}
+
+exporters:
+  file:
+    path: /output/traces.jsonl
+  file/metrics:
+    path: /output/metrics.jsonl
+
+processors:
+  batch: {}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file]
+    metrics:
+      receivers: [otlp, hostmetrics]
+      processors: [batch]
+      exporters: [file/metrics]

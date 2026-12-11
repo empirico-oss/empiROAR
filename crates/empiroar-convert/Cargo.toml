@@ -1,0 +1,101 @@
+[package]
+name = "empiroar-convert"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+exclude = ["examples/*"]
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-identity = { path = "../empiroar-identity" }
+empiroar-repos = { path = "../empiroar-repos" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-variant-ops = { path = "../empiroar-variant-ops" }
+# Re-exported as `empiroar_convert::bgen` so the facade and an embedder need one
+# dependency rather than two, exactly as for `empiroar-vcf`.
+empiroar-bgen = { path = "../empiroar-bgen" }
+# PGEN read and write, reached only through `pgen_ingest` / `pgen_export`.
+empiroar-pgen = { path = "../empiroar-pgen" }
+# The tree-sequence reader, reached only through `trees_ingest`. Optional, and
+# deliberately not in `default`, unlike every other format crate above: this crate is
+# in `empiroar-cli`'s *default* feature set, so an unconditional edge would compile
+# `tskit` -- eight vendored C translation units plus a `bindgen` run needing
+# `libclang` on the build host -- into every release binary, container image and
+# wheel, for a code path only a simulated cohort reaches. `default-members` is
+# `["crates/empiroar-cli", "crates/empiroar"]`, so with the feature off the shipped
+# artifacts carry none of it (`cargo tree -p empiroar-cli -e normal` contains no
+# `tskit`). Non-default does not mean unused: `empiroar-simulation` depends on this
+# crate with `features = ["trees"]`, which is how the `empiroar[simulation]` wheel
+# gets the trees ingest while the CLI does not.
+empiroar-trees = { path = "../empiroar-trees", optional = true }
+empiroar-vcf = { path = "../empiroar-vcf" }
+arrow = "59.0.0"
+croaring = "2.2.0"
+chrono = { version = "0.4", features = ["serde"] }
+log = "0.4"
+memmap2 = "0.9.10"
+polars = { workspace = true }
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+clap = { version = "4.6.0", features = ["derive"] }
+# The `--to tsv` export writes beside its destination and renames on success, so
+# a failed run leaves the previous file rather than a half-written table.
+tempfile = "3.8"
+
+tracing = { version = "0.1", optional = true }
+tracing-opentelemetry = { version = "0.32", optional = true }
+
+[features]
+default = []
+# `--from trees`. See the dependency comment above for why this is opt-in. The clap
+# variant is *not* gated -- gating it would make `cargo xtask codegen --check` pass
+# or fail depending on which features the checking build enabled -- so a build
+# without this feature accepts `--from trees` and refuses it by name in
+# `trees_ingest`.
+trees = ["dep:empiroar-trees"]
+otel = [
+    "empiroar-runtime/otel",
+    "dep:tracing",
+    "dep:tracing-opentelemetry",
+]
+
+[dev-dependencies]
+# Test-only: the budget tests shape `Sourced<u32>` budgets the way an
+# entry point would; no production edge to the settings crate.
+empiroar-settings = { path = "../empiroar-settings" }
+arrow = "59.0.0"
+parquet = { version = "59.0.0", features = ["object_store"] }
+tempfile = "3.8"
+
+[dev-dependencies.empiroar]
+path = "../empiroar"
+features = ["convert", "gwas", "wgr", "variant-qc", "variant-filter"]
+
+[[example]]
+name = "layout_optimization_simulation"
+path = "examples/layout_optimization_simulation.rs"
+# The disjoint-bitmap lock lives in this file. Example targets are compiled by
+# `cargo test` but not executed unless `test` is set, so an exclusive-class
+# regression would otherwise miss CI (`cargo test --workspace` does not pass
+# `--examples`).
+test = true
+
+[[example]]
+name = "ancestry_cohort_fixture"
+path = "examples/ancestry_cohort_fixture.rs"
+# The disjoint-bitmap lock lives in this file. Example targets are compiled by
+# `cargo test` but not executed unless `test` is set, so a three-walk regression
+# would otherwise miss CI (`cargo test --workspace` does not pass `--examples`).
+test = true

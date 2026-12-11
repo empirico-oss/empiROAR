@@ -1,0 +1,288 @@
+{
+  "tool_version": "v4.1.gz",
+  "dosage_sha256": "9210c3b2a166e16b4647b730d5c6e40e07713fd679e87deb511359c1b9ef2b5f",
+  "genotype_missingness": {
+    "seed": 1425682952132288987459,
+    "n_sites_with_missing": 16,
+    "n_sites": 24,
+    "spread_variant_ids": [
+      "chr1:19404:A:G",
+      "chr1:41026:G:A",
+      "chr2:37468:T:A",
+      "chr1:37504:C:G",
+      "chr1:7432:A:C",
+      "chr1:28:T:A"
+    ],
+    "heavy_variant_ids": [
+      "chr1:15519:G:A",
+      "chr2:4401:A:G"
+    ],
+    "rare_variant_id": "chr1:28763:G:C",
+    "rare_mac_before_mask": 13,
+    "differential_cases_variant_id": "chr1:45781:T:A",
+    "differential_controls_variant_id": "chr2:11635:A:T",
+    "called_monomorphic_variant_id": "chr2:24530:A:T",
+    "cases_all_missing_variant_id": "chr2:45498:T:C",
+    "half_cohort_variant_id": "chr1:33882:C:A",
+    "causal_variant_id": "chr1:23692:T:C",
+    "causal_missing_count": 1924,
+    "step1_excluded_zero_variance": [
+      "chr2:24530:A:T"
+    ]
+  },
+  "sites": [
+    {
+      "variant_id": "chr1:28:T:A",
+      "chrom": "chr1",
+      "role": "spread",
+      "n_missing": 396,
+      "missing_rate": 0.01584,
+      "called_alt_copies": 5,
+      "called_mac": 5,
+      "missing_in_cases": 61,
+      "missing_in_first_half": 191
+    },
+    {
+      "variant_id": "chr1:7432:A:C",
+      "chrom": "chr1",
+      "role": "spread",
+      "n_missing": 932,
+      "missing_rate": 0.03728,
+      "called_alt_copies": 936,
+      "called_mac": 936,
+      "missing_in_cases": 134,
+      "missing_in_first_half": 461
+    },
+    {
+      "variant_id": "chr1:11121:G:T",
+      "chrom": "chr1",
+      "role": "missing",
+      "n_missing": 552,
+      "missing_rate": 0.02208,
+      "called_alt_copies": 136,
+      "called_mac": 136,
+      "missing_in_cases": 89,
+      "missing_in_first_half": 307
+    },
+    {
+      "variant_id": "chr1:15519:G:A",
+      "chrom": "chr1",
+      "role": "heavy",
+      "n_missing": 6344,
+      "missing_rate": 0.25376,
+      "called_alt_copies": 95,
+      "called_mac": 95,
+      "missing_in_cases": 966,
+      "missing_in_first_half": 3186
+    },
+    {
+      "variant_id": "chr1:19404:A:G",
+      "chrom": "chr1",
+      "role": "spread",
+      "n_missing": 224,
+      "missing_rate": 0.00896,
+      "called_alt_copies": 49548,
+      "called_mac": 4,
+      "missing_in_cases": 30,
+      "missing_in_first_half": 120
+    },
+    {
+      "variant_id": "chr1:23692:T:C",
+      "chrom": "chr1",
+      "role": "causal",
+      "n_missing": 1924,
+      "missing_rate": 0.07696,
+      "called_alt_copies": 20235,
+      "called_mac": 20235,
+      "missing_in_cases": 295,
+      "missing_in_first_half": 955
+    },
+    {
+      "variant_id": "chr1:28763:G:C",
+      "chrom": "chr1",
+      "role": "rare",
+      "n_missing": 1231,
+      "missing_rate": 0.04924,
+      "called_alt_copies": 13,
+      "called_mac": 13,
+      "missing_in_cases": 184,
+      "missing_in_first_half": 615
+    },
+    {
+      "variant_id": "chr1:33882:C:A",
+      "chrom": "chr1",
+      "role": "half_cohort",
+      "n_missing": 3204,
+      "missing_rate": 0.12816,
+      "called_alt_copies": 326,
+      "called_mac": 326,
+      "missing_in_cases": 495,
+      "missing_in_first_half": 0
+    },
+    {
+      "variant_id": "chr1:37504:C:G",
+      "chrom": "chr1",
+      "role": "spread",
+      "n_missing": 1516,
+      "missing_rate": 0.06064,
+      "called_alt_copies": 74,
+      "called_mac": 74,
+      "missing_in_cases": 196,
+      "missing_in_first_half": 760
+    },
+    {
+      "variant_id": "chr1:41026:G:A",
+      "chrom": "chr1",
+      "role": "spread",
+      "n_missing": 820,
+      "missing_rate": 0.0328,
+      "called_alt_copies": 48359,
+      "called_mac": 1,
+      "missing_in_cases": 121,
+      "missing_in_first_half": 392
+    },
+    {
+      "variant_id": "chr1:45781:T:A",
+      "chrom": "chr1",
+      "role": "differential_cases",
+      "n_missing": 1694,
+      "missing_rate": 0.06776,
+      "called_alt_copies": 20662,
+      "called_mac": 20662,
+      "missing_in_cases": 1486,
+      "missing_in_first_half": 877
+    },
+    {
+      "variant_id": "chr2:4401:A:G",
+      "chrom": "chr2",
+      "role": "heavy",
+      "n_missing": 7504,
+      "missing_rate": 0.30016,
+      "called_alt_copies": 5469,
+      "called_mac": 5469,
+      "missing_in_cases": 1094,
+      "missing_in_first_half": 3750
+    },
+    {
+      "variant_id": "chr2:11635:A:T",
+      "chrom": "chr2",
+      "role": "differential_controls",
+      "n_missing": 8541,
+      "missing_rate": 0.34164,
+      "called_alt_copies": 32917,
+      "called_mac": 1,
+      "missing_in_cases": 25,
+      "missing_in_first_half": 4257
+    },
+    {
+      "variant_id": "chr2:24530:A:T",
+      "chrom": "chr2",
+      "role": "called_monomorphic",
+      "n_missing": 1340,
+      "missing_rate": 0.0536,
+      "called_alt_copies": 0,
+      "called_mac": 0,
+      "missing_in_cases": 205,
+      "missing_in_first_half": 894
+    },
+    {
+      "variant_id": "chr2:37468:T:A",
+      "chrom": "chr2",
+      "role": "spread",
+      "n_missing": 1250,
+      "missing_rate": 0.05,
+      "called_alt_copies": 5501,
+      "called_mac": 5501,
+      "missing_in_cases": 176,
+      "missing_in_first_half": 646
+    },
+    {
+      "variant_id": "chr2:45498:T:C",
+      "chrom": "chr2",
+      "role": "cases_all_missing",
+      "n_missing": 3716,
+      "missing_rate": 0.14864,
+      "called_alt_copies": 5,
+      "called_mac": 5,
+      "missing_in_cases": 3716,
+      "missing_in_first_half": 1880
+    }
+  ],
+  "phenotype_missing_counts": {
+    "qt1": 576,
+    "qt2": 3110,
+    "bt1": 493,
+    "bt2": 1480
+  },
+  "handling": [
+    {
+      "trait": "qt1",
+      "called_phenotype_n": 24424,
+      "handling_values": [
+        "drop_missing",
+        "mean_impute"
+      ],
+      "run": "qt"
+    },
+    {
+      "trait": "qt2",
+      "called_phenotype_n": 21890,
+      "handling_values": [
+        "drop_missing",
+        "mean_impute"
+      ],
+      "run": "qt"
+    },
+    {
+      "trait": "bt1",
+      "called_phenotype_n": 24507,
+      "handling_values": [
+        "drop_missing",
+        "mean_impute"
+      ],
+      "run": "firth"
+    },
+    {
+      "trait": "bt2",
+      "called_phenotype_n": 23520,
+      "handling_values": [
+        "drop_missing",
+        "mean_impute"
+      ],
+      "run": "firth"
+    },
+    {
+      "trait": "bt1",
+      "called_phenotype_n": 24507,
+      "handling_values": [
+        "drop_missing",
+        "mean_impute"
+      ],
+      "run": "spa"
+    },
+    {
+      "trait": "bt2",
+      "called_phenotype_n": 23520,
+      "handling_values": [
+        "drop_missing",
+        "mean_impute"
+      ],
+      "run": "spa"
+    }
+  ],
+  "design_differences": [
+    {
+      "scope": "quantitative standard error",
+      "reason": "Empiroar writes the full-model OLS standard error. REGENIE step 2 writes the null score standard error. The betas match. On the causal site the full-model SE is about half the score SE."
+    },
+    {
+      "scope": "Firth standard error",
+      "reason": "Empiroar stores the likelihood-ratio standard error. REGENIE --firth --approx stores the curvature standard error. The beta gap remains relative 0.0014, the approximate-Firth residual."
+    },
+    {
+      "scope": "SPA tail underflow",
+      "reason": "The causal-site saddlepoint tail lies below the f64 range. finish_spa_from_interior works it in log space: the row is SPA with p_value floored at 1e-308 and neg_log10_p_value from the log-space chi-square."
+    }
+  ],
+  "n_samples": 25000
+}

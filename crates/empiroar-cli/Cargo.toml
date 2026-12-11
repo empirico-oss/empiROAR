@@ -1,0 +1,129 @@
+[package]
+name = "empiroar-cli"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+default-run = "empiroar"
+publish = false
+
+[[bin]]
+name = "empiroar"
+path = "src/main.rs"
+
+[dependencies]
+empiroar = { path = "../empiroar", default-features = false }
+empiroar-core = { path = "../empiroar-core" }
+clap = { version = "4.6.0", features = ["derive"] }
+libc = { workspace = true }
+log = "0.4"
+ndarray = { version = "0.17.2", features = ["rayon"], optional = true }
+
+opentelemetry = { version = "0.31", optional = true }
+
+[[test]]
+name = "gwas_sigterm"
+required-features = ["test-hooks", "convert"]
+
+[dev-dependencies]
+# The entry-order tests JSON-parse the --show-effective-settings snapshot the
+# binary prints; the SIGTERM test reads the run-metadata sidecar.
+serde_json = "1.0.140"
+# The SIGTERM test compares result rows across runs.
+arrow = "59.0.0"
+parquet = "59.0.0"
+tempfile = "3.8"
+
+[target.x86_64-unknown-linux-gnu.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["intel-mkl-static"], optional = true }
+
+[target.x86_64-unknown-linux-gnu.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+optional = true
+
+[target.aarch64-apple-darwin.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"], optional = true }
+
+[target.aarch64-apple-darwin.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+optional = true
+
+[target.x86_64-apple-darwin.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"], optional = true }
+
+[target.x86_64-apple-darwin.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+optional = true
+
+[target.aarch64-unknown-linux-gnu.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"], optional = true }
+
+[target.aarch64-unknown-linux-gnu.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+optional = true
+
+[features]
+default = [
+    "gwas",
+    "wgr",
+    "convert",
+    "variant-qc",
+    "sample-qc",
+    "variant-filter",
+    "ld",
+    "pca",
+    "mkl",
+    "pheno-analysis",
+    "experimental",
+]
+# `convert --from trees`, off by default. Unlike `experimental` above, this one is
+# *not* in the default set: the reason that argument does not apply here is that the
+# ingest is reachable from Python through `empiroar[simulation]`, whose wheel enables
+# the feature on its own dependency, so gating the binary puts nothing out of reach of
+# a non-Rust user. What it does keep out of every release artifact is tskit's vendored
+# C and the libclang its bindgen run needs on the build host.
+trees = ["empiroar/convert-trees"]
+# Every prototype behind the experimental boundary, and unlike the `empiroar`
+# library this is **on by default** — so the shipped binary, container image, and
+# wheels carry the prototypes. Cargo features do not reach someone installing a
+# wheel, so gating the binary would put the prototypes out of reach of every
+# non-Rust user while adding a feature flag to every build site that produces a
+# release artifact (`.github/actions/build-wheels`, `docker/Dockerfile`,
+# `.justfile`), where a missed one silently drops a subcommand from a release.
+#
+# The cost is that presence in `--help` says nothing about stability, which is why
+# the prototypes are intended to sit under a nested `empiroar experimental
+# <analysis>` group. Opting out is `--no-default-features` plus the subcommands
+# wanted. See `empiroar-experimental`'s crate docs.
+experimental = ["empiroar/experimental"]
+gwas = ["empiroar/gwas"]
+# Test-only hooks for the subprocess tests (`tests/gwas_sigterm.rs`). Off in
+# every shipped binary; run those tests with `--features test-hooks`.
+test-hooks = ["gwas", "empiroar/gwas-test-hooks"]
+wgr = ["empiroar/wgr"]
+pca = ["empiroar/pca"]
+convert = ["empiroar/convert"]
+variant-qc = ["empiroar/variant-qc"]
+sample-qc = ["empiroar/sample-qc"]
+variant-filter = ["empiroar/variant-filter"]
+ld = ["empiroar/ld"]
+pheno-analysis = ["empiroar/pheno-analysis"]
+pheno-assoc-profiling = ["pheno-analysis", "empiroar/pheno-assoc-profiling"]
+s3-io-profiling = ["empiroar/s3-io-profiling"]
+mkl = [
+    "empiroar/mkl",
+    "empiroar/_mkl-linked",
+    "dep:ndarray",
+    "dep:ndarray-linalg",
+]
+otel = [
+    "empiroar/otel",
+    "dep:opentelemetry",
+]

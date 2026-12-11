@@ -1,0 +1,55 @@
+[package]
+name = "empiroar-pheno-analysis"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[features]
+# Verbose, temporary cost attribution for the pheno-assoc engine: per-pair phase
+# timings, block-IO load-vs-stall split, IRLS iteration counts, and the per-axis
+# cost distribution. Off by default -- when disabled every profiling type is a
+# ZST with `#[inline(always)]` no-op methods, so call sites need no `cfg` gates
+# and the instrumentation compiles away entirely. Intended to be removed once the
+# bottlenecks it finds are fixed; see `pheno_assoc::profiling`.
+pheno-assoc-profiling = []
+
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+empiroar-identity = { path = "../empiroar-identity" }
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-regression = { path = "../empiroar-regression" }
+empiroar-repos = { path = "../empiroar-repos" }
+empiroar-results = { path = "../empiroar-results" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+arrow = "59.0.0"
+log = "0.4"
+ndarray = { version = "0.17.2", features = ["rayon"] }
+parquet = { version = "59.0.0", features = ["object_store"] }
+polars = { workspace = true }
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+
+[dev-dependencies]
+approx = "0.5.1"
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-run-metadata-conformance = { path = "../empiroar-run-metadata-conformance" }
+croaring = "2.2.0"
+polars = { workspace = true }
+tempfile = "3.8"
+# Test-only: the storage-policy contract tests shape `Sourced<u32>` policies
+# the way an entry point would, and the in-crate profile-distribution test
+# accepts a settings-shaped policy at its own boundary; no production edge
+# to the settings crate.
+empiroar-settings = { path = "../empiroar-settings" }

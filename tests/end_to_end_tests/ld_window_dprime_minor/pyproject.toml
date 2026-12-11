@@ -1,0 +1,25 @@
+[project]
+name = "ld-window-dprime-minor"
+version = "0.0.0"
+description = "End-to-end validation of empiroar `ld` original-ALT-referenced signed D' report and the minor-allele-referenced / ALT-referenced signed D' window gates, with independently-computed allele frequencies as QC and a real-chr21 smoke test."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "numpy",
+    "pyarrow",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ld_window_dprime_minor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

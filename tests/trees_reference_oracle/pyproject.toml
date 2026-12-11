@@ -1,0 +1,14 @@
+[project]
+name = "trees-reference-oracle"
+version = "0.1.0"
+description = "Checks empiroar's msprime/tskit .trees reader against tskit's own VCF writer."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["trees_oracle"]

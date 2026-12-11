@@ -1,0 +1,36 @@
+# Cargo configuration for platform-specific optimizations.
+# The git-derived version is not a Cargo include. Cargo treats a missing
+# include as an error, and a fresh checkout has no `.cargo/build-version.toml`.
+# `empiroar-runtime`'s build script reads that file itself when it exists.
+
+[alias]
+xtask = "run -p xtask --"
+et = "test --workspace"
+etg = "test -p empiroar-gwas"
+
+# Links to platform-specific math libraries and CPU optimizations
+# Target: Intel-based macOS systems
+# Uses Apple's Accelerate framework for optimized BLAS/LAPACK operations
+[target.x86_64-apple-darwin]
+rustflags = [
+    "-C", "link-args=-framework Accelerate",
+    "-C", "target-cpu=native"
+]
+
+# Target: Apple Silicon macOS systems (M1, M2, etc.)
+# Uses Apple's Accelerate framework optimized for ARM64 architecture
+[target.aarch64-apple-darwin]
+rustflags = [
+    "-C", "link-args=-framework Accelerate",
+    "-C", "target-cpu=native"
+]
+
+# Target: Intel/AMD Linux systems
+# Note: MKL linking is handled automatically by intel-mkl-static feature in Cargo.toml
+# opt-level=3 and lto settings are in Cargo.toml [profile.release]
+# Note: For Docker builds, target-cpu is set via RUSTFLAGS in docker/Dockerfile
+# to avoid applying it to build scripts which must run on the build host
+# [target.x86_64-unknown-linux-gnu]
+# rustflags = [
+#     "-C", "target-cpu=x86-64-v3"
+# ]

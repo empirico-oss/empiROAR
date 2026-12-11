@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest an improvement or new capability for empiroar
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions and usage help: please use this repository's Discussions tab.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that empiroar doesn't support today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - convert
+        - wgr
+        - gwas
+        - ld
+        - qc
+        - python
+        - other
+    validations:
+      required: true

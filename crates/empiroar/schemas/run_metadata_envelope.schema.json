@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/run_metadata_envelope.schema.json",
+  "title": "Run Metadata Envelope",
+  "description": "Shared header for every analysis run-metadata JSONL document, written at {output_root}/metadata/{file_prefix}__{run_id}.jsonl. Each analysis schema references this document for the header and refines analysis_type and analysis_specific; no other top-level key is allowed.",
+  "type": "object",
+  "required": [
+    "metadata_schema_version",
+    "parameter_resolution",
+    "analysis_type",
+    "run_id",
+    "created_at",
+    "output_root",
+    "duration_seconds",
+    "tool_version",
+    "git_commit_hash",
+    "machine_info",
+    "tags",
+    "status",
+    "analysis_specific"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "metadata_schema_version": {
+      "type": "integer",
+      "const": 3,
+      "description": "Wire schema version."
+    },
+    "parameter_resolution": {
+      "type": "array",
+      "description": "Resolved parameters and inputs in builder insertion order. Written by every v3 sidecar, including failed runs.",
+      "items": { "$ref": "#/$defs/ParameterResolutionEntry" }
+    },
+    "analysis_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable analysis discriminant. Each analysis schema pins its own value."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "UUID v4 by default; filesystem-safe slug when overridden."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 timestamp taken when the run session started."
+    },
+    "output_root": {
+      "type": "string",
+      "description": "Directory that owns metadata/ for this run."
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Wall-clock seconds from session start to the terminal write."
+    },
+    "tool_version": { "type": "string" },
+    "git_commit_hash": { "type": "string" },
+    "machine_info": { "$ref": "#/$defs/MachineInfo" },
+    "resource_profile": {
+      "anyOf": [{ "$ref": "#/$defs/ResourceProfileSummary" }, { "type": "null" }],
+      "description": "Resource utilization summary. Absent when profiling was not enabled."
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "description": { "type": ["string", "null"] },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Read from legacy envelopes only. Writers do not emit this key."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "completed_with_failures", "failed"],
+      "description": "Terminal run status. A sidecar with status=failed is written on runner Err paths; absence of a sidecar means the process died before the writer."
+    },
+    "error_totals": {
+      "anyOf": [{ "$ref": "#/$defs/EnvelopeErrorTotals" }, { "type": "null" }],
+      "description": "Type-erased error totals; the full records live in analysis_specific. Absent for analyses without an error ledger."
+    },
+    "analysis_specific": { "type": "object" }
+  },
+  "$defs": {
+    "MachineInfo": {
+      "type": "object",
+      "description": "Execution environment, for performance comparison and debugging.",
+      "required": ["os", "arch", "num_cpus", "cpu_info", "blas_backend", "total_ram_gb"],
+      "additionalProperties": false,
+      "properties": {
+        "os": {
+          "type": "string",
+          "description": "Operating system name (e.g., 'linux', 'macos', 'windows')."
+        },
+        "arch": {
+          "type": "string",
+          "description": "CPU architecture (e.g., 'x86_64', 'aarch64')."
+        },
+        "num_cpus": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of logical CPU cores available on the machine."
+        },
+        "cpu_info": {
+          "type": "string",
+          "description": "CPU model/brand string (e.g., 'Apple M1 Pro', 'Intel(R) Xeon(R) Platinum 8275CL')."
+        },
+        "blas_backend": {
+          "type": "string",
+          "description": "BLAS library used for linear algebra operations (e.g., 'Intel MKL (static)', 'OpenBLAS', 'Accelerate')."
+        },
+        "total_ram_gb": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Total system RAM in GiB. Null if detection failed."
+        }
+      }
+    },
+    "ResourceProfileSummary": {
+      "type": "object",
+      "required": [
+        "mem_resident_min_gib",
+        "mem_resident_max_gib",
+        "mem_resident_mean_gib",
+        "cpu_min_pct",
+        "cpu_max_pct",
+        "cpu_mean_pct"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mem_resident_min_gib": { "type": "number", "minimum": 0 },
+        "mem_resident_max_gib": { "type": "number", "minimum": 0 },
+        "mem_resident_mean_gib": { "type": "number", "minimum": 0 },
+        "cpu_min_pct": { "type": "number", "minimum": 0 },
+        "cpu_max_pct": { "type": "number", "minimum": 0 },
+        "cpu_mean_pct": { "type": "number", "minimum": 0 }
+      }
+    },
+    "ParameterResolutionEntry": {
+      "type": "object",
+      "required": ["name", "kind", "value", "origin"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable parameter or input id."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["parameter", "input"]
+        },
+        "value": {
+          "description": "Resolved JSON value. Strings, numbers, bools, null, arrays, and objects are all valid."
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["explicit", "default", "derived"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["cli", "python"],
+          "description": "Present exactly when origin is explicit."
+        },
+        "derived_from": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "description": "Parent names in stored order. Present exactly when origin is derived. Each parent is another entry in the same array."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "origin": { "const": "explicit" } },
+            "required": ["origin"]
+          },
+          "then": {
+            "required": ["source"],
+            "not": { "required": ["derived_from"] }
+          }
+        },
+        {
+          "if": {
+            "properties": { "origin": { "const": "derived" } },
+            "required": ["origin"]
+          },
+          "then": {
+            "required": ["derived_from"],
+            "not": { "required": ["source"] }
+          }
+        },
+        {
+          "if": {
+            "properties": { "origin": { "const": "default" } },
+            "required": ["origin"]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                { "required": ["source"] },
+                { "required": ["derived_from"] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "VariantListSourceProvenance": {
+      "type": "object",
+      "description": "One entry of a consumer's inputs.variant_list_sources: the variant list one analysis sample set read. Analysis schemas reference it as run_metadata_envelope.schema.json#/$defs/VariantListSourceProvenance.",
+      "required": ["kind", "path", "resolved_file_count", "id_count", "id_digest"],
+      "additionalProperties": false,
+      "properties": {
+        "analysis_sample_set_id": {
+          "type": "string",
+          "description": "The analysis sample set this entry served. Absent for a single-cohort command."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["file", "prune_root", "prune_partition", "inline"],
+          "description": "How the list was supplied: a variant-list file, an ld-prune output root, one ld-prune partition, or inline ids."
+        },
+        "path": {
+          "type": "string",
+          "description": "The value the user passed; \"inline\" for inline ids, which are never recorded."
+        },
+        "partition_sample_set_id": {
+          "type": "string",
+          "description": "The prune partition read. Absent for a file or inline ids."
+        },
+        "owner_run_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Owning ld-prune runs of the receipts read, sorted. Absent for a file or inline ids."
+        },
+        "resolved_file_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Files read: 1 for a file, the receipt count for a prune source, 0 for inline ids."
+        },
+        "id_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Deduplicated variant ids."
+        },
+        "id_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "Order-independent digest of the deduplicated ids: lowercase 16-hex of the wrapping 64-bit sum of FNV-1a-64 over each id's UTF-8 bytes."
+        }
+      }
+    },
+    "EnvelopeErrorTotals": {
+      "type": "object",
+      "required": [
+        "n_rows_with_exceptions",
+        "work_units_planned",
+        "work_units_with_results",
+        "work_units_with_exceptions",
+        "work_units_with_failures",
+        "work_units_with_diagnostics",
+        "exceptions_per_kind",
+        "failures_per_kind",
+        "diagnostics_per_kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_rows_with_exceptions": { "type": "integer", "minimum": 0 },
+        "work_units_planned": { "type": "integer", "minimum": 0 },
+        "work_units_with_results": { "type": "integer", "minimum": 0 },
+        "work_units_with_exceptions": { "type": "integer", "minimum": 0 },
+        "work_units_with_failures": { "type": "integer", "minimum": 0 },
+        "work_units_with_diagnostics": { "type": "integer", "minimum": 0 },
+        "exceptions_per_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "failures_per_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "diagnostics_per_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

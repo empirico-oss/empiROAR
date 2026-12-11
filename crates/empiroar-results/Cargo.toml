@@ -1,0 +1,37 @@
+[package]
+name = "empiroar-results"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-runtime = { path = "../empiroar-runtime", optional = true }
+arrow = "59.0.0"
+bytes = "1.11.1"
+log = "0.4"
+parquet = { version = "59.0.0", features = ["object_store"] }
+rand = "0.8"
+
+tracing = { version = "0.1", optional = true }
+
+[features]
+default = []
+otel = ["dep:empiroar-runtime", "empiroar-runtime/otel", "dep:tracing"]
+# Test-only hooks a subprocess test drives through the environment. Off in
+# every shipped build.
+test-hooks = []
+
+[dev-dependencies]
+tempfile = "3.8"

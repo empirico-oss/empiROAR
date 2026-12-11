@@ -1,0 +1,99 @@
+[package]
+name = "empiroar-wgr"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-identity = { path = "../empiroar-identity" }
+empiroar-repos = { path = "../empiroar-repos" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-variant-ops = { path = "../empiroar-variant-ops" }
+arrow = "59.0.0"
+chrono = { version = "0.4", features = ["serde"] }
+indexmap = "2.1"
+uuid = { version = "1.0", features = ["v4"] }
+croaring = "2.2.0"
+log = "0.4"
+num_cpus = "1.13"
+ndarray = { version = "0.17.2", features = ["rayon"] }
+parquet = { version = "59.0.0", features = ["object_store"] }
+polars = { workspace = true }
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+
+tracing = { version = "0.1", optional = true }
+tracing-opentelemetry = { version = "0.32", optional = true }
+
+[features]
+default = []
+otel = [
+    "empiroar-runtime/otel",
+    "dep:tracing",
+    "dep:tracing-opentelemetry",
+]
+
+[dev-dependencies]
+approx = "0.5.1"
+empiroar-run-metadata-conformance = { path = "../empiroar-run-metadata-conformance" }
+arrow = "59.0.0"
+parquet = { version = "59.0.0", features = ["object_store"] }
+polars = { workspace = true }
+rand = "0.8"
+rand_distr = "0.4"
+# Dev-only: the budget-shaping type for the remote-budget tests
+# (`Sourced<u32>` → `StorageWorkers::from_settings`). Not a production edge.
+empiroar-settings = { path = "../empiroar-settings" }
+tempfile = "3.8"
+
+[dev-dependencies.empiroar]
+path = "../empiroar"
+features = ["convert", "wgr"]
+
+[dev-dependencies.empiroar-convert]
+path = "../empiroar-convert"
+
+[dev-dependencies.empiroar-repos]
+path = "../empiroar-repos"
+
+[target.x86_64-unknown-linux-gnu.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["intel-mkl-static"] }
+
+[target.x86_64-unknown-linux-gnu.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.aarch64-apple-darwin.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.aarch64-apple-darwin.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.x86_64-apple-darwin.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.x86_64-apple-darwin.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.aarch64-unknown-linux-gnu.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.aarch64-unknown-linux-gnu.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]

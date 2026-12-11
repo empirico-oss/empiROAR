@@ -1,0 +1,12 @@
+[project]
+name = "empiroar-docs"
+version = "0.1.0"
+requires-python = ">=3.12"
+classifiers = ["Private :: Do Not Upload"]
+
+[dependency-groups]
+docs = [
+    "mike>=2.2.0",
+    "mkdocs-material>=9.8.1",
+    "mkdocs>=1.6.1",
+]

@@ -1,0 +1,11 @@
+##fileformat=VCFv4.3
+##FILTER=<ID=PASS,Description="All filters passed">
+##contig=<ID=chr21,length=46709983>
+##contig=<ID=chr22,length=50818468>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DS,Number=A,Type=Float,Description="Alternate allele dosage">
+##FORMAT=<ID=GP,Number=G,Type=Float,Description="Genotype posterior probabilities">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NA0001	NA0002	NA0003	NA0004
+chr22	30001	rs300	A	C	.	PASS	.	GT	0/0	0/0	0/1	1/1
+chr22	30002	rs301	G	T	.	PASS	.	GT	1/1	1/1	0/1	0/0
+chr22	30003	rs302	C	A,G,T	.	PASS	.	GT	0/1	0/2	0/3	1/3

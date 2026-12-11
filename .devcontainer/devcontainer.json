@@ -1,0 +1,45 @@
+{
+  "name": "empiroar Rust + Python Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.cargo/registry,target=/home/vscode/.cargo/registry,type=bind",
+    "source=${localEnv:HOME}/.cargo/git,target=/home/vscode/.cargo/git,type=bind",
+    "source=empiroar-target,target=${containerWorkspaceFolder}/target,type=volume",
+    "source=empiroar-uv-cache,target=/home/vscode/.cache/uv,type=volume"
+  ],
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12",
+      "installTools": false
+    }
+  },
+  "containerEnv": {
+    "RUSTFLAGS": "-C link-arg=-fuse-ld=mold"
+  },
+  "postCreateCommand": "cargo check && just py-dev",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "serayuzgur.crates",
+        "tamasfe.even-better-toml",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff"
+      ],
+      "settings": {
+        "rust-analyzer.cargo.extraEnv": {
+          "PYO3_NO_PYTHON": "1"
+        },
+        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+        "python.testing.pytestEnabled": true
+      }
+    }
+  }
+}

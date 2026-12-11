@@ -1,0 +1,178 @@
+name: Docs Cleanup (manual)
+
+# Deletes branch doc versions from gh-pages with `mike delete --push`.
+#
+# docs-deploy.yml publishes a mike version per branch (the ref name with "/" replaced
+# by "."), and nothing removes it when the branch goes away. This workflow does, either
+# for an explicit list of versions or for every deployed version whose source branch no
+# longer exists (prune_stale). It defaults to a dry run: the job summary lists what
+# would be deleted, and nothing is pushed until dry_run is unticked.
+#
+# Protected versions are never deleted, even if named explicitly: main, any version
+# that carries an alias (e.g. main -> latest), and release-number versions such as
+# 0.1.0 or v1.2.
+
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: Mike versions to delete, one per line (as shown in the docs version picker, e.g. feat.my-branch).
+        type: string
+        required: false
+        default: ""
+      prune_stale:
+        description: Also delete every deployed version whose source branch no longer exists.
+        type: boolean
+        required: false
+        default: false
+      dry_run:
+        description: Only report what would be deleted; push nothing.
+        type: boolean
+        required: false
+        default: true
+
+permissions: {}
+
+# One gh-pages writer at a time for cleanup runs; never cancel a run mid-push.
+concurrency:
+  group: docs-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Delete doc versions
+    # Only the public repo publishes the docs (see ci-main.yml docs).
+    if: github.repository == 'empirico-oss/empiroar'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # persist-credentials stays on, for the same reason as docs-deploy.yml: the
+      # gh-pages fetch, `git ls-remote`, and `mike delete --push` are plain `git`
+      # calls against origin after checkout. Nothing here uploads an artifact, so the
+      # persisted token never leaves the runner.
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
+
+      - name: Configure Git Credentials
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+
+      - name: Setup python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: ".python-version"
+
+      # Same uv pin as .github/actions/docs-deploy:
+      # setup-uv with working-directory: docs does not see the root required-version.
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "<0.14.0"
+          enable-cache: true
+          working-directory: docs
+          cache-dependency-glob: |
+            uv.lock
+            pyproject.toml
+
+      - name: Fetch docs branch
+        run: git fetch origin gh-pages --depth=1
+
+      - name: Select and delete versions
+        working-directory: docs
+        env:
+          VERSIONS_INPUT: ${{ inputs.versions }}
+          PRUNE_STALE: ${{ inputs.prune_stale }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+
+          versions_json="$(git show origin/gh-pages:versions.json)"
+          mapfile -t deployed < <(jq -r '.[].version' <<< "${versions_json}")
+          mapfile -t aliased < <(jq -r '.[] | select((.aliases | length) > 0) | .version' <<< "${versions_json}")
+          mapfile -t aliases < <(jq -r '.[].aliases[]' <<< "${versions_json}")
+
+          contains() {
+            local needle="$1"; shift
+            local item
+            for item in "$@"; do [ "${item}" = "${needle}" ] && return 0; done
+            return 1
+          }
+
+          is_protected() {
+            local v="$1"
+            [ "${v}" = "main" ] && return 0
+            [[ "${v}" =~ ^v?[0-9]+(\.[0-9]+)*$ ]] && return 0
+            contains "${v}" "${aliased[@]}" && return 0
+            return 1
+          }
+
+          selected=()
+          refused=()
+          missing=()
+
+          # Explicit versions. A protected or alias name is a hard error (the operator
+          # asked for something unsafe); a name that is not deployed is only reported.
+          while IFS= read -r v; do
+            v="${v#"${v%%[![:space:]]*}"}"
+            v="${v%"${v##*[![:space:]]}"}"
+            [ -n "${v}" ] || continue
+            if [[ ! "${v}" =~ ^[A-Za-z0-9._-]+$ ]] || [[ "${v}" == *..* ]]; then
+              echo "::error title=Invalid version::'${v}' is not a valid mike version name"
+              refused+=("${v}")
+            elif is_protected "${v}" || contains "${v}" "${aliases[@]}"; then
+              echo "::error title=Protected version::'${v}' is protected and will not be deleted"
+              refused+=("${v}")
+            elif ! contains "${v}" "${deployed[@]}"; then
+              echo "::warning title=Not deployed::'${v}' is not a deployed docs version; skipping"
+              missing+=("${v}")
+            elif ! contains "${v}" "${selected[@]}"; then
+              selected+=("${v}")
+            fi
+          done <<< "${VERSIONS_INPUT}"
+
+          # Stale versions: deploys name a version after its branch with "/" -> ".", so a
+          # version is stale when no live branch maps to it. Versions deployed under a
+          # custom version_alias never match a branch and are pruned too, unless protected.
+          if [ "${PRUNE_STALE}" = "true" ]; then
+            mapfile -t live < <(git ls-remote --heads origin | sed 's|.*refs/heads/||; s|/|.|g')
+            for v in "${deployed[@]}"; do
+              is_protected "${v}" && continue
+              contains "${v}" "${live[@]}" && continue
+              contains "${v}" "${selected[@]}" || selected+=("${v}")
+            done
+          fi
+
+          {
+            echo "### Docs cleanup$([ "${DRY_RUN}" = "true" ] && echo " (dry run)")"
+            echo ""
+            echo "| version | action |"
+            echo "| --- | --- |"
+            for v in "${selected[@]}"; do
+              echo "| \`${v}\` | $([ "${DRY_RUN}" = "true" ] && echo "would delete" || echo "delete") |"
+            done
+            for v in "${missing[@]}"; do echo "| \`${v}\` | not deployed, skipped |"; done
+            for v in "${refused[@]}"; do echo "| \`${v}\` | **refused** |"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "${#refused[@]}" -gt 0 ]; then
+            echo "Refusing to run: ${#refused[@]} requested version(s) are protected or invalid." >&2
+            exit 1
+          fi
+
+          if [ "${#selected[@]}" -eq 0 ]; then
+            echo "Nothing to delete."
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "Nothing to delete." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "Selected: ${selected[*]}"
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "Dry run: not deleting. Re-run with dry_run unticked to push."
+            exit 0
+          fi
+
+          uv run --frozen --group docs mike delete --push "${selected[@]}"

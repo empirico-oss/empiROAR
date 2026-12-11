@@ -1,0 +1,1 @@
+"""Settings -> core domain adapters."""

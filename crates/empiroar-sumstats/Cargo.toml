@@ -1,0 +1,38 @@
+[package]
+name = "empiroar-sumstats"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+# Deliberately no `empiroar-gwas` dependency: that crate sits in the domain
+# layer and carries BLAS/MKL, while this one must stay reachable from below.
+# The GWAS result column names this crate projects are declared in `columns`
+# and pinned against `gwas_results_schema()` by a guard test in the `empiroar`
+# facade, where both crates are visible.
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+# For `ParquetFileLoader`, the one primitive that hides the local-file versus
+# object-store split behind a single `open_builder`. Layering-safe: this crate
+# depends only on core / identity / runtime / storage and carries no BLAS, so it
+# does not reintroduce the weight the `empiroar-gwas` exclusion above is about.
+# The alternative was a third hand-rolled copy of that dispatch — the meta replay
+# source and the genotype repository are the first two.
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-storage = { path = "../empiroar-storage" }
+arrow = "59.0.0"
+log = "0.4"
+parquet = { version = "59.0.0", features = ["object_store"] }
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+approx = "0.5.1"
+tempfile = "3.8"

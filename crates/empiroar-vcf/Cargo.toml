@@ -1,0 +1,55 @@
+[package]
+name = "empiroar-vcf"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+# For `load_id_set_from_file` on the export half's --variant-list /
+# --include-samples flags. `empiroar-identity` depends only on core + storage, so
+# this adds no cycle.
+empiroar-identity = { path = "../empiroar-identity" }
+empiroar-storage = { path = "../empiroar-storage" }
+# The export half reads ROAR parquet batches directly.
+arrow = "59.0.0"
+# For `clap::ValueEnum` on the policy enums, so the CLI vocabulary is defined
+# beside the semantics it selects rather than duplicated in `args.rs` and mapped
+# back. `empiroar-core` does the same for `BimRefAllele`.
+clap = { version = "4.6.0", features = ["derive"] }
+croaring = "2.2.0"
+log = "0.4"
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+# The remote sink spools an export to a temp file rather than growing a Vec<u8>
+# the size of the whole VCF.
+tempfile = "3.8"
+# Pinned exactly: noodles 0.116's declared MSRV is 1.89.0 and the toolchain
+# floor (rust-toolchain.toml) was 1.89 when this pin was introduced. The floor
+# moved to 1.95 with the polars 0.55 upgrade, so there is slack now; a future
+# bump must still be an explicit decision here, not a CI surprise on
+# `cargo update`.
+noodles = { version = "=0.116.0", features = [
+    "bcf",
+    "bgzf",
+    "core",
+    "vcf",
+] }
+
+[dev-dependencies]
+# Test-only: the budget tests shape `Sourced<u32>` budgets the way an
+# entry point would; no production edge to the settings crate.
+empiroar-settings = { path = "../empiroar-settings" }
+# A *plain* gzip writer, which the tests need and no other dependency provides:
+# `noodles::bgzf` only writes bgzip framing, and the point of the fixture is a
+# `.vcf.gz` that lacks it. Version-matched to what the lockfile already resolves
+# for the object-store stack, so this adds no new build.
+flate2 = "1.1.1"
+tempfile = "3.8"

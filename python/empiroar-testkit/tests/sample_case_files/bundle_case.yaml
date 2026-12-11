@@ -1,0 +1,16 @@
+# Case file shipped *next to the bundle module* that declares it.
+#
+# `sample_providers:bundle_definitions` names this file as the relative path
+# "sample_case_files/bundle_case.yaml", so resolving it proves a bundle's
+# case_files are joined against the defining module's directory rather than the
+# cwd or the settings project root.
+type: empiroar.testkit.dagster.TestkitComponent
+attributes:
+  cases:
+    - name: bundle_yaml_case
+      datasets: {}
+      tool_executions:
+        - tool: wgr
+          inputs: {}
+          emits: [loco_offsets]
+      checks: []

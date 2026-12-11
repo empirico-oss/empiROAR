@@ -1,0 +1,15 @@
+[project]
+name = "meta-reference-oracle"
+version = "0.0.0"
+description = "End-to-end check of `empiroar meta` on a synthetic GWAS Parquet tree against a 50-digit reference and a released PLINK 1.9 --meta-analysis binary."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "mpmath==1.3.0",
+    "pyarrow",
+]
+
+# No build: uv only syncs the dependencies. `run_oracle.py` puts this directory
+# (`meta_oracle/` and the generator scripts) on sys.path itself.
+[tool.uv]
+package = false

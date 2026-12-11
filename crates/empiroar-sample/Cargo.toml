@@ -1,0 +1,26 @@
+[package]
+name = "empiroar-sample"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-variant-ops = { path = "../empiroar-variant-ops" }
+chrono = "0.4"
+log = "0.4"
+rayon = "1.5"
+serde = "1.0"
+serde_json = "1.0.140"
+
+[dev-dependencies]
+empiroar-core = { path = "../empiroar-core" }
+croaring = "2.2.0"
+tempfile = "3.8"

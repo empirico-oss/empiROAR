@@ -1,0 +1,54 @@
+[package]
+name = "empiroar-trees"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+# The msprime/tskit tree-sequence *reader*, as an ordinary format crate beside
+# `empiroar-vcf`, `empiroar-bgen` and `empiroar-pgen`. It reads a `.trees` file and
+# serves it as a `GenotypeBatchSource` without ever materialising a genotype matrix:
+# the only decode primitive is a per-mutation carrier walk, so peak memory is flat in
+# the number of sites.
+#
+# Deliberately no edge to `empiroar-convert`. Every other format crate is read *by*
+# convert and never reads back, and `convert --from trees` needs `convert -> trees`;
+# an edge in this direction would close that cycle. It is also why this crate is
+# outside the `empiroar-experimental` boundary while `empiroar-simulation`, which
+# *generates* synthetic data, stays inside it.
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+# The ROAR write path this crate plugs into: `GenotypeBatchSource` is the trait
+# `source` implements, so the parquet writer never learns that a tree sequence
+# exists and no ROAR format version changes.
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-storage = { path = "../empiroar-storage" }
+croaring = "2.2.0"
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+# Vendors the tskit C library and generates bindings with bindgen, so a build host
+# needs libclang. Pinned exactly: the safe API this crate leans on (`Tree::samples`
+# under `SAMPLE_LISTS`, `tree_iterator_at_position`) has known behavioural quirks at
+# this version that `trees::cursor` encapsulates and asserts against.
+tskit = "=0.16.3"
+
+[features]
+# Off by default so the release build of this crate contains no tree-sequence
+# *authoring* code at all -- `fixtures` is the only module that builds tables rather
+# than reading them, and leaving it out is what makes `lib.rs`'s "reading a `.trees`
+# file is the only thing this crate does with tskit" true of a shipped build.
+# This crate's own unit tests get it via `cfg(test)`; a dependent that needs to build
+# a fixture turns it on by name, which `empiroar-simulation`'s own `fixtures` feature
+# forwards.
+fixtures = []
+
+[dev-dependencies]
+# Test-only, unlike in `empiroar-simulation` where the reference writer spools a
+# contig-sized FASTA to disk. Here a temp path is only ever somewhere to dump a
+# fixture and load it back from.
+tempfile = "3.8"

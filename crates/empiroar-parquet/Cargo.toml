@@ -1,0 +1,20 @@
+[package]
+name = "empiroar-parquet"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+empiroar-storage = { path = "../empiroar-storage" }
+arrow = "59.0.0"
+log = "0.4"
+parquet = { version = "59.0.0", features = ["object_store"] }
+
+[dev-dependencies]
+bytes = "1.11.1"
+tempfile = "3.8"

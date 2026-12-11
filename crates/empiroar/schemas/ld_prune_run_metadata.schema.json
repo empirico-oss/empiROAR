@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/ld_prune_run_metadata.schema.json",
+  "title": "LD Prune Run Metadata",
+  "description": "Envelope for one empiroar ld-prune invocation. Written once, after sample-set writers join, at {output}/metadata/ld_prune_run__{run_id}.jsonl. Per-sample-set counters are nested under analysis_specific.sample_sets. Each per_chromosome row records the three files the run actually wrote (prune_in_path, prune_out_path, clusters_path), forward-slashed and relative to this envelope's output_root; empty when that chromosome wrote nothing in this run, and absent on older sidecars.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "ld-prune" },
+    "analysis_specific": { "$ref": "#/$defs/LdPruneAnalysisMetadata" }
+  },
+  "$defs": {
+    "LdPruneInputs": {
+      "type": "object",
+      "required": ["genetic_data_path", "output_dir"],
+      "additionalProperties": false,
+      "properties": {
+        "genetic_data_path": { "type": "string" },
+        "output_dir": { "type": "string" }
+      }
+    },
+    "LdVariantQcParameters": {
+      "type": "object",
+      "description": "Global variant QC thresholds plus an optional --variant-list path. Per-variant decisions are not recorded.",
+      "additionalProperties": false,
+      "properties": {
+        "min_mac": { "type": "integer", "minimum": 0 },
+        "max_mac": { "type": "integer", "minimum": 0 },
+        "min_maf": { "type": "number", "minimum": 0 },
+        "max_maf": { "type": "number", "minimum": 0 },
+        "max_missing": { "type": "number", "minimum": 0 },
+        "variant_list_path": { "type": "string" }
+      }
+    },
+    "LdSampleSubsetProvenance": {
+      "type": "object",
+      "required": ["path"],
+      "description": "A sample-list file. The id vector is not recorded. count is the number of ids the run loaded; it is absent on a failed run, which records the path from its arguments only.",
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string" },
+        "count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "LdPruneParameters": {
+      "type": "object",
+      "required": [
+        "r2_threshold",
+        "window_kb",
+        "window_variants",
+        "prune_mode",
+        "dense_fast_path",
+        "pack_mode",
+        "r2_bound_skip",
+        "num_threads",
+        "write_mode",
+        "variant_qc",
+        "target_chromosomes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "r2_threshold": { "type": "number" },
+        "window_kb": { "type": "integer", "minimum": 0 },
+        "window_variants": { "type": "integer", "minimum": 0 },
+        "prune_mode": { "type": "string" },
+        "dense_fast_path": { "type": "string" },
+        "pack_mode": { "type": "string" },
+        "r2_bound_skip": { "type": "string", "enum": ["exact", "fast", "off"] },
+        "num_threads": { "type": "integer", "minimum": 0 },
+        "write_mode": { "type": "string" },
+        "variant_qc": { "$ref": "#/$defs/LdVariantQcParameters" },
+        "sample_subset": {
+          "description": "--include-samples path and id count. Absent for sample-set configs and the implicit all-samples set.",
+          "oneOf": [
+            { "$ref": "#/$defs/LdSampleSubsetProvenance" },
+            { "type": "null" }
+          ]
+        },
+        "sample_set_files": {
+          "type": "array",
+          "description": "Paths from --sample-set-config and --sample-set NAME=PATH. Empty when neither was set.",
+          "items": { "$ref": "#/$defs/LdSampleSubsetProvenance" }
+        },
+        "target_chromosomes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Parsed chromosome allowlist. Empty means no chromosome filter."
+        }
+      }
+    },
+    "LdPruneAnalysisMetadata": {
+      "type": "object",
+      "required": ["inputs", "parameters", "sample_sets"],
+      "additionalProperties": false,
+      "properties": {
+        "inputs": { "$ref": "#/$defs/LdPruneInputs" },
+        "parameters": { "$ref": "#/$defs/LdPruneParameters" },
+        "sample_sets": {
+          "type": "array",
+          "description": "One SampleSetSummary per sample set. Empty when the run failed before any set finished.",
+          "items": { "$ref": "#/$defs/SampleSetSummary" }
+        },
+        "skipped_partitions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Chromosome partitions left untouched because append-skip-existing found one of the three prune files. 0 when the mode did not skip. Absent on older sidecars."
+        }
+      }
+    },
+    "SampleSetSummary": {
+      "type": "object",
+      "description": "One sample set's prune summary. Documents the known fields and their types but deliberately imposes no required keys and rejects no unknown keys: this object was an unconstrained object before these fields were documented, and older and future payloads (sparse rows, forward-compat fields) must keep validating.",
+      "properties": {
+        "sample_set_id": { "type": "string" },
+        "r2_threshold": { "type": "number" },
+        "window_kb": { "type": "integer", "minimum": 0 },
+        "window_variants": { "type": "integer", "minimum": 0 },
+        "prune_mode": { "type": "string" },
+        "prune_batch_size": { "type": "integer", "minimum": 0 },
+        "prune_prefetch_depth": { "type": "integer", "minimum": 0 },
+        "prune_decode_width": { "type": "integer", "minimum": 0 },
+        "prune_tile_blocks": { "type": "integer", "minimum": 0 },
+        "prune_tile_halo_blocks": { "type": "integer", "minimum": 0 },
+        "prune_wave_blocks": { "type": "integer", "minimum": 0 },
+        "dense_fast_path": { "type": "string" },
+        "dense_fast_path_enabled": { "type": "boolean" },
+        "tie_break": { "type": "string" },
+        "source_path": { "type": "string" },
+        "sample_count_for_ld": { "type": "integer", "minimum": 0 },
+        "variant_qc": {
+          "type": "object",
+          "description": "The sample set's resolved variant-QC thresholds. Stays an open object: its keys follow the engine's SampleSetVariantQcConfig."
+        },
+        "total_input": { "type": "integer", "minimum": 0 },
+        "total_qc_pass": { "type": "integer", "minimum": 0 },
+        "total_kept": { "type": "integer", "minimum": 0 },
+        "total_pruned": { "type": "integer", "minimum": 0 },
+        "per_chromosome": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "string" },
+              { "$ref": "#/$defs/ChromosomeStats" }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "elapsed_seconds": { "type": "number" },
+        "package_version": { "type": "string" },
+        "pruned_at_utc": { "type": "string" }
+      }
+    },
+    "ChromosomeStats": {
+      "type": "object",
+      "description": "One chromosome's prune counters and write receipts. Like SampleSetSummary, no key is required and unknown keys stay accepted; types are checked only for the known fields when present.",
+      "properties": {
+        "input": { "type": "integer", "minimum": 0 },
+        "qc_pass": { "type": "integer", "minimum": 0 },
+        "kept": { "type": "integer", "minimum": 0 },
+        "pruned": { "type": "integer", "minimum": 0 },
+        "comparisons": { "type": "integer", "minimum": 0 },
+        "skipped_dead": { "type": "integer", "minimum": 0 },
+        "dense_packed_variants": { "type": "integer", "minimum": 0 },
+        "dense_packed_pairs": { "type": "integer", "minimum": 0 },
+        "dense_packed_missing_pairs": { "type": "integer", "minimum": 0 },
+        "sparse_pairs": { "type": "integer", "minimum": 0 },
+        "miss_bitset_variants": { "type": "integer", "minimum": 0 },
+        "bitset_missing_pairs": { "type": "integer", "minimum": 0 },
+        "rounds": { "type": "integer", "minimum": 0 },
+        "r2_bound_skipped": { "type": "integer", "minimum": 0 },
+        "prune_in_path": {
+          "type": "string",
+          "description": "The prune.in this run wrote for the chromosome, relative to the envelope's output_root. Empty when this run wrote nothing here; absent on older sidecars."
+        },
+        "prune_out_path": {
+          "type": "string",
+          "description": "Same contract as prune_in_path, for prune.out."
+        },
+        "clusters_path": {
+          "type": "string",
+          "description": "Same contract as prune_in_path, for clusters.tsv."
+        }
+      }
+    }
+  }
+}

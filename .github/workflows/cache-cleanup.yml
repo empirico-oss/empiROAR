@@ -1,0 +1,113 @@
+name: Cache Cleanup
+
+# Reclaims Actions cache storage held by a pull request once it closes.
+#
+# Why this exists: rust-cache saves GBs per (PR x lockfile hash) across the shared-keys
+# this repo uses, and GitHub only reclaims entries via 7-day expiry or LRU eviction once
+# the repo passes its cache budget. Deleting a PR's caches at close is the targeted
+# reclaim — prompt, and scoped to exactly that PR's entries; the alternative that was
+# tried first (refusing to let PRs save at all) made every PR run cold without
+# protecting main's entries.
+#
+# pull_request_target rather than pull_request: on a fork PR the pull_request
+# GITHUB_TOKEN is read-only no matter what the permissions block requests, so
+# `actions: write` would not be granted and the delete would fail. This job checks out
+# nothing and executes no code from the pull request, so running in the base-repo
+# context carries no untrusted-code risk, and the workflow definition is always read
+# from the base branch. That is also why the trigger carries an inline zizmor
+# dangerous-triggers suppression.
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Ref whose caches should be deleted, e.g. refs/pull/430/merge'
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: cache-cleanup-${{ github.event.pull_request.number || inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Delete caches for ref
+    runs-on: ubuntu-latest
+    permissions:
+      # Required by DELETE /repos/{owner}/{repo}/actions/caches/{cache_id}.
+      actions: write
+
+    steps:
+      - name: Delete caches scoped to the ref
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TARGET_REF: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || format('refs/pull/{0}/merge', github.event.pull_request.number) }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${TARGET_REF}" ]; then
+            echo "TARGET_REF resolved empty; refusing to run an unscoped delete." >&2
+            exit 1
+          fi
+          echo "Target ref: ${TARGET_REF}"
+
+          # Filtering happens on the `ref` field, so this can never touch
+          # refs/heads/main's entries. --paginate covers repos with >100 entries;
+          # each page arrives as its own JSON document, which jq consumes as a stream.
+          #
+          # The filter runs in a piped `jq` rather than `gh api --jq` because gh's
+          # built-in jq takes exactly one argument (the program) and has no --arg:
+          # `--jq --arg ref ... '<program>'` made gh read "--arg" as the program and
+          # the remaining words as extra positional args, failing with
+          # "accepts 1 arg(s), received 4". --arg keeps the ref out of the program
+          # text, so a workflow_dispatch input cannot inject jq syntax.
+          entries=$(gh api --paginate -X GET \
+            "/repos/${GH_REPO}/actions/caches" \
+            | jq -r --arg ref "${TARGET_REF}" \
+              '.actions_caches[] | select(.ref == $ref) | [.id, .size_in_bytes, .key] | @tsv')
+
+          if [ -z "${entries}" ]; then
+            echo "No caches found for ${TARGET_REF}; nothing to do."
+            echo "No caches found for \`${TARGET_REF}\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          total=0
+          reclaimed=0
+          failed=0
+          {
+            echo "### Cache cleanup: \`${TARGET_REF}\`"
+            echo ""
+            echo "| result | size | key |"
+            echo "| --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          while IFS=$'\t' read -r id size key; do
+            [ -n "${id}" ] || continue
+            total=$((total + 1))
+            if gh api -X DELETE "/repos/${GH_REPO}/actions/caches/${id}" --silent 2>/dev/null; then
+              reclaimed=$((reclaimed + size))
+              echo "deleted id=${id} size=${size} key=${key}"
+              echo "| deleted | $((size / 1000000)) MB | \`${key}\` |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              failed=$((failed + 1))
+              echo "::warning title=Cache delete failed::id=${id} key=${key}"
+              echo "| **failed** | $((size / 1000000)) MB | \`${key}\` |" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done <<< "${entries}"
+
+          echo ""
+          echo "Deleted $((total - failed))/${total} entries, reclaimed $((reclaimed / 1000000)) MB."
+          {
+            echo ""
+            echo "Deleted **$((total - failed))/${total}** entries, reclaimed **$((reclaimed / 1000000)) MB**."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # A failed delete is a warning, not a build break: the entry will still age out
+          # via the 7-day expiry and there is nothing for a PR author to fix.
+          exit 0

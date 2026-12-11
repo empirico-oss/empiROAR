@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/pca_project_run_metadata.schema.json",
+  "title": "PCA Project Run Metadata",
+  "description": "Envelope for one empiroar pca-project run. Written as a single-line JSONL document at {output}/metadata/pca_project_run__{run_id}.jsonl. Projected scores stay in the parquet table.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "pca-project" },
+    "analysis_specific": { "$ref": "#/$defs/PcaProjectAnalysisMetadata" }
+  },
+  "$defs": {
+    "PcaProjectInputs": {
+      "type": "object",
+      "required": ["genetic_data_path", "loadings_path", "output_path"],
+      "additionalProperties": false,
+      "properties": {
+        "genetic_data_path": { "type": "string" },
+        "loadings_path": { "type": "string" },
+        "output_path": { "type": "string" },
+        "reference_genetic_data_path": { "type": ["string", "null"] },
+        "sample_list_path": { "type": "string" },
+        "sample_list_count": { "type": "integer", "minimum": 0 },
+        "reference_sample_list_path": { "type": "string" },
+        "reference_sample_list_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "PcaProjectParameters": {
+      "type": "object",
+      "required": ["sample_set_id", "block_size", "num_threads", "write_mode"],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": { "type": "string" },
+        "block_size": { "type": "integer", "minimum": 0 },
+        "num_threads": { "type": "integer", "minimum": 0 },
+        "write_mode": {
+          "type": "string",
+          "enum": ["error-if-exists", "overwrite", "append-skip-existing"]
+        }
+      }
+    },
+    "PcaProjectSummary": {
+      "type": "object",
+      "required": ["n_query_samples", "n_components", "n_variants_used", "n_reference_variants"],
+      "additionalProperties": false,
+      "properties": {
+        "n_query_samples": { "type": "integer", "minimum": 0 },
+        "n_components": { "type": "integer", "minimum": 0 },
+        "n_variants_used": { "type": "integer", "minimum": 0 },
+        "n_reference_variants": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "PcaProjectAnalysisMetadata": {
+      "type": "object",
+      "required": ["inputs", "parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "inputs": { "$ref": "#/$defs/PcaProjectInputs" },
+        "parameters": { "$ref": "#/$defs/PcaProjectParameters" },
+        "summary": {
+          "anyOf": [{ "$ref": "#/$defs/PcaProjectSummary" }, { "type": "null" }]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "fields": [
+    {
+      "name": "genetic_entity_id",
+      "nullable": false,
+      "type": "Utf8"
+    },
+    {
+      "name": "position",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "effect_allele",
+      "nullable": true,
+      "type": "Utf8"
+    },
+    {
+      "name": "other_allele",
+      "nullable": true,
+      "type": "Utf8"
+    },
+    {
+      "name": "p_value",
+      "nullable": true,
+      "type": "Float64"
+    },
+    {
+      "name": "score_p_value",
+      "nullable": true,
+      "type": "Float64"
+    },
+    {
+      "name": "firth_p_value",
+      "nullable": true,
+      "type": "Float64"
+    },
+    {
+      "name": "spa_p_value",
+      "nullable": true,
+      "type": "Float64"
+    },
+    {
+      "name": "fe_p_value",
+      "nullable": true,
+      "type": "Float64"
+    },
+    {
+      "name": "chi_square",
+      "nullable": true,
+      "type": "Float64"
+    },
+    {
+      "name": "neg_log10_p_value",
+      "nullable": true,
+      "type": "Float64"
+    },
+    {
+      "name": "error_details",
+      "nullable": true,
+      "type": "Utf8"
+    },
+    {
+      "name": "error_kind",
+      "nullable": true,
+      "type": "Utf8"
+    },
+    {
+      "name": "score_beta",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "firth_beta",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "score_odds_ratio",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "firth_odds_ratio",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "contingency_odds_ratio",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "standard_error",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "regression_type",
+      "nullable": false,
+      "type": "Utf8"
+    },
+    {
+      "name": "n_alt_cases",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_alt_controls",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_ref_cases",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_ref_controls",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_samples",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_cases",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_controls",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_alt_alleles",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_ref_alleles",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "aaf",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "aaf_cases",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "aaf_controls",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "min_cell_count",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "n_gt_missing",
+      "nullable": false,
+      "type": "UInt32"
+    },
+    {
+      "name": "forced_firth",
+      "nullable": true,
+      "type": "Boolean"
+    },
+    {
+      "name": "forced_firth_attempted",
+      "nullable": true,
+      "type": "Boolean"
+    },
+    {
+      "name": "odds_ratio",
+      "nullable": true,
+      "type": "Float32"
+    },
+    {
+      "name": "beta",
+      "nullable": true,
+      "type": "Float32"
+    }
+  ],
+  "regenerate": "EMPIROAR_UPDATE_SCHEMA_GOLDEN=1 cargo test -p empiroar-gwas --lib meta::replay_schema_golden_tests",
+  "source": "empiroar_gwas::results_repo::gwas_physical_schema()"
+}

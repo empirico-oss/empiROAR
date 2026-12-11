@@ -1,0 +1,411 @@
+{
+  "contract": {
+    "source": "observed",
+    "tool": "PLINK v2.0.0-a.7.4 SSE4.2 (18 Aug 2026)",
+    "commands": [
+      "plink2 --bgen cohort.bgen ref-first --const-fid 0 --hard-call-threshold 0.1 --import-dosage-certainty 0 --threads 1 --make-pgen --out dosage",
+      "plink2 --pfile dosage --pheno pheno.txt --pheno-name q1 q2 q3 q4 q5 --glm omit-ref no-x-sex allow-no-covars cols=chrom,pos,ref,alt,a1freq,nobs,beta,se,tz,p,err --threads 1 --out dosage",
+      "plink2 --bgen cohort.bgen ref-first --const-fid 0 --hard-call-threshold 0.1 --import-dosage-certainty 0 --threads 1 --make-pgen erase-dosage --out hard_call",
+      "plink2 --pfile hard_call --pheno pheno.txt --pheno-name q1 q2 q3 q4 q5 --glm omit-ref no-x-sex allow-no-covars cols=chrom,pos,ref,alt,a1freq,nobs,beta,se,tz,p,err --threads 1 --out hard_call",
+      "plink2 --pfile hard_call --export A --export-allele counted_alt.txt --threads 1 --out hard_call_calls"
+    ],
+    "bgen": "cohort.bgen",
+    "bgen_sha256": "a7dde04fe68f0151c8cd9d383475ceb47abcd77ae132571e3de95cb01074bf3a",
+    "seed": 1171,
+    "n_samples": 2000,
+    "probability_bits": 8,
+    "hard_call_max_dosage_distance": 0.1,
+    "hard_call_check": "every sample's call in the hard-call fileset's --export A equals the rule's call; per variant and phenotype the hard-call run's OBS_CT equals the called count and round(A1_FREQ * 2 * OBS_CT) equals the called ALT total",
+    "variants_per_bin": 20,
+    "phenotypes": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5"
+    ],
+    "causal_per_bin_per_phenotype": 2,
+    "causal_variance_explained": 0.014641,
+    "causal_variance_explained_rule": "c / (n_samples + c), c the 1-df chi-square at significance_p: power one half with perfect genotypes",
+    "significance_p": 5e-08,
+    "model": "planted ALT count g observed as y = g + sigma * z; stored probabilities are P(g | y) under the variant's Hardy-Weinberg prior",
+    "dosage_r2": "mean over variants of squared correlation of stored dosage with g",
+    "carrier_missing_fraction": "missing hard calls among samples with g > 0",
+    "carrier_miscalled_fraction": "hard calls present but not equal to g, among all samples with g > 0",
+    "called_carrier_miscalled_fraction": "hard calls present but not equal to g, among samples with g > 0 that have a hard call",
+    "causal_effect": "ratios of sums over causal tests; the three beta ratios sum over the same tests, those the hard-call run could estimate, so beta_hard_call_over_dosage is the paired comparison of the two over-true ratios; the chi-square ratio sums over every causal test and counts an untestable one as 0; tests is the number each ratio sums over",
+    "ci95": "percentile interval (2.5%, 97.5%) of the ratio over bootstrap_resamples resamples, with replacement, of the tests it sums over; stdlib random seeded with '<bootstrap_seed>/<maf_bin or all>/<ratio name>'",
+    "bootstrap_seed": 1171,
+    "bootstrap_resamples": 10000
+  },
+  "bins": [
+    {
+      "maf_bin": "0.01-0.02",
+      "maf_low": 0.01,
+      "maf_high": 0.02,
+      "sigma": 0.4,
+      "variants": 20,
+      "dosage_r2": 0.4459,
+      "hard_call_missing_fraction": 0.0537,
+      "carrier_missing_fraction": 0.6277,
+      "carrier_miscalled_fraction": 0.2433,
+      "called_carrier_miscalled_fraction": 0.6536,
+      "causal": {
+        "tests": 10,
+        "significant_dosage": 1,
+        "significant_hard_call": 0,
+        "dosage_only": 1,
+        "hard_call_only": 0,
+        "untestable_hard_call": 1
+      },
+      "null": {
+        "tests": 90,
+        "significant_dosage": 0,
+        "significant_hard_call": 0,
+        "dosage_only": 0,
+        "hard_call_only": 0,
+        "untestable_hard_call": 4
+      },
+      "causal_effect": {
+        "beta_dosage_over_true": {
+          "estimate": 0.985,
+          "ci95": [
+            0.7345,
+            1.242
+          ],
+          "tests": 9
+        },
+        "beta_hard_call_over_true": {
+          "estimate": 0.9915,
+          "ci95": [
+            0.6085,
+            1.3497
+          ],
+          "tests": 9
+        },
+        "beta_hard_call_over_dosage": {
+          "estimate": 1.0066,
+          "ci95": [
+            0.7985,
+            1.1859
+          ],
+          "tests": 9
+        },
+        "chi_square_hard_call_over_dosage": {
+          "estimate": 0.3269,
+          "ci95": [
+            0.1652,
+            0.4636
+          ],
+          "tests": 10
+        }
+      }
+    },
+    {
+      "maf_bin": "0.02-0.05",
+      "maf_low": 0.02,
+      "maf_high": 0.05,
+      "sigma": 0.35,
+      "variants": 20,
+      "dosage_r2": 0.6606,
+      "hard_call_missing_fraction": 0.0856,
+      "carrier_missing_fraction": 0.5369,
+      "carrier_miscalled_fraction": 0.0932,
+      "called_carrier_miscalled_fraction": 0.2011,
+      "causal": {
+        "tests": 10,
+        "significant_dosage": 0,
+        "significant_hard_call": 0,
+        "dosage_only": 0,
+        "hard_call_only": 0,
+        "untestable_hard_call": 0
+      },
+      "null": {
+        "tests": 90,
+        "significant_dosage": 0,
+        "significant_hard_call": 0,
+        "dosage_only": 0,
+        "hard_call_only": 0,
+        "untestable_hard_call": 0
+      },
+      "causal_effect": {
+        "beta_dosage_over_true": {
+          "estimate": 0.9576,
+          "ci95": [
+            0.8623,
+            1.0574
+          ],
+          "tests": 10
+        },
+        "beta_hard_call_over_true": {
+          "estimate": 0.8904,
+          "ci95": [
+            0.8052,
+            0.9795
+          ],
+          "tests": 10
+        },
+        "beta_hard_call_over_dosage": {
+          "estimate": 0.9297,
+          "ci95": [
+            0.8248,
+            1.0512
+          ],
+          "tests": 10
+        },
+        "chi_square_hard_call_over_dosage": {
+          "estimate": 0.4894,
+          "ci95": [
+            0.39,
+            0.6309
+          ],
+          "tests": 10
+        }
+      }
+    },
+    {
+      "maf_bin": "0.05-0.10",
+      "maf_low": 0.05,
+      "maf_high": 0.1,
+      "sigma": 0.3,
+      "variants": 20,
+      "dosage_r2": 0.8239,
+      "hard_call_missing_fraction": 0.0931,
+      "carrier_missing_fraction": 0.3148,
+      "carrier_miscalled_fraction": 0.0446,
+      "called_carrier_miscalled_fraction": 0.0651,
+      "causal": {
+        "tests": 10,
+        "significant_dosage": 2,
+        "significant_hard_call": 2,
+        "dosage_only": 0,
+        "hard_call_only": 0,
+        "untestable_hard_call": 0
+      },
+      "null": {
+        "tests": 90,
+        "significant_dosage": 0,
+        "significant_hard_call": 0,
+        "dosage_only": 0,
+        "hard_call_only": 0,
+        "untestable_hard_call": 0
+      },
+      "causal_effect": {
+        "beta_dosage_over_true": {
+          "estimate": 0.8939,
+          "ci95": [
+            0.7205,
+            1.0533
+          ],
+          "tests": 10
+        },
+        "beta_hard_call_over_true": {
+          "estimate": 0.8537,
+          "ci95": [
+            0.662,
+            1.0293
+          ],
+          "tests": 10
+        },
+        "beta_hard_call_over_dosage": {
+          "estimate": 0.955,
+          "ci95": [
+            0.9146,
+            0.9907
+          ],
+          "tests": 10
+        },
+        "chi_square_hard_call_over_dosage": {
+          "estimate": 0.7876,
+          "ci95": [
+            0.707,
+            0.8545
+          ],
+          "tests": 10
+        }
+      }
+    },
+    {
+      "maf_bin": "0.10-0.20",
+      "maf_low": 0.1,
+      "maf_high": 0.2,
+      "sigma": 0.25,
+      "variants": 20,
+      "dosage_r2": 0.9319,
+      "hard_call_missing_fraction": 0.0642,
+      "carrier_missing_fraction": 0.1319,
+      "carrier_miscalled_fraction": 0.0139,
+      "called_carrier_miscalled_fraction": 0.016,
+      "causal": {
+        "tests": 10,
+        "significant_dosage": 4,
+        "significant_hard_call": 3,
+        "dosage_only": 1,
+        "hard_call_only": 0,
+        "untestable_hard_call": 0
+      },
+      "null": {
+        "tests": 90,
+        "significant_dosage": 0,
+        "significant_hard_call": 0,
+        "dosage_only": 0,
+        "hard_call_only": 0,
+        "untestable_hard_call": 0
+      },
+      "causal_effect": {
+        "beta_dosage_over_true": {
+          "estimate": 1.0409,
+          "ci95": [
+            0.9572,
+            1.1288
+          ],
+          "tests": 10
+        },
+        "beta_hard_call_over_true": {
+          "estimate": 1.0345,
+          "ci95": [
+            0.9577,
+            1.1289
+          ],
+          "tests": 10
+        },
+        "beta_hard_call_over_dosage": {
+          "estimate": 0.9939,
+          "ci95": [
+            0.9574,
+            1.0262
+          ],
+          "tests": 10
+        },
+        "chi_square_hard_call_over_dosage": {
+          "estimate": 0.9066,
+          "ci95": [
+            0.8424,
+            0.9691
+          ],
+          "tests": 10
+        }
+      }
+    },
+    {
+      "maf_bin": "0.20-0.50",
+      "maf_low": 0.2,
+      "maf_high": 0.5,
+      "sigma": 0.2,
+      "variants": 20,
+      "dosage_r2": 0.9866,
+      "hard_call_missing_fraction": 0.0228,
+      "carrier_missing_fraction": 0.0277,
+      "carrier_miscalled_fraction": 0.0019,
+      "called_carrier_miscalled_fraction": 0.0019,
+      "causal": {
+        "tests": 10,
+        "significant_dosage": 3,
+        "significant_hard_call": 3,
+        "dosage_only": 0,
+        "hard_call_only": 0,
+        "untestable_hard_call": 0
+      },
+      "null": {
+        "tests": 90,
+        "significant_dosage": 0,
+        "significant_hard_call": 0,
+        "dosage_only": 0,
+        "hard_call_only": 0,
+        "untestable_hard_call": 0
+      },
+      "causal_effect": {
+        "beta_dosage_over_true": {
+          "estimate": 0.9488,
+          "ci95": [
+            0.8743,
+            1.0174
+          ],
+          "tests": 10
+        },
+        "beta_hard_call_over_true": {
+          "estimate": 0.9519,
+          "ci95": [
+            0.8839,
+            1.0138
+          ],
+          "tests": 10
+        },
+        "beta_hard_call_over_dosage": {
+          "estimate": 1.0033,
+          "ci95": [
+            0.9891,
+            1.0188
+          ],
+          "tests": 10
+        },
+        "chi_square_hard_call_over_dosage": {
+          "estimate": 0.9911,
+          "ci95": [
+            0.9664,
+            1.0224
+          ],
+          "tests": 10
+        }
+      }
+    }
+  ],
+  "all": {
+    "variants": 100,
+    "dosage_r2": 0.7698,
+    "hard_call_missing_fraction": 0.0639,
+    "carrier_missing_fraction": 0.141,
+    "carrier_miscalled_fraction": 0.023,
+    "called_carrier_miscalled_fraction": 0.0268,
+    "causal": {
+      "tests": 50,
+      "significant_dosage": 10,
+      "significant_hard_call": 8,
+      "dosage_only": 2,
+      "hard_call_only": 0,
+      "untestable_hard_call": 1
+    },
+    "null": {
+      "tests": 450,
+      "significant_dosage": 0,
+      "significant_hard_call": 0,
+      "dosage_only": 0,
+      "hard_call_only": 0,
+      "untestable_hard_call": 4
+    },
+    "causal_effect": {
+      "beta_dosage_over_true": {
+        "estimate": 0.9665,
+        "ci95": [
+          0.8688,
+          1.0668
+        ],
+        "tests": 49
+      },
+      "beta_hard_call_over_true": {
+        "estimate": 0.9448,
+        "ci95": [
+          0.8074,
+          1.0825
+        ],
+        "tests": 49
+      },
+      "beta_hard_call_over_dosage": {
+        "estimate": 0.9775,
+        "ci95": [
+          0.9023,
+          1.0517
+        ],
+        "tests": 49
+      },
+      "chi_square_hard_call_over_dosage": {
+        "estimate": 0.7569,
+        "ci95": [
+          0.6754,
+          0.8285
+        ],
+        "tests": 50
+      }
+    }
+  }
+}

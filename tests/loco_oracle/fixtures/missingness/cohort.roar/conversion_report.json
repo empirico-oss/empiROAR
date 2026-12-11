@@ -1,0 +1,18 @@
+{
+  "reference_path": "/tmp/pre1643-compare/disjoint-ingest/ref.fasta",
+  "package_version": "0.1.2",
+  "created_at_utc": "2026-11-26T22:27:10.842601+00:00",
+  "report": {
+    "kept_by_status": {
+      "Swapped": 7,
+      "Aligned": 17
+    },
+    "skip_counts": {},
+    "fallback_by_exception": {},
+    "skipped_variants": [],
+    "skipped_variants_truncated": false,
+    "total_input": 24,
+    "total_kept": 24,
+    "total_skipped": 0
+  }
+}

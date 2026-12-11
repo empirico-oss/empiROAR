@@ -1,0 +1,133 @@
+name: License Check
+description: Fails the build if a copyleft license enters either dependency graph (cargo-deny over the Rust workspace, pip-licenses over the Python environment) or if THIRD_PARTY_LICENSES.md, the Rust crate license texts shipped with the artifacts, is out of date (cargo-about).
+
+inputs:
+  cargo_deny_version:
+    description: Pinned cargo-deny version. deny.toml is validated against this schema (licenses v2).
+    required: false
+    default: "0.20.2"
+  cargo_about_version:
+    description: Pinned cargo-about version. Must match CARGO_ABOUT_VERSION in .github/scripts/third_party_licenses.py, which rejects any other version.
+    required: false
+    default: "0.9.3"
+  pip_licenses_version:
+    description: Pinned pip-licenses version.
+    required: false
+    default: "5.5.5"
+  rust_toolchain:
+    description: Rust toolchain used to compile cargo-deny.
+    required: false
+    default: "1.95"
+  cache_shared_key:
+    description: rust-cache shared-key suffix for the cargo-deny install cache.
+    required: false
+    default: license-check
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+
+    # cargo-deny is not vendored as a prebuilt binary, so the first run of this
+    # action compiles it (a few minutes). setup-rust-toolchain + rust-cache use
+    # the same pinned SHAs as ../python-wheel-tests: rustflags: "" and cache: false keep
+    # the RUSTFLAGS env var out of the cache key (an unintended RUSTFLAGS is a
+    # hard miss), and rust-cache persists ~/.cargo/bin plus the .crates manifests,
+    # so the compiled binary is restored on later runs and the `command -v` guard
+    # below skips the install entirely.
+    - name: Setup Rust toolchain
+      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      with:
+        toolchain: ${{ inputs.rust_toolchain }}
+        components: ""
+        matcher: false
+        cache: false
+        rustflags: ""
+        # setup-rust-toolchain v2 defaults build-warnings: deny; this job never denied
+        # warnings before, and cargo-deny's own diagnostics are not what we gate on.
+        build-warnings: "allow"
+
+    - name: Cache Cargo registry and target
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        shared-key: ${{ inputs.cache_shared_key }}
+        add-job-id-key: false
+        cache-on-failure: true
+
+    - name: Install cargo-deny (pinned)
+      shell: bash
+      env:
+        CARGO_DENY_VERSION: ${{ inputs.cargo_deny_version }}
+      run: |
+        set -euo pipefail
+        if command -v cargo-deny >/dev/null 2>&1 && cargo-deny --version | grep -qF "$CARGO_DENY_VERSION"; then
+          echo "cargo-deny $CARGO_DENY_VERSION restored from cache"
+          exit 0
+        fi
+        cargo install cargo-deny --version "$CARGO_DENY_VERSION" --locked
+
+    # Same cache-guarded install as cargo-deny. The binary only builds with the `cli`
+    # feature.
+    - name: Install cargo-about (pinned)
+      shell: bash
+      env:
+        CARGO_ABOUT_VERSION: ${{ inputs.cargo_about_version }}
+      run: |
+        set -euo pipefail
+        if command -v cargo-about >/dev/null 2>&1 && cargo-about --version | grep -qF "$CARGO_ABOUT_VERSION"; then
+          echo "cargo-about $CARGO_ABOUT_VERSION restored from cache"
+          exit 0
+        fi
+        cargo install cargo-about --version "$CARGO_ABOUT_VERSION" --locked --features cli
+
+    # allow-list semantics: anything not in deny.toml's `allow` list fails, so
+    # GPL/AGPL/LGPL are rejected by omission rather than enumeration — a future
+    # dependency under an unknown or OSI-nonstandard license fails too, which
+    # is the point. --hide-inclusion-graph keeps the log readable; the per-crate
+    # error output is preserved either way.
+    - name: cargo-deny — Rust licenses
+      shell: bash
+      run: cargo deny --config deny.toml check licenses --hide-inclusion-graph
+
+    # THIRD_PARTY_LICENSES.md carries the license texts of the crates linked into the
+    # wheels and the Docker binary. The script regenerates it in memory from cargo-about
+    # and `cargo tree`, fails with a diff when the committed file differs, and fails
+    # outright when a crate would ship without a text (see its module docstring). A
+    # dependency bump therefore needs `just third-party-licenses` in the same PR.
+    - name: Third-party license texts are current
+      shell: bash
+      run: python3 .github/scripts/third_party_licenses.py --check
+
+    # Python side. --no-install-workspace syncs every workspace member's
+    # third-party dependencies (dev and types groups included) without
+    # building the empiroar native extension, so this gate needs no maturin
+    # build and stays a cheap, self-contained job. The scan then covers only
+    # third-party packages, which is the right scope for a copyleft gate.
+    #
+    # --partial-match is load-bearing: pip-licenses' default matching is an
+    # EXACT, case-insensitive comparison of the whole license string, so
+    # --fail-on="GPL;LGPL;AGPL" without --partial-match silently passes real
+    # copyleft packages (verified locally: pyphen, tri-licensed
+    # GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1, produced exit 0
+    # without the flag and exit 1 with it). With partial matching, "GPL" is
+    # a substring of every classifier and PEP 639 spelling
+    # ("GNU General Public License (GPL)", "GPLv2+", "GPL-2.0-or-later",
+    # "AGPL-3.0-only", ...) and also subsumes LGPL/AGPL.
+    - name: Sync Python dependencies (no workspace builds)
+      shell: bash
+      run: |
+        set -euo pipefail
+        uv sync --frozen --all-packages --all-groups --no-install-workspace
+
+    - name: pip-licenses — Python licenses
+      shell: bash
+      env:
+        PIP_LICENSES_VERSION: ${{ inputs.pip_licenses_version }}
+      run: |
+        set -euo pipefail
+        uv run --frozen --no-sync --with "pip-licenses==$PIP_LICENSES_VERSION" -- \
+          pip-licenses --fail-on="GPL;LGPL;AGPL" --partial-match --format=markdown

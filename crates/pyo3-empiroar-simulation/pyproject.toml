@@ -1,0 +1,77 @@
+[build-system]
+requires = ["maturin>=1.16.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "empiroar-simulation"
+readme = "README.pypi.md"
+description = "Native conversion of tskit/msprime tree sequences (.trees files) into empiroar's ROAR genotype format."
+authors = [{name = "Empirico Inc."}]
+keywords = ["genetics", "simulation", "tree-sequence", "tskit", "msprime", "empiroar"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+]
+license = "MIT"
+# THIRD_PARTY_LICENSES.md is a symlink to the repository root: the statically linked
+# Cargo crates (tskit, polars, ...) need their license texts shipped.
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+# Placeholder — keep at 0.0.0 in committed state. This is synced with the version 
+# dynamically set via `python/empiroar-dev/empiroar/dev/sync_workspace_version.py`
+# and its helpers in the `.justfile`
+version = "0.0.0"
+requires-python = ">=3.11"
+# The `empiroar` pin is also a placeholder that is dynamically overwritten at deploy time
+dependencies = [
+    "empiroar==0.0.0",
+]
+
+[project.urls]
+Homepage = "https://docs.empiroar.io"
+Documentation = "https://docs.empiroar.io"
+Source = "https://github.com/empirico-oss/empiroar"
+Issues = "https://github.com/empirico-oss/empiroar/issues"
+Changelog = "https://github.com/empirico-oss/empiroar/blob/main/CHANGELOG.md"
+Citation = "https://github.com/empirico-oss/empiroar/blob/main/CITATION.cff"
+
+[tool.uv.sources]
+empiroar = { workspace = true }
+
+[tool.uv]
+cache-keys = [
+  { file = "../../Cargo.toml" },
+  { file = "pyproject.toml" },
+  { file = "Cargo.toml" },
+  { file = "**/*.rs" },
+  { file = "../empiroar-simulation/Cargo.toml" },
+  { file = "../empiroar-simulation/src/**/*.rs" },
+]
+
+[tool.maturin]
+features = ["pyo3/abi3-py311"]
+module-name = "empiroar.simulation._simulation"
+python-source = "../../python/empiroar-simulation"
+# With `python-source` outside this crate, wheel builds do not always pick up the
+# pure-Python tree; pin these paths so the package modules, stubs and py.typed always
+# ship next to the extension (patterns resolve under `python-source` too).
+include = [
+  "empiroar/**/*.py",
+  "empiroar/**/*.pyi",
+  "empiroar/**/py.typed",
+]
+
+# Production: strip symbols for small wheels.
+profile = "release"
+strip = true
+
+# Local dev: keep symbols so local code is debuggable.
+editable-profile = "dev"

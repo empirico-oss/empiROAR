@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/sample_qc_run_metadata.schema.json",
+  "title": "Sample QC Run Metadata",
+  "description": "Envelope for one empiroar sample-qc run. Written as a single-line JSONL document at {output}/metadata/sample_qc_run__{run_id}.jsonl. Per-sample metrics stay in sample_set_id=<id>/part-<n>.parquet; analysis_specific records inputs, parameters, and compact counters.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "sample-qc" },
+    "analysis_specific": { "$ref": "#/$defs/SampleQcAnalysisMetadata" }
+  },
+  "$defs": {
+    "SampleQcInputs": {
+      "type": "object",
+      "required": ["genetic_data_path", "output_path"],
+      "additionalProperties": false,
+      "properties": {
+        "genetic_data_path": { "type": "string" },
+        "output_path": { "type": "string" },
+        "variant_list_file": { "type": ["string", "null"] },
+        "chromosomes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "ROAR chromosome partitions the run was restricted to. Absent when every chromosome was read."
+        }
+      }
+    },
+    "SampleQcSampleSetParameter": {
+      "type": "object",
+      "required": ["name", "all_samples"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "all_samples": { "type": "boolean" },
+        "sample_file": { "type": ["string", "null"] },
+        "n_sample_indices": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "SampleQcParameters": {
+      "type": "object",
+      "required": ["num_threads", "batch_size", "write_mode", "sample_sets"],
+      "additionalProperties": false,
+      "properties": {
+        "num_threads": { "type": "integer", "minimum": 0 },
+        "batch_size": { "type": "integer", "minimum": 0 },
+        "memory_mib": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "--sample-qc-memory-mib as given. Absent when the budget was sized from usable RAM."
+        },
+        "write_mode": {
+          "type": "string",
+          "enum": ["error-if-exists", "overwrite", "append-skip-existing"],
+          "description": "How existing sample_set_id partitions were handled."
+        },
+        "sample_sets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SampleQcSampleSetParameter" }
+        }
+      }
+    },
+    "SampleQcAlleleTypeCounts": {
+      "type": "object",
+      "description": "Variants per Hail allele-type bucket. other collects MNP, complex, symbolic, and unknown alleles, and rows without stored alleles.",
+      "required": ["transition", "transversion", "insertion", "deletion", "star", "other"],
+      "additionalProperties": false,
+      "properties": {
+        "transition": { "type": "integer", "minimum": 0 },
+        "transversion": { "type": "integer", "minimum": 0 },
+        "insertion": { "type": "integer", "minimum": 0 },
+        "deletion": { "type": "integer", "minimum": 0 },
+        "star": { "type": "integer", "minimum": 0 },
+        "other": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "SampleQcSummary": {
+      "type": "object",
+      "required": [
+        "n_variants_processed",
+        "n_variants_complemented",
+        "n_variants_without_alleles",
+        "variants_by_allele_type",
+        "n_sample_sets",
+        "rows_written",
+        "skipped_sample_sets",
+        "processing_time_ms",
+        "accumulator_slots",
+        "accumulator_slot_bytes",
+        "memory_budget_bytes",
+        "memory_budget_source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_variants_processed": { "type": "integer", "minimum": 0 },
+        "n_variants_complemented": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Rows whose stored hom bitmap holds hom-REF; hom-ALT calls were recovered arithmetically."
+        },
+        "n_variants_without_alleles": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Rows whose shard carried no ref/alt; counted as allele type other."
+        },
+        "variants_by_allele_type": { "$ref": "#/$defs/SampleQcAlleleTypeCounts" },
+        "n_sample_sets": { "type": "integer", "minimum": 0 },
+        "rows_written": { "type": "integer", "minimum": 0 },
+        "skipped_sample_sets": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sample sets append-skip-existing declined because their partition already held parquet. They are not computed."
+        },
+        "processing_time_ms": { "type": "integer", "minimum": 0 },
+        "accumulator_slots": { "type": "integer", "minimum": 0 },
+        "accumulator_slot_bytes": { "type": "integer", "minimum": 0 },
+        "memory_budget_bytes": { "type": "integer", "minimum": 0 },
+        "memory_budget_source": {
+          "type": "string",
+          "enum": ["explicit", "auto", "none"],
+          "description": "none when every sample set was skipped and no accumulator was built."
+        }
+      }
+    },
+    "SampleQcAnalysisMetadata": {
+      "type": "object",
+      "required": ["inputs", "parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "inputs": { "$ref": "#/$defs/SampleQcInputs" },
+        "parameters": { "$ref": "#/$defs/SampleQcParameters" },
+        "summary": { "$ref": "#/$defs/SampleQcSummary" }
+      }
+    }
+  }
+}

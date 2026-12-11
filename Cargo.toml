@@ -1,0 +1,88 @@
+[workspace]
+# `crates/openblas-src-shim` is not a workspace member on purpose: cargo-chef
+# masks member crate versions to 0.0.1 for Docker layer caching, which prevents
+# `[patch.crates-io]` from satisfying `openblas-src ^0.10.x` and triggers a
+# duplicate native `links = "openblas"` resolution failure. The shim stays on
+# the graph via `[patch.crates-io]` below.
+members = [
+    "crates/empiroar-cli",
+    "crates/empiroar",
+    "crates/empiroar-bgen",
+    "crates/empiroar-burden",
+    "crates/empiroar-causal-inference",
+    "crates/empiroar-convert",
+    "crates/empiroar-core",
+    "crates/empiroar-experimental",
+    "crates/empiroar-finemap",
+    "crates/empiroar-genetic-utils",
+    "crates/empiroar-genotype-io",
+    "crates/empiroar-gwas",
+    "crates/empiroar-gwas-filter",
+    "crates/empiroar-hail-filter",
+    "crates/empiroar-identity",
+    "crates/empiroar-ld",
+    "crates/empiroar-multicombo",
+    "crates/empiroar-parquet",
+    "crates/empiroar-pgen",
+    "crates/empiroar-pheno-analysis",
+    "crates/empiroar-regression",
+    "crates/empiroar-repos",
+    "crates/empiroar-results",
+    "crates/empiroar-sample",
+    "crates/empiroar-run-metadata-conformance",
+    "crates/empiroar-settings",
+    "crates/empiroar-runtime",
+    "crates/empiroar-simulation",
+    "crates/empiroar-storage",
+    "crates/empiroar-sumstats",
+    "crates/empiroar-trees",
+    "crates/empiroar-variant-ops",
+    "crates/empiroar-vcf",
+    "crates/empiroar-wgr",
+    "crates/pyo3-empiroar",
+    "crates/pyo3-empiroar-simulation",
+    "xtask",
+]
+default-members = ["crates/empiroar-cli", "crates/empiroar"]
+resolver = "2"
+
+[workspace.package]
+version = "0.3.0"
+license = "MIT"
+repository = "https://github.com/empirico-oss/empiroar"
+homepage = "https://docs.empiroar.io"
+rust-version = "1.95"
+authors = ["Empirico Inc."]
+
+[workspace.dependencies]
+polars = { version = "0.55.2", features = [
+    "parquet",
+    "lazy",
+    "csv",
+    "cloud",
+    "gcp",
+    "aws",
+] }
+
+serde_yaml_ng = "0.10.0"
+libc = "0.2.172"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[profile.ci]
+inherits = "release"
+lto = false
+codegen-units = 16
+
+[profile.dev]
+debug = "line-tables-only"   # keeps file:line in panic backtraces
+
+[profile.dev.package."*"]
+debug = false
+
+[patch.crates-io]
+openblas-src = { path = "crates/openblas-src-shim" }
+

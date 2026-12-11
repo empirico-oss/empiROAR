@@ -1,0 +1,41 @@
+{
+  "chrom": "chr1",
+  "end": 2059000,
+  "ld_file": [
+    "pop1",
+    "pop2",
+    "pop3"
+  ],
+  "n_gwas": [
+    1500,
+    1000,
+    800
+  ],
+  "region_id": "chr1:2000000-2059000",
+  "sample_set_ids": [
+    "EUR",
+    "AFR",
+    "EAS"
+  ],
+  "sst_file": [
+    "pop1.sumstats.tsv",
+    "pop2.sumstats.tsv",
+    "pop3.sumstats.tsv"
+  ],
+  "start": 2000000,
+  "susiex_args": {
+    "--a1_col": "4,4,4",
+    "--a2_col": "5,5,5",
+    "--bp": "2000000,2059000",
+    "--bp_col": "3,3,3",
+    "--chr": "chr1",
+    "--chr_col": "1,1,1",
+    "--eff_col": "6,6,6",
+    "--ld_file": "pop1,pop2,pop3",
+    "--n_gwas": "1500,1000,800",
+    "--pval_col": "8,8,8",
+    "--se_col": "7,7,7",
+    "--snp_col": "2,2,2",
+    "--sst_file": "pop1.sumstats.tsv,pop2.sumstats.tsv,pop3.sumstats.tsv"
+  }
+}

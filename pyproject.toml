@@ -1,0 +1,168 @@
+[project]
+name = "empiroar-workspace"
+version = "0.0.0"
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "empiroar[pandas,polars,pyspark]",
+    "empiroar-viz",
+    "empiroar-e2e",
+    "empiroar-workflows",
+]
+
+[tool.uv]
+required-version = "<0.14.0"
+default-groups = ["dev", "types"]
+cache-keys = [{ file = "pyproject.toml" }]
+constraint-dependencies = [
+    "pillow>=13.0.0",
+    "oauthlib>=4.0.0",
+]
+build-constraint-dependencies = [
+    "hatchling==1.29.0",
+    "uv-dynamic-versioning==0.14.0",
+    "dunamai==1.26.5",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.3",
+    "packaging==26.1",
+    "pathspec==1.0.4",
+    "pluggy==1.6.0",
+    "tomlkit>=0.13,<0.14",
+]
+exclude-newer = "5 days"
+# gc-batch (another internal library) changes often 
+# require matching changes in empiroar; 
+# exclude from cooldown
+exclude-newer-package = { gc-batch = false }
+
+[tool.uv.workspace]
+members = [
+    "crates/pyo3-empiroar",
+    "python/empiroar-dev",
+    "python/empiroar-viz",
+    "python/empiroar-testkit",
+    "python/empiroar-e2e",
+    "python/empiroar-workflows",
+    "crates/pyo3-empiroar-simulation",
+]
+
+[tool.uv.sources]
+empiroar = { workspace = true }
+empiroar-dev = { workspace = true }
+empiroar-viz = { workspace = true }
+empiroar-testkit = { workspace = true }
+empiroar-e2e = { workspace = true }
+empiroar-workflows = { workspace = true }
+empiroar-simulation = { workspace = true }
+
+[dependency-groups]
+# maturin gets its own group so CI and the release container can install it
+# alone (`uv sync --frozen --only-group build`) into a fixed-path venv. The
+# native wheels build with --no-build-isolation-package (see .justfile), so
+# maturin's absolute path -- and with it cargo-zigbuild's linker wrapper path
+# and Cargo's fingerprints -- must stay constant across builds.
+build = ["maturin>=1.16.0,<2.0"]
+dev = [
+    { include-group = "build" },
+    "boto3>=1.43.6",
+    "duckdb>=2.0.0",
+    "empiroar-dev",
+    "empiroar-viz",
+    # Dev-group rather than a root dependency, mirroring empiroar-testkit: the
+    # simulation extra is optional for users, and `uv sync --all-packages
+    # --all-groups` installs it for the workspace. Do not add msprime here:
+    # license-check uses `--all-groups`, and msprime is GPLv3.
+    "empiroar-simulation",
+    "empiroar-testkit",
+    "pandas>=3.1.1",
+    "polars>=1.0",
+    "psutil>=7.0.0",
+    "pyspark>=4.3.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-cov",
+    "ruff>=0.17.5",
+    "cargo-zigbuild>=0.24.1",
+    "ipykernel>=7.4.0"
+]
+types = ["pyarrow-stubs>=20.0.0.20260819"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = [
+    "python/empiroar/tests",
+    "python/empiroar-testkit/tests",
+    "python/empiroar-dev/tests",
+    "python/empiroar-e2e/tests",
+    "python/empiroar-viz/tests",
+    "python/empiroar-workflows/tests",
+    "python/empiroar-simulation/tests",
+]
+pythonpath = [
+    "python/empiroar-testkit/tests",
+    "python/empiroar-e2e/tests",
+    "python/empiroar-viz/tests",
+    "python/empiroar-simulation/tests",
+]
+consider_namespace_packages = true
+markers = ["integration: long-running e2e integration tests"]
+filterwarnings = [
+    "ignore:cannot collect test class:pytest.PytestCollectionWarning",
+    "ignore:InitResourceContext.dagster_run is deprecated:DeprecationWarning",
+    "ignore:Found asset job named:UserWarning",
+    "ignore:Python 3.14 will, by default, filter extracted tar archives:DeprecationWarning",
+    "ignore::empiroar.core.experimental.ExperimentalWarning",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+include = [
+    "python/empiroar",
+    "python/empiroar-dev",
+    "python/empiroar-e2e",
+    "python/empiroar-viz",
+    "python/empiroar-testkit",
+    "python/empiroar-workflows",
+    "python/empiroar-simulation",
+]
+# Suppress pyright errors for tests
+ignore = [
+    "python/empiroar/tests/conftest.py",
+    "python/empiroar/tests/test_*.py",
+    "python/empiroar/tests/fixtures",
+    "python/empiroar-dev/tests",
+    "python/empiroar-e2e/tests",
+    "python/empiroar-viz/tests",
+    "python/empiroar-simulation/tests",
+    "python/empiroar-testkit/tests",
+    "python/empiroar-workflows/tests/conftest.py",
+    "python/empiroar-workflows/tests/test_*.py",
+    "python/empiroar-workflows/tests/google_batch_invoker",
+    "python/empiroar-workflows/tests/tool_executor",
+]
+typeCheckingMode = "standard"
+pythonVersion = "3.11"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[[tool.pyright.executionEnvironments]]
+root = "python"
+extraPaths = [
+    "python/empiroar",
+    "python/empiroar-dev",
+    "python/empiroar-e2e",
+    "python/empiroar-simulation",
+    "python/empiroar-testkit",
+    "python/empiroar-viz",
+    "python/empiroar-workflows",
+]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true

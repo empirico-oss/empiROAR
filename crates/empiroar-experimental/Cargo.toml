@@ -1,0 +1,62 @@
+[package]
+name = "empiroar-experimental"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+# The opt-in door for analysis prototypes. Deliberately holds no code of its own:
+# each prototype keeps its own crate, dependency set, and tests, and this manifest
+# adds one optional dependency and one feature per prototype. That keeps a
+# prototype's heavy dependencies out of every other prototype's build, and gives
+# the `empiroar` facade a single optional edge instead of one per prototype.
+[dependencies]
+empiroar-burden = { path = "../empiroar-burden", optional = true }
+empiroar-causal-inference = { path = "../empiroar-causal-inference", optional = true }
+empiroar-finemap = { path = "../empiroar-finemap", optional = true }
+empiroar-gwas-filter = { path = "../empiroar-gwas-filter", optional = true }
+empiroar-hail-filter = { path = "../empiroar-hail-filter", optional = true }
+empiroar-multicombo = { path = "../empiroar-multicombo", optional = true }
+empiroar-sample = { path = "../empiroar-sample", optional = true }
+empiroar-simulation = { path = "../empiroar-simulation", optional = true }
+
+[features]
+# `default` enables every prototype so that `cargo test --workspace` — which
+# builds each member with its own defaults — actually compiles the re-exports and
+# runs the wiring tests below. Consumers do not inherit this: the `empiroar`
+# facade declares this crate with `default-features = false` and names the
+# prototypes it wants, so adding a prototype here cannot widen a consumer's build
+# without a corresponding change in the facade's `experimental` feature.
+default = [
+    "burden",
+    "causal-inference",
+    "finemap",
+    "gwas-filter",
+    "hail-filter",
+    "multicombo",
+    "sample",
+    "simulation",
+]
+burden = ["dep:empiroar-burden"]
+causal-inference = ["dep:empiroar-causal-inference"]
+finemap = ["dep:empiroar-finemap"]
+gwas-filter = ["dep:empiroar-gwas-filter"]
+hail-filter = ["dep:empiroar-hail-filter"]
+multicombo = ["dep:empiroar-multicombo"]
+sample = ["dep:empiroar-sample"]
+simulation = ["dep:empiroar-simulation"]
+# Telemetry forwarding, one line per prototype. `?` is load-bearing: it enables a
+# prototype's `otel` only if that prototype is already in the build, so turning
+# telemetry on never turns a prototype on. Each prototype needs its own `otel`
+# feature when compiled, because the span macros expand to their tracing form as
+# soon as `empiroar-runtime/otel` is on anywhere in the workspace.
+# `empiroar-simulation` is deliberately absent: it emits no spans, so it has no
+# `otel` feature to forward. Add a `?`-guarded line here the moment it calls
+# `span_block!` — a crate that invokes the macro without the tracing deps fails to
+# compile as soon as `empiroar-runtime/otel` is on anywhere in the workspace, and
+# CI builds no otel configuration that would catch it.
+otel = ["empiroar-causal-inference?/otel"]

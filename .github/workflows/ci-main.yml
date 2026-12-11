@@ -1,0 +1,567 @@
+name: CI Main
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# Each job below declares the permissions it needs.
+permissions: {}
+
+concurrency:
+  group: ci-main-${{ github.sha }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE: release
+  RUST_BACKTRACE: 1
+  RUST_TARGET_CPU: target-cpu=x86-64-v3
+
+jobs:
+  # Formatting, lockfile, generated-code, and Pyright checks over the checkout, with no
+  # native build and no credentials (see .github/actions/source-checks). Runs on every
+  # push to main unconditionally because it takes about a minute on the smallest runner.
+  #
+  # rust-ci still runs cargo fmt, the lockfile check and the codegen check too, until
+  # the switchover removes them there and puts this job ahead of packaging.
+  source-checks:
+    name: Source Checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # The version-agreement step resolves the version from tags.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Run source checks
+        uses: ./.github/actions/source-checks
+
+      # The rust-ci and coverage jobs' cache keys hash every installed rustup
+      # toolchain. The shared drop step must still remove the image's
+      # preinstalled stable before that hash, or a runner-image rebuild cold-starts
+      # the Rust cache and can fail the coverage floor.
+      - name: Run drop-runner-rust-toolchain step test
+        run: bash .github/actions/drop-runner-rust-toolchain/test_drop_toolchain.sh
+
+  license-check:
+    name: License Check
+    runs-on: ubuntu-latest-m
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Run license checks (Rust + Python)
+        uses: ./.github/actions/license-check
+
+  rust-release:
+    name: Rust Tests (ci profile)
+    # ubuntu-latest (2 vCPU) exhausts the root disk in the rust-cache save step:
+    # target/ + restored registry + incremental artifacts ran to 21 MB free and
+    # failed `cargo metadata` inside rust-cache's own save. ubuntu-latest-m
+    # (4 vCPU) has ~88 GB free at job start, and halves the codegen wall clock.
+    runs-on: ubuntu-latest-m
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # `ci` profile, not `release`: this job only needs to *run* the tests, and
+      # release's codegen-units = 1 serialised codegen for the CLI plus ~20 test
+      # binaries into 143 min while the tests themselves ran in ~0.3 min. opt-level = 3
+      # is inherited, so numeric test runtimes are essentially unchanged.
+      #
+      # No binary is uploaded from this job: the wheels build job publishes a true-release
+      # binary for the same commit, so a second (less optimised) upload here was
+      # redundant.
+      - name: Run tests
+        uses: ./.github/actions/rust-ci
+        with:
+          cargo_profile: ci
+          run_tests: "true"
+          # coverage is main's workspace test run (as on ready PRs), so this job runs
+          # only what coverage does not: the pyo3-empiroar tests (coverage excludes
+          # that crate), the feature-gated OTEL/profiling tests and the no-MKL link.
+          workspace_tests: "false"
+          rustflags: -C ${{ env.RUST_TARGET_CPU }}
+          tests_continue_on_error: "false"
+          rust_cache_shared_key: linux-x86_64-ci
+
+  # The integration-marked pytest selection python-wheel-tests deselects: the S3 round
+  # trip (skips; no AWS_ENDPOINT_URL_S3 or AWS_ENDPOINT_URL configured), the workflow
+  # executor integrations, and the Google Batch smoke tests (skip; their gates are not
+  # configured here). There is no draft concept on main, so unlike the PR job
+  # this one has no draft gate.
+  python-integration-tests:
+    name: Python Integration Tests
+    runs-on: ubuntu-latest-m
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Run Python integration tests
+        uses: ./.github/actions/python-integration-tests
+
+  ld-prune-scan-probe:
+    name: LD prune scan probe
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Observe --indep-pairwise scan semantics
+        uses: ./.github/actions/ld-prune-scan-probe
+
+  wheels-build:
+    name: Python Wheels Build (${{ matrix.arch }})
+    # Packaging starts after the cheap checks pass, as in ci-pr.yml.
+    needs: [source-checks, license-check]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    # Each leg builds natively on a runner of its own architecture: the x86 leg
+    # on the org's ubuntu-latest-m pool, the arm64 leg on GitHub's ubuntu-24.04-arm.
+    # Nothing cross-compiles; Zig only pins the glibc floor (see build-wheels).
+    # fail-fast stays false so one arch's toolchain failure cannot mask the
+    # other's build result.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86
+            runner: ubuntu-latest-m
+            build_target: x86_64-unknown-linux-gnu
+            build_compatibility: manylinux_2_35
+            rustflags: -C target-cpu=x86-64-v3
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            build_target: aarch64-unknown-linux-gnu
+            build_compatibility: manylinux_2_35
+            rustflags: ""
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # sync-workspace-version (dunamai) needs reachable tags. checkout is the
+          # only step with git credentials, since they are not persisted, so the
+          # full history + tags have to be fetched here rather than by a later
+          # `git fetch` inside build-wheels.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Build Python wheels
+        uses: ./.github/actions/build-wheels
+        with:
+          build_target: ${{ matrix.build_target }}
+          build_compatibility: ${{ matrix.build_compatibility }}
+          rustflags: ${{ matrix.rustflags }}
+          cargo_profile: ${{ env.CARGO_PROFILE }}
+          # The artifacts a downstream publishing pipeline consumes.
+          upload_artifacts: "true"
+          artifact_arch: ${{ matrix.arch }}
+
+  python-wheel-tests:
+    name: Python Unit Tests (wheels)
+    needs: wheels-build
+    runs-on: ubuntu-latest-m
+    timeout-minutes: 45
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Main publishes the raw (unlabeled) set, so that is the one to test.
+      - name: Download the wheels under test
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels-x86-${{ env.CARGO_PROFILE }}-raw
+          path: dist/wheels-under-test
+
+      - name: Run Python unit tests on the installed wheels
+        uses: ./.github/actions/python-wheel-tests
+        with:
+          wheel_dir: dist/wheels-under-test
+
+  # The native Apple Silicon build the PyPI release publishes (release-pypi.yml), run on
+  # main so a commit that breaks it is caught here and not on the release tag. The
+  # runner is macOS's own: Accelerate provides BLAS/LAPACK and the wheels are tagged
+  # macosx_11_0_arm64. The build action keeps only the two native wheels on a non-x86 leg.
+  #
+  # Its wheels go into the `wheels-*` family as `wheels-macos-arm64-<profile>-raw`,
+  # next to the two Linux legs, for the downstream pipeline that consumes the family.
+  # The display name is part of that contract, like the matrix legs'
+  # names above: never rename it.
+  wheels-build-macos-arm64:
+    name: Python Wheels Build (macOS arm64)
+    needs: [source-checks, license-check]
+    runs-on: macos-15
+    timeout-minutes: 90
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # See wheels-build: dunamai needs the full history and tags.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Build Python wheels
+        uses: ./.github/actions/build-wheels
+        with:
+          build_target: aarch64-apple-darwin
+          rustflags: ""
+          cargo_profile: ${{ env.CARGO_PROFILE }}
+          # The artifacts a downstream publishing pipeline consumes.
+          upload_artifacts: "true"
+          artifact_arch: macos-arm64
+
+      - name: Smoke-test the native wheels
+        run: python3 .github/scripts/smoke_native_wheels.py dist/empiroar
+
+  # The whole `not integration` suite on each non-x86 platform's own native wheels, as
+  # python-wheel-tests runs it on x86_64. The platform-marked tests (conftest.py) are
+  # part of it; everything else is platform-independent behavior that the BLAS backend,
+  # the allocator and the host libc can still change. The x86 job is the only one with
+  # coverage: a second measurement under the same artifact name would collide, and the
+  # figure would not differ.
+  #
+  # Each job installs its platform's native wheels next to the x86 build's pure-Python
+  # wheels (byte-for-byte what every platform installs; the non-x86 builds drop their
+  # copies). The x86 native wheels are left out; they cannot install here.
+  python-wheel-tests-arm64:
+    name: Python Unit Tests (arm64 wheels)
+    needs: [wheels-build]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Download the arm64 native wheels
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels-arm64-${{ env.CARGO_PROFILE }}-raw
+          path: dist/wheels-under-test
+
+      - name: Download the pure-Python wheels
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels-x86-${{ env.CARGO_PROFILE }}-raw
+          path: dist/x86-wheels
+
+      - name: Add the pure-Python wheels to the set under test
+        run: cp dist/x86-wheels/*-py3-none-any.whl dist/wheels-under-test/
+
+      - name: Run Python unit tests on the installed wheels
+        uses: ./.github/actions/python-wheel-tests
+        with:
+          wheel_dir: dist/wheels-under-test
+          coverage: "false"
+
+  python-wheel-tests-macos-arm64:
+    name: Python Unit Tests (macOS arm64 wheels)
+    needs: [wheels-build, wheels-build-macos-arm64]
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Download the macOS arm64 native wheels
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels-macos-arm64-${{ env.CARGO_PROFILE }}-raw
+          path: dist/wheels-under-test
+
+      - name: Download the pure-Python wheels
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels-x86-${{ env.CARGO_PROFILE }}-raw
+          path: dist/x86-wheels
+
+      - name: Add the pure-Python wheels to the set under test
+        run: cp dist/x86-wheels/*-py3-none-any.whl dist/wheels-under-test/
+
+      - name: Run Python unit tests on the installed wheels
+        uses: ./.github/actions/python-wheel-tests
+        with:
+          wheel_dir: dist/wheels-under-test
+          coverage: "false"
+
+  coverage:
+    name: Code coverage (llvm-cov)
+    runs-on: ubuntu-latest-m
+    timeout-minutes: 45
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Generate Rust coverage
+        uses: ./.github/actions/rust-coverage
+        with:
+          rustflags: -C ${{ env.RUST_TARGET_CPU }}
+          post_pr_comment: "false"
+          html_report: "true"
+          rust_cache_shared_key: linux-x86_64-coverage-deps
+          # lcov_report stays off: nothing consumes coverage.lcov. HTML stays on so
+          # main still publishes the browsable report.
+          # Coverage floors inherit the ratcheting defaults in the rust-coverage action
+          # Single source of truth, no per-workflow duplication.
+
+  # The display name `Docker Build` is matched by required status checks and other
+  # tooling: never rename it. This job only builds. In a private repository it uploads
+  # the image as the `docker-image-amd64` artifact (image.oci.tar + image-meta.json)
+  # for a separate publishing step to pick up. The only registry write is the layer cache on
+  # GHCR; images are published by release.yml alone.
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest-m
+    # Hands off the main image, so it waits for every check: an image is offered
+    # for publishing only once everything this run verifies has passed.
+    needs:
+      [
+        source-checks,
+        license-check,
+        rust-release,
+        coverage,
+        python-wheel-tests,
+        python-wheel-tests-arm64,
+        python-wheel-tests-macos-arm64,
+        python-integration-tests,
+        ld-prune-scan-probe,
+      ]
+    permissions:
+      contents: read
+      # Cache export only; see the Build image step.
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # Full history and tags: dunamai derives the empiroar-workflows
+          # version from the nearest v-prefixed tag and its commit distance,
+          # which the default depth-1, tag-less checkout cannot answer.
+          # fetch-tags matches the wheels build's requirement
+          # so the version cannot drift from the
+          # wheel version.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Compute package version tag
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Mirror uv-dynamic-versioning's dunamai resolution (pep440 style,
+          # bump=true) so the tag matches the installed empiroar-workflows
+          # version byte for byte, then translate the local-segment "+" that
+          # Docker tags reject into "_" exactly as GcpBatchInvoker's
+          # default image reference does. The dunamai version is pinned to
+          # the workspace pin (root pyproject.toml / uv.lock).
+          VERSION="$(uvx dunamai==1.26.5 from any --style pep440 --bump)"
+          TAG="${VERSION//+/_}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          # The image embeds the Cargo spelling of the same version the tag
+          # carries, including a pre-release stage.
+          echo "cargo_version=$(python3 .github/scripts/pep440_to_cargo.py "$VERSION")" >> "$GITHUB_OUTPUT"
+          echo "Computed version tag: ${TAG}"
+
+      # GHCR refs must be lowercase; github.repository may not be.
+      - name: Resolve build cache ref
+        id: cache
+        shell: bash
+        run: echo "ref=ghcr.io/${GITHUB_REPOSITORY,,}-buildcache:main" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR for cache writes
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create handoff directory
+        run: mkdir -p handoff
+
+      - name: Build image
+        uses: ./.github/actions/docker-build
+        with:
+          output: oci
+          oci_dest: handoff/image.oci.tar
+          tags: |
+            main
+            sha-${{ github.sha }}
+            ${{ steps.version.outputs.tag }}
+          rust_flags: -C ${{ env.RUST_TARGET_CPU }} -C link-arg=-fuse-ld=mold
+          git_commit_hash: ${{ github.sha }}
+          build_version: ${{ steps.version.outputs.cargo_version }}
+          cache_from: type=registry,ref=${{ steps.cache.outputs.ref }}
+          # Only main writes the cache: a workflow_dispatch from another ref must not
+          # overwrite `:main`. ignore-error keeps a failed export (for example a 403 on
+          # the first push, before the package is linked to the repo) from failing the
+          # build and losing the handoff.
+          cache_to: ${{ github.ref == 'refs/heads/main' && format('type=registry,ref={0},mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true', steps.cache.outputs.ref) || '' }}
+
+      - name: Write image metadata
+        if: github.event.repository.private && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          SHA: ${{ github.sha }}
+          VERSION_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          python3 .github/scripts/image_handoff_meta.py \
+            --kind main --sha "$SHA" --version-tag "$VERSION_TAG" \
+            --out handoff/image-meta.json
+      - name: Upload image artifact
+        if: github.event.repository.private && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: docker-image-amd64
+          path: |
+            handoff/image.oci.tar
+            handoff/image-meta.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+
+
+  # Pushes gh-pages, so it runs only in the public repo, which publishes the docs.
+  docs:
+    name: Deploy Docs
+    if: github.repository == 'empirico-oss/empiroar'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # persist-credentials stays on here: the docs-deploy action fetches gh-pages
+      # and runs `mike deploy --push`, both of which are plain `git` invocations
+      # against origin after checkout has finished. With credentials dropped they
+      # fail with "could not read Username for 'https://github.com'". Nothing in
+      # this job uploads an artifact, so the persisted token never leaves the runner.
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
+
+      - name: Deploy docs
+        uses: ./.github/actions/docs-deploy
+        with:
+          extra_aliases: latest
+
+  # The single place to decide "this run passed": it needs every other job and fails
+  # unless each one ended up as expected. Only `docs` may be skipped: its repository
+  # guard is repeated in EXPECT_JSON below, so change both together. See
+  # .github/scripts/ci_gate.py.
+  #
+  # Adding a job to this workflow means adding it to `needs` and to EXPECT_JSON below;
+  # the script and its unit test both fail otherwise.
+  ci-gate:
+    name: CI Gate
+    runs-on: ubuntu-latest
+    needs:
+      [
+        rust-release,
+        source-checks,
+        license-check,
+        python-integration-tests,
+        ld-prune-scan-probe,
+        wheels-build,
+        wheels-build-macos-arm64,
+        python-wheel-tests,
+        python-wheel-tests-arm64,
+        python-wheel-tests-macos-arm64,
+        coverage,
+        docker,
+        docs,
+      ]
+    # Not `!cancelled()`: a superseded run (cancel-in-progress) shows a cancelled gate,
+    # which is the failure we want. With `!cancelled()` the gate would be skipped
+    # instead, and branch protection treats a skipped check as passing.
+    if: always()
+    # contents: read is needed to check out the gate script; the job needs nothing else.
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout gate script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            .github/workflows
+          sparse-checkout-cone-mode: false
+
+      - name: Evaluate job results
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          WORKFLOW_FILE: .github/workflows/ci-main.yml
+          EXPECT_JSON: |
+            {
+              "rust-release": "required",
+              "source-checks": "required",
+              "license-check": "required",
+              "python-integration-tests": "required",
+              "ld-prune-scan-probe": "required",
+              "wheels-build": "required",
+              "wheels-build-macos-arm64": "required",
+              "python-wheel-tests": "required",
+              "python-wheel-tests-arm64": "required",
+              "python-wheel-tests-macos-arm64": "required",
+              "coverage": "required",
+              "docker": "required",
+              "docs": "conditional:${{ github.repository == 'empirico-oss/empiroar' }}"
+            }
+        run: python3 .github/scripts/ci_gate.py

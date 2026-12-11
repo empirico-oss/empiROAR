@@ -1,0 +1,41 @@
+# cargo-about configuration for THIRD_PARTY_LICENSES.md. Driven by
+# .github/scripts/third_party_licenses.py (`just third-party-licenses`); cargo-about
+# is pinned to 0.9.3 there and in .github/actions/license-check.
+
+# Same set as deny.toml [licenses].allow. MIT comes first so that OR-expressions
+# resolve to MIT where a crate offers it.
+accepted = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC",
+  "Unicode-3.0", "Zlib", "0BSD", "MIT-0", "CC0-1.0", "BSL-1.0", "CDLA-Permissive-2.0", "MPL-2.0",
+  "LicenseRef-Intel-SimplifiedSoftware"]
+
+# Every platform an artifact ships for (Linux wheels and Docker image, macOS wheel).
+targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin"]
+
+# Build scripts and tests are not linked into the artifacts.
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+# cargo-about's built-in fixes for crates whose license files confuse its scanner
+# (only the ones present in Cargo.lock).
+workarounds = ["chrono", "prost", "ring", "rustls", "rustix", "tonic"]
+
+# The workspace crates are first-party; the openblas-src shim is added by the script.
+private = { ignore = true }
+
+# intel-mkl-src declares `license-file` rather than an SPDX expression. This gives it a
+# license id so the crate is not "Unknown" (same checksum as deny.toml and
+# THIRD_PARTY_NOTICES.md). cargo-about 0.9.3 still drops the text from its output;
+# the script adds it from STATIC_ENTRIES.
+[intel-mkl-src.clarify]
+license = "LicenseRef-Intel-SimplifiedSoftware"
+[[intel-mkl-src.clarify.files]]
+path = "License.txt"
+checksum = "debbf057b4a27b87143ab5108c47221b3a116526a246c56662b97fd7cfd53c9d"
+
+# wide is "Zlib OR Apache-2.0 OR MIT" but ships only the Zlib text; without this the
+# scanner falls back to a generic MIT text that has no copyright holder.
+[wide.clarify]
+license = "Zlib"
+[[wide.clarify.files]]
+path = "LICENSE-ZLIB.md"
+checksum = "c43b9a9b1387ed53d2c49263838261129a010e280e3a174a792242c3e2c98db9"

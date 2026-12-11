@@ -1,0 +1,15 @@
+[project]
+name = "susiex-reference-oracle"
+version = "0.0.0"
+description = "End-to-end check of `empiroar experimental finemap-susiex` against the SuSiEx reference binary on a simulated multi-ancestry cohort."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "numpy",
+    "pyarrow",
+]
+
+# No build: uv only syncs the dependencies. `run_oracle.py` puts this directory
+# (`susiex_oracle/`) and `tests/oracle_harness` on sys.path itself.
+[tool.uv]
+package = false

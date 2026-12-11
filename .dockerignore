@@ -1,0 +1,68 @@
+# Data files - not needed in Docker build
+data/
+
+# Rust build artifacts
+target/
+debug/
+
+# Python virtual environment
+jupyterlab-env/
+
+# Logs
+*.log
+debug_logs/
+debug_output*.log
+
+# Git
+.git/
+.github/
+
+# IDE
+.vscode/
+.cursor/
+.idea/
+
+# Notebooks
+jupyter_notebooks/
+*.ipynb
+
+# Test outputs
+tests/**/output/
+tests/.cache
+**/test_*.log
+otel/output/
+
+# OTEL / Docker Compose configs (not needed in build context)
+otel/
+
+# Misc
+*.pyc
+__pycache__/
+.DS_Store
+docker/Dockerfile
+.dockerignore
+tmp/
+
+# python
+.venv/
+.ruff_cache/
+
+# Secrets and credentials (must never enter a public image build context)
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+**/secrets/
+.aws/
+.ssh/
+*credentials*
+*.tfstate
+*.tfstate.*
+
+# Agent / tooling working directories
+.agents/
+.claude/

@@ -1,0 +1,25 @@
+[project]
+name = "ld-window-or-filter"
+version = "0.0.0"
+description = "PLINK-oracle validation of empiroar `ld` OR-combined r2/D' window filtering."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "numpy",
+    "pyarrow",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ld_window_or_filter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

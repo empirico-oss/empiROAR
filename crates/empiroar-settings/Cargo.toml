@@ -1,0 +1,25 @@
+[package]
+name = "empiroar-settings"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+# External-only dependency set by design: this crate sits at the bottom of the
+# workspace graph (no facade/domain/PyO3/workflows crate may depend upward from
+# here, and this crate depends on none of them), so the process settings
+# contract cannot drag analysis code into entry points.
+serde_yaml_ng = { workspace = true }
+# The pinned default for `runtime.threads` ("default threads match
+# num_cpus::get()"). Read-only hardware topology query: the resolver stays
+# side-effect-free.
+num_cpus = "1.16"
+
+[dev-dependencies]
+tempfile = "3.8"
+num_cpus = "1.16"

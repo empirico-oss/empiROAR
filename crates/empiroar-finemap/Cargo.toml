@@ -1,0 +1,36 @@
+[package]
+name = "empiroar-finemap"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+# Prototype behind `empiroar-experimental`. Summary-statistics fine-mapping;
+# v1 is a faithful port of SuSiEx (MIT, see THIRD_PARTY_NOTICES.md at the repository root).
+# Nothing outside the experimental boundary may depend on this crate.
+
+[dependencies]
+arrow = "59.0.0"
+empiroar-core = { path = "../empiroar-core" }
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-ld = { path = "../empiroar-ld" }
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-results = { path = "../empiroar-results" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-sumstats = { path = "../empiroar-sumstats" }
+log = "0.4"
+parquet = "59.0.0"
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+statrs = "0.17"
+
+[dev-dependencies]
+croaring = "2.2.0"
+empiroar-identity = { path = "../empiroar-identity" }
+empiroar-run-metadata-conformance = { path = "../empiroar-run-metadata-conformance" }

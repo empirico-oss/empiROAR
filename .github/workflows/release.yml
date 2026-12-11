@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  release:
+    types: [ released ]
+
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+# Deny by default; each job requests exactly the token scopes it needs.
+permissions: {}
+
+env:
+  CARGO_PROFILE: release
+  RUST_TARGET_CPU: target-cpu=x86-64-v3
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  # The only job that publishes a Docker image. It builds from the release tag, with
+  # no layer cache, and pushes to GHCR and Docker Hub. Only the public repo publishes.
+  docker-release:
+    name: Docker Release
+    if: github.repository == 'empirico-oss/empiroar'
+    runs-on: ubuntu-latest-m
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout release ref
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+          # The image stamps git rev-parse HEAD into GIT_COMMIT_HASH, and its
+          # version is derived from the release tag, so fetch the full history
+          # and tags, the same checkout shape the PyPI release uses.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Resolve release image inputs
+        id: resolve
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The installed empiroar-workflows version is the git tag stripped
+          # of its "v" prefix (uv-dynamic-versioning's pep440 style), which
+          # is what GcpBatchInvoker's default image reference computes.
+          # Release versions carry no "+" so the Docker-tag translation is
+          # a no-op here, but apply it for uniformity with main builds.
+          TAG="${GITHUB_EVENT_RELEASE_TAG_NAME#v}"
+          {
+            echo "pep440=${TAG//+/_}"
+            echo "cargo_version=$(python3 .github/scripts/pep440_to_cargo.py "$TAG")"
+            echo "ghcr_image=ghcr.io/${GITHUB_REPOSITORY,,}"
+            echo "commit=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_EVENT_RELEASE_TAG_NAME: ${{ github.event.release.tag_name }}
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: docker.io
+          username: ${{ vars.DOCKER_HUB_USERNAME }}
+          password: ${{ secrets.DOCKER_HUB_PAT }}
+
+      - name: Build and push release images
+        uses: ./.github/actions/docker-build
+        with:
+          output: registry
+          images: |
+            ${{ steps.resolve.outputs.ghcr_image }}
+            empirico/empiroar
+          tags: |
+            latest
+            ${{ github.event.release.tag_name }}
+            ${{ steps.resolve.outputs.pep440 }}
+          rust_flags: -C ${{ env.RUST_TARGET_CPU }} -C link-arg=-fuse-ld=mold
+          git_commit_hash: ${{ steps.resolve.outputs.commit }}
+          build_version: ${{ steps.resolve.outputs.cargo_version }}

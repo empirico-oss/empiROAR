@@ -1,0 +1,64 @@
+{
+  "schema": "arm-blas-pins-v1",
+  "architecture": "arm64",
+  "packages": [
+    {
+      "name": "libopenblas-pthread-dev",
+      "version": "0.3.21+ds-4",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250615T000000Z/pool/main/o/openblas/libopenblas-pthread-dev_0.3.21+ds-4_arm64.deb",
+      "size": 3168752,
+      "sha256": "c11a5e576b46322abdc0b3f199a622d28686637279db1d16ec1ba04ac22cec10",
+      "source_package": "openblas",
+      "files": {
+        "/usr/lib/aarch64-linux-gnu/openblas-pthread/libopenblas.a": "libopenblas.a",
+        "/usr/share/doc/libopenblas-pthread-dev/copyright": "notice:libopenblas-pthread-dev"
+      },
+      "provenance": {
+        "suite": "debian-bookworm",
+        "archive_timestamp": "20250615T000000Z",
+        "signed_index": "dists/bookworm/InRelease (gpg-verified by the Debian archive keys) lists main/binary-arm64/Packages.xz sha256 b895e42f37fe16939c08e3c537999f78750b4ca916ea5001d63602c61bbf5260; the Packages stanza for this exact version carries the pinned sha256/size",
+        "sha1_crosscheck": "97b16868e3d96f9f2b1e2cee1402278d3c84ed57",
+        "notes": "LP64 pthread build with bundled LAPACK, DYNAMIC_ARCH=1 TARGET=GENERIC baseline armv8-a; libopenblas.a is a symlink to libopenblasp-r0.3.21.a and is dereferenced at provision time"
+      }
+    },
+    {
+      "name": "libgfortran-12-dev",
+      "version": "12.2.0-14+deb12u1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250615T000000Z/pool/main/g/gcc-12/libgfortran-12-dev_12.2.0-14+deb12u1_arm64.deb",
+      "size": 396132,
+      "sha256": "2e1204a2c2345e6adb112b0395a6690159d13146722abfbe1a779ff405f3bd45",
+      "source_package": "gcc-12",
+      "files": {
+        "/usr/lib/gcc/aarch64-linux-gnu/12/libgfortran.a": "libgfortran.a"
+      },
+      "provenance": {
+        "suite": "debian-bookworm",
+        "archive_timestamp": "20250615T000000Z",
+        "signed_index": "dists/bookworm/InRelease (gpg-verified by the Debian archive keys) lists main/binary-arm64/Packages.xz sha256 b895e42f37fe16939c08e3c537999f78750b4ca916ea5001d63602c61bbf5260; the Packages stanza for this exact version carries the pinned sha256/size",
+        "sha1_crosscheck": "e6cefca256b7886f188427117bf2a086e3a9f26f",
+        "notes": "the package carries no /usr/share/doc copyright file; the GCC Runtime Library Exception notice is documented in THIRD_PARTY_NOTICES.md next to this manifest"
+      }
+    },
+    {
+      "name": "libgcc-12-dev",
+      "version": "12.2.0-14+deb12u1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250615T000000Z/pool/main/g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_arm64.deb",
+      "size": 955600,
+      "sha256": "c83d28b7c3397c25f15ae17783fce78716a3d7cd415940940cc2af8dc4db8d6d",
+      "source_package": "gcc-12",
+      "files": {
+        "/usr/lib/gcc/aarch64-linux-gnu/12/libgcc.a": "libgcc.a"
+      },
+      "provenance": {
+        "suite": "debian-bookworm",
+        "archive_timestamp": "20250615T000000Z",
+        "signed_index": "dists/bookworm/InRelease (gpg-verified by the Debian archive keys) lists main/binary-arm64/Packages.xz sha256 b895e42f37fe16939c08e3c537999f78750b4ca916ea5001d63602c61bbf5260; the Packages stanza for this exact version carries the pinned sha256/size",
+        "sha1_crosscheck": "90351a16b0420f3cc1155052b40672d37e869acc",
+        "notes": "libgcc_eh.a is deliberately not normalized: it stays in the extraction staging only, and is linked only if a measured closure ever needs it"
+      }
+    }
+  ]
+}

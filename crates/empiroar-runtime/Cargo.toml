@@ -1,0 +1,96 @@
+[package]
+name = "empiroar-runtime"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+build = "build.rs"
+
+[dependencies]
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-settings = { path = "../empiroar-settings" }
+empiroar-storage = { path = "../empiroar-storage" }
+anyhow = { version = "1", default-features = false, features = ["std"] }
+arrow = "59.0.0"
+chrono = { version = "0.4", features = ["serde"] }
+dashmap = "6.1"
+log = "0.4"
+num_cpus = "1.13"
+parquet = { version = "59.0.0", features = ["object_store"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+sysinfo = "0.33.1"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-log = "0.2"
+tracing-subscriber = { version = "0.3", default-features = false, features = [
+    "env-filter",
+    "fmt",
+    "json",
+    "registry",
+    "std",
+] }
+uuid = { version = "1.0", features = ["v4"] }
+
+opentelemetry = { version = "0.32", optional = true }
+opentelemetry_sdk = { version = "0.32.1", features = ["rt-tokio"], optional = true }
+opentelemetry-otlp = { version = "0.32", features = [
+    "trace",
+    "metrics",
+    "grpc-tonic",
+], optional = true }
+tonic = { version = "0.14", default-features = false, features = ["transport"], optional = true }
+tracing-opentelemetry = { version = "0.33", optional = true }
+tokio = { version = "1.44", optional = true, features = ["rt-multi-thread"] }
+
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc = { workspace = true }
+
+[dev-dependencies]
+arrow = "59.0.0"
+approx = "0.5.1"
+empiroar-run-metadata-conformance = { path = "../empiroar-run-metadata-conformance" }
+jsonschema = "0.29"
+parquet = { version = "59.0.0", features = ["object_store"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+tempfile = "3.8"
+indexmap = "2.1"
+# The OTEL unit test that pins the span trace id on the formatted line
+# (src/logging/tests.rs, `span_trace_id_is_prefixed_on_the_formatted_line`)
+# uses the SDK's `InMemorySpanExporter`, which opentelemetry_sdk gates
+# behind its `testing` feature. The shipped `otel` feature deliberately
+# does not enable `testing` (release artifacts stay minimal), so this
+# dev-dependency is the narrow switch: cargo unifies it with the optional
+# normal dependency for this crate's test builds only, which makes
+# `cargo test -p empiroar-runtime --features otel --lib` compile while a
+# production `--features otel` build gains nothing.
+opentelemetry_sdk = { version = "0.32.1", features = ["testing"] }
+
+[[bench]]
+name = "run_log_latency"
+harness = false
+
+[dev-dependencies.empiroar-gwas]
+path = "../empiroar-gwas"
+
+[dev-dependencies.empiroar-wgr]
+path = "../empiroar-wgr"
+
+[dev-dependencies.empiroar-repos]
+path = "../empiroar-repos"
+
+[features]
+default = []
+otel = [
+    "dep:opentelemetry",
+    "dep:opentelemetry_sdk",
+    "dep:opentelemetry-otlp",
+    "dep:tonic",
+    "dep:tracing-opentelemetry",
+    "dep:tokio",
+]

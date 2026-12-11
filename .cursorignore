@@ -1,0 +1,4 @@
+# Add directories or file patterns to ignore during indexing (e.g. foo/ or *.csv)
+archive/
+src/archive/
+tests/end_to_end_tests/data/

@@ -1,0 +1,326 @@
+{
+  "trees_path": "/work/cohort.trees",
+  "dataset_path": "/work/masked.roar",
+  "reference": {
+    "fasta_path": "/work/ref.fasta",
+    "fai_path": "/work/ref.fai",
+    "report_path": "/work/ref.reference.json",
+    "policy": {
+      "allele_labelling": "relabel-non-nucleotide",
+      "alt_major_fraction": 0.5,
+      "alt_major_seed": 42
+    },
+    "individuals": 6,
+    "chroms": [
+      {
+        "chrom": "chr1",
+        "rows": 16,
+        "sites": 16,
+        "individuals": 6,
+        "fingerprint": 16913595365950637240,
+        "policy": {
+          "allele_labelling": "relabel-non-nucleotide",
+          "alt_major_fraction": 0.5,
+          "alt_major_seed": 42
+        },
+        "irregularities": {
+          "positions": {
+            "bumped_sites": 0,
+            "max_bump_bp": 0
+          },
+          "gaps": {
+            "count": 0,
+            "total_span": 0.0
+          },
+          "multiallelic_sites": 0,
+          "monomorphic_sites": 0,
+          "sites_in_no_chromosome": 0
+        }
+      }
+    ],
+    "contigs_written": 1,
+    "rows": 16,
+    "sites": 16,
+    "tally": {
+      "positions": 16,
+      "selected": 5,
+      "alt_major_positions": 5,
+      "declined_wide_alt": 0,
+      "declined_shared_position": 0
+    },
+    "realised_alt_major_fraction": 0.3125,
+    "irregularities": {
+      "bumped_sites": 0,
+      "max_bump_bp": 0,
+      "multiallelic_sites": 0,
+      "monomorphic_sites": 0,
+      "gap_count": 0,
+      "gap_total_span": 0.0,
+      "sites_in_no_chromosome": 0
+    },
+    "timings": {
+      "steps": [
+        {
+          "step": "write_reference",
+          "seconds": 0.043543166
+        }
+      ]
+    }
+  },
+  "ingest": {
+    "trees_path": "/work/cohort.trees",
+    "output_path": "/work/cohort.roar",
+    "reference_fasta": "/work/ref.fasta",
+    "reference_used": true,
+    "minor_allele_encoded": true,
+    "unaligned_variants": "keep",
+    "individuals": 6,
+    "chroms": [
+      {
+        "chrom": "chr1",
+        "rows_written": 16,
+        "files_written": 1,
+        "min_pos": 25,
+        "max_pos": 1701,
+        "seconds": 0.080774875
+      }
+    ],
+    "plans": [
+      {
+        "chrom": "chr1",
+        "rows": 16,
+        "sites": 16,
+        "individuals": 6,
+        "fingerprint": 16913595365950637240,
+        "policy": {
+          "allele_labelling": "relabel-non-nucleotide",
+          "alt_major_fraction": 0.5,
+          "alt_major_seed": 42
+        },
+        "irregularities": {
+          "positions": {
+            "bumped_sites": 0,
+            "max_bump_bp": 0
+          },
+          "gaps": {
+            "count": 0,
+            "total_span": 0.0
+          },
+          "multiallelic_sites": 0,
+          "monomorphic_sites": 0,
+          "sites_in_no_chromosome": 0
+        }
+      }
+    ],
+    "rows_planned": 16,
+    "rows_written": 16,
+    "sites": 16,
+    "files_written": 1,
+    "rows_per_batch": 838860,
+    "threads": 2,
+    "alignment": {
+      "kept_by_status": {
+        "Aligned": 11,
+        "Swapped": 5
+      },
+      "skip_counts": {},
+      "fallback_by_exception": {},
+      "skipped_variants": [],
+      "skipped_variants_truncated": false,
+      "total_input": 16,
+      "total_kept": 16,
+      "total_skipped": 0
+    },
+    "conversion_report_path": "/work/cohort.roar/conversion_report.json",
+    "irregularities": {
+      "bumped_sites": 0,
+      "max_bump_bp": 0,
+      "multiallelic_sites": 0,
+      "monomorphic_sites": 0,
+      "gap_count": 0,
+      "gap_total_span": 0.0,
+      "sites_in_no_chromosome": 0
+    },
+    "timings": {
+      "steps": [
+        {
+          "step": "verify_reference",
+          "seconds": 0.003719917
+        },
+        {
+          "step": "open_reference",
+          "seconds": 0.006079042
+        },
+        {
+          "step": "prepare_output",
+          "seconds": 0.001346
+        },
+        {
+          "step": "write_chroms",
+          "seconds": 0.080802875
+        },
+        {
+          "step": "write_chrom.chr1",
+          "seconds": 0.080774875
+        },
+        {
+          "step": "commit_metadata",
+          "seconds": 0.009867667
+        },
+        {
+          "step": "write_conversion_report",
+          "seconds": 0.010905292
+        }
+      ]
+    }
+  },
+  "missingness": {
+    "input_path": "/work/cohort.roar",
+    "output_path": "/work/masked.roar",
+    "variant_rate": 0.1,
+    "sample_rate": 0.05,
+    "genotype_probability": 0.14500000000000002,
+    "seed": 99,
+    "individuals": 6,
+    "chroms": [
+      {
+        "chrom": "chr1",
+        "rows_written": 16,
+        "files_written": 1,
+        "min_pos": 25,
+        "max_pos": 1701,
+        "seconds": 0.018104875
+      }
+    ],
+    "rows_written": 16,
+    "files_written": 1,
+    "reference_used": true,
+    "minor_allele_encoded": true,
+    "timings": {
+      "steps": [
+        {
+          "step": "open_input",
+          "seconds": 0.002239042
+        },
+        {
+          "step": "prepare_output",
+          "seconds": 0.001807459
+        },
+        {
+          "step": "write_chroms",
+          "seconds": 0.018122875
+        },
+        {
+          "step": "write_chrom.chr1",
+          "seconds": 0.018104875
+        },
+        {
+          "step": "commit_metadata",
+          "seconds": 0.00778075
+        }
+      ]
+    }
+  },
+  "individuals": 6,
+  "plans": [
+    {
+      "chrom": "chr1",
+      "rows": 16,
+      "sites": 16,
+      "individuals": 6,
+      "fingerprint": 16913595365950637240,
+      "policy": {
+        "allele_labelling": "relabel-non-nucleotide",
+        "alt_major_fraction": 0.5,
+        "alt_major_seed": 42
+      },
+      "irregularities": {
+        "positions": {
+          "bumped_sites": 0,
+          "max_bump_bp": 0
+        },
+        "gaps": {
+          "count": 0,
+          "total_span": 0.0
+        },
+        "multiallelic_sites": 0,
+        "monomorphic_sites": 0,
+        "sites_in_no_chromosome": 0
+      }
+    }
+  ],
+  "irregularities": {
+    "bumped_sites": 0,
+    "max_bump_bp": 0,
+    "multiallelic_sites": 0,
+    "monomorphic_sites": 0,
+    "gap_count": 0,
+    "gap_total_span": 0.0,
+    "sites_in_no_chromosome": 0
+  },
+  "timings": {
+    "steps": [
+      {
+        "step": "load_trees",
+        "seconds": 0.0011535
+      },
+      {
+        "step": "plan",
+        "seconds": 0.003765042
+      },
+      {
+        "step": "reference.write_reference",
+        "seconds": 0.043543166
+      },
+      {
+        "step": "ingest.verify_reference",
+        "seconds": 0.003719917
+      },
+      {
+        "step": "ingest.open_reference",
+        "seconds": 0.006079042
+      },
+      {
+        "step": "ingest.prepare_output",
+        "seconds": 0.001346
+      },
+      {
+        "step": "ingest.write_chroms",
+        "seconds": 0.080802875
+      },
+      {
+        "step": "ingest.write_chrom.chr1",
+        "seconds": 0.080774875
+      },
+      {
+        "step": "ingest.commit_metadata",
+        "seconds": 0.009867667
+      },
+      {
+        "step": "ingest.write_conversion_report",
+        "seconds": 0.010905292
+      },
+      {
+        "step": "missingness.open_input",
+        "seconds": 0.002239042
+      },
+      {
+        "step": "missingness.prepare_output",
+        "seconds": 0.001807459
+      },
+      {
+        "step": "missingness.write_chroms",
+        "seconds": 0.018122875
+      },
+      {
+        "step": "missingness.write_chrom.chr1",
+        "seconds": 0.018104875
+      },
+      {
+        "step": "missingness.commit_metadata",
+        "seconds": 0.00778075
+      }
+    ]
+  },
+  "total_seconds": 0.201716208
+}

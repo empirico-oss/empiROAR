@@ -1,0 +1,64 @@
+name: Sensitive Data Guard
+
+# Best-effort backstop for CONTRIBUTING.md's "never submit personal data" rule: fails a
+# PR that adds or modifies genotype/sequence-format files or any file over 1 MiB, until a
+# maintainer reviews them and applies the `synthetic-data-reviewed` label. See
+# "Sensitive Data Guard" for the rules and their limits.
+#
+# A separate workflow, not a ci-pr.yml job, because it must re-run on label changes and
+# ci-pr.yml deliberately ignores them. It is its own required status check on `main`.
+
+on:
+  pull_request:
+    # `labeled`/`unlabeled` let the label take effect without a new push. The other three
+    # are the defaults, restated because `types` replaces them.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: sensitive-data-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sensitive-data-guard:
+    name: Sensitive data guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Full commit history for the merge base, but no blobs beyond the head commit's
+      # own tree: the repository carries large fixtures, and only the head side's files
+      # are sized.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      # Run the script as it is on the base commit, so a PR's edits to it do not apply
+      # to that PR. Only the PR that adds the script falls back to the head copy.
+      - name: Take the guard script from the base commit
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          script=.github/scripts/sensitive-data-guard.sh
+          if git cat-file -e "${BASE_SHA}:${script}" 2>/dev/null; then
+            git show "${BASE_SHA}:${script}" > "${RUNNER_TEMP}/sensitive-data-guard.sh"
+          else
+            echo "::notice::${script} is not on the base commit yet; using the PR's copy."
+            cp "${script}" "${RUNNER_TEMP}/sensitive-data-guard.sh"
+          fi
+
+      # The label counts only on a label event. On a push (`synchronize`), or a reopen,
+      # the payload still lists a label applied to earlier commits, so it is ignored and
+      # a maintainer re-applies it after reviewing the new commits.
+      - name: Check for genotype-format and oversized files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          SENSITIVE_DATA_REVIEWED: ${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && contains(github.event.pull_request.labels.*.name, 'synthetic-data-reviewed') }}
+          SENSITIVE_DATA_LABEL_STALE: ${{ github.event.action != 'labeled' && github.event.action != 'unlabeled' && contains(github.event.pull_request.labels.*.name, 'synthetic-data-reviewed') }}
+        run: bash "${RUNNER_TEMP}/sensitive-data-guard.sh" "$BASE_SHA" "$HEAD_SHA"

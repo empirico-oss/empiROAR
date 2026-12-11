@@ -1,0 +1,836 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/wgr_run_metadata.schema.json",
+  "title": "WGR Run Metadata (REGENIE Step 1)",
+  "description": "Metadata for a single WGR (Whole Genome Regression) Step 1 run, which generates LOCO (Leave-One-Chromosome-Out) offsets for downstream GWAS. Written as a single JSON object per run to metadata/wgr_run__{run_id}.jsonl.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "wgr" },
+    "analysis_specific": {
+      "type": "object",
+      "required": [
+        "inputs",
+        "parameters",
+        "phenotype_ids_processed",
+        "sample_set_ids",
+        "global_sample_intersection",
+        "sample_sets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "global_sample_intersection": {
+          "$ref": "#/$defs/GlobalSampleIntersection",
+          "description": "Global sample intersection counts: before/after intersection across data sources, with per-phenotype breakdowns."
+        },
+        "inputs": {
+          "$ref": "#/$defs/WgrInputs",
+          "description": "Input file paths for the WGR run."
+        },
+        "parameters": {
+          "$ref": "#/$defs/WgrParameters",
+          "description": "Configuration parameters used for this WGR run."
+        },
+        "phenotype_ids_processed": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of phenotype IDs that were successfully processed in this run."
+        },
+        "sample_set_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of sample set IDs processed in this run."
+        },
+        "sample_sets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WgrSampleSetMetadata" },
+          "description": "Per-sample-set metadata including nested phenotype results."
+        },
+        "dropped_covariates": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of covariate names that were requested but not found in the covariate data file."
+        },
+        "data_loading_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Wall-clock time spent loading genotype, phenotype, and covariate data in seconds. Measured directly via Instant timer."
+        },
+        "duration_level_0_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Wall-clock time for Level 0 processing (projection matrices + parallel block ridge regression) in seconds. Measured directly via Instant timer spanning Step 3b."
+        },
+        "duration_level_1_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Total Level 1 wall-clock time in seconds. Measured directly via Instant timer spanning the parallel batch of all phenotypes (not a sum of per-phenotype times)."
+        },
+        "level0_block_duration_seconds_min": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Minimum wall-clock time to process a single Level 0 block in seconds. Inferred: min of per-block Instant timers (each measured directly on its Rayon thread)."
+        },
+        "level0_block_duration_seconds_max": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Maximum wall-clock time to process a single Level 0 block in seconds. Inferred: max of per-block Instant timers (each measured directly on its Rayon thread)."
+        },
+        "level0_block_duration_seconds_avg": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Average wall-clock time to process a Level 0 block in seconds. Inferred: mean of per-block Instant timers (each measured directly on its Rayon thread)."
+        },
+        "shared_preprocess_time_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Total shared genotype preprocessing time across all Level 0 blocks in seconds (covariate residualization + REGENIE scaling on all N union samples). Only present for SharedCorrected gram strategy. Inferred: sum of per-block Instant timers (each measured directly on its Rayon thread)."
+        },
+        "shared_gram_time_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Total shared gram matrix DSYRK time across all Level 0 blocks in seconds (computed once on all N union samples). Only present for SharedCorrected gram strategy. Inferred: sum of per-block Instant timers (each measured directly on its Rayon thread)."
+        },
+        "level0_dimensions": {
+          "$ref": "#/$defs/Level0Dimensions",
+          "description": "Shared Level 0 matrix/vector dimensions for the WGR run. Describes the shapes and memory footprint of key linear algebra objects."
+        },
+        "error_summary": {
+          "$ref": "#/$defs/ErrorSummary",
+          "description": "Optional run-level summary of failed phenotypes (grouped by failure stage) and completed phenotypes that had at least one (tau, fold) cell fail to converge. Null when nothing is worth surfacing (clean run)."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "WgrInputs": {
+      "type": "object",
+      "description": "Input file paths for the WGR run.",
+      "required": ["output_path"],
+      "additionalProperties": false,
+      "properties": {
+        "genotype_file_path": {
+          "type": ["string", "null"],
+          "description": "Path to the genotype data file."
+        },
+        "phenotype_file_path": {
+          "type": ["string", "null"],
+          "description": "Path to the phenotype data file."
+        },
+        "covariate_file_path": {
+          "type": ["string", "null"],
+          "description": "Path to the covariate data file."
+        },
+        "output_path": {
+          "type": "string",
+          "description": "Root output path for LOCO offsets and metadata."
+        },
+        "variant_list_sources": {
+          "type": "array",
+          "description": "Variant lists the run read, one entry per analysis sample set. Omitted when no list was supplied.",
+          "items": { "$ref": "run_metadata_envelope.schema.json#/$defs/VariantListSourceProvenance" }
+        }
+      }
+    },
+    "WgrParameters": {
+      "type": "object",
+      "description": "Configuration parameters that control the WGR analysis behavior.",
+      "required": ["cv_folds", "variants_per_block", "num_threads", "n_covariates", "write_mode"],
+      "additionalProperties": false,
+      "properties": {
+        "cv_folds": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "Number of cross-validation folds used for ridge parameter (lambda) selection."
+        },
+        "variants_per_block": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of variants processed per block in Level 0."
+        },
+        "num_threads": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of threads used for parallel processing."
+        },
+        "n_covariates": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of covariates used in the analysis."
+        },
+        "write_mode": {
+          "type": "string",
+          "enum": ["error-if-exists", "overwrite", "append-skip-existing"],
+          "description": "How existing outputs were handled: error-if-exists (fail), overwrite (replace), or append-skip-existing (leave existing partitions)."
+        },
+        "covariate_list": {
+          "type": ["array", "null"],
+          "items": { "type": "string" },
+          "description": "List of covariate column names actually used in the analysis."
+        },
+        "gram_strategy": {
+          "type": ["string", "null"],
+          "enum": ["Independent", "SharedCorrected", null],
+          "description": "Gram matrix computation strategy. 'Independent' computes per-phenotype gram matrices; 'SharedCorrected' shares a single gram across phenotypes with per-phenotype analytical corrections."
+        },
+        "emit_fold_assignments": {
+          "type": ["boolean", "null"],
+          "description": "Whether per-phenotype hold-out fold sample assignments were emitted to a TSV file."
+        },
+        "allow_missing_covariates": {
+          "type": "boolean",
+          "description": "When true, samples with a missing covariate row or a non-finite used covariate value are dropped from the analysis cohort. When false (default), incomplete covariates are an error."
+        },
+        "min_case_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Global binary case-count threshold. Absent when the gate was off. 0 gates nothing."
+        },
+        "min_case_count_overrides": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 },
+          "description": "Per-sample-set case-count thresholds. An override of 0 disables the gate for that sample set. Absent when no override was set."
+        },
+        "min_control_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Global binary control-count threshold. Absent when that side was off. 0 gates nothing."
+        },
+        "min_control_count_overrides": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 },
+          "description": "Per-sample-set control-count thresholds. An override of 0 disables that side for the sample set. Absent when no override was set."
+        },
+        "min_qt_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minimum complete samples for a quantitative phenotype. Default 3, matching intercept-only PLINK linear regression. Binary phenotypes ignore it. Absent on a document written before the floor was recorded, which used no quantitative sample floor."
+        }
+      }
+    },
+    "WgrSampleSetMetadata": {
+      "type": "object",
+      "description": "Per-sample-set metadata with nested phenotype results.",
+      "required": [
+        "sample_set_id",
+        "sample_count",
+        "intersected_sample_count",
+        "phenotype_sample_counts",
+        "phenotype_results",
+        "output_partition_root"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": {
+          "type": "string",
+          "description": "Sample set (ancestry/population) identifier."
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of samples in this sample set after intersection with genotype master."
+        },
+        "intersected_sample_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples from this set that survived the global three-way intersection."
+        },
+        "phenotype_sample_counts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PhenotypeSampleCounts" },
+          "description": "Per-phenotype non-null/case/control counts within this sample set."
+        },
+        "phenotype_results": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WgrPhenotypeResult" },
+          "description": "Per-phenotype LOCO generation results (both successful and failed)."
+        },
+        "output_partition_root": {
+          "type": "string",
+          "description": "Root directory for output partitions for this sample set."
+        },
+        "sample_set_source_path": {
+          "type": ["string", "null"],
+          "description": "Path to the FAM/sample-ID source file for this sample set."
+        },
+        "fold_assignments_rel_path": {
+          "type": ["string", "null"],
+          "description": "Relative path to this sample set's fold assignments TSV (per-phenotype hold-out fold sample IDs). Present when emit_fold_assignments is true. The filename includes the sample set id so cohorts in one run do not share a file."
+        },
+        "variant_qc": {
+          "oneOf": [
+            { "$ref": "#/$defs/WgrVariantQcMetadata" },
+            { "type": "null" }
+          ],
+          "description": "Resolved per-sample-set variant QC thresholds and rejection counters. Absent when the sample set had no active variant filter."
+        },
+        "covariate_missingness": {
+          "oneOf": [
+            { "$ref": "#/$defs/CovariateMissingness" },
+            { "type": "null" }
+          ],
+          "description": "Completeness of used covariates for this cohort. Present whenever covariates were scanned, including all-zero drop counts."
+        }
+      }
+    },
+    "WgrVariantQcThresholdsMetadata": {
+      "type": "object",
+      "required": ["variant_list_present"],
+      "additionalProperties": false,
+      "properties": {
+        "min_mac": { "type": ["integer", "null"], "minimum": 0 },
+        "max_mac": { "type": ["integer", "null"], "minimum": 0 },
+        "min_maf": { "type": ["number", "null"], "minimum": 0, "maximum": 0.5 },
+        "max_maf": { "type": ["number", "null"], "minimum": 0, "maximum": 0.5 },
+        "max_missing": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "variant_list_present": { "type": "boolean" },
+        "variant_list_source": { "type": ["string", "null"] },
+        "variant_list_variant_count": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "WgrVariantQcFilterStatsMetadata": {
+      "type": "object",
+      "required": [
+        "total_input",
+        "passed",
+        "rejected_by_min_mac",
+        "rejected_by_max_mac",
+        "rejected_by_min_maf",
+        "rejected_by_max_maf",
+        "rejected_by_max_missing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total_input": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "rejected_by_min_mac": { "type": "integer", "minimum": 0 },
+        "rejected_by_max_mac": { "type": "integer", "minimum": 0 },
+        "rejected_by_min_maf": { "type": "integer", "minimum": 0 },
+        "rejected_by_max_maf": { "type": "integer", "minimum": 0 },
+        "rejected_by_max_missing": { "type": "integer", "minimum": 0 },
+        "rejected_by_allowlist": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "WgrVariantQcMetadata": {
+      "type": "object",
+      "required": ["configured_thresholds"],
+      "additionalProperties": false,
+      "properties": {
+        "configured_thresholds": {
+          "$ref": "#/$defs/WgrVariantQcThresholdsMetadata"
+        },
+        "stats": {
+          "oneOf": [
+            { "$ref": "#/$defs/WgrVariantQcFilterStatsMetadata" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "CovariateMissingness": {
+      "type": "object",
+      "description": "Per-cohort covariate completeness counts. A missing covariate row counts as null in every used column.",
+      "required": [
+        "n_samples_dropped_missing_covariates",
+        "n_samples_missing_covariate_row",
+        "n_samples_nonfinite_covariate_values",
+        "covariate_column_null_counts"
+      ],
+      "properties": {
+        "n_samples_dropped_missing_covariates": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples dropped from this cohort because they were incomplete on used covariates (missing row or non-finite value). Equal to n_samples_missing_covariate_row + n_samples_nonfinite_covariate_values."
+        },
+        "n_samples_missing_covariate_row": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cohort samples with no covariate row."
+        },
+        "n_samples_nonfinite_covariate_values": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cohort samples that have a covariate row but at least one non-finite used covariate cell. Disjoint from n_samples_missing_covariate_row."
+        },
+        "covariate_column_null_counts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CovariateColumnNullCount" },
+          "description": "Per-used-column null counts. A missing row counts as null in every used column. Zeros are recorded."
+        }
+      }
+    },
+    "CovariateColumnNullCount": {
+      "type": "object",
+      "description": "Null count for one used covariate column.",
+      "required": ["name", "n_null"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Covariate column name."
+        },
+        "n_null": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of cohort samples counted as null in this column."
+        }
+      }
+    },
+    "WgrPhenotypeResult": {
+      "type": "object",
+      "description": "Result of LOCO generation for a single phenotype within a sample set.",
+      "required": ["phenotype_id", "status", "n_non_null_samples", "offsets_rel_paths"],
+      "additionalProperties": false,
+      "properties": {
+        "phenotype_id": {
+          "type": "string",
+          "description": "Identifier of the phenotype."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ok", "ok_with_caveat", "failed", "insufficient_cases", "quantitative_sample_floor"],
+          "description": "Processing status: 'ok' for successful LOCO generation with full convergence, 'ok_with_caveat' for completion with at least one (tau, fold) cell that did not fully converge (offsets are still usable; partial_convergence diagnostic appears in error_summary), 'failed' for unrecoverable errors, 'insufficient_cases' for a binary phenotype skipped by --min-case-count before Level 0 (no offset partition; the same pair is an insufficient_cases diagnostic), 'quantitative_sample_floor' for a quantitative phenotype whose complete-sample count is below --min-qt-samples (no offset partition; the same pair is a quantitative_sample_floor diagnostic). The first three names match the GWAS row-level result_status discriminator. GWAS emits ok_with_caveat when the headline is finite and error_kind is set because that kind describes a method other than the terminal test. A null headline is status failed. WGR still emits ok_with_caveat for partial LOCO convergence."
+        },
+        "n_non_null_samples": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Non-null samples for this phenotype within the intersected set."
+        },
+        "n_cases": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Case count (binary traits only)."
+        },
+        "n_controls": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Control count (binary traits only)."
+        },
+        "offsets_rel_paths": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Map of chromosome to relative path to LOCO offset Parquet file."
+        },
+        "level0_cache_rel_paths": {
+          "type": ["array", "null"],
+          "items": { "type": "string" },
+          "description": "Relative paths to Level 0 cache files, if caching was enabled."
+        },
+        "cpu_time_level_0_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "CPU time for Level 0 in seconds (preprocessing + gram matrix + ridge solve). Inferred: sum of per-block Instant timers across all parallel blocks (each measured directly on its Rayon thread). Represents total CPU work, not elapsed wall-clock time. Per-phenotype wall-clock Level 0 time is not available because blocks are the unit of parallelism and each phenotype's work is interleaved across all blocks."
+        },
+        "cpu_time_gram_matrix_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "CPU time for gram matrix computation in seconds (DSYRK + corrections). Inferred: sum of per-block Instant timers across all parallel blocks (each measured directly on its Rayon thread). Represents total CPU work, not elapsed wall-clock time."
+        },
+        "cpu_time_preprocess_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "CPU time for genotype preprocessing in seconds (covariate residualization + REGENIE scaling). Inferred: sum of per-block Instant timers across all parallel blocks (each measured directly on its Rayon thread). Represents total CPU work, not elapsed wall-clock time."
+        },
+        "duration_level_1_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Per-phenotype Level 1 wall-clock time in seconds, amortized across the parallel batch when phenotypes are batched together."
+        },
+        "error_message": {
+          "type": ["string", "null"],
+          "description": "Error message describing the failure. Present only when status is 'failed'. Known values include 'IRLS did not converge (BT L1 CV) for phenotype \"<id>\"...' (binary trait Level 1 IRLS failed for every tau in the grid), and stage-prefixed messages from preprocessing or LOCO generation."
+        },
+        "error_stage": {
+          "type": ["string", "null"],
+          "description": "Processing stage where the error occurred. Present only when status is 'failed'."
+        },
+        "missingness_rate": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Fraction of union samples missing for this phenotype (0.0 = no missingness, 1.0 = all missing)."
+        },
+        "valid_per_fold": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "description": "Number of valid (non-missing) samples per CV fold."
+        },
+        "missing_per_fold": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "description": "Number of missing samples per CV fold."
+        },
+        "dimensions": {
+          "oneOf": [
+            { "$ref": "#/$defs/PhenotypeDimensions" },
+            { "type": "null" }
+          ],
+          "description": "Per-phenotype matrix/vector dimensions describing the shapes of key linear algebra objects for this phenotype."
+        },
+        "convergence": {
+          "oneOf": [
+            { "$ref": "#/$defs/L1ConvergenceMetadata" },
+            { "type": "null" }
+          ],
+          "description": "Per-phenotype Level 1 IRLS convergence diagnostics. Always populated for completed binary-trait phenotypes (visible even when 4 of 5 folds converged but 1 burned its budget). Null for quantitative traits (closed-form solver, no IRLS) and for phenotypes that failed before reaching L1."
+        }
+      }
+    },
+    "GlobalSampleIntersection": {
+      "type": "object",
+      "description": "Global sample intersection summary: independent input counts, per-phenotype breakdowns, and final intersection result.",
+      "required": ["before_intersection", "per_phenotype", "intersected_count"],
+      "additionalProperties": false,
+      "properties": {
+        "before_intersection": {
+          "$ref": "#/$defs/InputSampleCounts",
+          "description": "Independent counts from each data source, before any intersection."
+        },
+        "per_phenotype": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PhenotypeSampleCounts" },
+          "description": "Per-phenotype non-null counts across all genotype samples (before intersection)."
+        },
+        "intersected_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples remaining after genotype ∩ union(phenotype non-nulls) ∩ covariate."
+        }
+      }
+    },
+    "InputSampleCounts": {
+      "type": "object",
+      "description": "Scalar input counts from genotype and covariate sources.",
+      "required": ["genotype", "covariate"],
+      "additionalProperties": false,
+      "properties": {
+        "genotype": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total samples in the genotype file."
+        },
+        "covariate": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples with covariate data available."
+        }
+      }
+    },
+    "PhenotypeSampleCounts": {
+      "type": "object",
+      "description": "Per-phenotype sample counts (non-null, and optionally case/control for binary traits).",
+      "required": ["phenotype_id", "non_null_count"],
+      "additionalProperties": false,
+      "properties": {
+        "phenotype_id": {
+          "type": "string",
+          "description": "Identifier of the phenotype."
+        },
+        "non_null_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples with non-null values for this phenotype."
+        },
+        "n_cases": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Case count (binary traits only)."
+        },
+        "n_controls": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Control count (binary traits only)."
+        }
+      }
+    },
+    "Level0Dimensions": {
+      "type": ["object", "null"],
+      "description": "Shared Level 0 matrix/vector dimensions. All values are known scalars computed once at the end of the run with zero runtime overhead.",
+      "required": [
+        "n_union_samples",
+        "n_covariates",
+        "n_folds",
+        "n_lambdas",
+        "n_blocks",
+        "variants_per_block",
+        "n_level0_features",
+        "gram_matrix_shape",
+        "genotype_block_shape",
+        "projection_xt_shape",
+        "genotype_block_bytes",
+        "gram_matrix_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_union_samples": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of samples in the union sample set (N)."
+        },
+        "n_covariates": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of covariates (K). Determines projection matrix size (K x K)."
+        },
+        "n_folds": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "Number of cross-validation folds."
+        },
+        "n_lambdas": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of ridge penalty (lambda) values per block."
+        },
+        "n_blocks": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of Level 0 blocks processed."
+        },
+        "variants_per_block": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Nominal number of variants per block (p)."
+        },
+        "n_level0_features": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total Level 0 features produced (n_blocks * n_lambdas)."
+        },
+        "gram_matrix_shape": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Gram matrix shape per block: [p, p]."
+        },
+        "genotype_block_shape": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Genotype block shape: [N, p]."
+        },
+        "projection_xt_shape": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Shared projection matrix X^T shape: [K, N]."
+        },
+        "genotype_block_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Memory estimate for a single genotype block in bytes (N * p * 8)."
+        },
+        "gram_matrix_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Memory estimate for a single gram matrix in bytes (p * p * 8)."
+        }
+      }
+    },
+    "PhenotypeDimensions": {
+      "type": "object",
+      "description": "Per-phenotype matrix/vector dimensions for the WGR run.",
+      "required": [
+        "n_valid_samples",
+        "n_missing_samples",
+        "projection_xt_shape"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_valid_samples": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Valid (non-missing) sample count for this phenotype."
+        },
+        "n_missing_samples": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Missing sample count (n_union - n_valid)."
+        },
+        "projection_xt_shape": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Per-phenotype projection matrix X^T shape: [K, n_valid]."
+        }
+      }
+    },
+    "L1ConvergenceMetadata": {
+      "type": "object",
+      "description": "Per-phenotype Level 1 IRLS convergence diagnostics. Counts failed (tau, fold) cells across the full tau grid, plus the total IRLS iteration count. Always populated for completed binary-trait phenotypes (BT only).",
+      "required": [
+        "n_non_converged_cells",
+        "n_step_halving_exhausted_cells",
+        "total_irls_iters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_non_converged_cells": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of (tau, fold) cells where Newton-Raphson hit the iteration cap (WGR_MAX_ITER_RIDGE) without converging."
+        },
+        "n_step_halving_exhausted_cells": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of (tau, fold) cells where step-halving exhausted its budget (WGR_MAX_LINE_SEARCH_NULL) without finding a beta yielding finite IRLS weights."
+        },
+        "total_irls_iters": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sum of IRLS iterations across the full tau x fold grid for this phenotype."
+        }
+      }
+    },
+    "ErrorSummary": {
+      "type": ["object", "null"],
+      "description": "Run-level error report keyed by WgrWorkUnit (sample_set_id, phenotype_id). Three disposition-typed arrays plus derived totals; same wire shape as the GWAS error_summary so dashboards can use one query across both runs.",
+      "required": ["totals"],
+      "additionalProperties": false,
+      "properties": {
+        "totals": { "$ref": "#/$defs/ErrorTotals" },
+        "exceptions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WgrErrorRecord" },
+          "description": "Records whose kind has Disposition::Exception (a result row WAS emitted). WGR has no Exception kinds today; this array is always empty but kept for shape parity with GWAS."
+        },
+        "failures": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WgrErrorRecord" },
+          "description": "Records whose kind has Disposition::Failure (no row produced for this phenotype). Includes l0_preprocessing_failed, no_l0_results_for_phenotype, l1_loco_error, irls_non_convergence, degenerate_null_model."
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WgrErrorRecord" },
+          "description": "Records whose kind has Disposition::Diagnostic. partial_convergence carries a `convergence` payload and still produced offsets. insufficient_cases carries a `case_count_gate` payload and produced no offset partition. quantitative_sample_floor carries a `quantitative_sample_floor` payload and produced no offset partition."
+        }
+      }
+    },
+    "ErrorTotals": {
+      "type": "object",
+      "description": "Aggregate counters derived from the records at summary construction time.",
+      "required": [
+        "n_rows_with_exceptions",
+        "work_units_planned",
+        "work_units_with_results",
+        "work_units_with_exceptions",
+        "work_units_with_failures",
+        "work_units_with_diagnostics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_rows_with_exceptions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Always 0 for WGR (no Exception kinds defined). Field kept for shape parity with the GWAS error_summary."
+        },
+        "work_units_planned": { "type": "integer", "minimum": 0 },
+        "work_units_with_results": { "type": "integer", "minimum": 0 },
+        "work_units_with_exceptions": { "type": "integer", "minimum": 0 },
+        "work_units_with_failures": { "type": "integer", "minimum": 0 },
+        "work_units_with_diagnostics": { "type": "integer", "minimum": 0 },
+        "exceptions_per_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "failures_per_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "diagnostics_per_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "WgrErrorRecord": {
+      "type": "object",
+      "description": "One (sample_set, phenotype) work-unit-keyed error record.",
+      "required": ["work_unit", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "work_unit": { "$ref": "#/$defs/WgrWorkUnit" },
+        "kind": {
+          "type": "string",
+          "description": "WgrErrorKind snake_case name (l0_preprocessing_failed, no_l0_results_for_phenotype, l1_loco_error, irls_non_convergence, degenerate_null_model, partial_convergence, genotype_coding_mismatch, insufficient_cases). The published contract does not constrain this string to an enum."
+        },
+        "n_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Always omitted on WGR records (Failure / Diagnostic dispositions only). Present here only for parity with GWAS records that share the schema fragment."
+        },
+        "example_detail": { "type": "string" },
+        "payload": {
+          "oneOf": [
+            { "$ref": "#/$defs/WgrConvergencePayload" },
+            { "$ref": "#/$defs/CaseCountGatePayload" },
+            { "$ref": "#/$defs/QuantitativeSampleFloorPayload" }
+          ]
+        }
+      }
+    },
+    "WgrWorkUnit": {
+      "type": "object",
+      "description": "Identity tuple for one (sample_set, phenotype) record.",
+      "required": ["sample_set_id", "phenotype_id"],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": { "type": "string" },
+        "phenotype_id": { "type": "string" }
+      }
+    },
+    "WgrConvergencePayload": {
+      "type": "object",
+      "description": "Structured payload attached to partial_convergence diagnostic records.",
+      "required": [
+        "payload_kind",
+        "n_non_converged_cells",
+        "n_step_halving_exhausted_cells",
+        "total_irls_iters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "payload_kind": { "type": "string", "enum": ["convergence"] },
+        "n_non_converged_cells": { "type": "integer", "minimum": 0 },
+        "n_step_halving_exhausted_cells": { "type": "integer", "minimum": 0 },
+        "total_irls_iters": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "CaseCountGatePayload": {
+      "type": "object",
+      "description": "Structured payload attached to insufficient_cases diagnostic records. A diagnostic, not a failure. `threshold` and `threshold_source` are the case threshold and are absent when the case side did not fire. `gate` names the side that fired and is absent on a case-only record written before the control gate existed.",
+      "required": [
+        "payload_kind",
+        "n_cases",
+        "n_controls"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "payload_kind": { "type": "string", "enum": ["case_count_gate"] },
+        "n_cases": { "type": "integer", "minimum": 0 },
+        "n_controls": { "type": "integer", "minimum": 0 },
+        "threshold": { "type": "integer", "minimum": 0 },
+        "threshold_source": { "type": "string", "enum": ["global", "override"] },
+        "gate": { "type": "string", "enum": ["case", "control", "both"] },
+        "min_control_count": { "type": "integer", "minimum": 0 },
+        "min_control_count_source": { "type": "string", "enum": ["global", "override"] }
+      }
+    },
+    "QuantitativeSampleFloorPayload": {
+      "type": "object",
+      "description": "Structured payload attached to quantitative_sample_floor diagnostic records. A diagnostic, not a failure. Names the configured floor and the observed complete-sample count.",
+      "required": ["payload_kind", "n_complete", "min_qt_samples"],
+      "additionalProperties": false,
+      "properties": {
+        "payload_kind": { "type": "string", "enum": ["quantitative_sample_floor"] },
+        "n_complete": { "type": "integer", "minimum": 0 },
+        "min_qt_samples": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

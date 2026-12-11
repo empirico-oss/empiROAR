@@ -1,0 +1,197 @@
+{
+  "samples": 2504,
+  "variants": 1000,
+  "genome_build": "GRCh38",
+  "selection_groups": {
+    "distributed": 800,
+    "dense": 200
+  },
+  "populations": {
+    "GBR": 91,
+    "FIN": 99,
+    "CHS": 105,
+    "PUR": 104,
+    "CDX": 93,
+    "CLM": 94,
+    "IBS": 107,
+    "PEL": 85,
+    "PJL": 96,
+    "KHV": 99,
+    "ACB": 96,
+    "GWD": 113,
+    "ESN": 99,
+    "BEB": 86,
+    "MSL": 85,
+    "STU": 102,
+    "ITU": 102,
+    "CEU": 99,
+    "YRI": 108,
+    "CHB": 103,
+    "JPT": 104,
+    "LWK": 99,
+    "ASW": 61,
+    "MXL": 64,
+    "TSI": 107,
+    "GIH": 103
+  },
+  "superpopulations": {
+    "EUR": 503,
+    "EAS": 504,
+    "AMR": 347,
+    "SAS": 489,
+    "AFR": 661
+  },
+  "missing_genotypes": 0,
+  "monomorphic_variants": 17,
+  "variants_with_mac_at_least_2": 798,
+  "variants_with_maf_at_least_001": 183,
+  "genotype_validation": "All 2,504,000 exported genotypes match the selected source calls; heterozygous phasing checked.",
+  "plink_version": "PLINK v2.0.0-b.1.4 M1 (7 Nov 2026)",
+  "pysam_version": "0.24.1",
+  "command": [
+    "/tmp/empiroar-plink2/plink2",
+    "--vcf",
+    "/private/tmp/empiroar-1000g-cache/selected-3202.vcf",
+    "--keep",
+    "/private/tmp/empiroar-1000g-cache/keep.txt",
+    "--snps-only",
+    "just-acgt",
+    "--max-alleles",
+    "2",
+    "--export",
+    "vcf",
+    "bgz",
+    "id-paste=iid",
+    "--output-chr",
+    "chrM",
+    "--threads",
+    "2",
+    "--memory",
+    "1024",
+    "--out",
+    "examples/1000-genomes/data/1000g-grch38-2504-1000snps"
+  ],
+  "sources": [
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr1.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "589762a43c412a34ff2dd76b009f06c6",
+      "selected_records_sha256": "6ab632afcef0c219fb2589bab68e738dee74d6e63071d4f5243fac70aaa12a69"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr2.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "0f00e90423da451798a87c037a440669",
+      "selected_records_sha256": "220f28a3654eec20d6d44b19418c87021e661f09656a77ac169267eac7f48c1c"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr3.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "e13293cc80e060d731a0f3ce453168a1",
+      "selected_records_sha256": "6c6a1e80f12d9a7bd0616b4dd33f84847a33ab250ba3d5b0fc1fb6b4f4b63d3b"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr4.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "637cb88918fb8816cefb893f2422fe6e",
+      "selected_records_sha256": "72a89948ad90fbf674b2caf03262927964d6012063b33ac217425fec17601daa"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr5.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "662dd03be57e9239eb693917edcce3fe",
+      "selected_records_sha256": "cd242e66bf7d7e13a51a8acb6af966dc5014da3d17940a7fe1c51312c725b701"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr6.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "cc120eac122f422e7022817ba944acea",
+      "selected_records_sha256": "741d3ab8baf09a531349a6cfb5164750859d046a4e47826688851cb137dfef24"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr7.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "58a1da5c2cc6b3662f952887a54d187e",
+      "selected_records_sha256": "64e281451c8f5f65e82968dee72def85b87136748a871137722445d3486ef4c4"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr8.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "9c7359e9bd06a923fa7a2daa55dd2a82",
+      "selected_records_sha256": "f3a73980636dd7f86107ff0682d23c7a216c8165c88c0bca9f2ea3e27265c06e"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr9.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "c6832a28e977dafb9613b3d4f9a941df",
+      "selected_records_sha256": "0e634a87ab9419a7feb070d7603fa968b886322863eb41dada0515c0103c5287"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr10.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "1f0666ceb4818bc60936013a9e64473c",
+      "selected_records_sha256": "44fc4d2bf147b0aebd2f5866b4a7e6e40a856091ecbe9dfd6b9c91f8ee7370f4"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr11.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "76e53c142f60f7305cc0c0380f02326a",
+      "selected_records_sha256": "dfb4f8cf843b792ae6507fe56dd5a5a585f3cdbc4f84fe1f1013507936754767"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr12.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "7609c8f8b1116d51357bbcb3f3c8b194",
+      "selected_records_sha256": "b33be2799c8dc9b7cc6dad4c39775b6d229c151afabc7aa87a62f7e37ef81a40"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr13.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "d6b1dbeaa98f375824172ad28b9d0c34",
+      "selected_records_sha256": "38ddfa72a4361cbdcdf0d5afef8ec7a49f63d3e9439e6df09e5e08ee6b6b26dd"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr14.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "daac8b8431cd8eb360e86f709361dfa7",
+      "selected_records_sha256": "7ed92e5df39f5ed763600a5e384bebac0c1f192052f00b0de5346171ae493373"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr15.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "b24a888029664f0f7a3b2bf8dffe00d1",
+      "selected_records_sha256": "b50fdd4aee7f5a0441009855e694a5426de90095b8f01e9c0af92e02881de3e6"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr16.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "4566018235a48c73b449c7d888427fd8",
+      "selected_records_sha256": "7389f4bd998b9f61d68f63f54e1164f51bb9e4b51251ca367382c088ed8382a2"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr17.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "bdebafdef3fbbcf3a60ef114aa9ff362",
+      "selected_records_sha256": "286704fe6bca823fe4b0f7e445eceac92fbcb2339e8dbe5645e7c44dcc1d7afb"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr18.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "64440c87109e9d12222300912e71cff2",
+      "selected_records_sha256": "92191816d7224219f2d6b8373ef68a508372e80de43d5242f790a7bc362b5789"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr19.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "cf5c060fbcc0fcd2fa089f27fd6ac78e",
+      "selected_records_sha256": "dae7eb8b06ac8c5f63d826c72a6820634400762adab8aa05c90aefef3cde6f2a"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr20.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "34a9a5dbfb285e7eb9d1f2881953014b",
+      "selected_records_sha256": "d64a0ed8f4054c38bcea1cdf74dc4fef7737d3a194ce47d08eab74c147e01c25"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr21.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "1eb1f48bf5608d3abacf5047c8889456",
+      "selected_records_sha256": "554b7992848c50666e933dc7299909cfded8df6f1cd66692d3d1e24d744827d1"
+    },
+    {
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr22.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "published_md5": "a2653cc7a1c8d03a96ca4f14d0fabdd2",
+      "selected_records_sha256": "670f5966fb94171ddd3eec8362a03948b3e143c1d9981cc81e526d1affda6d84"
+    }
+  ],
+  "panel": {
+    "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+    "sha256": "b4023dc6ee2d62ee89c8d4d347db4d348e65518d66d346574cdae7a4bbd76858"
+  },
+  "source_checksums_note": "Published full-file MD5s recorded for identification, not verified by full-file downloads.",
+  "output_sha256": {
+    "1000g-grch38-2504-1000snps.vcf.gz": "b29bc48ab96dbf66213a2e14c1a108fd9a54bbce8a9f51162ac7ea5f462e2bb6",
+    "1000g-grch38-2504-1000snps.vcf.gz.tbi": "5ad4060496c4c13a00dda8adfcc986a23224a72f1880d94aa071c43635018a3f",
+    "samples.tsv": "ed90786ff5d7118b6e9bd0d621540f0c3f88314ccc837d563bfb1ee5aafd2a55",
+    "variants.tsv": "97e8376c12b5671adcfff69e53f10d23f4a12d663898081e772f5d7a61a508e6"
+  }
+}

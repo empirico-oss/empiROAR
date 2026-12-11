@@ -1,0 +1,403 @@
+name: Rust build and test
+description: Sets up Rust, caches dependencies, optionally runs tests
+
+inputs:
+  cargo_profile:
+    description: >-
+      Cargo profile for build and test (debug, release, or ci). `ci` inherits release
+      (opt-level 3) but drops LTO and raises codegen-units, which is dramatically faster
+      to build; use it for test-only jobs, not for artifacts that ship.
+    required: false
+    default: debug
+  run_tests:
+    description: Whether to run cargo test.
+    required: false
+    default: "true"
+  workspace_tests:
+    description: >-
+      When run_tests is true: "true" runs `cargo test --workspace`; "false" runs only
+      `cargo test -p pyo3-empiroar`, the one crate rust-coverage excludes, for callers
+      whose workspace test run is the coverage job. The feature-specific tests below
+      (OTEL, profiling) run either way.
+    required: false
+    default: "true"
+  rust_toolchain:
+    description: Rust toolchain version (e.g. 1.95).
+    required: false
+    default: "1.95"
+  rustflags:
+    description: Value for RUSTFLAGS (e.g. -C target-cpu=x86-64-v3). When empty, build/test use -D warnings explicitly plus mold.
+    required: false
+    default: ""
+  rust_cache_shared_key:
+    description: rust-cache shared-key suffix (defaults to linux-x86_64-<cargo_profile>).
+    required: false
+    default: ""
+  tests_continue_on_error:
+    description: If true, test failures do not fail the step (test log is still uploaded when run_tests is true).
+    required: false
+    default: "false"
+  log_level:
+    description: EMPIROAR_LOG_LEVEL for tests (only used when run_tests is true).
+    required: false
+    default: info
+
+runs:
+  using: composite
+  steps:
+    - name: Validate cargo_profile
+      shell: bash
+      env:
+        INPUT_CARGO_PROFILE: ${{ inputs.cargo_profile }}
+      run: |
+        set -euo pipefail
+        case "$INPUT_CARGO_PROFILE" in
+          debug|release|ci) ;;
+          *)
+            echo "cargo_profile must be debug, release, or ci, got: $INPUT_CARGO_PROFILE"
+            exit 1
+            ;;
+        esac
+
+    # setup-rust-toolchain defaults cache=true and runs its own Swatinem/rust-cache (older pin).
+    # This action runs rust-cache below with an explicit shared-key; disable the embedded cache
+    # so restores match this job's target dir and registry state.
+    - name: Setup Rust toolchain
+      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      with:
+        toolchain: ${{ inputs.rust_toolchain }}
+        components: ""
+        matcher: false
+        cache: false
+        rustflags: ""
+
+    # Both test scopes link libpython: `cargo test --workspace` links the
+    # `pyo3-empiroar` and `pyo3-empiroar-simulation` cdylibs, and
+    # workspace_tests "false" runs `cargo test -p pyo3-empiroar`. PyO3's build
+    # script asks an interpreter (PYO3_PYTHON if set, else `python3` on PATH)
+    # which libpython to link, so the job needs one that ships its shared
+    # library. The runner image has none: ubuntu-latest-m is moving to Ubuntu
+    # 26.04, which has no python3.12 package, and without one the job fails
+    # with `library not found: python3.12` before any test runs.
+    # setup-python installs the repo's pinned version (.python-version) from
+    # GitHub's tool cache. That build is configured with --enable-shared, and
+    # the action exports LD_LIBRARY_PATH so the test binaries load libpython at
+    # run time. This replaced the deadsnakes PPA, whose launchpad outages failed
+    # this job.
+    - name: Setup Python for PyO3 linking
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version-file: .python-version
+
+    - name: Install mold linker and libclang
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update -y -qq
+        # libclang is not a linker concern: `empiroar-trees` depends on `tskit`,
+        # whose build script runs bindgen over the vendored tskit C headers, and
+        # bindgen loads libclang at build time. The crate is a workspace member, so
+        # `cargo test --workspace` builds it even though no default feature enables
+        # it — without this the whole job fails in the build step with
+        # "Unable to find libclang". `docker/Dockerfile` already installs clang for
+        # the same reason.
+        sudo apt-get install -y -qq mold clang libclang-dev
+
+    # rust-cache hashes every installed rustup toolchain, including the stable one
+    # the runner image preinstalls; each image rebuild changes the key and forces a
+    # cold build of every dependency. Drop it before the cache step so the key
+    # follows the pinned toolchain.
+    - name: Drop the runner's preinstalled Rust toolchain
+      uses: ./.github/actions/drop-runner-rust-toolchain
+
+    # save-if is left at its default of true, so PR runs save into their own
+    # refs/pull/N/merge scope and the next push to the same PR restores it. Restricting
+    # saves to main does not work: github.ref on a `pull_request` event is
+    # refs/pull/N/merge, never refs/heads/main, so no PR job would save and every PR job
+    # would rebuild from scratch.
+    # Housekeeping is handled where it belongs instead: Docker layer cache lives in GHCR
+    # (../docker-build), setup-rust-toolchain's redundant nested cache is disabled
+    # above, and cache-cleanup.yml deletes a PR's entries when it closes.
+    - name: Cache Cargo registry and target
+      id: rust_cache
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        # Equal to rust-cache's default, so it changes no key. rust-cache saves
+        # once per key and never refreshes an exact match, so a cache written by a
+        # partial run stays incomplete until Cargo.lock changes. Bumping this prefix
+        # (v0-rust -> v1-rust) starts every key over; the "Report Rust cache
+        # effectiveness" step below says when that is needed.
+        prefix-key: v0-rust
+        # Each profile gets its own key: profiles write to different target subdirs
+        # (target/ci vs target/release) and produce mutually-unusable fingerprints, so
+        # sharing one key would just mean two flavours evicting each other.
+        shared-key: ${{ inputs.rust_cache_shared_key != '' && inputs.rust_cache_shared_key || (inputs.cargo_profile == 'debug' && 'linux-x86_64' || format('linux-x86_64-{0}', inputs.cargo_profile)) }}
+        add-job-id-key: false
+        cache-on-failure: true
+
+    # CARGO_INCREMENTAL is deliberately left at the 0 that setup-rust-toolchain sets.
+    # `incremental` is not in rust-cache's keepProfile (src/cleanup.ts), so rust-cache
+    # deletes those artifacts before every save: turning it on pays rustc's time and
+    # disk cost to emit them, then discards them. The disk growth contributed to the
+    # ci-main save-step failure.
+
+    # cargo fmt, `cargo xtask codegen --check` and the Cargo.lock check run in the
+    # source-checks action (Source Checks job), which compiles nothing.
+
+    # This supported opt-out build intentionally contains no MKL-linking
+    # subcommand. It must reach the linker: `cargo check` cannot detect an
+    # accidental direct `mkl_get_max_threads` reference in the facade.
+    #
+    # It builds with the caller's profile and RUSTFLAGS, like every test step
+    # below. A different profile or any RUSTFLAGS difference changes the hash of
+    # every unit, so none of this step's dependency crates would be reused by a
+    # later step and the cache would carry a second, unused copy of them.
+    #
+    # Trade-off: rust-cache stores dependencies only, so on a restored cache
+    # this step still recompiles the workspace crates, in the caller's
+    # profile (opt-level 3 for `ci`) instead of at opt-level 0. That costs this
+    # step a few seconds; it is paid back by the smaller cache and by the later
+    # steps reusing the dependency artifacts.
+    - name: Link minimal CLI without MKL
+      shell: bash
+      env:
+        INPUT_RUSTFLAGS: ${{ inputs.rustflags }}
+        INPUT_CARGO_PROFILE: ${{ inputs.cargo_profile }}
+      run: |
+        set -euo pipefail
+        if [ -n "$INPUT_RUSTFLAGS" ]; then
+          export RUSTFLAGS="$INPUT_RUSTFLAGS -C link-arg=-fuse-ld=mold"
+        else
+          export RUSTFLAGS="-D warnings -C link-arg=-fuse-ld=mold"
+        fi
+        CARGO_ARGS=(--locked)
+        case "$INPUT_CARGO_PROFILE" in
+          ci)
+            CARGO_ARGS+=(--profile ci)
+            ;;
+          release)
+            CARGO_ARGS+=(--release)
+            ;;
+        esac
+        cargo build -p empiroar-cli --no-default-features \
+          --features convert,variant-qc "${CARGO_ARGS[@]}"
+
+    # Test profile is driven solely by cargo_profile so it always matches the
+    # rust-cache shared-key derived above. LTO settings come from Cargo.toml
+    # profiles ([profile.release] is thin, [profile.ci] disables it).
+    - name: Run tests
+      id: cargo_test
+      if: inputs.run_tests == 'true'
+      continue-on-error: ${{ inputs.tests_continue_on_error == 'true' }}
+      shell: bash
+      env:
+        INPUT_RUSTFLAGS: ${{ inputs.rustflags }}
+        EMPIROAR_LOG_LEVEL: ${{ inputs.log_level }}
+        INPUT_CARGO_PROFILE: ${{ inputs.cargo_profile }}
+        INPUT_WORKSPACE_TESTS: ${{ inputs.workspace_tests }}
+      run: |
+        set -euo pipefail
+        if [ -n "$INPUT_RUSTFLAGS" ]; then
+          export RUSTFLAGS="$INPUT_RUSTFLAGS -C link-arg=-fuse-ld=mold"
+        else
+          export RUSTFLAGS="-D warnings -C link-arg=-fuse-ld=mold"
+        fi
+        case "$INPUT_WORKSPACE_TESTS" in
+          true) scope=(--workspace) ;;
+          false) scope=(-p pyo3-empiroar) ;;
+          *)
+            echo "workspace_tests must be true or false, got: $INPUT_WORKSPACE_TESTS"
+            exit 1
+            ;;
+        esac
+        echo "workspace_tests=$INPUT_WORKSPACE_TESTS: cargo test ${scope[*]} (profile $INPUT_CARGO_PROFILE)"
+        case "$INPUT_CARGO_PROFILE" in
+          ci)
+            cargo test "${scope[@]}" --profile ci --locked 2>&1 | tee test-output.log
+            ;;
+          release)
+            cargo test "${scope[@]}" --release --locked 2>&1 | tee test-output.log
+            ;;
+          *)
+            cargo test "${scope[@]}" --locked 2>&1 | tee test-output.log
+            ;;
+        esac
+
+    # OTEL is intentionally not a default feature, so the workspace test above
+    # cannot exercise the entry-order and whole-analysis logging lifecycle.
+    # Keep this as a named CI gate: the canonical root level must reach both
+    # the formatter filter and the OTEL layer through one resolved snapshot.
+    #
+    # The same build also enables `test-hooks`, which compiles the scan's pause
+    # point that `gwas_sigterm` signals against. It is off in every shipped
+    # binary, so the workspace run above skips that test (`required-features`).
+    # It proves that a SIGTERM after a chromosome is published keeps that
+    # chromosome's partitions and that an `append-skip-existing` resume
+    # completes the run. One cargo invocation builds the binary once for all
+    # three targets.
+    - name: Run tests (OTEL lifecycle, GWAS SIGTERM)
+      if: inputs.run_tests == 'true'
+      continue-on-error: ${{ inputs.tests_continue_on_error == 'true' }}
+      shell: bash
+      env:
+        INPUT_RUSTFLAGS: ${{ inputs.rustflags }}
+        INPUT_CARGO_PROFILE: ${{ inputs.cargo_profile }}
+      run: |
+        set -euo pipefail
+        if [ -n "$INPUT_RUSTFLAGS" ]; then
+          export RUSTFLAGS="$INPUT_RUSTFLAGS -C link-arg=-fuse-ld=mold"
+        else
+          export RUSTFLAGS="-D warnings -C link-arg=-fuse-ld=mold"
+        fi
+        CARGO_ARGS=(--locked)
+        case "$INPUT_CARGO_PROFILE" in
+          ci)
+            CARGO_ARGS+=(--profile ci)
+            ;;
+          release)
+            CARGO_ARGS+=(--release)
+            ;;
+        esac
+        cargo test -p empiroar-cli --features otel,test-hooks \
+          --test otel_lifecycle --test entry_order --test gwas_sigterm \
+          "${CARGO_ARGS[@]}" 2>&1 | tee otel-lifecycle-test-output.log
+
+    # The phenotype-slice resume tests drive an `empiroar` binary built
+    # with `otel,test-hooks`, the features of the step above, so the build
+    # below reuses its artifacts: SIGKILL and SIGTERM mid-slice, and SIGKILL
+    # between a leaf's upload and its journal commit (on publication and at
+    # finalize), each followed by an `append-skip-existing` resume. They skip
+    # without a binary; EMPIROAR_REQUIRE_BIN=1 turns that skip into a failure
+    # here. Each child run has its own 120 s timeout, and `timeout` bounds the
+    # whole pytest run at 15 min: a composite-action step takes no
+    # `timeout-minutes`.
+    - name: Install uv (phenotype-slice resume tests)
+      if: inputs.run_tests == 'true'
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: true
+        cache-dependency-glob: tests/end_to_end_tests/benchmarks/phenotype_slices/uv.lock
+
+    - name: Run tests (phenotype-slice resume)
+      if: inputs.run_tests == 'true'
+      continue-on-error: ${{ inputs.tests_continue_on_error == 'true' }}
+      shell: bash
+      working-directory: tests/end_to_end_tests/benchmarks/phenotype_slices
+      env:
+        INPUT_RUSTFLAGS: ${{ inputs.rustflags }}
+        INPUT_CARGO_PROFILE: ${{ inputs.cargo_profile }}
+        EMPIROAR_REQUIRE_BIN: "1"
+      run: |
+        set -euo pipefail
+        if [ -n "$INPUT_RUSTFLAGS" ]; then
+          export RUSTFLAGS="$INPUT_RUSTFLAGS -C link-arg=-fuse-ld=mold"
+        else
+          export RUSTFLAGS="-D warnings -C link-arg=-fuse-ld=mold"
+        fi
+        CARGO_ARGS=(--locked)
+        case "$INPUT_CARGO_PROFILE" in
+          ci)
+            CARGO_ARGS+=(--profile ci)
+            ;;
+          release)
+            CARGO_ARGS+=(--release)
+            ;;
+        esac
+        # The binary path is cargo's own `executable` for the built target,
+        # not one composed from the profile.
+        EMPIROAR_BIN="$(cargo build -p empiroar-cli --features otel,test-hooks --bin empiroar \
+          "${CARGO_ARGS[@]}" --message-format=json-render-diagnostics \
+          | python3 -c 'import json, sys
+        print(next(m["executable"] for m in map(json.loads, sys.stdin)
+                   if m.get("reason") == "compiler-artifact" and m.get("executable")
+                   and m["target"]["name"] == "empiroar"))')"
+        export EMPIROAR_BIN
+        echo "EMPIROAR_BIN=$EMPIROAR_BIN"
+        # SIGINT, so pytest raises KeyboardInterrupt: its finally blocks kill
+        # each child's process group and it prints the summary.
+        timeout --signal=INT --kill-after=30s 15m \
+          uv run --frozen --group dev pytest tests/test_resume.py -rs 2>&1 \
+          | tee "$GITHUB_WORKSPACE/phenotype-slice-resume-test-output.log"
+
+    # `pheno-assoc-profiling` and `s3-io-profiling` each select a second,
+    # independent implementation behind `#[cfg]` that no other step compiles:
+    # `cargo test --workspace` builds default features only, so the enabled
+    # arms, their unit tests and the `#[cfg(feature = ...)]` integration tests
+    # (pheno_assoc_integration.rs, the genotype-io remote-read baselines) are
+    # never built, let alone run. Because the disabled arm is what every other
+    # test exercises, a break in an enabled arm stays green here until someone
+    # profiles a run by hand.
+    #
+    # One invocation covers all three owning crates. Each package selection
+    # resolves its own feature unification for shared dependencies, so separate
+    # invocations would each recompile the polars/arrow/parquet stack even on a
+    # warm cache; a single selection gives cargo one feature set to build once.
+    #
+    # Consequence of the single selection: `empiroar-pheno-analysis` is
+    # tested against `empiroar-storage` with `s3-io-profiling` on (it depends on
+    # storage, and features unify across the selected packages). Its tests make
+    # no assertion about the profiling counters, and the profiling-off
+    # configuration stays covered by the default workspace/coverage run above.
+    #
+    # Reuses the profile and RUSTFLAGS of the main run so this shares that run's
+    # target dir and cache key; `cargo test` exits non-zero on any failing
+    # test, which fails the step under the same `continue-on-error` policy.
+    - name: Run tests (pheno-assoc-profiling, s3-io-profiling)
+      if: inputs.run_tests == 'true'
+      continue-on-error: ${{ inputs.tests_continue_on_error == 'true' }}
+      shell: bash
+      env:
+        INPUT_RUSTFLAGS: ${{ inputs.rustflags }}
+        EMPIROAR_LOG_LEVEL: ${{ inputs.log_level }}
+        INPUT_CARGO_PROFILE: ${{ inputs.cargo_profile }}
+      run: |
+        set -euo pipefail
+        if [ -n "$INPUT_RUSTFLAGS" ]; then
+          export RUSTFLAGS="$INPUT_RUSTFLAGS -C link-arg=-fuse-ld=mold"
+        else
+          export RUSTFLAGS="-D warnings -C link-arg=-fuse-ld=mold"
+        fi
+        # `--locked` seeds the array so it is never empty: expanding an empty
+        # array under `set -u` is an unbound-variable error before bash 4.4, and
+        # the debug case adds no profile flag.
+        CARGO_ARGS=(--locked)
+        case "$INPUT_CARGO_PROFILE" in
+          ci)
+            CARGO_ARGS+=(--profile ci)
+            ;;
+          release)
+            CARGO_ARGS+=(--release)
+            ;;
+        esac
+        cargo test \
+          -p empiroar-pheno-analysis -p empiroar-storage -p empiroar-genotype-io \
+          --features empiroar-pheno-analysis/pheno-assoc-profiling,empiroar-storage/s3-io-profiling,empiroar-genotype-io/s3-io-profiling \
+          "${CARGO_ARGS[@]}" 2>&1 | tee profiling-test-output.log
+
+    # Surfaces a stale cache. rust-cache does not re-save on an exact key match, so a
+    # cache that a failed or cancelled run saved before the later steps compiled stays
+    # incomplete and each later run silently rebuilds those dependencies. The report
+    # counts registry crates compiled in the captured cargo logs and warns when an
+    # exact hit still compiled many of them.
+    - name: Report Rust cache effectiveness
+      if: always() && inputs.run_tests == 'true'
+      shell: bash
+      env:
+        CACHE_HIT: ${{ steps.rust_cache.outputs.cache-hit }}
+      run: |
+        python3 .github/scripts/report_rust_cache.py \
+          --cache-hit "$CACHE_HIT" --summary-file "$GITHUB_STEP_SUMMARY" \
+          test-output.log otel-lifecycle-test-output.log profiling-test-output.log
+
+    - name: Upload test logs
+      if: always() && inputs.run_tests == 'true'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: test-logs
+        path: |
+          test-output.log
+          otel-lifecycle-test-output.log
+          phenotype-slice-resume-test-output.log
+          profiling-test-output.log
+        if-no-files-found: ignore
+        retention-days: 7

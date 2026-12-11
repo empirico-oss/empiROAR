@@ -1,0 +1,107 @@
+[package]
+name = "empiroar-gwas"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+large_enum_variant = "allow"
+
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-identity = { path = "../empiroar-identity" }
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-regression = { path = "../empiroar-regression" }
+empiroar-repos = { path = "../empiroar-repos" }
+empiroar-results = { path = "../empiroar-results" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-sumstats = { path = "../empiroar-sumstats" }
+empiroar-variant-ops = { path = "../empiroar-variant-ops" }
+ahash = "0.8"
+bytes = "1.11.1"
+rand = "0.8"
+arrow = "59.0.0"
+chrono = { version = "0.4", features = ["serde"] }
+croaring = "2.2.0"
+dashmap = "6.1"
+futures = "0.3"
+libm = "0.2.8"
+log = "0.4"
+object_store = "0.13"
+ndarray = { version = "0.17.2", features = ["rayon"] }
+parquet = { version = "59.0.0", features = ["object_store"] }
+polars = { workspace = true }
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+statrs = "0.17"
+wide = "0.7.32"
+# Meta replay spill runs of a sink without a staging directory.
+tempfile = "3.8"
+
+tracing = { version = "0.1", optional = true }
+tracing-opentelemetry = { version = "0.32", optional = true }
+
+[features]
+default = []
+# Diagnostic-only per-phase timing for the streaming meta-analysis worker.
+# When OFF (default), the per-phase timing module compiles to a zero-sized
+# stub so release-mode latency is unaffected. Enable for diagnostic runs:
+#     cargo build --release --features meta-debug-timing
+# Surfaces a ranked phase summary plus the top-N slowest blocks at run end.
+meta-debug-timing = []
+# Test-only hooks a subprocess test drives through the environment. Off in
+# every shipped build.
+test-hooks = ["empiroar-results/test-hooks"]
+otel = ["empiroar-genotype-io/otel", "empiroar-runtime/otel", "empiroar-results/otel", "dep:tracing", "dep:tracing-opentelemetry"]
+
+[dev-dependencies]
+async-trait = "0.1"
+# Dev-only: the budget-shaping type for the remote-budget tests
+# (`Sourced<u32>` → `StorageWorkers::from_settings`). Not a production edge.
+empiroar-settings = { path = "../empiroar-settings" }
+empiroar-storage = { path = "../empiroar-storage", features = ["test-util"] }
+empiroar-run-metadata-conformance = { path = "../empiroar-run-metadata-conformance" }
+empiroar-wgr = { path = "../empiroar-wgr" }
+rand = "0.8"
+
+[[example]]
+name = "gwas_materialize_bench"
+path = "examples/gwas_materialize_bench.rs"
+
+[target.x86_64-unknown-linux-gnu.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["intel-mkl-static"] }
+
+[target.x86_64-unknown-linux-gnu.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.aarch64-apple-darwin.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.aarch64-apple-darwin.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.x86_64-apple-darwin.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.x86_64-apple-darwin.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.aarch64-unknown-linux-gnu.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.aarch64-unknown-linux-gnu.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]

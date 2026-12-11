@@ -1,0 +1,92 @@
+name: Install just
+description: >-
+  Installs a pinned just release from the official GitHub release tarball, cached across
+  runs and downloaded with a retry budget wide enough to ride out upstream blips.
+
+inputs:
+  version:
+    description: just release to install.
+    required: false
+    default: "1.51.0"
+
+runs:
+  using: composite
+  steps:
+    # Replaces extractions/setup-just. That action resolves the release through the
+    # authenticated GitHub API but then fetches the asset *anonymously*
+    # (tc.downloadTool with no auth), wrapped in tool-cache's RetryHelper(3, 10, 20) —
+    # 3 attempts inside ~30s, no caching. Two main-branch Python Build runs died there on
+    # 2026-08-12 (16:59 and 19:16) on upstream 503s and connection resets, taking the
+    # whole composite action down with them. Cloud NAT and the nodes were measured clean
+    # at both moments, so the mitigation is a wider retry budget plus a cache that removes the
+    # request from the steady state entirely.
+    - name: Restore just from cache
+      id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/empiroar-just/${{ inputs.version }}
+        key: just-${{ inputs.version }}-${{ runner.os }}-${{ runner.arch }}
+
+    - name: Download just
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        JUST_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+
+        # Linux x86_64 and aarch64, and macOS arm64 (the release workflow's
+        # native Apple Silicon wheel build).
+        case "$(uname -s)-$(uname -m)" in
+          Linux-x86_64)             target=x86_64-unknown-linux-musl ;;
+          Linux-aarch64)            target=aarch64-unknown-linux-musl ;;
+          Darwin-arm64)             target=aarch64-apple-darwin ;;
+          *) echo "::error::no just release target for $(uname -s) $(uname -m)" >&2; exit 1 ;;
+        esac
+
+        tarball="just-${JUST_VERSION}-${target}.tar.gz"
+        base="https://github.com/casey/just/releases/download/${JUST_VERSION}"
+        work="$(mktemp -d)"
+        trap 'rm -rf "$work"' EXIT
+
+        # Up to 9 attempts under a 300s ceiling, against setup-crate's 3 in ~30s.
+        # --retry-all-errors is what covers the connection resets we saw; plain --retry
+        # handles only 5xx/408/429. It also retries 404s, so a typo'd version input
+        # takes ~40s to fail instead of failing fast — an acceptable trade for a value
+        # that is pinned in-repo.
+        fetch() {
+          curl --proto '=https' --tlsv1.2 -fsSL \
+            --retry 8 --retry-all-errors --retry-delay 5 --retry-max-time 300 \
+            --connect-timeout 15 \
+            -o "$2" "$1"
+        }
+
+        fetch "${base}/${tarball}" "${work}/${tarball}"
+
+        # Verifies the bytes arrived intact — the truncated/corrupt-download case that a
+        # flaky upstream produces. This is not a byte-pinning supply-chain control: the
+        # checksums come from the same release as the tarball.
+        fetch "${base}/SHA256SUMS" "${work}/SHA256SUMS"
+        # macOS ships no `sha256sum`; `shasum -a 256` is on every macOS runner.
+        if command -v sha256sum >/dev/null; then
+          verify=(sha256sum -c -)
+        else
+          verify=(shasum -a 256 -c -)
+        fi
+        ( cd "$work" && grep " ${tarball}\$" SHA256SUMS | "${verify[@]}" )
+
+        dest="${HOME}/.cache/empiroar-just/${JUST_VERSION}"
+        mkdir -p "$dest"
+        tar -xzf "${work}/${tarball}" -C "$dest" just
+        "${dest}/just" --version
+
+    # Runs on cache hit and cache miss alike.
+    - name: Add just to PATH
+      shell: bash
+      env:
+        JUST_VERSION: ${{ inputs.version }}
+      run: | # zizmor: ignore[github-env] -- fixed cache path keyed by the pinned just version
+        set -euo pipefail
+        dest="${HOME}/.cache/empiroar-just/${JUST_VERSION}"
+        test -x "${dest}/just" || { echo "::error::just missing at ${dest}/just" >&2; exit 1; }
+        echo "$dest" >> "$GITHUB_PATH"

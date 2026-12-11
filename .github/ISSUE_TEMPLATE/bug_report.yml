@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a problem with empiroar
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions and usage help: please use this repository's Discussions tab.
+
+        **Do not paste or attach personal data, including real genetic, health, or
+        individual-level data**, such as sample IDs, in this report or its logs. Describe the
+        input's shape (sample and variant counts, phenotype type) or attach a synthetic
+        reproduction. If you posted sensitive data by accident, report it privately via the
+        Security tab (see SECURITY.md).
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: The exact command or code snippet that triggers the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: empiroar version
+      description: Output of `empiroar --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Install method
+      options:
+        - Source
+        - Wheel
+        - Docker
+    validations:
+      required: true
+  - type: input
+    id: os-arch
+    attributes:
+      label: OS and architecture
+      placeholder: e.g. macOS 14 arm64, Ubuntu 22.04 x86_64
+    validations:
+      required: true
+  - type: dropdown
+    id: blas-backend
+    attributes:
+      label: BLAS backend
+      options:
+        - MKL
+        - OpenBLAS
+        - Accelerate
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell

@@ -1,0 +1,257 @@
+name: Release to PyPI
+
+# Publishes the public wheels to PyPI when a GitHub Release is published, and to
+# TestPyPI on a manual run. Each package publishes through its own environment,
+# `pypi-<package>` or `testpypi-<package>`, with Trusted Publishing (OIDC), so no
+# API token is stored, and the environments' protection rules gate every upload.
+# The environments are per package because PyPI refuses a pending publisher
+# whose owner, repository, workflow and environment all match another one, so
+# projects sharing one environment could not all be registered up front.
+#
+# Runs only in the public repo: every job carries a repository guard. On top of that
+# it is off by default: every job also requires the repository variable
+# PYPI_PUBLISH_ENABLED=true. It stays unset in repositories that must never
+# publish, so a release there skips this workflow entirely (and GitHub does not
+# auto-create the environments).
+#
+# The release tag is the source of truth for the version: the select step fails
+# unless every wheel's version equals the tag without its `v` prefix. Run the
+# manual TestPyPI path from a tag ref too; off-tag builds carry PEP 440 local
+# metadata (`+<commit>`), which neither index accepts.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+# Deny by default; each job requests exactly the token scopes it needs.
+permissions: {}
+
+concurrency:
+  # Never cancel a publish mid-flight; a partial upload cannot be retried under
+  # the same version number.
+  group: release-pypi-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Distributions published to PyPI, space-separated. Every other workspace wheel
+  # the build produces is left out. The companions back empiroar's extras
+  # (`empiroar[viz]`, ...), so each one empiroar names in an extra must be
+  # listed here or that extra fails to install from PyPI. empiroar-testkit is the
+  # internal regression harness and is deliberately not published.
+  PYPI_PACKAGES: >-
+    empiroar
+    empiroar-simulation
+    empiroar-viz
+    empiroar-workflows
+
+jobs:
+  build:
+    name: Build wheels (${{ matrix.arch }})
+    if: github.repository == 'empirico-oss/empiroar' && vars.PYPI_PUBLISH_ENABLED == 'true'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      # A release needs every platform; there is no point finishing one leg once
+      # another has failed.
+      fail-fast: true
+      matrix:
+        include:
+          - arch: x86
+            runner: ubuntu-latest
+            build_target: x86_64-unknown-linux-gnu
+            build_compatibility: manylinux_2_35
+            rustflags: -C target-cpu=x86-64-v3
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            build_target: aarch64-unknown-linux-gnu
+            build_compatibility: manylinux_2_35
+            rustflags: ""
+          # Native Apple Silicon build: Accelerate (an OS framework) provides BLAS
+          # and LAPACK, and nothing is cross-compiled. The wheel is tagged
+          # macosx_11_0_arm64. The leg ships only its two native wheels; the x86
+          # leg's pure-Python wheels serve every platform.
+          - arch: macos-arm64
+            runner: macos-15
+            build_target: aarch64-apple-darwin
+            build_compatibility: ""
+            rustflags: ""
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # sync-workspace-version (dunamai) derives the version from tags. A
+          # shallow or tagless checkout falls back to a dev version, which the
+          # select step then rejects.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Build Python wheels
+        uses: ./.github/actions/build-wheels
+        with:
+          build_target: ${{ matrix.build_target }}
+          build_compatibility: ${{ matrix.build_compatibility }}
+          rustflags: ${{ matrix.rustflags }}
+          cargo_profile: release
+          upload_artifacts: "true"
+          artifact_arch: ${{ matrix.arch }}
+          # A cold build: nothing restored from another run's cache is compiled
+          # or linked into a published wheel.
+          cache: "false"
+
+      # Every leg's native wheels must install into a clean environment and both
+      # native modules must import from site-packages, on the runner that built
+      # them. Without this the Linux legs are covered only by the PR wheel jobs,
+      # not by the workflow that publishes, and a leg that builds wheels it
+      # cannot import would first surface at `select` as a missing platform or
+      # (worse) after the upload.
+      - name: Smoke-test the native wheels
+        run: python3 .github/scripts/smoke_native_wheels.py dist/empiroar
+
+  select:
+    name: Select and verify distributions
+    if: github.repository == 'empirico-oss/empiroar' && vars.PYPI_PUBLISH_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      # JSON list of the selected packages' directory names under dist/; the
+      # publish jobs fan out over it.
+      packages: ${{ steps.packages.outputs.packages }}
+
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            CITATION.cff
+          sparse-checkout-cone-mode: false
+
+      # Two downloads. download-artifact matches names with minimatch, and
+      # `|` is literal there, so one pattern cannot name both artifacts.
+      - name: Download built wheels
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: wheels-*-release-raw
+          path: built
+
+      - name: Download the Rust build version
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels-rust-version-release
+          path: built/rust-version
+
+      - name: Select the published wheels
+        env:
+          # Empty on a manual run, which skips the tag comparison only.
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+        run: |
+          # The x86 wheel build uploads the stamp the native extension embedded.
+          stamp="$(find built -name build-version.toml -print -quit)"
+          if [ -z "$stamp" ]; then
+            echo "::error::no build-version.toml in the wheel artifacts" >&2
+            exit 1
+          fi
+          python3 .github/scripts/select_pypi_wheels.py \
+            --source built \
+            --out dist \
+            --packages "$PYPI_PACKAGES" \
+            --require-platform linux-x86_64 \
+            --require-platform linux-aarch64 \
+            --require-platform macos-arm64 \
+            --release-tag "$RELEASE_TAG" \
+            --rust-version-stamp "$stamp"
+          # The tag is known here. Source Checks never sees a tagged HEAD:
+          # the tag is created after the commit lands, and a PR runs on a
+          # merge commit. A GitHub release is the point that must refuse a
+          # CITATION.cff that does not name that tag. A manual TestPyPI run
+          # has no tag, so it skips this comparison.
+          if [ -n "$RELEASE_TAG" ]; then
+            python3 -c 'import os, pathlib; pathlib.Path("tag-pyproject.toml").write_text("[project]\nversion = \"%s\"\n" % os.environ["RELEASE_TAG"][1:])'
+            python3 .github/scripts/check_version_agreement.py \
+              --stamp "$stamp" \
+              --citation CITATION.cff \
+              --pyproject tag-pyproject.toml
+          fi
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Check distribution metadata
+        run: uvx twine@6.2.0 check --strict dist/*/*
+
+      - name: List the packages to publish
+        id: packages
+        run: |
+          python3 -c 'import json, pathlib; print("packages=" + json.dumps(sorted(p.name for p in pathlib.Path("dist").iterdir() if p.is_dir())))' >> "$GITHUB_OUTPUT"
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: pypi-dists
+          path: dist/
+          if-no-files-found: error
+
+  pypi:
+    name: Publish ${{ matrix.package }} to PyPI
+    if: github.repository == 'empirico-oss/empiroar' && vars.PYPI_PUBLISH_ENABLED == 'true' && github.event_name == 'release'
+    needs: select
+    runs-on: ubuntu-latest
+    strategy:
+      # Each leg is a separate project; one failure must not cancel uploads that
+      # are already approved. Re-run only the failed legs.
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.select.outputs.packages) }}
+    environment:
+      name: pypi-${{ matrix.package }}
+      url: https://pypi.org/p/${{ matrix.package }}
+    permissions:
+      # Trusted Publishing; no API token is stored.
+      id-token: write
+
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-dists
+          path: dist/
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/${{ matrix.package }}/
+
+  testpypi:
+    name: Publish ${{ matrix.package }} to TestPyPI
+    if: github.repository == 'empirico-oss/empiroar' && vars.PYPI_PUBLISH_ENABLED == 'true' && github.event_name == 'workflow_dispatch'
+    needs: select
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.select.outputs.packages) }}
+    environment:
+      name: testpypi-${{ matrix.package }}
+      url: https://test.pypi.org/p/${{ matrix.package }}
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-dists
+          path: dist/
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          packages-dir: dist/${{ matrix.package }}/

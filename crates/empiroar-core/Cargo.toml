@@ -1,0 +1,25 @@
+[package]
+name = "empiroar-core"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+exclude = ["examples/*"]
+edition = "2021"
+publish = false
+
+[dependencies]
+croaring = "2.2.0"
+clap = { version = "4.6.0", features = ["derive"] }
+ndarray = { version = "0.17.2", features = ["rayon"] }
+rand = { version = "0.8", features = ["small_rng"] }
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+num_cpus = "1.13"
+
+[[example]]
+name = "sample_subset_simulation"
+path = "examples/sample_subset_simulation.rs"

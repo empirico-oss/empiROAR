@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "empiroar-e2e"
+version = "0.0.0"
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "empiroar-testkit",
+    # Imported directly (UPath in the pheno-assoc case modules), so it must be
+    # declared even though it arrives transitively via empiroar-testkit.
+    # pathlib.Path would collapse the ``//`` in an ``s3://``/``gs://`` authority;
+    # UPath preserves it.
+    "universal-pathlib>=0.3.10",
+]
+
+[tool.uv.sources]
+empiroar-testkit = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+# Ships empiroar/e2e/ as a namespace-package sub-tree.
+# empiroar/ has no __init__.py (implicit namespace).
+packages = ["empiroar"]
+
+# No force-include of case YAML: case YAML is not package data; cases here are
+# authored in Python and registered through `empiroar.e2e.provider`.

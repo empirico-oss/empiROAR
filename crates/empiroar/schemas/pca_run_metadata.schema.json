@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/pca_run_metadata.schema.json",
+  "title": "PCA Run Metadata",
+  "description": "Envelope for one empiroar pca run. Written as a single-line JSONL document at {output}/metadata/pca_run__{run_id}.jsonl. Scores and loadings stay in the parquet tables; analysis_specific records inputs, parameters, and compact counters.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "pca" },
+    "analysis_specific": { "$ref": "#/$defs/PcaAnalysisMetadata" }
+  },
+  "$defs": {
+    "PcaInputs": {
+      "type": "object",
+      "required": ["genetic_data_path", "output_path"],
+      "additionalProperties": false,
+      "properties": {
+        "genetic_data_path": { "type": "string" },
+        "output_path": { "type": "string" },
+        "sample_list_path": { "type": "string" },
+        "sample_list_count": { "type": "integer", "minimum": 0 },
+        "chromosomes": { "type": "array", "items": { "type": "string" } },
+        "variant_list_path": { "type": "string" },
+        "variant_list_count": { "type": "integer", "minimum": 0 },
+        "variant_list_sources": {
+          "type": "array",
+          "description": "The --variants source, one entry. Omitted without --variants.",
+          "items": { "$ref": "run_metadata_envelope.schema.json#/$defs/VariantListSourceProvenance" }
+        }
+      }
+    },
+    "PcaParameters": {
+      "type": "object",
+      "required": [
+        "k",
+        "sample_set_id",
+        "block_size",
+        "solver",
+        "oversampling",
+        "missingness",
+        "score_scaling",
+        "loadings",
+        "max_gram_gb",
+        "seed",
+        "num_threads",
+        "write_mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "k": { "type": "integer", "minimum": 0 },
+        "sample_set_id": { "type": "string" },
+        "block_size": { "type": "integer", "minimum": 0 },
+        "solver": { "type": "string" },
+        "oversampling": { "type": "integer", "minimum": 0 },
+        "power_iterations": { "type": ["integer", "null"], "minimum": 0 },
+        "missingness": { "type": "string" },
+        "score_scaling": { "type": "string" },
+        "loadings": { "type": "boolean" },
+        "gram_free": { "type": ["boolean", "null"] },
+        "max_gram_gb": { "type": "number" },
+        "seed": { "type": "integer", "minimum": 0 },
+        "num_threads": { "type": "integer", "minimum": 0 },
+        "write_mode": {
+          "type": "string",
+          "enum": ["error-if-exists", "overwrite", "append-skip-existing"]
+        }
+      }
+    },
+    "PcaSummary": {
+      "type": "object",
+      "required": ["n_samples", "n_components", "n_variants_used", "loadings_written"],
+      "additionalProperties": false,
+      "properties": {
+        "n_samples": { "type": "integer", "minimum": 0 },
+        "n_components": { "type": "integer", "minimum": 0 },
+        "n_variants_used": { "type": "integer", "minimum": 0 },
+        "loadings_written": { "type": "boolean" }
+      }
+    },
+    "PcaAnalysisMetadata": {
+      "type": "object",
+      "required": ["inputs", "parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "inputs": { "$ref": "#/$defs/PcaInputs" },
+        "parameters": { "$ref": "#/$defs/PcaParameters" },
+        "summary": {
+          "anyOf": [{ "$ref": "#/$defs/PcaSummary" }, { "type": "null" }]
+        }
+      }
+    }
+  }
+}

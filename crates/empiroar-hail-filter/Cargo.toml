@@ -1,0 +1,31 @@
+[package]
+name = "empiroar-hail-filter"
+edition = "2021"
+publish = false
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+bytes = "1"
+empiroar-gwas = { path = "../empiroar-gwas" }
+empiroar-gwas-filter = { path = "../empiroar-gwas-filter" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+arrow = "59.0.0"
+flate2 = "1"
+rayon = "1.5"
+log = "0.4"
+parquet = { version = "59.0.0" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+zstd = "0.13.3"
+
+[dev-dependencies]
+empiroar-storage = { path = "../empiroar-storage", features = ["test-util"] }
+futures = "0.3"
+object_store = { version = "0.13", features = ["gcp"] }
+tempfile = "3.8"

@@ -1,0 +1,117 @@
+{
+  "dosage_sha256": "f1fbcd705377b82a10c2f3de78cbfebee4375cebce20052b97535309418cbc8a",
+  "n_samples": 2000,
+  "case_fraction": 0.04,
+  "seed": 841,
+  "binary_version": "v4.1.gz",
+  "variants": [
+    {
+      "variant_id": "chr1:1000:A:C",
+      "ref": "A",
+      "alt": "C",
+      "tested_allele": "C",
+      "beta": 0.0196078,
+      "se": 0.24563,
+      "wald_se": 0.24479,
+      "chi_square": 0.00637231,
+      "log10_p": 0.0285502,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1001:A:C",
+      "ref": "A",
+      "alt": "C",
+      "tested_allele": "C",
+      "beta": 0.0102489,
+      "se": 0.245131,
+      "wald_se": 0.244431,
+      "chi_square": 0.00174805,
+      "log10_p": 0.0147306,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1002:A:C",
+      "ref": "A",
+      "alt": "C",
+      "tested_allele": "C",
+      "beta": 0.0123445,
+      "se": 0.245175,
+      "wald_se": 0.244445,
+      "chi_square": 0.00253507,
+      "log10_p": 0.0177994,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1003:A:C",
+      "ref": "A",
+      "alt": "C",
+      "tested_allele": "C",
+      "beta": 0.0125044,
+      "se": 0.245177,
+      "wald_se": 0.244445,
+      "chi_square": 0.00260114,
+      "log10_p": 0.0180345,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1004:A:C",
+      "ref": "A",
+      "alt": "C",
+      "tested_allele": "C",
+      "beta": 0.0168657,
+      "se": 0.245413,
+      "wald_se": 0.244615,
+      "chi_square": 0.00472299,
+      "log10_p": 0.024472,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1005:G:T",
+      "ref": "G",
+      "alt": "T",
+      "tested_allele": "T",
+      "beta": 1.10582,
+      "se": 0.585611,
+      "wald_se": 0.516656,
+      "chi_square": 3.56576,
+      "log10_p": 1.22927,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1006:C:G",
+      "ref": "C",
+      "alt": "G",
+      "tested_allele": "G",
+      "beta": 0.417528,
+      "se": 0.225407,
+      "wald_se": 0.221298,
+      "chi_square": 3.43112,
+      "log10_p": 1.19397,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1007:T:A",
+      "ref": "T",
+      "alt": "A",
+      "tested_allele": "T",
+      "beta": -0.00912901,
+      "se": 0.245121,
+      "wald_se": 0.244434,
+      "chi_square": 0.00138704,
+      "log10_p": 0.0130979,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1008:G:C",
+      "ref": "G",
+      "alt": "C",
+      "tested_allele": "G",
+      "beta": -2.14972,
+      "se": 0.1613,
+      "wald_se": 0.141471,
+      "chi_square": 177.622,
+      "log10_p": 39.7953,
+      "failed": false
+    }
+  ]
+}

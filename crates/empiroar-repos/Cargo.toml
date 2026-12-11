@@ -1,0 +1,28 @@
+[package]
+name = "empiroar-repos"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+empiroar-identity = { path = "../empiroar-identity" }
+croaring = "2.2.0"
+log = "0.4"
+ndarray = { version = "0.17.2", features = ["rayon"] }
+polars = { workspace = true }
+serde = { version = "1.0", features = ["derive"] }
+indexmap = "2.1"
+
+[dev-dependencies]
+polars = { workspace = true }
+tempfile = "3.8"

@@ -1,0 +1,46 @@
+[package]
+name = "empiroar-bgen"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+# The hard-call kernel (`floored_argmax`, `collapse_by_alt_count`,
+# `is_literal_bases`), the hard-call rule (`HardCallRule`, `nearest_dosage`,
+# `expected_alt_copies`) and the genotype/orientation value types. A second copy
+# of that arithmetic is how two formats come to disagree.
+empiroar-core = { path = "../empiroar-core" }
+# `GenotypeBatchSource` and the shared sidecar/cohort primitives. The decoder
+# modules deliberately do not reach for this; only the source and plan do.
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+# `load_id_set_from_file` for --variant-list / --filter-samples on the export
+# half, rather than a fourth copy of that parser.
+empiroar-identity = { path = "../empiroar-identity" }
+# Ranged/staged shard access (`ShardHandle`, `RangeReader`, `RemoteAccess`) and
+# glob expansion, so a BGEN cohort reads from object storage without staging.
+empiroar-storage = { path = "../empiroar-storage" }
+# For `clap::ValueEnum` on `SymbolicAllelePolicy`, following the convention
+# `empiroar-core` sets for `BimRefAllele`.
+clap = { version = "4.6.0", features = ["derive"] }
+arrow = "59.0.0"
+croaring = "2.2.0"
+# `CompressedSNPBlocks = 1` is an RFC 1950 zlib stream, which is what
+# `flate2`'s Zlib{Decoder,Encoder} read and write. Already in the lockfile.
+flate2 = "1.1.1"
+log = "0.4"
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+# `CompressedSNPBlocks = 2`. Already in the lockfile.
+zstd = "0.13.3"
+
+[dev-dependencies]
+# The fixture builder assembles compressed blocks by hand, so it needs the
+# codecs directly rather than through the library under test.
+flate2 = "1.1.1"
+tempfile = "3.8"
+zstd = "0.13.3"

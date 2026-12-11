@@ -1,0 +1,37 @@
+# testkit.settings.yaml
+paths:
+  root: ~/.empiroar-testkit
+
+
+reference:
+  force_download: false
+  # gcs_bearer_token: prefer TESTKIT_REFERENCE__GCS_BEARER_TOKEN env
+
+empiroar:
+  bin: null
+  mechanism: pyo3
+  build_profile: dev
+
+providers:
+  definitions:
+    - empiroar.e2e.provider:e2e_provider
+
+catalog:
+  datasets:
+    # A three-shard plain-text VCF cohort: same four samples in the same order,
+    # disjoint spans. Staged as a directory rather than three file aliases so a
+    # case can hand `--vcf-glob` a pattern over the whole cohort.
+    - alias: e2e-vcf-cohort
+      version: v1
+      kind: directory
+      source: tests/end_to_end_tests/data/inputs/vcf_fixtures
+    # The 5,200-sample two-chromosome cohort the Rust LOCO oracles read, and
+    # its planted phenotypes (see tests/loco_oracle/README.md).
+    - alias: loco-oracle-cohort-roar
+      version: v1
+      kind: directory
+      source: tests/loco_oracle/fixtures/cohort.roar
+    - alias: loco-oracle-planted-cohort
+      version: v1
+      kind: file
+      source: tests/loco_oracle/fixtures/planted_cohort.json

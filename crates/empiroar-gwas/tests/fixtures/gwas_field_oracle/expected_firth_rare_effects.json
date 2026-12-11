@@ -1,0 +1,80 @@
+{
+  "dosage_sha256": "527924625f554778d011efe68e511812fbc453b826cdcd249eb89f18691c6bfe",
+  "n_samples": 800,
+  "n_cases": 80,
+  "seed": 1085,
+  "binary_version": "v4.1.gz",
+  "sparse_mac_threshold": 50,
+  "variants": [
+    {
+      "variant_id": "chr1:1000:A:G",
+      "ref": "A",
+      "alt": "G",
+      "tested_allele": "G",
+      "alt_major": false,
+      "rare_mac": 40,
+      "beta": 1.63768,
+      "se": 0.421071,
+      "wald_se": 0.383414,
+      "chi_square": 15.1267,
+      "log10_p": 3.99771,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1001:A:G",
+      "ref": "A",
+      "alt": "G",
+      "tested_allele": "G",
+      "alt_major": false,
+      "rare_mac": 60,
+      "beta": 1.23307,
+      "se": 0.349531,
+      "wald_se": 0.324094,
+      "chi_square": 12.4452,
+      "log10_p": 3.37771,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1002:A:G",
+      "ref": "A",
+      "alt": "G",
+      "tested_allele": "A",
+      "alt_major": true,
+      "rare_mac": 40,
+      "beta": 1.47103,
+      "se": 0.413837,
+      "wald_se": 0.380254,
+      "chi_square": 12.6353,
+      "log10_p": 3.42189,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1003:A:G",
+      "ref": "A",
+      "alt": "G",
+      "tested_allele": "A",
+      "alt_major": true,
+      "rare_mac": 8,
+      "beta": 1.68618,
+      "se": 0.804066,
+      "wald_se": 0.780133,
+      "chi_square": 4.39769,
+      "log10_p": 1.44385,
+      "failed": false
+    },
+    {
+      "variant_id": "chr1:1004:A:G",
+      "ref": "A",
+      "alt": "G",
+      "tested_allele": "G",
+      "alt_major": false,
+      "rare_mac": 400,
+      "beta": 0.548137,
+      "se": 0.240756,
+      "wald_se": 0.239761,
+      "chi_square": 5.18353,
+      "log10_p": 1.64203,
+      "failed": false
+    }
+  ]
+}

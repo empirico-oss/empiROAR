@@ -1,0 +1,17 @@
+[project]
+name = "sample-qc-hail-oracle"
+version = "0.1.0"
+description = "Checks empiroar sample-qc against hl.sample_qc on synthetic cohorts."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = []
+
+[project.optional-dependencies]
+reference = ["hail", "pyarrow"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sample_qc_oracle"]

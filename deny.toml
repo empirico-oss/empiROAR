@@ -1,0 +1,63 @@
+[licenses]
+version = 2
+
+# Anything not on this list fails the build.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "0BSD",
+    # MIT without the attribution condition. Same class as 0BSD and CC0-1.0.
+    # Arrives through borrow-or-share (derive-where / pyo3).
+    "MIT-0",
+    "CC0-1.0",
+    "BSL-1.0",
+    "CDLA-Permissive-2.0",
+    "MPL-2.0",
+    # Not an SPDX id: the Intel Simplified Software License declared by
+    # intel-mkl-src (clarified below). See THIRD_PARTY_NOTICES.md for the
+    # licenses shipped with the native MKL builds.
+    "LicenseRef-Intel-SimplifiedSoftware"
+]
+
+# Warn (rather than fail) if an allowed license isn't actually used by
+# anything in the graph — catches stale entries. Set to "deny" once the
+# list stabilizes if you want CI to enforce a clean allow-list.
+unused-allowed-license = "warn"
+
+confidence-threshold = 0.8
+
+# The workspace crates are MIT-licensed first-party crates; cargo-deny still
+# has no way to see that for unpublished (path/workspace) crates, so they are
+# ignored here rather than checked. None of it is a third-party risk: ignoring
+# private crates keeps the gate focused on the dependency graph.
+[licenses.private]
+ignore = true
+
+# The `openblas-src` on the graph is not the crates.io crate: it is the local
+# shim patched in via [patch.crates-io] in the workspace Cargo.toml. The
+# clarify documents its dual Apache-2.0/MIT license (crates/openblas-src-shim/
+# LICENSE.md); the hash is cargo-deny's content hash of that file and fails the
+# check if the file ever changes.
+[[licenses.clarify]]
+crate = "openblas-src"
+expression = "MIT OR Apache-2.0"
+license-files = [
+    { path = "LICENSE.md", hash = 0x510a2545 },
+]
+
+# intel-mkl-src declares its license via `license-file`, so no SPDX
+# expression exists in its manifest. The hash is cargo-deny's content hash
+# of the crate's License.txt; without this clarification the crate is
+# "unlicensed" and fails the allow-list.
+[[licenses.clarify]]
+crate = "intel-mkl-src"
+expression = "LicenseRef-Intel-SimplifiedSoftware"
+license-files = [
+    { path = "License.txt", hash = 0x3bf8c2d0 },
+]

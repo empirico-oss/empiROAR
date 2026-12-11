@@ -1,0 +1,96 @@
+[build-system]
+requires = ["maturin>=1.16.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "empiroar"
+readme = "README.pypi.md"
+description = "High-performance genetic analysis toolkit (GWAS, whole-genome regression, LD, QC) in Rust with a Python API and CLI."
+authors = [{name = "Empirico Inc."}]
+keywords = ["genetics", "gwas", "regenie", "bioinformatics", "genomics", "plink", "rust"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES.md"]
+# Placeholder — keep at 0.0.0 in committed state. This is synced with the version 
+# dynamically set via `python/empiroar-dev/empiroar/dev/sync_workspace_version.py`
+# and its helpers in the `.justfile`
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pyarrow>=26.0.1",
+    "obstore>=0.3",
+    "arro3-core>=0.4",
+    "fsspec>=2024",
+    "universal-pathlib>=0.3.10",
+    "s3fs>=2026.6.0",
+    "gcsfs>=2026.7.0",
+    "boto3>=1.40.0"
+]
+
+[project.scripts]
+empiroar = "empiroar.core._cli:main"
+
+[project.optional-dependencies]
+pandas = ["pandas>=2.0"]
+polars = ["polars>=1.31"]
+pyspark = ["pyspark>=3.5.3"]
+viz = ["empiroar-viz"]
+simulation = ["empiroar-simulation"]
+workflows = ["empiroar-workflows"]
+all = [
+    "pandas>=2.0",
+    "polars>=1.31",
+    "pyspark>=3.5.3",
+    "empiroar-viz",
+    "empiroar-workflows"
+]
+
+[project.urls]
+Homepage = "https://docs.empiroar.io"
+Documentation = "https://docs.empiroar.io"
+Source = "https://github.com/empirico-oss/empiroar"
+Issues = "https://github.com/empirico-oss/empiroar/issues"
+Changelog = "https://github.com/empirico-oss/empiroar/blob/main/CHANGELOG.md"
+Citation = "https://github.com/empirico-oss/empiroar/blob/main/CITATION.cff"
+
+[tool.uv]
+cache-keys = [
+  { file = "../../Cargo.toml" },  # root Cargo config
+  { file = "pyproject.toml" },
+  { file = "Cargo.toml" },
+  { file = "**/*.rs" },
+  { file = "build.rs"},
+  { file = "../empiroar/Cargo.toml" },
+  { file = "../empiroar/src/**/*.rs" },
+]
+
+[tool.maturin]
+features = ["pyo3/abi3-py311"]
+module-name = "empiroar.core._empiroar"
+python-source = "../../python/empiroar"
+# `maturin` builds do not automatically include source code outside the current directory; include them explicitly
+include = [
+  "empiroar/**/*.py",
+  "empiroar/**/*.pyi",
+  "empiroar/**/py.typed",
+  "empiroar/core/intel-mkl-2020.1/*.txt",
+]
+
+# Production: Strip symbols for small wheels going to PyPI
+profile = "release"
+strip = true
+
+# Local Dev: Keep symbols so you can debug your local code
+editable-profile = "dev"

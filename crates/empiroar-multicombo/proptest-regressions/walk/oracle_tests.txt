@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 55d317d25c9530094da8240fd54443956947ef490d08311f7edf2efdca83977d # shrinks to case = Case { genotypes: [[None]], stored_swapped: [false], conditions: [Condition { value: 2, terms: [(0, 1)] }], default: Some(0) }
+cc 084a1a489b205e0ea9c166364e9aacd0cc5cd9e9b6cac91cda526e1dd02ae9fc # shrinks to case = Case { genotypes: [[Some(2)]], stored_swapped: [false], conditions: [Condition { value: 0, terms: [(0, 1)] }, Condition { value: 0, terms: [(0, 7)] }], default: None }
+cc 2b9bee155c6e2179884e2c020f5a3b3559634dbc541646c92a478dfb79827e71 # shrinks to case = Case { genotypes: [[Some(1)]], stored_swapped: [false], conditions: [Condition { value: 0, terms: [(0, 1)] }, Condition { value: 1, terms: [(0, 3)] }, Condition { value: 0, terms: [(0, 6)] }], default: None }

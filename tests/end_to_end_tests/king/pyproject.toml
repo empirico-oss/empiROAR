@@ -1,0 +1,31 @@
+[project]
+name = "king-oracle"
+version = "0.0.0"
+description = "End-to-end interoperability check of empiroar `king` against a released PLINK 2.0 --make-king-table binary on a synthetic fixture."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "numpy",
+    "polars",
+    "pyarrow",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/king_oracle"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: 25000-sample coalescent KING comparison; not part of a default run",
+    "scale: multi-hundred-thousand sample KING scaling series; not part of a default or CI run",
+]
+addopts = "-m 'not slow and not scale'"

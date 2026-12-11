@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Two guards, both aimed at version fields that build tooling rewrites:
+#
+# 1. crates/pyo3-empiroar/pyproject.toml's [project].version must be the committed
+#    0.0.0 placeholder. `just py-dev` / `py-dev-wheel` / `py-release-wheel` rewrite it
+#    to a git-derived dev version before building and reset it afterwards, but an
+#    interrupted build (or a bare `just _sync-workspace-version`) leaves the dev
+#    version in the working tree. Committing it bakes in a stale value that embeds the
+#    *previous* commit's hash, desyncs uv.lock (`uv lock --check` starts failing), and
+#    mislabels any wheel built outside the `just` recipes.
+#
+# 2. Cargo.toml/Cargo.lock must agree. [workspace.package].version is no longer touched
+#    by any build recipe — it only moves on a deliberate release bump — so this now
+#    guards that a manual bump regenerated Cargo.lock, not a leaked dev version.
+set -euo pipefail
+
+PYPROJECT_PATH="crates/pyo3-empiroar/pyproject.toml"
+PLACEHOLDER_VERSION="0.0.0"
+
+# Reads [project].version out of the *staged* content (not the worktree), so this
+# reflects exactly what the commit would contain.
+staged_project_version() {
+    git show ":$PYPROJECT_PATH" | awk '
+        /^\[/ { in_project = ($0 == "[project]") }
+        in_project && /^version[[:space:]]*=/ {
+            if (match($0, /"[^"]*"/)) {
+                print substr($0, RSTART + 1, RLENGTH - 2)
+            }
+            exit
+        }'
+}
+
+if git diff --cached --name-only --diff-filter=d | grep -qxF "$PYPROJECT_PATH"; then
+    version="$(staged_project_version)"
+    if [[ "$version" != "$PLACEHOLDER_VERSION" ]]; then
+        echo "error: $PYPROJECT_PATH has version = \"$version\" staged." >&2
+        echo >&2
+        echo "That field must stay at the \"$PLACEHOLDER_VERSION\" placeholder in committed state;" >&2
+        echo "the dev version is written only for the duration of a build. This usually means" >&2
+        echo "a 'just py-dev' / 'py-dev-wheel' / 'py-release-wheel' run was interrupted before" >&2
+        echo "its reset step, or 'just _sync-workspace-version' was run by hand." >&2
+        echo "Fix with: just _reset-pyproject-version   (then re-stage the file)" >&2
+        exit 1
+    fi
+fi
+
+if ! git diff --cached --name-only | grep -qE '(^|/)Cargo\.(toml|lock)$'; then
+    exit 0
+fi
+
+if ! command -v cargo >/dev/null 2>&1; then
+    echo "warning: cargo not found on PATH; skipping Cargo.lock sync check" >&2
+    exit 0
+fi
+
+err_file="$(mktemp)"
+trap 'rm -f "$err_file"' EXIT
+
+if ! cargo metadata --locked --format-version 1 >/dev/null 2>"$err_file"; then
+    echo "error: Cargo.lock is out of sync with the workspace manifests." >&2
+    cat "$err_file" >&2
+    echo >&2
+    echo "If you bumped [workspace.package].version in Cargo.toml, regenerate the" >&2
+    echo "lockfile so its per-crate version fields match, then re-stage both files." >&2
+    echo "Fix with: cargo update -w                    (regenerate the lockfile)" >&2
+    echo "      or: git checkout Cargo.toml Cargo.lock (discard an unwanted version bump)" >&2
+    exit 1
+fi

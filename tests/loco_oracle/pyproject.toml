@@ -1,0 +1,26 @@
+[project]
+name = "loco-oracle"
+version = "0.1.0"
+description = "5,200-sample LOCO cohort author, planter, and PLINK/REGENIE projectors. msprime is not a dependency."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = [
+    "author_trees",
+    "genotype_source",
+    "plant",
+    "project_plink",
+    "project_regenie",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+pythonpath = ["."]

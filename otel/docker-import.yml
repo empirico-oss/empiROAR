@@ -1,0 +1,90 @@
+# Import phase: importer reads exported files and sends to Tempo + Prometheus.
+# Promtail reads e2e_logs (written during export) and pushes to Loki.
+# Run after export phase. Ensure telemetry-data contains traces.jsonl and metrics.jsonl.
+name: otel-import
+
+services:
+  otel-importer:
+    image: otel/opentelemetry-collector-contrib:0.109.0
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./otel-collector-importer.yaml:/etc/otelcol-contrib/config.yaml:ro
+      - ./telemetry-data/input:/input:ro
+    depends_on:
+      - tempo
+      - prometheus
+
+  # Copy files into input/ subdir after importer starts so the file watcher sees
+  # new files and reads them (otlpjsonfile only reads on add/update, not at startup)
+  copy-telemetry-files:
+    image: alpine
+    command: sh -c "sleep 3 && mkdir -p /data/input && cp /data/traces.jsonl /data/metrics.jsonl /data/input/"
+    volumes:
+      - ./telemetry-data:/data
+    depends_on:
+      - otel-importer
+
+  tempo:
+    image: grafana/tempo:2.3.1
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./tempo.yaml:/etc/tempo.yaml:ro
+      - type: tmpfs
+        target: /var/tempo
+    ports:
+      - "3200:3200"
+
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    user: "0"
+    volumes:
+      - ./prometheus-import.yml:/etc/prometheus/prometheus.yml:ro
+      - type: tmpfs
+        target: /prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle
+      - --web.enable-remote-write-receiver
+    ports:
+      - "9090:9090"
+
+  loki:
+    image: grafana/loki:3.6.0
+    user: "root"
+    volumes:
+      - ./loki-config.yaml:/etc/loki/local-config.yaml:ro
+      - type: tmpfs
+        target: /loki
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+
+  promtail:
+    image: grafana/promtail:3.6.0
+    volumes:
+      - ./promtail-config.yaml:/etc/promtail/config.yaml:ro
+      - ./output/e2e_logs:/var/log/e2e_logs:ro
+    command: -config.file=/etc/promtail/config.yaml
+    depends_on:
+      - loki
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_HTTP_PORT: 3000
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - type: tmpfs
+        target: /var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+      - tempo
+      - loki

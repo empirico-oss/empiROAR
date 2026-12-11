@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
+site_name: Empiroar Docs
+repo_url: https://github.com/empirico-oss/empiroar
+site_url: https://docs.empiroar.io/
+docs_dir: .
+# Default `site/` would live inside `docs_dir`, which MkDocs rejects when docs_dir is the config folder.
+site_dir: ../site
+exclude_docs: |
+  /mkdocs.yml
+  /pyproject.toml
+  /uv.lock
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  favicon: assets/penguin-light.svg
+  logo: assets/penguin-light.svg
+  features:
+    - content.action.edit
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - navigation.sections
+    - navigation.expand
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Standard Installation: getting-started/standard-install.md
+      - Installing from source: getting-started/installing-from-source.md
+      - Docker: getting-started/docker.md
+      - End-to-end example: user-guide/end-to-end-example.md
+  - Concepts:
+      - Input/Output Formats: user-guide/formats.md
+      - Dosage vs Hard Calls: user-guide/dosage-vs-hard-calls.md
+      - Python API:
+          - Overview: user-guide/python-api/index.md
+          - Core: user-guide/python-api/core.md
+          - Distributed Workflows:
+              - Quickstart: user-guide/python-api/empiroar-workflows/quickstart.md
+              - Usage: user-guide/python-api/empiroar-workflows/usage.md
+      - Run Metadata: user-guide/run-metadata.md
+      - Configuration & Logging: user-guide/configuration.md
+      - Cloud Storage: user-guide/cloud-storage.md
+  - Tools:
+      - Overview: user-guide/commands.md
+      - Data preparation:
+          - convert: user-guide/convert.md
+          - variant-filter: user-guide/variant-filter.md
+          - variant-qc: user-guide/variant-qc.md
+          - sample-qc: user-guide/sample-qc.md
+          - ld / ld-prune / ld-clump: user-guide/ld.md
+      - Relatedness & structure:
+          - king: user-guide/king.md
+          - grm: user-guide/grm.md
+          - pca / pca-project: user-guide/pca.md
+      - Association:
+          - wgr: user-guide/wgr.md
+          - gwas: user-guide/gwas.md
+          - gwas-conditional: user-guide/gwas-conditional.md
+          - pheno-assoc: user-guide/pheno-assoc.md
+      - Post-association:
+          - meta: user-guide/meta.md
+  - Methods:
+      - References: references.md
+
+plugins:
+  - mike
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/branding.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  version:
+    provider: mike
+    alias: true
+    default:
+      - latest
+      - stable

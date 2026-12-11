@@ -1,0 +1,12 @@
+name: LD prune scan probe
+description: Install PLINK 1.9 and run tests/ld_prune_scan_probe against that binary. No empiroar build.
+
+runs:
+  using: composite
+  steps:
+    - name: Install PLINK 1.9
+      shell: bash
+      run: tests/end_to_end_tests/scripts/install_plink1.9.sh
+    - name: Observe scan semantics
+      shell: bash
+      run: python3 tests/ld_prune_scan_probe/measure_scan_semantics.py

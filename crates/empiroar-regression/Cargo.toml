@@ -1,0 +1,52 @@
+[package]
+name = "empiroar-regression"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[dependencies]
+libm = "0.2.8"
+log = "0.4"
+microlp = "0.4.0"
+ndarray = { version = "0.17.2", features = ["rayon"] }
+statrs = "0.17"
+
+[dev-dependencies]
+approx = "0.5.1"
+
+[target.x86_64-unknown-linux-gnu.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["intel-mkl-static"] }
+
+[target.x86_64-unknown-linux-gnu.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.aarch64-apple-darwin.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.aarch64-apple-darwin.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.x86_64-apple-darwin.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.x86_64-apple-darwin.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]
+
+[target.aarch64-unknown-linux-gnu.dependencies]
+ndarray-linalg = { version = "0.18.1", features = ["openblas-static"] }
+
+[target.aarch64-unknown-linux-gnu.dependencies.ndarray]
+version = "0.17.2"
+features = ["blas", "rayon"]

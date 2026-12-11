@@ -1,0 +1,17 @@
+[project]
+name = "variant-filter-bench"
+version = "0.1.0"
+description = "Synthetic throughput benchmark for `empiroar variant-filter`."
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/variant_filter_bench"]

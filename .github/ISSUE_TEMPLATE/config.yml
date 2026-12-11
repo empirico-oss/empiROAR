@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and usage help
+    url: https://github.com/empirico-oss/empiroar/discussions
+    about: Ask a question or get help using empiROAR in GitHub Discussions.
+  - name: Documentation
+    url: https://docs.empiroar.io
+    about: Read the user guide and command reference.
+  - name: Report a security vulnerability
+    url: https://github.com/empirico-oss/empiroar/security/advisories/new
+    about: Report security problems privately. Do not open a public issue.

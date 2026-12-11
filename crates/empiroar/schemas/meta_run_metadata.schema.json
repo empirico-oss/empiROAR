@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/meta_run_metadata.schema.json",
+  "title": "Meta-Analysis Run Metadata",
+  "description": "Run-level metadata for an inverse-variance weighted (IVW) meta-analysis. Covers both aggregators (fixed-effect `IVW_FE` and DerSimonian-Laird random-effects `IVW_RE_DL`) and both entry points (inline with an empiroar GWAS run via `--meta-output-dir`, and offline replay via `empiroar meta`). Written as a single-line JSONL document under the meta output directory's metadata/ subdirectory. Wraps the discriminated `analysis_specific` payload (`MetaAnalysisMetadata`) in a shared envelope that mirrors the GWAS metadata conventions for cross-tool reuse.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": {
+      "enum": ["meta_ivw_fe", "meta_ivw_re_dl"],
+      "description": "Stable analysis-type discriminant, aligned with the metadata filename prefix. `meta_ivw_fe` for the IVW fixed-effect aggregator and `meta_ivw_re_dl` for the DerSimonian-Laird random-effects aggregator; downstream consumers can switch on this without parsing the rest of the document."
+    },
+    "analysis_specific": {
+      "$ref": "#/$defs/MetaAnalysisMetadata",
+      "description": "Analysis-specific payload for an IVW meta-analysis."
+    }
+  },
+  "$defs": {
+    "MetaAnalysisMetadata": {
+      "type": "object",
+      "description": "Inputs (cohorts), pipeline configuration, and aggregate counters for an IVW meta run (fixed-effect or DerSimonian-Laird random-effects).",
+      "required": [
+        "cohorts",
+        "aggregator",
+        "min_cohorts",
+        "require_all_cohorts",
+        "n_meta_records",
+        "n_variants_skipped_min_cohorts",
+        "n_variants_dropped_bad_se",
+        "n_heterogeneity_computed",
+        "n_heterogeneity_undefined_low_k",
+        "n_heterogeneity_undefined_invalid_numeric"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cohorts": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Resolved cohort slot order. A successful replay with `--cohorts` writes every listed id, in flag order, including an id with no GWAS partition. That id contributes `?` in `direction`. An omitted flag writes the discovered ids in alphabetical order. Contribution counts live on the result rows and drop counters. A document written before the input resolved records the requested cohorts, which is empty for a replay without --cohorts and for an inline run that failed before its sample sets resolved or had no GWAS work to pool. A replay that failed before resolve records the requested list."
+        },
+        "aggregator": {
+          "type": "string",
+          "enum": ["IVW_FE", "IVW_RE_DL"],
+          "description": "Aggregator strategy id: `IVW_FE` for the inverse-variance fixed-effect aggregator or `IVW_RE_DL` for the DerSimonian-Laird random-effects aggregator. Mirrors the `meta_method` column emitted in the result Parquet."
+        },
+        "min_cohorts": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minimum number of contributing cohorts required to emit a variant. The minimum is 1. The default remains 2, so a run that omits the flag still skips a variant present in only one cohort."
+        },
+        "require_all_cohorts": {
+          "type": "boolean",
+          "description": "Whether the run required all cohorts to contribute to every emitted variant."
+        },
+        "n_meta_records": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total meta result rows written across all partitions."
+        },
+        "n_variants_skipped_min_cohorts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Variants for which fewer than `min_cohorts` cohorts contributed; filtered before write."
+        },
+        "n_variants_dropped_bad_se": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Variants for which the aggregator returned no usable estimate (all contributions had non-finite beta/SE after upstream filtering)."
+        },
+        "n_dropped_duplicate_cohort": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Duplicate per-cohort contributions dropped before pooling (a variant that repeated a cohort_idx, e.g. replay against a non-compacted GWAS tree). Zero for a normal single-run / compacted replay."
+        },
+        "n_duplicate_cohort_divergent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Subset of `n_dropped_duplicate_cohort` where the dropped row's beta/se differed from the retained row for the same cohort. Nonzero indicates output-directory reuse across differing GWAS runs (legacy append-naive output). The duplicate with the smallest standard error, then the smallest beta, survives."
+        },
+        "n_dropped_no_usable_se": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Per-cohort rows carrying a finite effect estimate but no usable standard error, counted at the pivot before aggregation. A Fisher's exact row with no stored standard error and no invertible chi-square or p-value is one case."
+        },
+        "n_dropped_saturated_fisher_exact": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Fisher-exact rows with a non-degenerate 2x2 whose odds ratio saturated to 0 or infinity (`beta = ln(OR)` non-finite). Counted only after FisherExact is named in regression_types and the row has cleared the cell-count and MAC gates. A default run excludes those rows earlier, as n_dropped_regression_type, n_excluded_low_mcc, or n_dropped_min_mac, so this counter stays 0."
+        },
+        "n_dropped_null_headline": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Per-cohort rows whose emitted headline p_value is null (error_kind describes the terminal test, or in-memory p is non-finite). Not instruments; counted at the pivot so a finite beta on a salvage row is not reported as a missing effect."
+        },
+        "n_heterogeneity_computed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Rows where heterogeneity metrics were fully computed (`n_studies >= 2` and all intermediate values were finite)."
+        },
+        "n_heterogeneity_undefined_low_k": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Rows where heterogeneity was undefined because fewer than two cohorts contributed usable estimates."
+        },
+        "n_heterogeneity_undefined_invalid_numeric": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Rows where heterogeneity was undefined due to invalid numeric intermediates."
+        },
+        "worker_active_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Optional. Wall-clock seconds the meta-worker spent doing work between successive `recv` calls (pivot, aggregate, store_batch). Strictly less than `duration_seconds`; the gap is `recv_idle` (worker waiting for the next GWAS block). Reported when the worker captured a final `MetaWorkerSummary`."
+        },
+        "post_gwas_drain_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Optional. Wall-clock seconds between the final GWAS block being handed off and the meta worker exiting. Captures any remaining flush/aggregate/store work that ran after the GWAS run completed."
+        },
+        "worker_recv_idle_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Optional. Wall-clock seconds the meta worker spent blocked in `recv()` waiting for the next GWAS/meta lifecycle message."
+        },
+        "worker_send_blocked_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Optional. Wall-clock seconds the producer spent blocked handing blocks to the meta worker (backpressure). Reported when the worker captured a final `MetaWorkerSummary`."
+        },
+        "startup_to_first_results_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Optional. Wall-clock seconds from worker-thread start to the first non-empty results batch. Captures queue/startup delay before useful meta work begins."
+        },
+        "lifecycle_total_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Optional. Wall-clock seconds from worker-thread start to worker-thread exit, mirroring the full lifecycle residency. Helps compare with active/idle/drain components."
+        },
+        "error_message": {
+          "type": ["string", "null"],
+          "description": "Human-readable detail when the run failed. A worker failure and a discover failure that returns before a worker outcome both write this field. The envelope `status` is then `failed`; it is the only status field."
+        },
+        "firth_se_policy": {
+          "type": "string",
+          "enum": ["lrt_recomputed", "stored_wald", "per_cohort"],
+          "description": "How a Firth row's standard error entered the pool. A new inline run and every new replay record `lrt_recomputed`: the pool used `|beta| / sqrt(chi_square)` when chi-square was recoverable and above the floor. Replay does not read the GWAS sidecar token. A row that cannot recover chi-square keeps a finite positive stored width and increments `n_firth_se_wald_fallback`; that row is not `stored_wald`. `stored_wald` and `per_cohort` remain accepted labels on a document written by an older replay that selected those policies from the sidecar. A document written before this field existed omits it. Readers fill `lrt_recomputed` so the document opens. That fill is not a record of the width the historical pool used."
+        },
+        "firth_se_sources": {
+          "type": "array",
+          "description": "Per cohort, which source supplied the Firth standard error on a replay. Empty for a new inline run, which recomputes the LRT width, and for a document written before this field existed.",
+          "items": { "$ref": "#/$defs/CohortFirthSeSource" }
+        },
+        "n_firth_se_recomputed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Firth rows whose pooling standard error was `|beta| / sqrt(chi_square)`, overriding a present stored standard error."
+        },
+        "n_firth_se_wald_fallback": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Firth rows kept on a finite positive stored standard error because chi-square was at or below the floor, or because `|beta| / sqrt(chi_square)` was not a positive finite width."
+        },
+        "n_firth_se_stored_wald": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Firth rows pooled under the `stored_wald` policy. A new replay always selects `lrt_recomputed` and leaves this at 0. A finite positive stored width kept because chi-square could not be recovered is `n_firth_se_wald_fallback`, not this counter. A document written before this field existed omits it; readers default to 0."
+        },
+        "n_firth_se_dropped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Firth rows with no usable standard error. A new replay drops a row only when chi-square cannot be recovered and the stored width is missing, non-finite, or not positive. A finite positive stored width on that row is `n_firth_se_wald_fallback`. Also counted in `n_dropped_no_usable_se`."
+        },
+        "min_cohort_mcc": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum `min_cell_count` for a cohort row to enter the pool. `0` admits every row. A document that omits the field is read as `5`."
+        },
+        "n_excluded_low_mcc": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cohort rows whose `min_cell_count` was below `min_cohort_mcc`. Not a contribution. A saturated table or a Firth standard-error arm is not also counted."
+        },
+        "n_dropped_fisher_se_from_p": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Fisher's exact rows dropped because the p-inversion had no usable standard error: no finite chi-square above 1e-8 and no present p-value in (0, 1) that yields a positive finite width. Also counted in `n_dropped_no_usable_se`. Do not add the two counters."
+        },
+        "min_mcc": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum `min_cell_count` for an otherwise poolable cohort row. Inclusive. `0` admits every non-negative count. A document written before this field existed omits it; readers default to `0`."
+        },
+        "min_mac": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum minor allele count, `min(n_alt_alleles, n_ref_alleles)`, for an otherwise poolable cohort row. Inclusive. `0` disables the gate. A document written before this field existed omits it; readers default to `0`."
+        },
+        "n_dropped_min_mcc": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Otherwise-poolable cohort rows dropped because `min_cell_count` was below `min_mcc`. The first failed predicate wins, so a row that also fails MAC is counted only here."
+        },
+        "n_dropped_min_mac": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Otherwise-poolable cohort rows dropped because minor allele count was below `min_mac`. Counted only when the MCC gate admitted the row."
+        },
+        "regression_types": {
+          "type": "string",
+          "description": "Comma-joined regression types that may enter the pool, in enum order. The current default is `LogisticRegression,FirthRegression,ScoreTest,SPA,LinearRegression`, which excludes `FisherExact` and `None`. A document written before this field existed omits it; readers default to every type, including `FisherExact` and `None`, because that is the pool those runs actually used."
+        },
+        "n_dropped_regression_type": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cohort rows excluded because `regression_type` was outside `regression_types`. Counted only after the cell-count and MAC gates admitted the row. Not a contribution. A Fisher's exact standard-error arm is not also counted. A blank or unknown replay cell is `None`. It is counted here only when the list does not name `None` and those gates admitted it. When the list names `None` and the row has a finite beta and a finite positive SE, the row is pooled and this count stays unchanged. A named-`None` row with no finite beta is not pooled and increments no drop counter. A document written before this field existed omits it; readers default to 0."
+        },
+        "n_dropped_no_allele": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cohort rows with a null or empty `effect_allele`. Checked last, after the headline, `min_cohort_mcc`, `min_mcc`, `min_mac`, regression-type, beta, saturated Fisher's exact, and standard-error checks; a row any of those drops is counted there instead. Not a contribution, so it does not set the variant's reference allele. A document written before this field existed omits it; readers default to 0."
+        },
+        "n_allele_mismatch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Admitted cohort contributions whose `effect_allele` differed from the variant's reference allele, which is the allele of the variant's lowest-`cohort_idx` contributor (the first `direction` slot that contributes). Each is dropped from that variant's pool, lowering `n_studies`; beta is not flipped and alleles are not harmonized. Counted per contribution before the duplicate-cohort collapse. A row a per-row gate drops, including `n_dropped_no_allele`, is not counted here. A document written before this field existed omits it; readers default to 0."
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Operator warnings for this run. A replay that kept `--cohorts` ids with no GWAS partition writes up to two entries: one naming ids absent from the GWAS output, and one naming ids present but with no partition: for the selected chromosome or phenotype when `--target-chromosomes`, `--phenotypes`, or `--phenotype-list` selected an axis, otherwise Hive directories with no leaf parquet. Those ids stay in `cohorts` and contribute `?`. A document written before this field existed omits it. A run with no warnings omits it."
+        },
+        "per_phenotype": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PhenotypeCohorts" },
+          "description": "One entry per phenotype the run pooled, in phenotype_id order: how many of `cohorts` contributed and which did not. A cohort contributed when at least one of its rows passed the per-row gates for a variant of the phenotype, counted before the min_cohorts gate, so a phenotype whose every variant fell below min_cohorts is still listed. A cohort whose GWAS wrote no partition for the phenotype, for example a loco_skip pair under allow_missing_loco_offsets, is in cohorts_missing. Empty for a run that pooled nothing. A failed run lists what it pooled before the failure, like its counters. Like the counters, it covers the partitions this run pooled: an append-skip-existing run or a resume lists only what it pooled, not partitions an earlier attempt wrote. A document written before this field existed omits it."
+        }
+      }
+    },
+    "PhenotypeCohorts": {
+      "type": "object",
+      "required": ["phenotype_id", "n_cohorts_contributing", "cohorts_missing"],
+      "additionalProperties": false,
+      "properties": {
+        "phenotype_id": { "type": "string" },
+        "n_cohorts_contributing": { "type": "integer", "minimum": 0 },
+        "cohorts_missing": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Entries of `cohorts` that contributed no row for this phenotype, in `cohorts` order."
+        }
+      }
+    },
+    "CohortFirthSeSource": {
+      "type": "object",
+      "description": "Which recoverable source one cohort used for its Firth standard errors.",
+      "required": ["cohort", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "cohort": {
+          "type": "string",
+          "description": "Cohort `sample_set_id`."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["chi_square", "p_value", "mixed", "certified_lrt", "stored_wald"],
+          "description": "`chi_square` when every recoverable file has that column. `p_value` when every recoverable file has `p_value` and at least one lacks `chi_square`. `mixed` when recoverable files split the two columns. A new replay writes only those three labels and omits a cohort with no recoverable column. `certified_lrt` and `stored_wald` remain accepted labels on a document written by an older replay that read the GWAS sidecar token. Replay does not read that token."
+        }
+      }
+    }
+  }
+}

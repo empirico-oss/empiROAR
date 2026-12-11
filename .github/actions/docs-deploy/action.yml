@@ -1,0 +1,78 @@
+name: Deploy docs
+description: Builds and deploys versioned documentation with mike.
+
+inputs:
+  version_alias:
+    description: Primary mike alias to deploy. Defaults to the current ref name with slashes replaced by dots.
+    required: false
+    default: ""
+  extra_aliases:
+    description: Newline-delimited additional mike aliases to deploy, such as latest.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Configure Git Credentials
+      shell: bash
+      run: |
+        git config user.name github-actions[bot]
+        git config user.email github-actions[bot]@users.noreply.github.com
+
+    - name: Setup python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version-file: ".python-version"
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: "<0.14.0"
+        enable-cache: true
+        working-directory: docs
+        cache-dependency-glob: |
+          uv.lock
+          pyproject.toml
+
+    - name: Set docs cache key
+      id: docs-cache-key
+      shell: bash
+      run: echo "cache_id=$(date --utc '+%V')" >> "$GITHUB_OUTPUT"
+
+    - name: Cache mkdocs material
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        key: mkdocs-material-${{ steps.docs-cache-key.outputs.cache_id }}
+        path: docs/.cache
+        restore-keys: |
+          mkdocs-material-
+
+    - name: Fetch docs branch
+      shell: bash
+      run: git fetch origin gh-pages --depth=1 || true
+
+    - name: Deploy docs
+      working-directory: docs
+      shell: bash
+      env:
+        REF_NAME: ${{ github.ref_name }}
+        VERSION_ALIAS: ${{ inputs.version_alias }}
+        EXTRA_ALIASES: ${{ inputs.extra_aliases }}
+      run: |
+        version_alias="$VERSION_ALIAS"
+        if [ -z "$version_alias" ]; then
+          version_alias="${REF_NAME//\//.}"
+        fi
+
+        cmd=(uv run --frozen --group docs mike deploy --push --update-aliases "$version_alias")
+
+        while IFS= read -r extra_alias; do
+          extra_alias="${extra_alias#"${extra_alias%%[![:space:]]*}"}"
+          extra_alias="${extra_alias%"${extra_alias##*[![:space:]]}"}"
+          if [ -n "$extra_alias" ]; then
+            cmd+=("$extra_alias")
+          fi
+        done <<< "$EXTRA_ALIASES"
+
+        "${cmd[@]}"

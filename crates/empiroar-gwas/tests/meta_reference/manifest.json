@@ -1,0 +1,32 @@
+{
+ "generator": "tests/meta_reference_oracle/refresh_plink_reference.py",
+ "plink_version": "PLINK v1.90b7.2 64-bit (11 Dec 2023)",
+ "seed": 20261026,
+ "qt": true,
+ "effect_column": "BETA",
+ "n_cohorts": 6,
+ "n_variants": 204,
+ "classes": [
+  "exact_tie",
+  "extreme_z",
+  "heterogeneous",
+  "homogeneous",
+  "identical_betas",
+  "near_tie",
+  "noisy",
+  "p_subnormal",
+  "p_zero",
+  "random",
+  "se_spread",
+  "single_study",
+  "tiny_negative",
+  "wide",
+  "zero_beta"
+ ],
+ "commands": {
+  "plink.meta": "plink1.9 --meta-analysis cohort1.assoc cohort2.assoc cohort3.assoc cohort4.assoc cohort5.assoc cohort6.assoc + qt report-all --out plink",
+  "readback (inputs x 2^60)": "plink1.9 --meta-analysis cohort1.assoc cohort2.assoc cohort3.assoc cohort4.assoc cohort5.assoc cohort6.assoc + qt report-all --out plink",
+  "readback check (inputs x 2^64)": "plink1.9 --meta-analysis cohort1.assoc cohort2.assoc cohort3.assoc cohort4.assoc cohort5.assoc cohort6.assoc + qt report-all --out plink",
+  "probe (inputs x 2^60, probe cohort 7)": "plink1.9 --meta-analysis cohort1.assoc cohort2.assoc cohort3.assoc cohort4.assoc cohort5.assoc cohort6.assoc cohort7.assoc + qt report-all --out plink"
+ }
+}

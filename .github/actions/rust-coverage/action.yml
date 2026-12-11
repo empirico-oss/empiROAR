@@ -1,0 +1,370 @@
+name: Rust coverage
+description: Generates LLVM coverage reports, uploads artifacts, and optionally posts a PR comment.
+
+inputs:
+  rust_toolchain:
+    description: Rust toolchain version.
+    required: false
+    default: "1.95"
+  rustflags:
+    description: Value for RUSTFLAGS.
+    required: false
+    default: -C target-cpu=x86-64-v3
+  rust_cache_shared_key:
+    description: rust-cache shared-key for the coverage job.
+    required: false
+    default: linux-x86_64-coverage-deps
+  log_level:
+    description: EMPIROAR_LOG_LEVEL for coverage tests.
+    required: false
+    default: info
+  post_pr_comment:
+    description: Whether to write and post the sticky PR coverage comment.
+    required: false
+    default: "false"
+  artifact_retention_days:
+    description: Retention for coverage artifacts.
+    required: false
+    default: "14"
+  # Ratcheting coverage floors — single source of truth. The current floors follow a
+  # clean local collect (fresh profraw): lines 80.87% / functions 79.04% /
+  # regions 81.58%. That collect reflects a dead `roaring_bit_counts::calculate_allele_counts`
+  # being deleted, and falsifiable tests for the genotype-orientation accessors, the
+  # dense matrix-fill parallel path (empiroar-core to ~100% fn), identity `variant_utils`,
+  # `sample_set_config`, `SampleIndex`, and the `wide_phenotype_parquet_to_quantitative` reader.
+  # All three keep a ~1-point buffer below the measured number: coverage jitters
+  # run-to-run and across build envs (target-cpu / rayon / MKL change which regions
+  # and even which functions compile and execute), so an exact floor false-fails on
+  # unrelated PRs. One point absorbs the jitter while still catching real regressions
+  # (dropping a test moves a crate by far more than a point). The PR's own CI run is
+  # authoritative — if CI measures below these, nudge down one commit.
+  # Bump as coverage improves; callers inherit these, so a ratchet is a one-line edit.
+  # The sample-qc kernel is large. CI on 543843b1 measured
+  # regions 72.57 / functions 69.72 / lines 71.98. Floors sit ~1 point under
+  # that measurement so the new code is gated without false-failing jitter.
+  fail_under_lines:
+    description: Fail the job if workspace line coverage drops below this percentage.
+    required: false
+    default: "70.98"
+  fail_under_functions:
+    description: Fail the job if workspace function coverage drops below this percentage.
+    required: false
+    default: "68.72"
+  fail_under_regions:
+    description: Fail the job if workspace region coverage drops below this percentage.
+    required: false
+    default: "71.57"
+  html_report:
+    description: >-
+      When "true", generate the HTML report and upload the coverage-html artifact.
+      Default "false": HTML demangles every region and is the slow walk; main opts in.
+    required: false
+    default: "false"
+  lcov_report:
+    description: >-
+      When "true", generate coverage.lcov and upload the coverage-lcov artifact.
+      Default "false": nothing in the repo consumes lcov.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    # Hosted runners have a tight root disk; rust-cache restore + llvm-cov target + logs can fill it.
+    # The instrumented workspace build (~150 test binaries, MKL statically linked) has run
+    # out of disk, so this also drops the larger preinstalled toolchains and images the job
+    # never uses. "Report disk usage" below shows the margin that is left.
+    - name: Free disk space (hosted runner)
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "before cleanup:"
+        df -h
+        sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/share/swift \
+          /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/.ghcup
+        if command -v docker >/dev/null 2>&1; then
+          sudo docker image prune --all --force >/dev/null || true
+        fi
+        echo "after cleanup:"
+        df -h
+
+    # setup-rust-toolchain defaults cache=true and runs an older Swatinem/rust-cache.
+    # This action runs rust-cache again with a coverage-specific key; leaving the default
+    # on causes a misleading tiny "cache hit" and prevents the real target/llvm-cov cache from restoring.
+    - name: Setup Rust toolchain
+      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      with:
+        toolchain: ${{ inputs.rust_toolchain }}
+        components: llvm-tools-preview
+        matcher: false
+        cache: false
+        rustflags: ""
+        # setup-rust-toolchain v2 defaults build-warnings: deny; coverage runs never
+        # denied warnings, and a denial here would only add unrelated build failures.
+        build-warnings: "allow"
+
+    # Same link requirement as rust-ci: `--workspace` links the pyo3 cdylibs
+    # against libpython, which the runner image does not ship. setup-python
+    # provides it from GitHub's tool cache instead of the deadsnakes PPA
+    # See the equivalent comment in ../rust-ci/action.yml.
+    - name: Setup Python for PyO3 linking
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version-file: .python-version
+
+    - name: Install mold linker and libclang
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update -y -qq
+        # libclang: `cargo llvm-cov --workspace` below builds `empiroar-trees`,
+        # whose `tskit` dependency runs bindgen at build time. See the equivalent
+        # comment in ../rust-ci/action.yml.
+        sudo apt-get install -y -qq mold clang libclang-dev
+
+    # save-if is intentionally left at its default of true; see the equivalent comment in
+    # ../rust-ci/action.yml.
+    #
+    # cache-workspace-crates stays false: the cache holds third-party dependencies
+    # only. Before saving, rust-cache deletes every workspace artifact (library
+    # objects, test binaries, fingerprints) and loose files such as *.profraw,
+    # including under target/llvm-cov-target. The key does not hash source, so
+    # caching workspace objects let a full match restore another commit's
+    # instrumented objects, and llvm-cov counted regions from them. With only
+    # dependencies cached, every caller can share one stable key: PRs restore
+    # main's dependency cache and recompile just the workspace crates.
+    # Budget: the repo is over the 10 GB nominal Actions cache budget;
+    # cache-cleanup.yml deletes PR caches on close.
+    #
+    # rust-cache hashes every installed rustup toolchain, and the runner image's
+    # preinstalled stable changes with each image rebuild (it moved this job's
+    # reported coverage totals: see the shared action). Drop it before the cache step.
+    - name: Drop the runner's preinstalled Rust toolchain
+      uses: ./.github/actions/drop-runner-rust-toolchain
+
+    - name: Cache Cargo registry and target
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        shared-key: ${{ inputs.rust_cache_shared_key }}
+        add-job-id-key: false
+        cache-on-failure: true
+        cache-workspace-crates: false
+
+    # CARGO_INCREMENTAL is deliberately left at the 0 that setup-rust-toolchain sets;
+    # rust-cache strips incremental artifacts before saving, so enabling it only costs
+    # compile time and disk. This job already runs near the disk limit (see the cleanup
+    # step above).
+
+    - name: Install cargo-llvm-cov
+      uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+      with:
+        tool: cargo-llvm-cov@0.6.16
+
+    - name: Generate coverage
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Do not tee full compiler output to a workspace file; it can grow to multiple GB and exhaust the runner disk.
+        #
+        # Scope: --workspace so every member crate's tests run and every member crate's
+        # lines are counted. `-p empiroar` alone ran only one crate's tests while still
+        # compiling (and thus counting against) the rest, collapsing reported coverage.
+        # pyo3-empiroar is excluded: its bindings are exercised by the
+        # separate Python CI job. The setup-python step above supplies libpython,
+        # so the workspace link succeeds; the exclusion is the coverage boundary.
+        #
+        # Collect once, then emit one JSON summary. Package selection
+        # (--workspace/--exclude) is a run-level flag only; the `report` subcommand
+        # does NOT accept it, so it must live on the --no-report collection step.
+        #
+        # Format flags are mutually exclusive, so lcov and HTML (when requested) are
+        # separate invocations. They start only after this step's JSON report has
+        # merged *.profraw into <workspace>.profdata and the next step has deleted
+        # the profraw files. A later report then skips the merge; starting one while
+        # profraw is still present races llvm-profdata on the same profdata file.
+        # Do not pass --fail-under-*: that flag runs the requested report and then a
+        # second full JSON export (get_json does not pass --summary-only). Floors are
+        # enforced from coverage-summary.json by check_coverage_floors.sh.
+        #
+        # IGNORE_RE: files that are genuinely uncoverable by
+        # `cargo test` and would otherwise drag the denominator down. Applied to EVERY
+        # `report` call so the json/lcov/html/gate all agree. Kept deliberately narrow
+        # (isolate-then-exclude): only whole files with no coverable library logic.
+        #   - `/src/bin/`         — dev-only fixture/benchmark generators
+        #                           (generate_missing50_fixture,
+        #                           generate_missing_injection_fixture, ld_runtime_runner).
+        #                           They compile under the coverage feature set but are
+        #                           maintainer tooling, never run by tests. empiroar-gwas has no src/bin; the pattern still matters for
+        #                           empiroar-genotype-io and empiroar-ld.
+        #   - empiroar-cli cli.rs / main.rs — the binary entrypoint + thin dispatch shim.
+        #                           `main` calls std::process::exit (uncallable in-process
+        #                           from a test), and `run`/`run_from_argv` are reachable
+        #                           only via `main` or the (coverage-excluded) pyo3 path.
+        #
+        # The regex value is the SINGLE SOURCE OF TRUTH in .config/coverage-ignore-regex
+        # (repo root), read here and by the `coverage` recipe in .justfile so the local
+        # and CI numbers cannot drift. GITHUB_WORKSPACE is the checked-out repo root.
+        IGNORE_RE="$(cat "${GITHUB_WORKSPACE}/.config/coverage-ignore-regex")"
+        cargo llvm-cov --no-report --workspace --exclude pyo3-empiroar
+        cargo llvm-cov report --ignore-filename-regex "$IGNORE_RE" --json --summary-only --output-path coverage-summary.json
+        "${GITHUB_WORKSPACE}/.github/actions/rust-coverage/check_coverage_floors.sh" \
+          coverage-summary.json \
+          "${INPUTS_FAIL_UNDER_REGIONS}" \
+          "${INPUTS_FAIL_UNDER_FUNCTIONS}" \
+          "${INPUTS_FAIL_UNDER_LINES}"
+      env:
+        CARGO_TERM_COLOR: never
+        NO_COLOR: "1"
+        RUSTFLAGS: ${{ inputs.rustflags }} -C link-arg=-fuse-ld=mold
+        EMPIROAR_LOG_LEVEL: ${{ inputs.log_level }}
+        INPUTS_FAIL_UNDER_LINES: ${{ inputs.fail_under_lines }}
+        INPUTS_FAIL_UNDER_FUNCTIONS: ${{ inputs.fail_under_functions }}
+        INPUTS_FAIL_UNDER_REGIONS: ${{ inputs.fail_under_regions }}
+
+    # Runs even when coverage failed, so a run that nearly (or did) run out of disk shows
+    # how much was left and what the target directory grew to. Never fails the job.
+    - name: Report disk usage
+      if: always()
+      shell: bash
+      run: |
+        df -h / || true
+        du -sh "${GITHUB_WORKSPACE}/target" "${GITHUB_WORKSPACE}/target/llvm-cov-target" 2>/dev/null || true
+
+    # HTML and lcov are optional and memory-heavy (they demangle every region).
+    # At most both run, and only after profraw is gone, so they share the profdata
+    # the JSON report already merged and do not race a second merge. On a 4-core
+    # 16 GB runner that is the cap: do not add a third concurrent report.
+    - name: Generate optional HTML and lcov reports
+      if: inputs.html_report == 'true' || inputs.lcov_report == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        IGNORE_RE="$(cat "${GITHUB_WORKSPACE}/.config/coverage-ignore-regex")"
+        # cargo-llvm-cov writes profile data under metadata.target_directory/llvm-cov-target.
+        # Delete only *.profraw so a later report skips the merge. Leave the profdata file.
+        prof_dir="${GITHUB_WORKSPACE}/target/llvm-cov-target"
+        if [[ ! -d "$prof_dir" ]]; then
+          echo "::error::llvm-cov target dir not found: ${prof_dir}" >&2
+          exit 1
+        fi
+        find "$prof_dir" -name '*.profraw' -delete
+
+        pids=()
+        names=()
+        if [[ "${INPUT_HTML_REPORT}" == "true" ]]; then
+          cargo llvm-cov report --ignore-filename-regex "$IGNORE_RE" --html --output-dir coverage-html &
+          pids+=("$!")
+          names+=("html")
+        fi
+        if [[ "${INPUT_LCOV_REPORT}" == "true" ]]; then
+          cargo llvm-cov report --ignore-filename-regex "$IGNORE_RE" --lcov --output-path coverage.lcov &
+          pids+=("$!")
+          names+=("lcov")
+        fi
+
+        failed=0
+        for i in "${!pids[@]}"; do
+          if ! wait "${pids[$i]}"; then
+            echo "::error::cargo llvm-cov report (${names[$i]}) failed" >&2
+            failed=1
+          fi
+        done
+        exit "$failed"
+      env:
+        CARGO_TERM_COLOR: never
+        NO_COLOR: "1"
+        RUSTFLAGS: ${{ inputs.rustflags }} -C link-arg=-fuse-ld=mold
+        INPUT_HTML_REPORT: ${{ inputs.html_report }}
+        INPUT_LCOV_REPORT: ${{ inputs.lcov_report }}
+
+    - name: Add coverage summary to workflow run
+      shell: bash
+      run: |
+        jq -e '.data[0].totals.regions.percent != null and .data[0].totals.functions.percent != null and .data[0].totals.lines.percent != null' coverage-summary.json >/dev/null
+        TOTAL_LINE=$(jq -r '.data[0].totals | "TOTAL \(.regions.percent)% \(.functions.percent)% \(.lines.percent)%"' coverage-summary.json)
+        {
+          echo "## LLVM coverage"
+          echo ""
+          if [[ "${INPUT_HTML_REPORT}" == "true" ]]; then
+            echo "Download the **coverage-html** artifact and open \`html/index.html\` for the browsable report."
+          else
+            echo "PR runs publish the JSON summary only. The browsable HTML report is generated on \`main\`."
+          fi
+          echo ""
+          echo '```text'
+          echo "${TOTAL_LINE}"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+      env:
+        INPUT_HTML_REPORT: ${{ inputs.html_report }}
+
+    - name: Upload coverage (lcov)
+      if: inputs.lcov_report == 'true'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: coverage-lcov
+        path: coverage.lcov
+        retention-days: ${{ inputs.artifact_retention_days }}
+
+    - name: Upload coverage (HTML)
+      if: inputs.html_report == 'true'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: coverage-html
+        path: coverage-html
+        retention-days: ${{ inputs.artifact_retention_days }}
+
+    - name: Write PR comment body
+      if: inputs.post_pr_comment == 'true' && github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork
+      shell: bash
+      run: |
+        set -euo pipefail
+        if ! jq -e '.data[0].totals.regions.percent != null and .data[0].totals.functions.percent != null and .data[0].totals.lines.percent != null' coverage-summary.json >/dev/null; then
+          echo "::error::Could not read coverage totals from coverage-summary.json (see coverage output logs)."
+          exit 1
+        fi
+        TOTAL_LINE=$(jq -r '.data[0].totals | "TOTAL \(.regions.percent)% \(.functions.percent)% \(.lines.percent)%"' coverage-summary.json)
+        mapfile -t PCTS < <(echo "$TOTAL_LINE" | grep -oE '[0-9]+\.[0-9]+%' | head -3)
+        R="${PCTS[0]:-?}"
+        F="${PCTS[1]:-?}"
+        L="${PCTS[2]:-?}"
+        RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+        {
+          echo "### LLVM coverage"
+          echo ""
+          echo "| Metric | Coverage |"
+          echo "|--------|----------|"
+          echo "| Regions | ${R} |"
+          echo "| Functions | ${F} |"
+          echo "| Lines | ${L} |"
+          echo ""
+          if [[ "${INPUT_HTML_REPORT}" == "true" && "${INPUT_LCOV_REPORT}" == "true" ]]; then
+            echo "**[Workflow run](${RUN_URL})** - download the **coverage-html** artifact, unzip it, and open \`html/index.html\` for the full HTML report (also **coverage-lcov** for \`coverage.lcov\`)."
+          elif [[ "${INPUT_HTML_REPORT}" == "true" ]]; then
+            echo "**[Workflow run](${RUN_URL})** - download the **coverage-html** artifact, unzip it, and open \`html/index.html\` for the full HTML report."
+          elif [[ "${INPUT_LCOV_REPORT}" == "true" ]]; then
+            echo "**[Workflow run](${RUN_URL})** - download the **coverage-lcov** artifact for \`coverage.lcov\`. HTML is not generated on this run."
+          else
+            echo "**[Workflow run](${RUN_URL})** - JSON summary only. HTML is generated on \`main\`, not on pull requests."
+          fi
+          echo ""
+          echo "<details><summary>Raw TOTAL line</summary>"
+          echo ""
+          echo '```text'
+          echo "$TOTAL_LINE"
+          echo '```'
+          echo "</details>"
+        } > coverage-comment.md
+      env:
+        INPUT_HTML_REPORT: ${{ inputs.html_report }}
+        INPUT_LCOV_REPORT: ${{ inputs.lcov_report }}
+
+    # continue-on-error: a GitHub API Headers Timeout Error must not fail a job
+    # whose coverage already passed (run 37155403888).
+    - name: Post coverage comment on PR
+      if: inputs.post_pr_comment == 'true' && github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork
+      continue-on-error: true
+      uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+      with:
+        header: llvm-coverage
+        path: coverage-comment.md

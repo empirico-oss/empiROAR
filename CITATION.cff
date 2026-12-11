@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use empiROAR in your research, please cite it using the metadata in this file."
+type: software
+title: empiROAR
+abstract: >-
+  A high-performance genetic analysis toolkit written in Rust. empiROAR
+  implements a REGENIE-style Whole Genome Regression (WGR) framework for
+  generating Leave-One-Chromosome-Out (LOCO) offsets, with efficient GWAS
+  analysis, plus variant operations including quality control, filtering,
+  and PLINK-to-Parquet conversion, optimized for multi-ancestry, biobank
+  scale analyses on the cloud.
+version: 0.3.0
+license: MIT
+repository-code: "https://github.com/empirico-oss/empiroar"
+url: "https://docs.empiroar.io"
+keywords:
+  - genetics
+  - statistical genetics
+  - GWAS
+  - whole-genome regression
+  - linkage disequilibrium
+  - meta-analysis
+  - principal component analysis
+  - kinship
+  - biobank
+  - Rust
+authors:
+  - given-names: "David"
+    family-names: "Jakubosky"
+    affiliation: "Empirico Inc."
+  - given-names: "Ricardo"
+    family-names: "Avila"
+    affiliation: "Empirico Inc."
+  - given-names: "Eric"
+    family-names: "Bartell"
+    affiliation: "Empirico Inc."
+  - given-names: "Zach"
+    family-names: "Romer"
+    affiliation: "Empirico Inc."
+  - given-names: "Gabe"
+    family-names: "Stepanovich"
+    affiliation: "Empirico Inc."
+  - given-names: "Narayan"
+    family-names: "Karra"
+    affiliation: "Empirico Inc."
+  - given-names: "Greg"
+    family-names: "McInnes"
+    affiliation: "Empirico Inc."
+  - given-names: "Shannon"
+    family-names: "Bruse"
+    affiliation: "Empirico Inc."
+  - given-names: "Brian"
+    family-names: "Cajes"
+    affiliation: "Empirico Inc."
+  - given-names: "Omri"
+    family-names: "Gottesman"
+    affiliation: "Empirico Inc."

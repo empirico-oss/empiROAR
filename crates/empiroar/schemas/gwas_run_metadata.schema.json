@@ -1,0 +1,1114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/gwas_run_metadata.schema.json",
+  "title": "GWAS Run Metadata",
+  "description": "Metadata for a single GWAS (Genome-Wide Association Study) run, capturing all inputs, parameters, outputs, and performance metrics. This file is written as JSONL (one JSON object per line) to the metadata/ subdirectory of the GWAS output root.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "gwas" },
+    "analysis_specific": {
+      "type": "object",
+      "required": [
+        "inputs",
+        "parameters",
+        "total_results_count",
+        "variants_processed_count",
+        "phenotype_ids_processed",
+        "sample_set_ids",
+        "results_file_count",
+        "global_sample_intersection",
+        "sample_sets",
+        "effect_allele_orientation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "global_sample_intersection": { "$ref": "#/$defs/GlobalSampleIntersection" },
+        "inputs": { "$ref": "#/$defs/GwasInputs" },
+        "parameters": { "$ref": "#/$defs/GwasParameters" },
+        "total_results_count": { "type": "integer", "minimum": 0 },
+        "variants_processed_count": { "type": "integer", "minimum": 0 },
+        "phenotype_ids_processed": { "type": "array", "items": { "type": "string" } },
+        "sample_set_ids": { "type": "array", "items": { "type": "string" } },
+        "results_file_count": { "type": "integer", "minimum": 0 },
+        "sample_sets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SampleSetMetadata" }
+        },
+        "error_summary": {
+          "$ref": "#/$defs/ErrorSummary"
+        },
+        "gated_sample_sets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/GatedSampleSet" },
+          "description": "Ancestries whose every requested binary phenotype was declined by the case or control gate. Absent when no ancestry was fully gated. The per-pair diagnostics remain under error_summary.diagnostics."
+        },
+        "dropped_covariates": { "type": "array", "items": { "type": "string" } },
+        "variant_filtering": {
+          "oneOf": [
+            { "$ref": "#/$defs/VariantFilteringMetadata" },
+            { "type": "null" }
+          ]
+        },
+        "covariate_preflight": {
+          "anyOf": [
+            { "$ref": "#/$defs/CovariatePreflightMetadata" },
+            { "type": "null" }
+          ]
+        },
+        "effect_allele_orientation": {
+          "type": "string",
+          "enum": ["minor_legacy", "pending", "alt"]
+        },
+        "resolved_strategy": { "$ref": "#/$defs/ResolvedGwasStrategy" },
+        "scheduling": {
+          "$ref": "#/$defs/Scheduling",
+          "description": "The phenotype slice width chosen before the scan, the slices the scan ran, and the peak it sampled. Absent exactly when neither --phenotype-batch-size nor --memory-budget was given, so that run's document is unchanged. Otherwise estimated is always present, except on a --memory-budget run that failed before its budget was decided; executed only after a completed scan; observed only beside executed, with --resource-profile."
+        },
+        "error_message": {
+          "type": "string",
+          "description": "Display text of the error that ended a status=failed run. Absent on a run that finished and on a document written before this field."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "GwasInputs": {
+      "type": "object",
+      "description": "Paths to input data files for the GWAS run.",
+      "required": ["genetic_data_path", "phenotype_data_path", "output_path"],
+      "additionalProperties": false,
+      "properties": {
+        "genetic_data_path": {
+          "type": "string",
+          "description": "Path to the genetic data (genotypes) in Parquet or PLINK format. Can be local path or cloud URI (gs://, s3://)."
+        },
+        "phenotype_data_path": {
+          "type": "string",
+          "description": "Path to the phenotype data file in Parquet format. Must contain sample IDs and phenotype columns."
+        },
+        "covariate_data_path": {
+          "type": ["string", "null"],
+          "description": "Optional path to covariate data file in Parquet format. If null, only intercept is used."
+        },
+        "output_path": {
+          "type": "string",
+          "description": "Root directory where GWAS results and metadata are written. Results are partitioned under this path."
+        },
+        "variant_list_sources": {
+          "type": "array",
+          "description": "Variant lists the run read, one entry per analysis sample set. Omitted when no list was supplied.",
+          "items": { "$ref": "run_metadata_envelope.schema.json#/$defs/VariantListSourceProvenance" }
+        }
+      }
+    },
+    "GwasParameters": {
+      "type": "object",
+      "description": "Configuration parameters that control the GWAS analysis behavior.",
+      "required": [
+        "num_threads",
+        "block_size",
+        "min_cell_count_threshold",
+        "firth_threshold",
+        "write_mode",
+        "chromosomes",
+        "consistent_test_type_across_sample_sets",
+        "consistent_test_type_mcc_threshold",
+        "consistent_test_type_mac_threshold",
+        "consistent_test_type_p_threshold"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "num_threads": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of threads used for parallel processing."
+        },
+        "block_size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of variants processed per block. Larger blocks improve throughput but use more memory."
+        },
+        "min_cell_count_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "--fet-min-cell-count. A binary row whose called 2x2 table has a cell below this takes Fisher's exact test as its headline. The row is still emitted. 0 turns this route off and is the default; a document written before the opt-in rule recorded 25 by default."
+        },
+        "firth_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Score p-value below which Firth refits a binary row. Read only when binary_correction is firth (and, on a document without binary_correction, when it is positive and SPA was off)."
+        },
+        "trait_type": {
+          "type": ["string", "null"],
+          "enum": ["binary", "quantitative", null],
+          "description": "Trait type specification. 'binary' for case/control, 'quantitative' for continuous. Null means auto-detect."
+        },
+        "partition_columns": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string",
+            "enum": ["sample_set_id", "phenotype_id", "chrom"]
+          },
+          "description": "Columns used for Hive-style partitioning of output files. Null means flat output."
+        },
+        "write_mode": {
+          "type": "string",
+          "enum": ["error-if-exists", "overwrite", "append-skip-existing"],
+          "description": "How existing partitions were handled: error-if-exists (fail), overwrite (replace), or append-skip-existing (leave existing partitions)."
+        },
+        "covariate_list": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          },
+          "description": "List of covariate column names actually used in the analysis. Null if no covariates file provided."
+        },
+        "chromosomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of chromosomes processed (e.g., ['1', '2', ..., '22', 'X']). Empty means all available."
+        },
+        "consistent_test_type_across_sample_sets": {
+          "type": "boolean",
+          "description": "The requested --consistent-test-type-across-sample-sets switch. The pass forces Firth across sample sets, so it runs only when Firth runs; analysis_specific.resolved_strategy.consistent_test_type states whether it took effect."
+        },
+        "consistent_test_type_mcc_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Called min cell count a row in another sample set needs (at least this) to become a forced-Firth target of the consistent-test-type pass."
+        },
+        "consistent_test_type_mac_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Effective minor allele count, min(ALT, REF), a row in another sample set needs (at least this) to become a forced-Firth target of the consistent-test-type pass."
+        },
+        "consistent_test_type_p_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "P-value threshold for propagating Firth to other sample sets in consistent test type mode."
+        },
+        "consistent_test_type_trigger_mcc": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "--consistent-test-type-trigger-mcc. Called min cell count a row needs (at least this) to trigger the consistent-test-type pass. A row min_cell_count_threshold sends to Fisher cannot trigger either, so the bound in effect is the larger of the two. Absent on a document written before the flag; that run used min_cell_count_threshold."
+        },
+        "min_effective_mac_filter": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Optional lower bound for row-level effective MAC filtering."
+        },
+        "spa_enabled": {
+          "type": "boolean",
+          "description": "Whether saddlepoint approximation (SPA) was selected for this run's binary score rows: binary_correction is spa and the trait is not quantitative."
+        },
+        "binary_correction": {
+          "type": "string",
+          "enum": ["firth", "spa", "none"],
+          "description": "--binary-correction: which correction a binary score row may receive. firth refits below firth_threshold, spa applies the saddlepoint approximation, and none keeps the score test. Absent on a document written before the flag; those runs applied Firth when firth_threshold > 0 and SPA was off, and SPA when spa_enabled. Quantitative runs record the request but apply neither."
+        },
+        "allow_missing_covariates": {
+          "type": "boolean",
+          "description": "Whether samples with a missing covariate row or a non-finite used covariate were dropped from the analysis cohort. Defaults to false when absent on older metadata rows."
+        },
+        "allow_missing_loco_offsets": {
+          "type": "boolean",
+          "description": "--allow-missing-loco-offsets: whether a requested (sample set, phenotype, chromosome) with no LOCO offset partition, or whose partition holds none of the set's samples, was recorded as loco_skip (payload cause partition_absent, search_path_empty or no_sample_overlap) instead of failing the run. A partition with too few finite offsets is loco_skip (cause below_min_samples) either way. Absent on older metadata rows, which recorded every such pair as loco_skip."
+        },
+        "min_case_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Global binary case-count threshold. Absent when the gate was off. 0 gates nothing."
+        },
+        "min_case_count_overrides": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 },
+          "description": "Per-sample-set case-count thresholds. An override of 0 disables the gate for that sample set. Absent when no override was set."
+        },
+        "min_control_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Global binary control-count threshold. Absent when that side was off. 0 gates nothing."
+        },
+        "min_control_count_overrides": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 },
+          "description": "Per-sample-set control-count thresholds. An override of 0 disables that side for the sample set. Absent when no override was set."
+        },
+        "spa_pthresh": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "description": "SPA trigger p-value threshold, read only when binary_correction is spa (spa_enabled on an older document). Correction is attempted when |z| meets Phi^{-1}(spa_pthresh/2). Fisher replaces it when the row is within both fet_max_mac and fet_max_emcc."
+        },
+        "fet_max_mac": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "--fet-max-mac. Fisher's exact replaces a triggered SPA or Firth correction when the row's effective minor allele count, min(ALT, REF) on the emitted contingency table, is at most this and its expected min cell is at most fet_max_emcc. Inclusive on both. 0 on either disables the route. Absent on a document written before the inclusive rule, which recorded the spa_/firth_fisher_below_* keys instead."
+        },
+        "fet_max_emcc": {
+          "type": "number",
+          "minimum": 0,
+          "description": "--fet-max-emcc. Inclusive expected-min-cell ceiling paired with fet_max_mac. Expected allele cell is min(cases, controls) * min(ALT alleles, REF alleles) / genotyped samples."
+        },
+        "spa_fisher_below_mac": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Legacy (before the inclusive rule). Strict MAC ceiling of the SPA Fisher fallback: Fisher replaced a triggered SPA correction only when MAC < this and expected min cell < spa_fisher_below_emcc."
+        },
+        "spa_fisher_below_emcc": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Legacy (before the inclusive rule). Strict expected-min-cell ceiling of the SPA Fisher fallback."
+        },
+        "firth_fisher_below_mac": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Legacy (before the inclusive rule). Strict MAC ceiling of the Firth Fisher fallback."
+        },
+        "firth_fisher_below_emcc": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Legacy (before the inclusive rule). Strict expected-min-cell ceiling of the Firth Fisher fallback."
+        },
+        "max_effective_mac_filter": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Optional upper bound for row-level effective MAC filtering."
+        },
+        "output_columns": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          },
+          "description": "Logical GWAS result columns this run wrote, in catalog order, including the Hive partition keys. Absent means every column this empiroar version writes; a subset run records the names passed to --output-schema plus the implied partition keys."
+        },
+        "firth_se": {
+          "type": "string",
+          "enum": ["wald", "lrt"],
+          "description": "Formula stored on a converged Firth row. A new document writes lrt: |beta| / sqrt(chi_square) when chi-square is above 1e-8 and that width is a positive finite f32. At or below that floor the stored value is the curvature SE when that SE is positive and finite. An inversion above the floor that is not a positive finite f32 is a non-convergence: no Firth headline and no standard error. A non-finite curvature SE is a non-convergence. An absent field is the curvature token."
+        },
+        "min_qt_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minimum complete samples for a quantitative (sample set, phenotype) pair, and minimum called samples for a quantitative variant row. Default 3, matching intercept-only PLINK linear regression. Binary association kernels ignore it. The same value is the LOCO coverage floor for binary and quantitative pairs. Absent on a document written before the floor was recorded, which used a hardcoded floor of 10."
+        },
+        "common_carrier_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Carrier count (hets plus alternate homozygotes, not MAC) at or above which a binary phenotype-major task was one variant. One phenotype in the block counted carriers in that phenotype's cohort. Two or more shared the block mask (ancestry, intersected with covariate-present rows when covariates were loaded). Variants below it stayed in a contiguous run of at most selected / (threads * 4) selected variants, where selected counts the selected variants in the block, and at least 1. Absent means the document predates the carrier-count planner: that run sliced each phenotype's block uniformly by index and isolated no variant. A document this version writes records 1000 when --common-carrier-threshold is omitted. Quantitative scans ignore it."
+        }
+      }
+    },
+    "ResolvedGwasStrategy": {
+      "type": "object",
+      "description": "Statistical path this run resolved before work started. Absent on a document written before this field. The startup log prints the trait type, the first test, and the correction. A feature line is printed only when that feature is on or was requested and could not run; a default-off feature stays in this object and is omitted from the log.",
+      "required": [
+        "routing",
+        "correction",
+        "spa",
+        "fisher_companion",
+        "null_model_offsets",
+        "inline_meta",
+        "consistent_test_type",
+        "firth_fallback_enabled",
+        "meta_enabled",
+        "loco_configured",
+        "inert_parameters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "trait_type": {
+          "type": ["string", "null"],
+          "description": "Operator trait-type override. Null means auto-detect."
+        },
+        "routing": { "type": "string" },
+        "correction": { "type": "string" },
+        "spa": {
+          "type": "string",
+          "description": "Resolved SPA fact. When SPA is on, Fisher replaces a triggered correction only when the effective minor allele count and the expected min allele cell are both below their ceilings. The count is min(ALT, REF) on the emitted contingency table. 0 on either ceiling disables the fallback. Called min cell count is not an input."
+        },
+        "fisher_companion": { "type": "string" },
+        "null_model_offsets": { "type": "string" },
+        "inline_meta": { "type": "string" },
+        "consistent_test_type": { "type": "string" },
+        "firth_fallback_enabled": { "type": "boolean" },
+        "meta_enabled": { "type": "boolean" },
+        "loco_configured": { "type": "boolean" },
+        "inert_parameters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Explicit flags the resolved configuration ignored, in CLI spelling (--firth-threshold, not the clap id)."
+        },
+        "binary_test_plan": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Binary decisions in engine order. The null model is first; a scored row then meets the sample-count gate, the called-cell gate, the score test, and a failed fit. Each line uses the engine's comparison operators and names the flag behind its threshold. Absent for a quantitative run and on a document written before this field."
+        }
+      }
+    },
+    "SampleSetMetadata": {
+      "type": "object",
+      "description": "Metadata for a single sample set (ancestry/population) within the GWAS run.",
+      "required": [
+        "sample_set_id",
+        "sample_count",
+        "intersected_sample_count",
+        "phenotype_sample_counts",
+        "loco_used",
+        "results_count",
+        "results_file_count",
+        "output_partition_root"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": {
+          "type": "string",
+          "description": "Identifier for this sample set (e.g., 'EUR', 'AFR', 'EAS', or custom population label)."
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of samples in this sample set after intersection with genotype master."
+        },
+        "file_sample_count": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Raw count of samples in the FAM/sample file before intersection with genotype. Null for default single-set mode."
+        },
+        "intersected_sample_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples from this set that survived the global three-way intersection (genotype ∩ phenotype ∩ covariate)."
+        },
+        "phenotype_sample_counts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PhenotypeSampleCounts" },
+          "description": "Per-phenotype non-null/case/control counts within this ancestry's intersected samples."
+        },
+        "sample_set_source_path": {
+          "type": ["string", "null"],
+          "description": "Path to the source file (FAM or sample list) that defined this sample set. Null if samples were defined programmatically."
+        },
+        "loco_used": {
+          "type": "boolean",
+          "description": "Whether a LOCO (Leave-One-Chromosome-Out) offset root was configured for this sample set. True does not guarantee every phenotype was actually offset-adjusted: pairs that lacked sufficient coverage appear in `error_summary.failures[]` with kind 'loco_skip' and were excluded from results for this sample set. A requested pair with no offset partition fails the run unless allow_missing_loco_offsets is set."
+        },
+        "loco_root_resolved_path": {
+          "type": ["string", "null"],
+          "description": "Resolved path to the LOCO offset root directory. Null when no LOCO root was configured for this sample set."
+        },
+        "results_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of association result rows written for this sample set."
+        },
+        "results_file_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of Parquet result files written for this sample set."
+        },
+        "output_partition_root": {
+          "type": "string",
+          "description": "Root path for this sample set's output partition (e.g., 'output/sample_set_id=EUR')."
+        },
+        "regression_stats": {
+          "oneOf": [
+            { "$ref": "#/$defs/RegressionStatistics" },
+            { "type": "null" }
+          ],
+          "description": "Optional breakdown of regression types performed for this sample set. Null if not tracked."
+        },
+        "phenotype_timings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PhenotypeTiming" },
+          "description": "Summed per-task elapsed (worker) seconds of binary phenotype-major scoring tasks for this sample set, sorted by phenotype id. Quantitative phenotypes, null-model fitting, and bundle construction are not included. Absent when the scan recorded no phenotype chunks. The sum is across workers, so it can exceed regression_stats.processing_time_seconds by about the worker count."
+        },
+        "phenotype_stats": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PhenotypeRegressionStats" },
+          "description": "Rows written per phenotype by terminal regression type, sorted by phenotype id. Their results_count values sum to this sample set's results_count; their counters sum to the regression_stats counters when regression_stats is present. Absent when this sample set wrote no rows, and on a document written before this field."
+        },
+        "covariate_missingness": {
+          "$ref": "#/$defs/CovariateMissingness",
+          "description": "Per-sample-set covariate completeness facts. Present when a covariate file was used; omitted for intercept-only runs."
+        }
+      }
+    },
+    "CovariateColumnNullCount": {
+      "type": "object",
+      "description": "Null count for one used covariate column. A missing covariate row counts as null in every used column. Zeros are recorded.",
+      "required": ["name", "n_null"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Covariate column name."
+        },
+        "n_null": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of in-scope samples counted as null in this column."
+        }
+      }
+    },
+    "CovariateMissingness": {
+      "type": "object",
+      "description": "Covariate completeness facts for one sample set. Zeros are recorded.",
+      "required": [
+        "n_samples_dropped_missing_covariates",
+        "n_samples_missing_covariate_row",
+        "n_samples_nonfinite_covariate_values",
+        "covariate_column_null_counts"
+      ],
+      "properties": {
+        "n_samples_dropped_missing_covariates": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples dropped for incomplete used covariates (missing row or non-finite value)."
+        },
+        "n_samples_missing_covariate_row": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples with no covariate row. Disjoint from n_samples_nonfinite_covariate_values."
+        },
+        "n_samples_nonfinite_covariate_values": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples with a row and at least one non-finite used covariate cell."
+        },
+        "covariate_column_null_counts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CovariateColumnNullCount" },
+          "description": "Per-column null counts for used covariates, in input order."
+        }
+      }
+    },
+    "PhenotypeTiming": {
+      "type": "object",
+      "description": "One phenotype's summed chunk worker time inside one sample set. chunk_worker_seconds is the sum of per-task elapsed seconds over the binary phenotype-major scoring tasks across workers. It is neither CPU time nor wall time: each task's elapsed time includes preemption, lock waits, and page faults. Quantitative phenotypes, null-model fitting, and bundle construction are not included.",
+      "required": ["phenotype_id", "chunk_worker_seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "phenotype_id": {
+          "type": "string",
+          "description": "Phenotype identifier."
+        },
+        "chunk_worker_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1e12,
+          "description": "Sum of per-task elapsed seconds over this phenotype's binary phenotype-major scoring tasks across workers. Values above 1e12 are not written."
+        }
+      }
+    },
+    "RegressionStatistics": {
+      "type": "object",
+      "description": "Terminal-provenance counts and timing per regression type. Each emitted row increments exactly one n_* counter via regression_type.",
+      "required": [
+        "n_score_tests",
+        "n_spa_tests",
+        "n_firth_regressions",
+        "n_fisher_exact",
+        "n_linear_regressions",
+        "processing_time_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_score_tests": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of terminal score-test rows where no SPA/Firth correction replaced the score-test p-value."
+        },
+        "n_spa_tests": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of terminal SPA-corrected rows (disjoint from n_score_tests)."
+        },
+        "n_firth_regressions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of terminal Firth-regression rows (disjoint from n_score_tests and n_spa_tests)."
+        },
+        "n_fisher_exact": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of terminal Fisher's exact test rows (disjoint from score/SPA/Firth buckets)."
+        },
+        "n_fisher_exact_by_route": {
+          "$ref": "#/$defs/FisherRouteCounts",
+          "description": "n_fisher_exact split by the rule that chose Fisher's exact test. Absent on a document written before the split."
+        },
+        "n_linear_regressions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of terminal linear-regression rows (quantitative traits)."
+        },
+        "processing_time_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total processing time in seconds for this sample set."
+        }
+      }
+    },
+    "FisherRouteCounts": {
+      "type": "object",
+      "description": "FisherExact rows split by the rule that chose Fisher's exact test; the fields sum to n_fisher_exact. few_samples: fewer than 10 valid samples. called_cell: a called 2x2 cell below --fet-min-cell-count. sparse_correction: a triggered SPA or Firth correction inside the Fisher ceilings. failed_fit: a failed score or correction fit promoted to Fisher. no_null_model: no usable null model under --always-fisher-exact.",
+      "required": ["few_samples", "called_cell", "sparse_correction", "failed_fit", "no_null_model"],
+      "additionalProperties": false,
+      "properties": {
+        "few_samples": { "type": "integer", "minimum": 0 },
+        "called_cell": { "type": "integer", "minimum": 0 },
+        "sparse_correction": { "type": "integer", "minimum": 0 },
+        "failed_fit": { "type": "integer", "minimum": 0 },
+        "no_null_model": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "PhenotypeRegressionStats": {
+      "type": "object",
+      "description": "One phenotype's rows inside one sample set, counted by terminal regression_type with the same counters as RegressionStatistics.",
+      "required": [
+        "phenotype_id",
+        "results_count",
+        "n_score_tests",
+        "n_spa_tests",
+        "n_firth_regressions",
+        "n_fisher_exact",
+        "n_fisher_exact_by_route",
+        "n_linear_regressions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "phenotype_id": { "type": "string", "description": "Phenotype identifier." },
+        "results_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Rows written for this phenotype, including any whose regression_type has no counter here."
+        },
+        "n_score_tests": { "type": "integer", "minimum": 0 },
+        "n_spa_tests": { "type": "integer", "minimum": 0 },
+        "n_firth_regressions": { "type": "integer", "minimum": 0 },
+        "n_fisher_exact": { "type": "integer", "minimum": 0 },
+        "n_fisher_exact_by_route": { "$ref": "#/$defs/FisherRouteCounts" },
+        "n_linear_regressions": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "VariantQcThresholdsMetadata": {
+      "type": "object",
+      "required": ["variant_list_present"],
+      "additionalProperties": false,
+      "properties": {
+        "min_mac": { "type": ["integer", "null"], "minimum": 0 },
+        "max_mac": { "type": ["integer", "null"], "minimum": 0 },
+        "min_maf": { "type": ["number", "null"], "minimum": 0, "maximum": 0.5 },
+        "max_maf": { "type": ["number", "null"], "minimum": 0, "maximum": 0.5 },
+        "max_missing": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "variant_list_present": { "type": "boolean" },
+        "variant_list_source": { "type": ["string", "null"] },
+        "variant_list_variant_count": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "VariantQcFilterStatsMetadata": {
+      "type": "object",
+      "required": [
+        "total_input",
+        "passed",
+        "rejected_by_min_mac",
+        "rejected_by_max_mac",
+        "rejected_by_min_maf",
+        "rejected_by_max_maf",
+        "rejected_by_max_missing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total_input": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "rejected_by_min_mac": { "type": "integer", "minimum": 0 },
+        "rejected_by_max_mac": { "type": "integer", "minimum": 0 },
+        "rejected_by_min_maf": { "type": "integer", "minimum": 0 },
+        "rejected_by_max_maf": { "type": "integer", "minimum": 0 },
+        "rejected_by_max_missing": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "SampleSetVariantQcMetadata": {
+      "type": "object",
+      "required": ["sample_set_id", "configured_thresholds"],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": { "type": "string" },
+        "configured_thresholds": {
+          "$ref": "#/$defs/VariantQcThresholdsMetadata"
+        },
+        "stats": {
+          "oneOf": [
+            { "$ref": "#/$defs/VariantQcFilterStatsMetadata" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "VariantFilteringMetadata": {
+      "type": "object",
+      "required": [
+        "variant_qc_active",
+        "variants_considered_count",
+        "global_target_variants_present"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "variant_qc_active": { "type": "boolean" },
+        "variants_considered_count": { "type": "integer", "minimum": 0 },
+        "global_target_variants_present": { "type": "boolean" },
+        "global_target_variants_count": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "sample_set_qc": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SampleSetVariantQcMetadata" }
+        },
+        "row_effective_mac_filter": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RowEffectiveMacFilterStatsMetadata" }
+        }
+      }
+    },
+    "RowEffectiveMacFilterStatsMetadata": {
+      "type": "object",
+      "required": [
+        "sample_set_id",
+        "dropped_below_min",
+        "dropped_above_max",
+        "total_dropped"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": { "type": "string" },
+        "dropped_below_min": { "type": "integer", "minimum": 0 },
+        "dropped_above_max": { "type": "integer", "minimum": 0 },
+        "total_dropped": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ErrorSummary": {
+      "type": ["object", "null"],
+      "description": "Run-level error report keyed by GwasWorkUnit (sample_set_id, phenotype_id, chromosome). Three disposition-typed arrays plus derived totals. Same wire shape as WGR's `error_summary` so dashboards can use one query across both runs.",
+      "required": ["totals"],
+      "additionalProperties": false,
+      "properties": {
+        "totals": {
+          "$ref": "#/$defs/ErrorTotals"
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GwasErrorRecord"
+          },
+          "description": "Records whose kind has Disposition::Exception (a result row WAS emitted with caveat). Each record carries `n_rows` = number of result rows that hit the kind in this work unit."
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GwasErrorRecord"
+          },
+          "description": "Records whose kind has Disposition::Failure (no result row was emitted). Includes the synthesized `no_results_emitted` entries for planned work units that produced zero rows."
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GwasErrorRecord"
+          },
+          "description": "Records whose kind has Disposition::Diagnostic (informational work-unit-level note; rows may exist). `partial_loco_coverage` carries a `loco_coverage` payload. `insufficient_cases` carries a `case_count_gate` payload."
+        }
+      }
+    },
+    "ErrorTotals": {
+      "type": "object",
+      "description": "Aggregate counters derived from the records at summary construction time. Per-disposition naming distinguishes row counts (Exceptions) from work-unit counts (Failures, Diagnostics).",
+      "required": [
+        "n_rows_with_exceptions",
+        "work_units_planned",
+        "work_units_with_results",
+        "work_units_with_exceptions",
+        "work_units_with_failures",
+        "work_units_with_diagnostics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_rows_with_exceptions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sum of `n_rows` across Exception-disposition records. The number of result rows in this run that carry an `error_kind` annotation."
+        },
+        "work_units_planned": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Size of the planned (sample_set × phenotype × chromosome) cross product the ledger was seeded with at run start."
+        },
+        "work_units_with_results": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of distinct planned work units that emitted at least one result row."
+        },
+        "work_units_with_exceptions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of distinct work units carrying at least one Exception record."
+        },
+        "work_units_with_failures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of distinct work units carrying at least one Failure record. Includes synthesised `no_results_emitted`."
+        },
+        "work_units_with_diagnostics": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of distinct work units carrying at least one Diagnostic record."
+        },
+        "exceptions_per_kind": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Per-kind row counts for Exception kinds. Keys are GwasErrorKind snake_case names."
+        },
+        "failures_per_kind": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Per-kind work-unit counts for Failure kinds (one per record)."
+        },
+        "diagnostics_per_kind": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Per-kind work-unit counts for Diagnostic kinds (one per record)."
+        }
+      }
+    },
+    "GwasErrorRecord": {
+      "type": "object",
+      "description": "One work-unit-keyed error record. Field semantics depend on the kind's disposition: `n_rows` is populated only on Exception records; `payload` carries `loco_coverage` on partial_loco_coverage diagnostics, `case_count_gate` on insufficient_cases diagnostics, and `loco_skip` on loco_skip failures.",
+      "required": ["work_unit", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "work_unit": {
+          "$ref": "#/$defs/GwasWorkUnit"
+        },
+        "kind": {
+          "type": "string",
+          "description": "GwasErrorKind snake_case name (e.g. score_computation, firth_non_convergence, firth_null_model_unavailable, regression_skipped_low_sample_bound, spa_correction_failed, loco_skip, degenerate_null_model, partial_loco_coverage, insufficient_cases, quantitative_sample_floor, no_results_emitted)."
+        },
+        "n_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of result rows that hit this kind in this work unit. Present only on Exception records (omitted for Failure and Diagnostic)."
+        },
+        "example_detail": {
+          "type": "string",
+          "description": "First detail captured for this (work_unit, kind) bucket (set-once)."
+        },
+        "payload": {
+          "oneOf": [
+            { "$ref": "#/$defs/LocoCoveragePayload" },
+            { "$ref": "#/$defs/CaseCountGatePayload" },
+            { "$ref": "#/$defs/QuantitativeSampleFloorPayload" },
+            { "$ref": "#/$defs/LocoSkipPayload" }
+          ],
+          "description": "Optional structured payload tagged by `payload_kind`. `loco_coverage` is carried by partial_loco_coverage diagnostics; `case_count_gate` is carried by insufficient_cases diagnostics; `loco_skip` is carried by loco_skip failures."
+        }
+      }
+    },
+    "GwasWorkUnit": {
+      "type": "object",
+      "description": "Identity tuple for a single (sample_set, phenotype, chromosome) work unit -- the smallest planned unit GWAS schedules.",
+      "required": ["sample_set_id", "phenotype_id", "chromosome"],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": { "type": "string" },
+        "phenotype_id": { "type": "string" },
+        "chromosome": { "type": "string" }
+      }
+    },
+    "LocoCoveragePayload": {
+      "type": "object",
+      "description": "Structured payload attached to partial_loco_coverage diagnostic records.",
+      "required": ["payload_kind", "n_cohort_eligible", "n_loco_missing"],
+      "additionalProperties": false,
+      "properties": {
+        "payload_kind": {
+          "type": "string",
+          "enum": ["loco_coverage"]
+        },
+        "n_cohort_eligible": { "type": "integer", "minimum": 0 },
+        "n_loco_missing": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "LocoSkipPayload": {
+      "type": "object",
+      "description": "Structured payload attached to loco_skip failure records. Absent on records written before the field existed.",
+      "required": ["payload_kind", "cause"],
+      "additionalProperties": false,
+      "properties": {
+        "payload_kind": { "type": "string", "enum": ["loco_skip"] },
+        "cause": {
+          "type": "string",
+          "enum": ["partition_absent", "search_path_empty", "no_sample_overlap", "below_min_samples"],
+          "description": "partition_absent: the sample set lists offsets for other pairs but not this phenotype on every required chromosome. search_path_empty: nothing under the sample set's LOCO search path matched any requested pair, or the set has no LOCO root. no_sample_overlap: a partition exists on every required chromosome, but on one of them none of the set's samples appears (offsets keyed on other sample ids). These three are missing offsets, recorded only under allow_missing_loco_offsets. below_min_samples: every partition exists but fewer of the set's samples than min_qt_samples have a finite offset; recorded with or without the flag."
+        }
+      }
+    },
+    "CaseCountGatePayload": {
+      "type": "object",
+      "description": "Structured payload attached to insufficient_cases diagnostic records. A diagnostic, not a failure. `threshold` and `threshold_source` are the case threshold and are absent when the case side did not fire. `gate` names the side that fired and is absent on a case-only record written before the control gate existed.",
+      "required": [
+        "payload_kind",
+        "n_cases",
+        "n_controls"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "payload_kind": { "type": "string", "enum": ["case_count_gate"] },
+        "n_cases": { "type": "integer", "minimum": 0 },
+        "n_controls": { "type": "integer", "minimum": 0 },
+        "threshold": { "type": "integer", "minimum": 0 },
+        "threshold_source": { "type": "string", "enum": ["global", "override"] },
+        "gate": { "type": "string", "enum": ["case", "control", "both"] },
+        "min_control_count": { "type": "integer", "minimum": 0 },
+        "min_control_count_source": { "type": "string", "enum": ["global", "override"] }
+      }
+    },
+    "QuantitativeSampleFloorPayload": {
+      "type": "object",
+      "description": "Structured payload attached to quantitative_sample_floor diagnostic records. A diagnostic, not a failure. Names the configured floor and the observed complete-sample count. A per-variant called-count miss writes no row and no record.",
+      "required": ["payload_kind", "n_complete", "min_qt_samples"],
+      "additionalProperties": false,
+      "properties": {
+        "payload_kind": { "type": "string", "enum": ["quantitative_sample_floor"] },
+        "n_complete": { "type": "integer", "minimum": 0 },
+        "min_qt_samples": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "GatedSampleSet": {
+      "type": "object",
+      "description": "An ancestry whose every requested binary phenotype was declined by the case or control gate, so its LOCO offset load was skipped. Not a missing-file error.",
+      "required": ["sample_set_id", "n_pairs"],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": { "type": "string" },
+        "n_pairs": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "Scheduling": {
+      "type": "object",
+      "required": ["estimated"],
+      "dependentRequired": { "observed": ["executed"] },
+      "additionalProperties": false,
+      "properties": {
+        "estimated": { "$ref": "#/$defs/SchedulingEstimate" },
+        "executed": { "$ref": "#/$defs/SchedulingExecuted" },
+        "observed": { "$ref": "#/$defs/SchedulingObserved" }
+      }
+    },
+    "SchedulingEstimate": {
+      "type": "object",
+      "description": "The width chosen before the scan and what chose it. Present on every sidecar that has scheduling, including a failed run and a resume with nothing left to scan. Only a budget carries an estimate: budget_bytes, baseline_bytes, per_phenotype_bytes and availability_pass_bytes are present for source budget or auto and absent for explicit.",
+      "required": ["source", "width"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["explicit", "budget", "auto"],
+          "description": "explicit: --phenotype-batch-size. budget: --memory-budget with a size. auto: --memory-budget auto, 90% of the memory the process can use."
+        },
+        "budget_bytes": { "type": "integer", "minimum": 1 },
+        "baseline_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Estimated scan state every slice width holds, allocator factor included."
+        },
+        "per_phenotype_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Estimated scan bytes each phenotype in a slice adds, allocator factor included. The estimated scan peak at width W is exactly baseline_bytes + W * per_phenotype_bytes."
+        },
+        "availability_pass_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Estimated peak of the setup pass that reads phenotype availability, before any scan state exists. The run's estimated peak is the larger of this and the estimated scan peak."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The width chosen: the --phenotype-batch-size value, or the widest slice the budget fits over every resolved phenotype. Not clamped to the phenotypes a resume has left."
+        }
+      },
+      "if": { "properties": { "source": { "const": "explicit" } } },
+      "then": {
+        "not": {
+          "anyOf": [
+            { "required": ["budget_bytes"] },
+            { "required": ["baseline_bytes"] },
+            { "required": ["per_phenotype_bytes"] },
+            { "required": ["availability_pass_bytes"] }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "budget_bytes",
+          "baseline_bytes",
+          "per_phenotype_bytes",
+          "availability_pass_bytes"
+        ]
+      }
+    },
+    "SchedulingExecuted": {
+      "type": "object",
+      "description": "The slices a completed scan ran over the phenotypes that had partitions to write. Absent when no scan completed: a failed run, a resume with nothing left to scan, or a scan that planned no slice.",
+      "required": ["width", "slice_count", "genotype_passes"],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The chosen width clamped to the phenotypes with work."
+        },
+        "slice_count": { "type": "integer", "minimum": 1 },
+        "genotype_passes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Slices that decoded at least one genotype block. Below slice_count when a slice's phenotypes load no value or have no block on a planned chromosome."
+        }
+      }
+    },
+    "SchedulingObserved": {
+      "type": "object",
+      "description": "What --resource-profile sampled. Present only beside executed, with --resource-profile: absent on a failed run, on a resume with nothing left to scan, and on a run with no block to decode. The sampler runs from the end of setup (inputs opened, phenotype availability read, existing partitions checked) through the scan, compaction and inline meta replay, taking its first sample when it starts. The availability pass is not sampled.",
+      "required": ["peak_rss_bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "peak_rss_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The envelope's resource_profile.mem_resident_max_gib in bytes: the largest sampled resident set, a lower bound on the true peak in that window."
+        }
+      }
+    },
+    "CovariatePreflightMetadata": {
+      "type": "object",
+      "description": "Covariate-preflight phase summary. Present only when --covariate-preflight-auto-remediate is on.",
+      "required": ["auto_remediate"],
+      "additionalProperties": false,
+      "properties": {
+        "auto_remediate": {
+          "type": "boolean",
+          "description": "Echoes the flag the run was launched with."
+        },
+        "remediations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CovariatePreflightRemediation" },
+          "description": "One entry per (sample_set, phenotype) the preflight remediated or skipped, sorted by (sample_set_id, phenotype_id). Absent when every pair was healthy."
+        }
+      }
+    },
+    "CovariatePreflightRemediation": {
+      "type": "object",
+      "required": ["sample_set_id", "phenotype_id", "outcome", "failure_kind"],
+      "additionalProperties": false,
+      "properties": {
+        "sample_set_id": { "type": "string" },
+        "phenotype_id": { "type": "string" },
+        "outcome": {
+          "type": "string",
+          "description": "remediated (columns dropped, reduced design fit), unrescuable (dropping could not resolve the pathology), or skipped_detect_only (no column-drop remedy)."
+        },
+        "failure_kind": {
+          "type": "string",
+          "description": "Classified pathology, e.g. perfect_separation, rank_deficient, or low_contrast."
+        },
+        "dropped_covariates": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Design-matrix columns dropped to remediate. Absent unless the outcome is remediated."
+        }
+      }
+    },
+    "GlobalSampleIntersection": {
+      "type": "object",
+      "description": "Global sample intersection summary: independent input counts, per-phenotype breakdowns, and final intersection result.",
+      "required": ["before_intersection", "per_phenotype", "intersected_count"],
+      "additionalProperties": false,
+      "properties": {
+        "before_intersection": {
+          "$ref": "#/$defs/InputSampleCounts",
+          "description": "Independent counts from each data source, before any intersection."
+        },
+        "per_phenotype": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PhenotypeSampleCounts" },
+          "description": "Per-phenotype non-null counts across all genotype samples (before intersection). Each phenotype has a different non-null count."
+        },
+        "intersected_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples remaining after genotype ∩ union(phenotype non-nulls) ∩ covariate. This is the master sample set used for analysis."
+        }
+      }
+    },
+    "InputSampleCounts": {
+      "type": "object",
+      "description": "Scalar input counts from genotype and covariate sources. Phenotype is excluded because it is inherently per-phenotype.",
+      "required": ["genotype", "covariate"],
+      "additionalProperties": false,
+      "properties": {
+        "genotype": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total samples in the genotype file."
+        },
+        "covariate": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples with covariate data available."
+        }
+      }
+    },
+    "PhenotypeSampleCounts": {
+      "type": "object",
+      "description": "Per-phenotype sample counts (non-null, and optionally case/control for binary traits).",
+      "required": ["phenotype_id", "non_null_count"],
+      "additionalProperties": false,
+      "properties": {
+        "phenotype_id": {
+          "type": "string",
+          "description": "Identifier of the phenotype."
+        },
+        "non_null_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Samples with non-null values for this phenotype."
+        },
+        "n_cases": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Case count (binary traits only)."
+        },
+        "n_controls": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Control count (binary traits only)."
+        }
+      }
+    }
+  }
+}

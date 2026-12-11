@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[project]
+name = "empiroar-workflows"
+readme = "README.pypi.md"
+description = "Run empiroar tool commands locally or as parallel Google Cloud Batch jobs through one Python API."
+authors = [{name = "Empirico Inc."}]
+keywords = ["genetics", "gwas", "workflows", "google-cloud-batch", "empiroar"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+dynamic = ["version", "dependencies"]
+requires-python = ">=3.11"
+
+[project.urls]
+Homepage = "https://docs.empiroar.io"
+Documentation = "https://docs.empiroar.io"
+Source = "https://github.com/empirico-oss/empiroar"
+Issues = "https://github.com/empirico-oss/empiroar/issues"
+Changelog = "https://github.com/empirico-oss/empiroar/blob/main/CHANGELOG.md"
+Citation = "https://github.com/empirico-oss/empiroar/blob/main/CITATION.cff"
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.uv-dynamic-versioning]
+vcs = "git"
+style = "pep440"
+bump = true
+fallback-version = "0.0.0"
+
+[tool.hatch.metadata.hooks.uv-dynamic-versioning]
+dependencies = [
+    "empiroar=={{ version }}",
+    "gc-batch>=0.2.7,<0.3.0",
+    "google-cloud-compute>=1.55.0",
+    "grpcio>=1.83.0",
+    "pydantic>=2.0",
+]
+
+[tool.uv.sources]
+empiroar = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+# Ships as a top-level member of the PEP 420 `empiroar` workspace
+packages = ["empiroar"]

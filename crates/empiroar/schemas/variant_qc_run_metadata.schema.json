@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/variant_qc_run_metadata.schema.json",
+  "title": "Variant QC Run Metadata",
+  "description": "Envelope for one empiroar variant-qc run. Written as a single-line JSONL document at {output}/metadata/variant_qc_run__{run_id}.jsonl. Per-variant metrics stay in sample_set_id=<id>/chrom=<chrom>/part-<n>.parquet; analysis_specific records inputs, parameters, and compact counters.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "variant-qc" },
+    "analysis_specific": { "$ref": "#/$defs/VariantQcAnalysisMetadata" }
+  },
+  "$defs": {
+    "VariantQcInputs": {
+      "type": "object",
+      "required": ["genetic_data_path", "output_path"],
+      "additionalProperties": false,
+      "properties": {
+        "genetic_data_path": { "type": "string" },
+        "output_path": { "type": "string" },
+        "variant_list_file": { "type": ["string", "null"] },
+        "regions": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^chr[0-9A-Za-z]+:[0-9]+-[0-9]+$" },
+          "description": "--region intervals as canonical chr:start-end (1-based, inclusive). Absent when no interval was set."
+        },
+        "chromosomes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "ROAR chromosome partitions the run was restricted to. Absent when every chromosome was read."
+        }
+      }
+    },
+    "VariantQcSampleSetParameter": {
+      "type": "object",
+      "required": ["name", "all_samples"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "all_samples": { "type": "boolean" },
+        "sample_file": { "type": ["string", "null"] },
+        "n_sample_indices": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "VariantQcParameters": {
+      "type": "object",
+      "required": [
+        "num_threads",
+        "hwe_enabled",
+        "batch_size",
+        "include_sample_ids",
+        "include_missing_sample_ids",
+        "include_ref_sample_ids",
+        "write_mode",
+        "sample_sets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "num_threads": { "type": "integer", "minimum": 0 },
+        "hwe_enabled": { "type": "boolean" },
+        "batch_size": { "type": "integer", "minimum": 0 },
+        "include_sample_ids": { "type": "boolean" },
+        "include_missing_sample_ids": { "type": "boolean" },
+        "include_ref_sample_ids": { "type": "boolean" },
+        "write_mode": {
+          "type": "string",
+          "enum": ["error-if-exists", "overwrite", "append-skip-existing"],
+          "description": "How existing sample_set_id/chrom partitions were handled."
+        },
+        "sample_sets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/VariantQcSampleSetParameter" }
+        }
+      }
+    },
+    "VariantQcSummary": {
+      "type": "object",
+      "description": "n_metric_rows is rows computed. rows_written and skipped_partitions are the write outcome from write_variant_qc_results.",
+      "required": [
+        "n_variants_processed",
+        "n_metric_rows",
+        "n_sample_sets",
+        "processing_time_ms",
+        "rows_written",
+        "skipped_partitions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_variants_processed": { "type": "integer", "minimum": 0 },
+        "n_metric_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Metric rows computed, including rows whose partition was then skipped."
+        },
+        "n_sample_sets": { "type": "integer", "minimum": 0 },
+        "processing_time_ms": { "type": "integer", "minimum": 0 },
+        "rows_written": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Rows write_variant_qc_results actually wrote. 0 when every partition was skipped or nothing was written."
+        },
+        "skipped_partitions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Partitions append-skip-existing left unchanged because they already held parquet."
+        }
+      }
+    },
+    "VariantQcAnalysisMetadata": {
+      "type": "object",
+      "required": ["inputs", "parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "inputs": { "$ref": "#/$defs/VariantQcInputs" },
+        "parameters": { "$ref": "#/$defs/VariantQcParameters" },
+        "summary": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

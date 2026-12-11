@@ -1,0 +1,32 @@
+# Export phase: app + collector write telemetry to files.
+# Run first, let it accumulate data, then stop before running import.
+name: otel-export
+
+services:
+  app:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile
+      args:
+        FEATURES: "otel"
+        BUILD_PROFILE: "debug"
+    image: empiroar-otel
+    # Run the trace loop for testing. Use --iterations 1 for a single run.
+    command: ["otel-trace", "--iterations", "0"]
+    environment:
+      # Tracing: set OTEL_SDK_DISABLED=true to disable
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_SERVICE_NAME: empiroar
+    depends_on:
+      otel-collector:
+        condition: service_started
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.109.0
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./otel-collector-export.yaml:/etc/otelcol-contrib/config.yaml:ro
+      - ./telemetry-data:/output:rw
+    ports:
+      - "4317:4317"
+      - "4318:4318"

@@ -1,0 +1,26 @@
+{
+ "generator": "tests/meta_reference_oracle/refresh_plink_reference.py",
+ "plink_version": "PLINK v1.90b7.2 64-bit (11 Dec 2023)",
+ "seed": 20261026,
+ "qt": false,
+ "effect_column": "OR",
+ "n_cohorts": 6,
+ "n_variants": 106,
+ "classes": [
+  "extreme_z",
+  "heterogeneous",
+  "homogeneous",
+  "identical_betas",
+  "noisy",
+  "p_subnormal",
+  "p_zero",
+  "random",
+  "se_spread",
+  "single_study",
+  "wide",
+  "zero_beta"
+ ],
+ "command": "plink1.9 --meta-analysis cohort1.assoc.logistic cohort2.assoc.logistic cohort3.assoc.logistic cohort4.assoc.logistic cohort5.assoc.logistic cohort6.assoc.logistic + report-all --out plink",
+ "logscale_check": "plink1.9 --meta-analysis cohort1.assoc cohort2.assoc cohort3.assoc cohort4.assoc cohort5.assoc cohort6.assoc + logscale report-all --out plink (BETA = ln(OR) exactly; output byte-identical)",
+ "tier3": "none: the 2^60 readback scales inputs, which an OR cannot express (OR^(2^60) overflows) and a log-OR shift does not do exactly"
+}

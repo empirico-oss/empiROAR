@@ -1,0 +1,66 @@
+[package]
+name = "pyo3-empiroar"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lib]
+name = "_empiroar"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# On by default, as it is for `empiroar-cli` and unlike the `empiroar` library:
+# cargo features do not reach someone installing a wheel, so gating this would put
+# the prototypes out of reach of every Python user. See `empiroar-experimental`'s
+# crate docs for why the boundary is drawn at the library rather than at the
+# artifacts.
+default = ["experimental"]
+experimental = ["empiroar/experimental"]
+# Forwarded so a profiling wheel can be built with
+# `maturin develop --features pheno-assoc-profiling`. The pheno-assoc benchmark
+# drives the engine through these bindings, so the feature has to reach the
+# extension module, not just the CLI.
+pheno-assoc-profiling = ["empiroar/pheno-assoc-profiling"]
+# Same reason, for the read-path I/O counters: the bindings dispatch through
+# `empiroar::cli::run`, which is where the per-phase table is emitted, so a
+# profiling wheel built with `maturin develop --features s3-io-profiling` reports
+# the same table the CLI does.
+s3-io-profiling = ["empiroar/s3-io-profiling"]
+
+[dependencies]
+empiroar = { path = "../empiroar" }
+# For `probability` alone: the single home for the probability-range rules this
+# crate's config constructors validate against. A dependency-free leaf crate already
+# in the graph, so this costs nothing — and it is preferable to widening the
+# `empiroar` facade's root re-exports, which `crates/AGENTS.md` forbids.
+empiroar-core = { path = "../empiroar-core" }
+# The pure settings resolver's typed surface (snapshot, explicit overrides,
+# provenance): the hand-written settings view in `src/settings.rs` names these
+# types directly when calling the facade's entry-point helpers. Another
+# dependency-free leaf already in the graph via `empiroar` — direct dep rather
+# than widening the facade's root re-exports, per `crates/AGENTS.md`.
+empiroar-settings = { path = "../empiroar-settings" }
+# For the `VARIANT_QC_RUN` / `SAMPLE_QC_RUN` sidecar identities the Python readers are
+# checked against, and the QC result schemas. Already in the graph through the facade, which re-exports only
+# selected variant-ops modules; the same root re-export rule applies.
+empiroar-variant-ops = { path = "../empiroar-variant-ops" }
+# `extension-module` is enabled by maturin (`[tool.maturin] features`); omitting it here
+# allows `cargo test` to link libpython and run unit tests with an embedded interpreter.
+pyo3 = { version = "0.29", features = ["abi3-py311", "multiple-pymethods"] }
+arrow = "59.0.0"
+pyo3-arrow = { version = "0.19", default-features = false }
+serde = "1.0"
+serde_json = "1.0.140"
+clap = { version = "4.6.0", features = ["derive"] }
+
+[dev-dependencies]
+clap = { version = "4.6.0", features = ["derive"] }
+# Re-added by the settings/main integration merge: 09c241ba pruned it, but the
+# settings preflight's own tests (typed `configure` requests) write real
+# settings documents to a tempdir.
+tempfile = "3.8"

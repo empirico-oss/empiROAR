@@ -1,0 +1,175 @@
+# Verbatim upstream license files for crates where cargo-about substitutes its generic SPDX text
+# (no file in the published crate, or a file it scores below its 0.8 confidence threshold).
+# Consumed by .github/scripts/third_party_licenses.py. Schema per entry:
+#   crates    crate names (all versions)
+#   files     SPDX id cargo-about resolved for the crate -> path under licenses/overrides/
+#   source    where the file was fetched (pinned commit)
+#   copyright optional line(s) prepended to the text, for upstream files that carry none
+#   note      optional caveat, printed in THIRD_PARTY_LICENSES.md
+#   display   optional SPDX id to show instead of the resolved one, when the upstream text is another license
+#   also      optional extra texts (SPDX id -> path) shipped as well, when upstream contradicts itself
+# An override that cargo-about no longer needs is a hard error: delete it.
+
+[[override]]
+crates = ["alloc-stdlib", "brotli"]
+source = "https://github.com/dropbox/rust-alloc-no-stdlib/blob/6032b6a9b20e03737135c55a0270ccffcc1438ef/LICENSE"
+files = { "BSD-3-Clause" = "dropbox-rust-alloc-no-stdlib/LICENSE" }
+
+[[override]]
+crates = ["async-stream", "async-stream-impl"]
+source = "https://github.com/tokio-rs/async-stream/blob/b0b2f22df8e87b7fed7b2fa234509797adbff7db/async-stream/LICENSE"
+files = { "MIT" = "tokio-rs-async-stream/LICENSE" }
+
+[[override]]
+crates = ["blake3"]
+source = "https://github.com/BLAKE3-team/BLAKE3/blob/df610ddc3b93841ffc59a87e3da659a15910eb46/LICENSE_A2"
+files = { "Apache-2.0" = "BLAKE3-team-BLAKE3/LICENSE_A2" }
+
+[[override]]
+crates = ["brotli-decompressor"]
+source = "https://github.com/dropbox/rust-brotli-decompressor/blob/a91c112180789502cdb9bf9e87f9546dd9a970fd/LICENSE"
+note = "Dual-licensed BSD-3-Clause OR MIT; upstream ships only the BSD-3-Clause text, so empiroar uses this crate under BSD-3-Clause."
+display = { "MIT" = "BSD-3-Clause" }
+files = { "MIT" = "dropbox-rust-brotli-decompressor/LICENSE" }
+
+[[override]]
+crates = ["cblas-sys"]
+source = "https://crates.io/crates/cblas-sys/0.1.4"
+note = "No VCS commit is recorded for this release, so the file is copied from the published crate package."
+files = { "MIT" = "blas-lapack-rs-cblas-sys/LICENSE.md" }
+
+[[override]]
+crates = ["chrono-tz"]
+source = "https://github.com/chronotope/chrono-tz/blob/af748e44d27af46695b9715c5b23414c50f56f8d/LICENSE"
+files = { "MIT" = "chronotope-chrono-tz/LICENSE" }
+
+[[override]]
+crates = ["constant_time_eq", "ryu"]
+source = "https://github.com/cesarb/constant_time_eq/blob/bea93a336b65dee32f1ed871ea1eecdf47977bb2/LICENSE-APACHE"
+files = { "Apache-2.0" = "cesarb-constant_time_eq/LICENSE-APACHE" }
+
+[[override]]
+crates = ["croaring", "croaring-sys"]
+source = "https://github.com/RoaringBitmap/croaring-rs/blob/eae9d5008f6e0f818f8aea6b26f6ea92a62fc1a6/LICENSE"
+copyright = "Copyright 2016-2022 The CRoaring authors"
+note = "The upstream license file carries no copyright line; this line is from the header of the bundled CRoaring sources (roaring.h)."
+files = { "Apache-2.0" = "RoaringBitmap-croaring-rs/LICENSE" }
+
+[[override]]
+crates = ["flatbuffers"]
+source = "https://github.com/google/flatbuffers/blob/7e163021e59cca4f8e1e35a7c828b5c6b7915953/LICENSE"
+copyright = "Copyright 2018 Google Inc."
+note = "The upstream license file carries no copyright line; this line is from the header of rust/flatbuffers/src/lib.rs."
+files = { "Apache-2.0" = "google-flatbuffers/LICENSE" }
+
+[[override]]
+crates = ["katexit"]
+source = "https://github.com/termoshtt/katexit/blob/763213e707629412fb0fc2ac91c2c391faf713cb/LICENSE-MIT"
+files = { "MIT" = "termoshtt-katexit/LICENSE-MIT" }
+
+[[override]]
+crates = ["lapack-sys"]
+source = "https://github.com/blas-lapack-rs/lapack-sys/blob/b200e4dfdf825c56f2886f7784e57be044984494/LICENSE.md"
+files = { "MIT" = "blas-lapack-rs-lapack-sys/LICENSE.md" }
+
+[[override]]
+crates = ["lax", "ndarray-linalg"]
+source = "https://github.com/rust-ndarray/ndarray-linalg/blob/49e964be06c830a04442e48e0f9a89d2000bbbd1/LICENSE.md"
+files = { "MIT" = "rust-ndarray-ndarray-linalg/LICENSE.md" }
+
+[[override]]
+crates = ["libm"]
+source = "https://github.com/rust-lang/compiler-builtins/blob/a4c748f72a1dce652cc3e41c3a8425731bd1519a/libm/LICENSE.txt"
+files = { "MIT" = "rust-lang-compiler-builtins/LICENSE.txt" }
+
+[[override]]
+crates = ["nalgebra"]
+source = "https://github.com/dimforge/nalgebra/blob/64e97c85d5baaff0310eb6412fb46c1223ee2505/LICENSE"
+note = "Cargo.toml declares BSD-3-Clause, but the repository relicensed to Apache-2.0 in 2020 (commit d81a895a87e2e5a94a847c8033a7c2cce2fbed9a). Both texts are reproduced: the Apache-2.0 file at the release commit, and the BSD-3-Clause file from the parent of the relicensing commit (https://github.com/dimforge/nalgebra/blob/2ab82befe4b2fd8826d307048939902089f48cb3/LICENSE)."
+display = { "BSD-3-Clause" = "Apache-2.0" }
+files = { "BSD-3-Clause" = "dimforge-nalgebra/LICENSE" }
+also = { "BSD-3-Clause" = "dimforge-nalgebra/LICENSE-BSD-3-Clause" }
+
+[[override]]
+crates = ["nalgebra-macros"]
+source = "https://github.com/dimforge/nalgebra/blob/64e97c85d5baaff0310eb6412fb46c1223ee2505/LICENSE"
+note = "The published crate ships only a stub pointing at ../LICENSE and records no commit; the text is the repository's root license file at the nalgebra 0.32.6 release commit."
+files = { "Apache-2.0" = "dimforge-nalgebra/LICENSE" }
+
+[[override]]
+crates = ["noodles", "noodles-bcf", "noodles-bgzf", "noodles-core", "noodles-csi", "noodles-tabix", "noodles-vcf"]
+source = "https://github.com/zaeleus/noodles/blob/3c1317fce21b52b4a746e86bdfd58e7f060fbde5/LICENSE.txt"
+files = { "MIT" = "zaeleus-noodles/LICENSE.txt" }
+
+[[override]]
+crates = ["num-cmp"]
+source = "https://crates.io/crates/num-cmp/0.1.0"
+note = "No VCS commit is recorded for this release, so the file is copied from the published crate package."
+files = { "MIT" = "lifthrasiir-num-cmp/LICENSE.txt" }
+
+[[override]]
+crates = ["objc2-core-foundation"]
+source = "https://github.com/madsmtm/objc2/blob/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md"
+copyright = "Copyright (c) Mads Marquart"
+note = "Upstream ships no license text for these crates (LICENSE.md only describes the licensing). The text is the canonical MIT license without its placeholder copyright line; the copyright line is from the authors in the workspace Cargo.toml."
+files = { "MIT" = "madsmtm-objc2/MIT-canonical.txt" }
+
+[[override]]
+crates = ["objc2-io-kit"]
+source = "https://github.com/madsmtm/objc2/blob/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md"
+copyright = "Copyright (c) Mads Marquart"
+note = "Upstream ships no license text for these crates (LICENSE.md only describes the licensing). The text is the canonical MIT license without its placeholder copyright line; the copyright line is from the authors in the workspace Cargo.toml."
+files = { "MIT" = "madsmtm-objc2/MIT-canonical.txt" }
+
+[[override]]
+crates = ["object_store"]
+source = "https://crates.io/crates/object_store/0.13.2"
+note = "No VCS commit is recorded for this release, so the file is copied from the published crate package. Dual-licensed MIT OR Apache-2.0; upstream ships only the Apache-2.0 text, so empiroar uses this crate under Apache-2.0."
+display = { "MIT" = "Apache-2.0" }
+files = { "MIT" = "apache-arrow-rs-object-store/LICENSE.txt" }
+
+[[override]]
+crates = ["opentelemetry", "opentelemetry-http", "opentelemetry-otlp", "opentelemetry_sdk"]
+source = "https://github.com/open-telemetry/opentelemetry-rust/blob/ec289cb3c6f8260951699c51df968560943c1451/LICENSE"
+copyright = "Copyright The OpenTelemetry Authors"
+note = "The upstream license file carries no copyright line; this line is from the project's source headers."
+files = { "Apache-2.0" = "open-telemetry-opentelemetry-rust/LICENSE" }
+
+[[override]]
+crates = ["polars-arrow", "polars-parquet"]
+source = "https://github.com/pola-rs/polars/blob/d7488c71ecfbc77790292ff5b365b991c08380ce/LICENSE"
+files = { "MIT" = "pola-rs-polars/LICENSE" }
+
+[[override]]
+crates = ["polars-parquet-format"]
+source = "https://github.com/jorgecarleitao/parquet-format-safe/tree/b499e46b1d6ce29d6b971edf5f29cc2e6048bb34"
+copyright = "Copyright (c) Apache Thrift contributors, Jorge Leitao, Gijs Burghoorn, Ritchie Vink"
+note = "pola-rs/parquet-format ships no license file. The texts are from jorgecarleitao/parquet-format-safe, the upstream of this fork; the copyright line lists the authors in the crate's Cargo.toml."
+files = { "Apache-2.0" = "jorgecarleitao-parquet-format-safe/LICENSE-APACHE", "MIT" = "jorgecarleitao-parquet-format-safe/LICENSE-MIT" }
+
+[[override]]
+crates = ["pyo3-arrow"]
+source = "https://github.com/kylebarron/arro3/blob/24dad84d0f80b9dd763897fd46dc3472dc546fcb/LICENSE_MIT"
+files = { "MIT" = "kylebarron-arro3/LICENSE_MIT" }
+
+[[override]]
+crates = ["siphasher"]
+source = "https://github.com/jedisct1/rust-siphash/blob/f57236be563e74ed9d4a3df93b6d2da15660bd18/COPYING"
+copyright = "Copyright 2012-2016 The Rust Project Developers.\nCopyright 2016-2024 Frank Denis."
+note = "Upstream ships only a COPYING file that states the MIT OR Apache-2.0 dual license without the texts, so empiroar uses this crate under MIT. The text is the canonical MIT license; the copyright lines are from COPYING."
+files = { "MIT" = "jedisct1-rust-siphash/MIT-canonical.txt" }
+
+[[override]]
+crates = ["sync_wrapper"]
+source = "https://github.com/Actyx/sync_wrapper/blob/55413956c36aeab47feb8c04d1b7a044d6df336a/LICENSE"
+files = { "Apache-2.0" = "Actyx-sync_wrapper/LICENSE" }
+
+[[override]]
+crates = ["tonic-prost"]
+source = "https://github.com/hyperium/tonic/blob/21d24942a5a4a1806344beb331d4157d510a210c/LICENSE"
+files = { "MIT" = "hyperium-tonic/LICENSE" }
+
+[[override]]
+crates = ["uuid-simd", "vsimd"]
+source = "https://github.com/Nugine/simd/blob/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE"
+files = { "MIT" = "Nugine-simd/LICENSE" }

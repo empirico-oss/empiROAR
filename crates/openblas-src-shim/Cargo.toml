@@ -1,0 +1,33 @@
+# Drop-in replacement for the real openblas-src crate.
+#
+# ndarray-linalg has no Accelerate backend option, so we patch openblas-src
+# via [patch.crates-io] in the workspace Cargo.toml. On macOS the build
+# script links Apple Accelerate (thread-safe, AMX-optimized, no Fortran
+# toolchain). On Linux it falls through to system OpenBLAS, except aarch64
+# builds with the `static` feature, which link the static OpenBLAS/LAPACK,
+# gfortran and gcc archives provisioned by
+# .github/scripts/provision_arm_blas.py from OPENBLAS_LIB_DIR (see build.rs
+# for the exact directives, diagnostics and rerun coverage).
+#
+# - `name` must be "openblas-src" so Cargo accepts the patch.
+# - `links` must be "openblas" to match the real crate's native-library
+#   declaration (Cargo enforces uniqueness and forwards DEP_OPENBLAS_*
+#   metadata to downstream crates like cblas-sys and lapack-sys).
+# - `version` should satisfy the semver range required by lax (^0.10.4).
+# - `static` is the one honored feature: on Linux aarch64 it selects the
+#   provisioned static archives. The remaining features (system, cblas,
+#   lapacke, ...) are no-ops so ndarray-linalg's feature flags
+#   (openblas-static, cblas, lapacke, etc.) resolve without error.
+
+[package]
+name = "openblas-src"
+version = "0.10.14"
+edition = "2021"
+links = "openblas"
+
+[features]
+default = []
+static = []
+system = []
+cblas = []
+lapacke = []

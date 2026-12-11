@@ -1,0 +1,152 @@
+name: Build Docker image
+description: >-
+  Builds docker/Dockerfile with buildx. Holds no credentials and performs no registry
+  login: with `output: oci` the image is written to a local archive, and with
+  `output: registry` it is pushed to whatever registries the calling workflow already
+  logged in to. Logins, and therefore every push, belong to the calling workflow.
+
+inputs:
+  output:
+    description: >-
+      Where the image goes. `oci` writes an OCI archive to oci_dest; `registry`
+      pushes images x tags to the registries the caller is logged in to.
+    required: true
+  oci_dest:
+    description: Path of the OCI archive to write. Required when output is `oci`.
+    required: false
+    default: ""
+  images:
+    description: Newline-delimited image names without tags. Used when output is `registry`.
+    required: false
+    default: ""
+  tags:
+    description: >-
+      Newline-delimited tags. Pushed on every image when output is `registry`;
+      informational for `oci`, where the consumer of the archive applies its own tags.
+    required: false
+    default: ""
+  rust_flags:
+    description: Value for the RUSTFLAGS Docker build-arg.
+    required: true
+  git_commit_hash:
+    description: Value for the GIT_COMMIT_HASH Docker build-arg.
+    required: true
+  build_version:
+    description: >-
+      Cargo-form version for the EMPIROAR_BUILD_VERSION Docker build-arg.
+      The caller resolves it the way the wheels do; empty leaves the manifest
+      fallback, which is the stale version the image embeds.
+    required: false
+    default: ""
+  cache_from:
+    description: Newline-delimited buildx cache-from entries. Empty disables cache reads.
+    required: false
+    default: ""
+  cache_to:
+    description: Buildx cache-to entry. Empty disables cache writes.
+    required: false
+    default: ""
+  platforms:
+    description: Target platforms for docker/build-push-action.
+    required: false
+    default: linux/amd64
+
+runs:
+  using: composite
+  steps:
+    - name: Plan build outputs
+      id: plan
+      shell: bash
+      env:
+        OUTPUT_MODE: ${{ inputs.output }}
+        OCI_DEST: ${{ inputs.oci_dest }}
+        IMAGES: ${{ inputs.images }}
+        TAGS: ${{ inputs.tags }}
+      run: |
+        set -euo pipefail
+        # zstd needs oci-mediatypes=true. `force-compression` recompresses base
+        # layers pulled as gzip so the whole image is zstd.
+        COMPRESSION="compression=zstd,compression-level=3,force-compression=true,oci-mediatypes=true"
+        case "$OUTPUT_MODE" in
+          oci)
+            if [ -z "$OCI_DEST" ]; then
+              echo "::error::oci_dest is required when output is oci"
+              exit 1
+            fi
+            echo "outputs=type=oci,dest=${OCI_DEST},${COMPRESSION}" >> "$GITHUB_OUTPUT"
+            echo "refs=" >> "$GITHUB_OUTPUT"
+            ;;
+          registry)
+            REFS=""
+            while IFS= read -r image; do
+              [ -n "$image" ] || continue
+              while IFS= read -r tag; do
+                [ -n "$tag" ] || continue
+                REFS+="${image}:${tag}"$'\n'
+              done <<< "$TAGS"
+            done <<< "$IMAGES"
+            if [ -z "$REFS" ]; then
+              echo "::error::images and tags are required when output is registry"
+              exit 1
+            fi
+            echo "outputs=type=registry,${COMPRESSION}" >> "$GITHUB_OUTPUT"
+            {
+              echo "refs<<EOF"
+              printf '%s' "$REFS"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+            ;;
+          *)
+            echo "::error::output must be oci or registry, got '${OUTPUT_MODE}'"
+            exit 1
+            ;;
+        esac
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+    - name: Build image
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+      with:
+        context: .
+        file: docker/Dockerfile
+        platforms: ${{ inputs.platforms }}
+        # `push` stays false: the `--push` shorthand emits
+        # `--output type=registry,unpack=false` with no compression control, and
+        # setting both `push` and `outputs` would create two competing exporters.
+        # The exporter, and so the push/no-push decision, lives in `outputs` only.
+        push: false
+        load: false
+        # Attestations add a second manifest to the image index. The OCI archive
+        # handed to the publishing step must hold exactly one (linux/amd64)
+        # manifest, and the registry image keeps the same shape for consistency.
+        provenance: false
+        sbom: false
+        tags: ${{ steps.plan.outputs.refs }}
+        outputs: ${{ steps.plan.outputs.outputs }}
+        labels: |
+          org.opencontainers.image.revision=${{ inputs.git_commit_hash }}
+          org.opencontainers.image.version=${{ inputs.build_version }}
+        build-args: |
+          GIT_COMMIT_HASH=${{ inputs.git_commit_hash }}
+          EMPIROAR_BUILD_VERSION=${{ inputs.build_version }}
+          RUSTFLAGS=${{ inputs.rust_flags }}
+        cache-from: ${{ inputs.cache_from }}
+        cache-to: ${{ inputs.cache_to }}
+
+    - name: Summarize build
+      shell: bash
+      env:
+        OUTPUT_MODE: ${{ inputs.output }}
+        TAGS: ${{ inputs.tags }}
+      run: |
+        {
+          echo "### Docker image"
+          echo
+          echo "Output: \`${OUTPUT_MODE}\`"
+          echo
+          echo "Tags:"
+          while IFS= read -r tag; do
+            if [ -n "$tag" ]; then echo "- \`${tag}\`"; fi
+          done <<< "$TAGS"
+        } >> "$GITHUB_STEP_SUMMARY"

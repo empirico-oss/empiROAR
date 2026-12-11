@@ -1,0 +1,14 @@
+[project]
+name = "bgen-reference-oracle"
+version = "0.1.0"
+description = "Checks empiroar's BGEN reader and writer against plink2, bgenix, and qctool."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["bgen_oracle"]

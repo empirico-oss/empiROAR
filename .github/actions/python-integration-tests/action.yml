@@ -1,0 +1,100 @@
+name: Python integration tests
+description: Builds the python bindings and runs the integration-marked pytest selection (S3 round trip, workflow executors, Google Batch).
+
+inputs:
+  python_version_file:
+    description: Path to the Python version file.
+    required: false
+    default: .python-version
+  rust_toolchain:
+    description: Rust toolchain version.
+    required: false
+    default: "1.95"
+  rustflags:
+    description: Value for RUSTFLAGS during maturin develop and pytest.
+    required: false
+    default: -C target-cpu=x86-64-v3
+  cache_shared_key:
+    description: >-
+      rust-cache shared-key value. The default keeps the key name of the retired
+      python-ci action, so existing cache entries stay usable.
+    required: false
+    default: python-ci
+
+runs:
+  using: composite
+  steps:
+    - name: Setup python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version-file: ${{ inputs.python_version_file }}
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+
+    # cache: false: setup-rust-toolchain's embedded older rust-cache produces a
+    # misleading tiny "hit" before the real restore below. build-warnings: allow: v2's
+    # default `deny` would make warnings fatal once the toolchain supports cargo's
+    # `build.warnings` config. rustflags: "" keeps RUSTFLAGS (which rust-cache hashes into
+    # its key) under this action's control.
+    - name: Setup Rust toolchain
+      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      with:
+        toolchain: ${{ inputs.rust_toolchain }}
+        components: ""
+        matcher: false
+        cache: false
+        rustflags: ""
+        build-warnings: "allow"
+
+    # save-if is left at its default of true; see the equivalent comment in
+    # ../rust-ci/action.yml.
+    - name: Cache Cargo registry and target
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        shared-key: ${{ inputs.cache_shared_key }}
+        add-job-id-key: false
+        cache-on-failure: true
+
+    - name: Install just
+      uses: ./.github/actions/install-just
+      with:
+        version: "1.51.0"
+
+    # `just py-dev` builds the `empiroar-simulation` wheel, whose tskit dependency runs
+    # bindgen and dlopens libclang.so at build time. GitHub-hosted images happen to ship
+    # it, but an image is not a contract, so the dependency is stated here.
+    - name: Install libclang for tskit's bindgen
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update -y -qq
+        sudo apt-get install -y -qq clang libclang-dev
+
+    - name: Install Python development environment
+      shell: bash
+      env:
+        RUSTFLAGS: ${{ inputs.rustflags }}
+      run: just py-dev
+
+    - name: Run Python integration tests
+      shell: bash
+      env:
+        RUSTFLAGS: ${{ inputs.rustflags }}
+      run: |
+        set -euo pipefail
+        # The `integration` marker IS the selection; there is no -k filter to
+        # drift out of date. This is the only place CI runs those tests:
+        # python-wheel-tests deselects them with `-m "not integration"`. Integration
+        # tests whose backend is not configured here skip themselves at runtime
+        # (AWS_ENDPOINT_URL_S3 or AWS_ENDPOINT_URL for the S3 round trip,
+        # EMPIROAR_GC_BATCH_* for Google Batch). A green run may include skips.
+        #
+        # `--no-sync` keeps the env `just py-dev` just built (which holds the
+        # freshly compiled extension) rather than letting uv re-resolve it.
+        uv run --frozen --no-sync pytest \
+          -m "integration" \
+          -v

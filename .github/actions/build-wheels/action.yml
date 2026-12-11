@@ -1,0 +1,602 @@
+name: Build Python wheels
+description: >-
+  Builds the Python wheels natively on a runner of each target's own platform.
+  Linux targets build with Zig (the x86_64 and arm64 matrix legs each build
+  natively; Zig links against the glibc version pinned by the build target
+  suffix, not against the runner's OS). The macOS arm64 target
+  (aarch64-apple-darwin) builds with the runner's own toolchain on an Apple
+  Silicon runner, links Accelerate for BLAS/LAPACK, and targets macOS 11.0
+  (wheel tag macosx_11_0_arm64). The core wheel's
+  `empiroar` console script is the distributed CLI; there is no separate binary
+  build. Callers run one job (or matrix leg) per target. This action does not
+  publish anywhere: callers upload the wheel sets as artifacts for a downstream
+  pipeline to consume.
+  CALLER CONTRACT: check out with `fetch-depth: 0` and `fetch-tags: true`. The published
+  version comes from sync-workspace-version (dunamai), which needs the full history and
+  reachable tags; this action cannot fetch them itself because callers check out with
+  `persist-credentials: false`, so no git credentials survive the checkout step. A shallow or
+  tagless checkout fails the "Verify git history for version resolution" step rather than
+  silently publishing a fallback 0.0.1-dev.* wheel.
+
+inputs:
+  cargo_profile:
+    description: Cargo profile (debug or release).
+    required: false
+    default: release
+  build_target:
+    description: >-
+      Rust target triple in MATURIN_TARGET format, without a glibc version suffix:
+      x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu or aarch64-apple-darwin.
+      The runner must be of the target's own OS and architecture.
+    required: true
+  build_compatibility:
+    description: >-
+      manylinux compatibility tag in manylinux_<major>_<minor> format (e.g.
+      manylinux_2_35). Required for Linux targets; ignored for aarch64-apple-darwin.
+    required: false
+    default: ""
+  zig_version:
+    description: Zig version used for native builds.
+    required: false
+    default: "0.16.0"
+  cargo_zigbuild_version:
+    description: cargo-zigbuild version used for native builds.
+    required: false
+    default: "0.23.4"
+  rust_toolchain:
+    description: Rust toolchain version.
+    required: false
+    default: "1.95"
+  rustflags:
+    description: Value for RUSTFLAGS passed to Zig-backed Rust and wheel builds.
+    required: false
+    default: -C target-cpu=x86-64-v3
+  rust_cache_shared_key:
+    description: rust-cache shared-key suffix.
+    required: false
+    default: ""
+  python_version_file:
+    description: Path to the Python version file.
+    required: false
+    default: .python-version
+  pr_number:
+    description: >-
+      Pull request number. When set, the published wheels are relabeled with the selected
+      build profile: the commit-qualified set becomes <version>.<profile> and the stable
+      per-PR set becomes <base>.dev0+pr.<number>.<profile>. Debug and release builds therefore
+      never share a version or filename. Empty on main and release builds, which publish the
+      raw unqualified wheel set.
+    required: false
+    default: ""
+  cache:
+    description: >-
+      Whether to restore and save build caches: the Rust cache (registry and
+      target/), the Zig toolchain, and uv's cache. Set "false" for release builds,
+      so nothing restored from another run's cache is compiled or linked into a
+      published wheel; Zig is then always downloaded and checked against its
+      pinned SHA-256. Only the exact string "true" enables caching, so a typo
+      fails safe. The ARM BLAS bundle is unaffected: provision-arm-blas
+      re-validates every cache hit against its pins.
+    required: false
+    default: "true"
+  upload_artifacts:
+    description: >-
+      Whether to upload the built wheel sets as GitHub Actions artifacts, named
+      wheels-<artifact_arch>-<cargo_profile>-{raw,profile,pr}. The raw set
+      (dist/empiroar) is always uploaded when this is true; the profile-labeled
+      and PR-alias sets (dist/empiroar-profile, dist/empiroar-pr) are uploaded
+      only when pr_number is also set, matching when those directories exist.
+    required: false
+    default: "false"
+  artifact_arch:
+    description: >-
+      Short architecture label (e.g. x86 or arm64) used in uploaded artifact
+      names. Required when upload_artifacts is true.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    # Every later platform-specific step keys off runner.os, so a mismatched
+    # matrix leg (a Linux target on a macOS runner, or the reverse) fails here by
+    # name instead of deep inside a toolchain step. Every matrix leg builds
+    # natively; nothing in this action cross-compiles between operating systems.
+    - name: Check runner matches build target
+      shell: bash
+      env:
+        BUILD_TARGET: ${{ inputs.build_target }}
+        RUNNER_OS_NAME: ${{ runner.os }}
+        RUNNER_ARCH_NAME: ${{ runner.arch }}
+      run: |
+        set -euo pipefail
+        case "$BUILD_TARGET" in
+          x86_64-unknown-linux-gnu)  want_os=Linux; want_arch=X64 ;;
+          aarch64-unknown-linux-gnu) want_os=Linux; want_arch=ARM64 ;;
+          aarch64-apple-darwin)      want_os=macOS; want_arch=ARM64 ;;
+          *)
+            echo "::error::unsupported build_target '$BUILD_TARGET': expected x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu or aarch64-apple-darwin" >&2
+            exit 1
+            ;;
+        esac
+        if [ "$RUNNER_OS_NAME" != "$want_os" ] || [ "$RUNNER_ARCH_NAME" != "$want_arch" ]; then
+          echo "::error::build_target '$BUILD_TARGET' needs a $want_os $want_arch runner; this is $RUNNER_OS_NAME $RUNNER_ARCH_NAME" >&2
+          exit 1
+        fi
+
+    - name: Setup Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version-file: ${{ inputs.python_version_file }}
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: ${{ inputs.cache == 'true' && 'auto' || 'false' }}
+
+    - name: Setup Rust toolchain
+      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      with:
+        toolchain: ${{ inputs.rust_toolchain }}
+        # The bare target triple: this installs the target's Rust stdlib. Without it
+        # the aarch64 leg fails with rustc E0463. The glibc
+        # suffix (.2.35) is only a cargo-zigbuild/Zig target concern.
+        target: ${{ inputs.build_target }}
+        components: ""
+        matcher: false
+        cache: false
+        rustflags: ""
+
+    # macOS needs none of this: Xcode's command line tools supply the C
+    # toolchain and libclang that the Linux runners get from apt.
+    - name: Install build tools
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update -y -qq
+        sudo apt-get install -y -qq build-essential clang libclang-dev
+
+    - name: Check for system MKL before building Linux x86_64 wheels
+      if: inputs.build_target == 'x86_64-unknown-linux-gnu'
+      shell: bash
+      run: python3 .github/scripts/check_wheel_mkl.py
+
+    # ARM-only: the core wheel's aarch64 build links the pinned static
+    # OpenBLAS/LAPACK, gfortran and gcc archives; the x86 leg links MKL
+    # downloaded by intel-mkl-src and must not touch this action. Runs before
+    # the flag configuration and the Cargo cache so OPENBLAS_LIB_DIR /
+    # OPENBLAS_PROVISION_ID are already in GITHUB_ENV when rust-cache hashes
+    # the environment (it hashes RUSTFLAGS/CFLAGS at restore time), and
+    # before any Cargo command: the openblas-src-shim's static ARM branch
+    # refuses to link without them. The nested action exports both variables
+    # itself. The statically linked cdylib needs no patchelf: maturin's
+    # audit/repair becomes a passthrough when the wheel bundles no external
+    # shared libraries, so the build tools stay as they were.
+    - name: Provision ARM BLAS static archives
+      if: inputs.build_target == 'aarch64-unknown-linux-gnu'
+      id: arm-blas
+      uses: ./.github/actions/provision-arm-blas
+      with:
+        build_target: ${{ inputs.build_target }}
+
+    # rust-cache hashes RUSTFLAGS/CFLAGS at restore time. Set the flags used by
+    # maturin before that step, so a change in build flags gets a new cache key.
+    # CRoaring's `-march=<ROARING_ARCH>` flag and its AVX-512 guard are x86
+    # concerns; on aarch64 neither is set (compiler baseline armv8-a + NEON is
+    # the compatibility floor). On macOS, MACOSX_DEPLOYMENT_TARGET pins the
+    # oldest macOS the wheel supports for rustc, the C dependencies and
+    # maturin's platform tag alike; 11.0 is the first release with Apple Silicon
+    # and the floor Rust itself sets for aarch64-apple-darwin.
+    - name: Configure Cargo wheel build flags
+      shell: bash
+      env:
+        BUILD_TARGET: ${{ inputs.build_target }}
+        INPUT_RUSTFLAGS: ${{ inputs.rustflags }}
+      run: |
+        set -euo pipefail
+        {
+          case "$BUILD_TARGET" in
+            x86_64-*)
+              echo "ROARING_ARCH=${ROARING_ARCH:-x86-64}"
+              echo "CFLAGS_x86_64_unknown_linux_gnu=-DCROARING_COMPILER_SUPPORTS_AVX512=0"
+              ;;
+            aarch64-apple-darwin)
+              echo "MACOSX_DEPLOYMENT_TARGET=11.0"
+              ;;
+            aarch64-*) ;;
+            *)
+              echo "::error::unsupported build_target '$BUILD_TARGET': this action handles x86_64-* and aarch64-* GNU Linux targets and aarch64-apple-darwin" >&2
+              exit 1
+              ;;
+          esac
+          if [ -n "$INPUT_RUSTFLAGS" ]; then
+            echo "RUSTFLAGS=$INPUT_RUSTFLAGS"
+          else
+            echo "RUSTFLAGS=-D warnings"
+          fi
+        } >> "$GITHUB_ENV"
+
+    # save-if is left at its default of true, so PR runs save into their own
+    # refs/pull/N/merge scope. Restricting saves to refs/heads/main would never save on
+    # `pull_request` events (github.ref is refs/pull/N/merge, never refs/heads/main), so
+    # PR runs would always be cold. Merge-ref entries are reclaimed by cache-cleanup.yml
+    # on PR close rather than by refusing to write them.
+    #
+    # The wheels use the linux-x86_64-wheels-* key space, separate from rust-ci's
+    # linux-x86_64* spaces. The workspace-v1 suffix replaces
+    # immutable entries saved before workspace crates were included in the cache.
+    #
+    # ARM legs append the provisioning fingerprint (`-openblas-<fingerprint>`): a
+    # changed pin manifest or layout must invalidate ARM wheel build outputs.
+    # Linux x86_64 appends its own suffix so rust-cache cannot restore MKL
+    # build-script output from before the system MKL preflight was enforced.
+    - name: Cache Cargo registry and target
+      if: inputs.cache == 'true'
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        # `target/` includes Cargo's target-triple subdirectories, so rust-cache already
+        # persist zigbuild artifacts. Without cache-workspace-crates, its post-job
+        # cleanup deletes compiled empiroar crates (including pyo3-empiroar).
+        # Include build tools/target in the key to avoid immutable hits from
+        # incompatible builds; ROARING_ARCH affects CRoaring's native compilation.
+        shared-key: >-
+          ${{ format('{0}-zig-{1}-cargo-zigbuild-{2}-{3}-{4}-workspace-v1{5}',
+          inputs.rust_cache_shared_key != '' && inputs.rust_cache_shared_key
+          || (inputs.cargo_profile == 'release' && 'linux-x86_64-wheels-release' || 'linux-x86_64-wheels-debug'),
+          inputs.zig_version, inputs.cargo_zigbuild_version, inputs.build_target, inputs.build_compatibility,
+          (inputs.build_target == 'aarch64-unknown-linux-gnu' && format('-openblas-{0}', steps.arm-blas.outputs.fingerprint))
+          || (inputs.build_target == 'x86_64-unknown-linux-gnu' && '-mkl-preflight-v1') || '') }}
+        add-job-id-key: false
+        cache-workspace-crates: true
+        # Only the non-empty values change the environment hash, so listing the
+        # provisioning environment is a no-op for the x86 leg (the provisioning step
+        # is skipped) and key-relevant for the ARM leg.
+        env-vars: ROARING_ARCH OPENBLAS_LIB_DIR OPENBLAS_PROVISION_ID
+        cache-on-failure: true
+
+    # CARGO_INCREMENTAL is deliberately left at the 0 that setup-rust-toolchain sets;
+    # rust-cache strips incremental artifacts before saving, so enabling it only costs
+    # compile time and disk.
+
+    # Prebuilt release tarball instead of `cargo install just --locked`, which built
+    # just from source on every run (~2.5 min). Version is pinned rather than left to
+    # float so every job in the repo runs the same just.
+    - name: Install just
+      uses: ./.github/actions/install-just
+      with:
+        version: "1.51.0"
+
+    - name: Verify git history for version resolution
+      shell: bash
+      run: |
+        set -euo pipefail
+        # sync-workspace-version (dunamai) needs reachable tags. Default
+        # actions/checkout uses fetch-depth=1 without tags, which yields the
+        # fallback 0.0.1-dev.* version instead of the real 0.1.x-dev.* shape.
+        #
+        # Callers check out with persist-credentials: false (zizmor artipacked), so no git
+        # credentials survive the checkout step and the fetch died with
+        # "could not read Username for 'https://github.com'" (exit 128).
+        # The history therefore has to arrive with the checkout itself; this
+        # step only asserts the caller honoured the contract in this action's
+        # description, and fails
+        # loudly instead of silently publishing a 0.0.1-dev.* wheel.
+        #
+        # `git rev-list --tags --max-count=1` is the tag probe rather than
+        # `git tag --list`: it needs no pipeline and prints at most one line.
+        if git rev-parse --is-shallow-repository | grep -q true; then
+          echo "::error::shallow checkout: the calling workflow must check out with fetch-depth: 0" >&2
+          exit 1
+        fi
+        if [ -z "$(git rev-list --tags --max-count=1)" ]; then
+          echo "::error::no tags present: the calling workflow must check out with fetch-tags: true" >&2
+          exit 1
+        fi
+
+    - name: Resolve build targets
+      shell: bash
+      env:
+        BUILD_COMPATIBILITY: ${{ inputs.build_compatibility }}
+        BUILD_TARGET: ${{ inputs.build_target }}
+      run: |
+        # MATURIN_TARGET and ZIGBUILD_TARGET require different formats; 
+        # this step resolves them from action inputs so we don't need to maintain 
+        # multiple representations of the same config that are liable to get out of sync.
+        set -euo pipefail
+        if [ "$BUILD_TARGET" = "aarch64-apple-darwin" ]; then
+          # A native build: maturin runs with no --target and no --zig, so it
+          # compiles for the host and tags the wheel from MACOSX_DEPLOYMENT_TARGET
+          # (set with the other build flags). MATURIN_TARGET and
+          # MATURIN_COMPATIBILITY stay unset, which is how the justfile selects the
+          # non-Zig path. The host triple is asserted rather than assumed, so a
+          # runner image that changes architecture fails here and not as a
+          # wrongly tagged wheel.
+          host="$(rustc -vV | sed -n 's/^host: //p')"
+          if [ "$host" != "$BUILD_TARGET" ]; then
+            echo "::error::rustc host is '$host', expected '$BUILD_TARGET' for a native build" >&2
+            exit 1
+          fi
+          {
+            # `arm64` is the macOS wheel platform tag's spelling of the CPU. The
+            # PR alias segment must be lowercase alphanumeric, so the OS is part
+            # of it: it must never collide with the Linux aarch64 alias.
+            echo "PR_ALIAS_ARCH_SUFFIX=macosarm64"
+            echo "WHEEL_PLATFORM_MARKER=macosx_"
+          } >> "$GITHUB_ENV"
+          exit 0
+        fi
+        if [[ ! "$BUILD_TARGET" =~ ^[[:alnum:]_]+-[[:alnum:]_]+-linux-gnu$ ]]; then
+          echo "::error::build_target must be a GNU Linux Rust target triple in MATURIN_TARGET format; received '$BUILD_TARGET'" >&2
+          exit 1
+        fi
+        if [[ ! "$BUILD_COMPATIBILITY" =~ ^manylinux_([0-9]+)_([0-9]+)$ ]]; then
+          echo "::error::build_compatibility must use manylinux_<major>_<minor>; received '$BUILD_COMPATIBILITY'" >&2
+          exit 1
+        fi
+
+        glibc_version="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+        # Non-x86 legs append their architecture to the stable PR alias version
+        # (<base>.dev0+pr.<N>.<profile>.<arch>): the x86 alias keeps its existing
+        # shape (consumers pin it), and the suffix stops one leg's stale-
+        # alias deletion from removing the other leg's alias version. The
+        # commit-qualified versions stay arch-free on purpose — the two legs'
+        # assets merge under one version, and the wheel platform tags keep them
+        # distinct. Only lowercase alphanumerics are allowed: PEP 440 local
+        # segments split on underscores, so an arch like `x86_64` would
+        # normalize into two segments.
+        case "$BUILD_TARGET" in
+          x86_64-*)   arch_suffix="" ;;
+          aarch64-*)  arch_suffix="aarch64" ;;
+          *)
+            echo "::error::unsupported build_target '$BUILD_TARGET'" >&2
+            exit 1
+            ;;
+        esac
+        {
+          echo "MATURIN_TARGET=$BUILD_TARGET"
+          echo "MATURIN_COMPATIBILITY=$BUILD_COMPATIBILITY"
+          echo "ZIGBUILD_TARGET=${BUILD_TARGET}.${glibc_version}"
+          echo "PR_ALIAS_ARCH_SUFFIX=$arch_suffix"
+          # What a non-x86 leg's own platform wheels carry in their filename (see
+          # "Restrict publish set"). The alias suffix cannot serve: it is spelled
+          # for PEP 440 and differs from the wheel tag on macOS.
+          echo "WHEEL_PLATFORM_MARKER=$arch_suffix"
+        } >> "$GITHUB_ENV"
+
+    # Skipped when caching is off: with no restored tree, the next step always
+    # downloads Zig and checks the tarball against its pinned SHA-256. A cache hit
+    # is only checked for the version, not the hash.
+    - name: Restore Zig
+      id: zig-cache
+      if: inputs.cache == 'true' && runner.os == 'Linux'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/empiroar-zig/${{ inputs.zig_version }}
+        key: zig-${{ inputs.zig_version }}-${{ runner.os }}-${{ runner.arch }}
+
+    # The Zig steps below, and cargo-zigbuild, serve the Linux glibc-floor builds
+    # only. The macOS build links with the runner's own toolchain.
+    - name: Download Zig
+      if: runner.os == 'Linux'
+      shell: bash
+      env:
+        # Host-architecture pins for Zig 0.16.0, byte-verified against the
+        # published tarballs. Each matrix leg runs on a runner of its
+        # target's own architecture, so the runner downloads the Zig build
+        # matching its own CPU; the glibc 2.35 floor comes from the .2.35
+        # suffix in ZIGBUILD_TARGET, not from the runner's OS.
+        ZIG_X86_64_SHA256: 70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00
+        ZIG_AARCH64_SHA256: ea4b09bfb22ec6f6c6ceac57ab63efb6b46e17ab08d21f69f3a48b38e1534f17
+        ZIG_VERSION: ${{ inputs.zig_version }}
+      run: |
+        # The Zig tarball must match the RUNNER's host architecture, not the
+        # build target: both matrix legs build natively (x86_64 leg on the
+        # org's ubuntu-latest-m pool, aarch64 leg on ubuntu-24.04-arm), and
+        # Zig applies the glibc floor from the ZIGBUILD_TARGET suffix on any
+        # host, so the runner needs a Zig that runs on its own CPU.
+        set -euo pipefail
+        case "$(uname -s)" in
+          Linux) ;;
+          *)
+            echo "::error::build-wheels requires a Linux runner for its Zig toolchain; got $(uname -s)" >&2
+            exit 1
+            ;;
+        esac
+        case "$(uname -m)" in
+          x86_64)  zig_arch=x86_64;  zig_sha256="$ZIG_X86_64_SHA256" ;;
+          aarch64) zig_arch=aarch64; zig_sha256="$ZIG_AARCH64_SHA256" ;;
+          *)
+            echo "::error::build-wheels requires a Linux x86_64 or aarch64 runner for its Zig toolchain; got $(uname -m)" >&2
+            exit 1
+            ;;
+        esac
+
+        dest="${HOME}/.cache/empiroar-zig/${ZIG_VERSION}"
+        if [ -x "$dest/zig" ] && [ "$("$dest/zig" version)" = "$ZIG_VERSION" ]; then
+          echo "Using cached Zig ${ZIG_VERSION}"
+          exit 0
+        fi
+
+        echo "Cached Zig is missing or stale; downloading Zig ${ZIG_VERSION} (${zig_arch})"
+        rm -rf "$dest"
+        tarball="zig-${zig_arch}-linux-${ZIG_VERSION}.tar.xz"
+        url="https://ziglang.org/download/${ZIG_VERSION}/${tarball}"
+        work="$(mktemp -d)"
+        trap 'rm -rf "$work"' EXIT
+
+        curl --proto '=https' --tlsv1.2 -fsSL \
+          --retry 8 --retry-all-errors --retry-delay 5 --retry-max-time 300 \
+          --connect-timeout 15 \
+          -o "${work}/${tarball}" "$url"
+        echo "${zig_sha256}  ${work}/${tarball}" | sha256sum -c -
+
+        mkdir -p "$dest"
+        tar -xJf "${work}/${tarball}" --strip-components=1 -C "$dest"
+        "$dest/zig" version
+
+    - name: Add Zig to PATH
+      if: runner.os == 'Linux'
+      shell: bash
+      env:
+        ZIG_VERSION: ${{ inputs.zig_version }}
+      run: | # zizmor: ignore[github-env] -- fixed cache path keyed by the pinned Zig version
+        set -euo pipefail
+        dest="${HOME}/.cache/empiroar-zig/${ZIG_VERSION}"
+        test -x "$dest/zig" || { echo "::error::Zig missing at $dest/zig" >&2; exit 1; }
+        "$dest/zig" version
+        echo "$dest" >> "$GITHUB_PATH"
+
+    - name: Install cargo-zigbuild
+      if: runner.os == 'Linux'
+      shell: bash
+      env:
+        CARGO_ZIGBUILD_VERSION: ${{ inputs.cargo_zigbuild_version }}
+      run: | # zizmor: ignore[github-env] -- fixed RUNNER_TEMP path
+        set -euo pipefail
+        export UV_TOOL_BIN_DIR="$RUNNER_TEMP/uv-tool-bin"
+        echo "$UV_TOOL_BIN_DIR" >> "$GITHUB_PATH"
+        uv tool install "cargo-zigbuild==$CARGO_ZIGBUILD_VERSION"
+        "$UV_TOOL_BIN_DIR/cargo-zigbuild" --version
+
+    - name: Install wheel build dependencies
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Installs maturin into .venv at a fixed path. Build isolation is off for the
+        # maturin packages (see .justfile), so the zig linker wrapper path, and with it
+        # Cargo's fingerprints, stays the same across runs and between the two wheels.
+        # --only-group skips the workspace and its dependencies, so this installs only
+        # maturin from uv.lock.
+        uv sync --frozen --only-group build
+
+    - name: Build Python wheels
+      shell: bash
+      env:
+        INPUTS_CARGO_PROFILE: ${{ inputs.cargo_profile }}
+        RUNNER_OS_NAME: ${{ runner.os }}
+      run: |
+        set -euo pipefail
+        # Linux legs build through Zig and need both; the native macOS build
+        # leaves them unset on purpose (see "Resolve build targets").
+        if [ "$RUNNER_OS_NAME" = "Linux" ]; then
+          : "${MATURIN_TARGET:?MATURIN_TARGET must be set}"
+          : "${MATURIN_COMPATIBILITY:?MATURIN_COMPATIBILITY must be set}"
+        else
+          : "${MACOSX_DEPLOYMENT_TARGET:?MACOSX_DEPLOYMENT_TARGET must be set}"
+        fi
+        if [ "${INPUTS_CARGO_PROFILE}" = "release" ]; then
+          just py-release-wheel
+        else
+          just py-dev-wheel
+        fi
+
+    - name: Build profile-labeled PR wheel sets
+      if: inputs.pr_number != ''
+      shell: bash
+      env:
+        PR_NUMBER: ${{ inputs.pr_number }}
+        PR_ALIAS_ARCH_SUFFIX: ${{ env.PR_ALIAS_ARCH_SUFFIX }}
+        INPUTS_CARGO_PROFILE: ${{ inputs.cargo_profile }}
+      run: |
+        set -euo pipefail
+        # The profile becomes a PEP 440 local-version segment below, so only the two
+        # canonical labels are valid package content.
+        case "$INPUTS_CARGO_PROFILE" in
+          debug|release) ;;
+          *)
+            echo "::error::cargo_profile must be debug or release when pr_number is set; received '$INPUTS_CARGO_PROFILE'" >&2
+            exit 1
+            ;;
+        esac
+        just py-profile-label-wheels "$INPUTS_CARGO_PROFILE"
+        just py-pr-label-wheels "$PR_NUMBER" "$INPUTS_CARGO_PROFILE" "$PR_ALIAS_ARCH_SUFFIX"
+
+    # Publish gate on every set this leg uploads (raw, and on PRs the profile-labeled
+    # and PR-alias sets): all five distributions at one real version, never the
+    # 0.0.0 placeholder a build without git history or an explicit version would
+    # produce, with sibling pins matching. It runs before the non-x86 legs drop their
+    # pure-Python wheels below, while every set is still complete.
+    - name: Verify wheel versions
+      shell: bash
+      run: |
+        set -euo pipefail
+        for dir in dist/empiroar dist/empiroar-profile dist/empiroar-pr; do
+          [ -d "$dir" ] || continue
+          just py-verify-wheel-version "$dir"
+        done
+
+    # The x86 leg keeps the full set. Non-x86 legs (Linux aarch64 and macOS
+    # arm64) keep only wheels whose filename carries this leg's platform marker
+    # (WHEEL_PLATFORM_MARKER): the pure-python (py3-none-any) wheels are
+    # arch-independent and byte-identical to the x86 leg's, so re-uploading
+    # them would only produce duplicates — the x86 leg's copies serve every
+    # architecture.
+    - name: Restrict publish set to platform-specific wheels
+      if: env.PR_ALIAS_ARCH_SUFFIX != ''
+      shell: bash
+      env:
+        PLATFORM_MARKER: ${{ env.WHEEL_PLATFORM_MARKER }}
+      run: |
+        set -euo pipefail
+        : "${PLATFORM_MARKER:?WHEEL_PLATFORM_MARKER must be set for a non-x86 leg}"
+        for dir in dist/empiroar dist/empiroar-profile dist/empiroar-pr; do
+          if [ -d "$dir" ]; then
+            find "$dir" -maxdepth 1 -name '*.whl' ! -name "*${PLATFORM_MARKER}*" -delete
+          fi
+        done
+        for dir in dist/empiroar dist/empiroar-profile dist/empiroar-pr; do
+          [ -d "$dir" ] || continue
+          echo "Wheels kept in ${dir}:"
+          ls -1 "$dir"/*.whl 2>/dev/null || true
+        done
+
+    # `overwrite: true`: "Re-run failed jobs" re-uploads under the same names, and a
+    # caller step after this action (the macOS smoke test) can fail after the upload.
+    # Names follow wheels-<arch>-<profile>-<kind>; the profile and PR-alias sets
+    # only exist (and are therefore only uploaded) when pr_number was set, mirroring
+    # the directory-selection logic above.
+    - name: Upload raw wheels artifact
+      if: inputs.upload_artifacts == 'true'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: wheels-${{ inputs.artifact_arch }}-${{ inputs.cargo_profile }}-raw
+        path: dist/empiroar/*.whl
+        retention-days: 3
+        if-no-files-found: error
+        overwrite: true
+
+    # The release gate compares this stamp with the unrelabeled wheel version.
+    # Profile labeling rewrites wheel METADATA after the compile, so the
+    # binary, citation, and result metadata keep this version. The suffix is
+    # a package-index alias, not a second embedded version. Only the x86 leg
+    # uploads the file: every leg resolves the same version, and one file is
+    # what the select job reads.
+    - name: Upload the Rust build version
+      if: inputs.upload_artifacts == 'true' && inputs.artifact_arch == 'x86'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: wheels-rust-version-${{ inputs.cargo_profile }}
+        path: dist/rust-version/build-version.toml
+        retention-days: 3
+        if-no-files-found: error
+
+    - name: Upload profile-labeled wheels artifact
+      if: inputs.upload_artifacts == 'true' && inputs.pr_number != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: wheels-${{ inputs.artifact_arch }}-${{ inputs.cargo_profile }}-profile
+        path: dist/empiroar-profile/*.whl
+        retention-days: 3
+        if-no-files-found: error
+        overwrite: true
+
+    - name: Upload PR-alias wheels artifact
+      if: inputs.upload_artifacts == 'true' && inputs.pr_number != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: wheels-${{ inputs.artifact_arch }}-${{ inputs.cargo_profile }}-pr
+        path: dist/empiroar-pr/*.whl
+        retention-days: 3
+        if-no-files-found: error
+        overwrite: true

@@ -1,0 +1,39 @@
+[package]
+name = "empiroar-gwas-filter"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+# Prototype behind `empiroar-experimental`. Rewrites an empiroar GWAS parquet
+# tree into encodings old Spark vectorized readers accept. Nothing outside the
+# experimental boundary may depend on this crate.
+
+[dependencies]
+empiroar-gwas = { path = "../empiroar-gwas" }
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+arrow = "59.0.0"
+futures = "0.3"
+log = "0.4"
+object_store = "0.13"
+parquet = { version = "59.0.0", features = ["object_store"] }
+polars = { workspace = true }
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+
+
+[dev-dependencies]
+async-trait = "0.1"
+bytes = "1"
+# The GWAS-to-filter test builds its genotypes and `GwasConfig` gates from core types.
+empiroar-core = { path = "../empiroar-core" }
+tempfile = "3.8"
+tokio = { version = "1.44", features = ["rt-multi-thread"] }

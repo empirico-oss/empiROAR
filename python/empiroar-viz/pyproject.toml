@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[project]
+name = "empiroar-viz"
+readme = "README.pypi.md"
+description = "Matplotlib QQ and Manhattan plots for empiroar GWAS results."
+authors = [{name = "Empirico Inc."}]
+keywords = ["genetics", "gwas", "manhattan-plot", "qq-plot", "matplotlib", "empiroar"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+dynamic = ["version", "dependencies"]
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://docs.empiroar.io"
+Documentation = "https://docs.empiroar.io"
+Source = "https://github.com/empirico-oss/empiroar"
+Issues = "https://github.com/empirico-oss/empiroar/issues"
+Changelog = "https://github.com/empirico-oss/empiroar/blob/main/CHANGELOG.md"
+Citation = "https://github.com/empirico-oss/empiroar/blob/main/CITATION.cff"
+
+[tool.uv.sources]
+empiroar = { workspace = true }
+
+[tool.uv-dynamic-versioning]
+vcs = "git"
+style = "pep440"
+bump = true
+fallback-version = "0.0.0"
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.hatch.metadata.hooks.uv-dynamic-versioning]
+dependencies = [
+    "empiroar=={{ version }}",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "pyarrow>=15",
+    "scipy>=1.10",
+]
+
+[tool.hatch.build.targets.wheel]
+# Ships as a top-level member of the PEP 420 `empiroar` workspace
+packages = ["empiroar"]

@@ -1,0 +1,46 @@
+name: Deploy Docs (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_alias:
+        description: Primary mike alias (empty uses the checked-out ref name with slashes replaced by dots).
+        type: string
+        required: false
+        default: ""
+      extra_aliases:
+        description: Optional extra mike aliases, one per line (for example latest).
+        type: string
+        required: false
+        default: ""
+
+# Each job below declares the permissions it needs.
+permissions: {}
+
+concurrency:
+  group: docs-deploy-manual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy Docs
+    # Only the public repo publishes the docs (see ci-main.yml docs).
+    if: github.repository == 'empirico-oss/empiroar'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # persist-credentials stays on here: the docs-deploy action fetches gh-pages
+      # and runs `mike deploy --push`, both of which are plain `git` invocations
+      # against origin after checkout has finished. With credentials dropped they
+      # fail with "could not read Username for 'https://github.com'". Nothing in
+      # this job uploads an artifact, so the persisted token never leaves the runner.
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
+
+      - name: Deploy docs
+        uses: ./.github/actions/docs-deploy
+        with:
+          version_alias: ${{ inputs.version_alias }}
+          extra_aliases: ${{ inputs.extra_aliases }}

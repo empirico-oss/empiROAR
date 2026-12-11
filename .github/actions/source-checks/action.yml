@@ -1,0 +1,121 @@
+name: Source Checks
+description: >-
+  Formatting, lockfile, generated-code, and type checks over the checkout. Compiles
+  nothing from the workspace and needs no credentials, so it can run before (and
+  independently of) any packaging work.
+
+inputs:
+  python_version_file:
+    description: Path to the Python version file.
+    required: false
+    default: .python-version
+  rust_toolchain:
+    description: Rust toolchain version.
+    required: false
+    default: "1.95"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version-file: ${{ inputs.python_version_file }}
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: true
+        cache-dependency-glob: |
+          uv.lock
+          tests/end_to_end_tests/benchmarks/phenotype_slices/uv.lock
+
+    # cache: false, rustflags: "" and build-warnings: allow for the same reasons as in
+    # ../python-wheel-tests/action.yml.
+    # No rust-cache step: the only thing compiled here is xtask (syn/quote/prettyplease,
+    # ~15 s cold), which is cheaper than restoring and saving a cache.
+    - name: Setup Rust toolchain
+      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      with:
+        toolchain: ${{ inputs.rust_toolchain }}
+        components: rustfmt
+        matcher: false
+        cache: false
+        rustflags: ""
+        build-warnings: "allow"
+
+    - name: Install just
+      uses: ./.github/actions/install-just
+      with:
+        version: "1.51.0"
+
+    - name: Check version agreement
+      shell: bash
+      run: |
+        set -euo pipefail
+        # The wheels and the Rust stamp come from one resolution, so the CLI,
+        # the wheel, and CITATION.cff name the same release. The stamp is
+        # gitignored; this step writes it and removes it so the checkout stays
+        # clean for the formatting checks below.
+        if git rev-parse --is-shallow-repository | grep -q true; then
+          echo "::error::shallow checkout: the caller must check out with fetch-depth: 0" >&2
+          exit 1
+        fi
+        if [ -z "$(git rev-list --tags --max-count=1)" ]; then
+          echo "::error::no tags present: the caller must check out with fetch-tags: true" >&2
+          exit 1
+        fi
+        # `--with` installs a copy of empiroar-dev and does not see the
+        # checkout. Run the module from this tree.
+        uv run --no-project --refresh --with ./python/empiroar-dev \
+          env PYTHONPATH="$GITHUB_WORKSPACE/python/empiroar-dev" \
+          python -m empiroar.dev.sync_workspace_version "$GITHUB_WORKSPACE"
+        # The stamp and the wheel pyproject must name one version on every
+        # commit. CITATION.cff is compared in release-pypi.yml, where the
+        # release tag is known. This job never runs on a tagged HEAD.
+        python3 .github/scripts/check_version_agreement.py \
+          --stamp .cargo/build-version.toml \
+          --pyproject crates/pyo3-empiroar/pyproject.toml
+        uv run --no-project --refresh --with ./python/empiroar-dev \
+          env PYTHONPATH="$GITHUB_WORKSPACE/python/empiroar-dev" \
+          python -m empiroar.dev.sync_workspace_version --reset "$GITHUB_WORKSPACE"
+
+    - name: Check Rust formatting
+      shell: bash
+      run: cargo fmt --all -- --check
+
+    # Same check as in ../rust-ci/action.yml: lockfile validation with zero codegen.
+    - name: Verify Cargo.lock matches workspace manifests
+      shell: bash
+      run: cargo metadata --locked --format-version 1 > /dev/null
+
+    - name: Check generated PyO3 config projection
+      shell: bash
+      run: cargo xtask codegen --check
+
+    # Third-party dependencies only. --no-install-workspace skips every workspace
+    # member, so neither native extension (pyo3-empiroar, pyo3-empiroar-simulation)
+    # is built. Pyright resolves workspace imports from source through the
+    # `extraPaths` in pyproject.toml and the native modules through their checked-in
+    # stubs (`_empiroar.pyi`, `_simulation.pyi`); it reports those two as
+    # reportMissingModuleSource warnings, which is expected here and not a failure.
+    - name: Install Python dependencies (no workspace builds)
+      shell: bash
+      run: uv sync --frozen --all-packages --all-groups --no-install-workspace
+
+    - name: Check Python formatting and lint
+      shell: bash
+      run: just py-format-check
+
+    - name: Run Pyright
+      shell: bash
+      run: just py-pyright
+
+    # A standalone uv package, not a workspace member, so the sync above does
+    # not cover it. Its unit tests need no empiroar binary; the resume
+    # subprocess tests skip here and run in ../rust-ci against a test-hooks
+    # build.
+    - name: Run phenotype-slices bench tests
+      shell: bash
+      working-directory: tests/end_to_end_tests/benchmarks/phenotype_slices
+      run: uv run --frozen --group dev pytest -q -rs

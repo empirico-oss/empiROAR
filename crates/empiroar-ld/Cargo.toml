@@ -1,0 +1,123 @@
+[package]
+name = "empiroar-ld"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+exclude = ["examples/*"]
+edition = "2021"
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+large_enum_variant = "allow"
+
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-identity = { path = "../empiroar-identity" }
+empiroar-parquet = { path = "../empiroar-parquet" }
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-sumstats = { path = "../empiroar-sumstats" }
+arrow = "59.0.0"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.6.0", features = ["derive"] }
+croaring = "2.2.0"
+log = "0.4"
+num_cpus = "1.13"
+parquet = { version = "59.0.0", features = ["object_store"] }
+rand = "0.8"
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+
+[dev-dependencies]
+ahash = "0.8"
+empiroar-run-metadata-conformance = { path = "../empiroar-run-metadata-conformance" }
+arrow = "59.0.0"
+bytes = "1.11.1"
+mimalloc = "0.1"
+parquet = { version = "59.0.0", features = ["object_store"] }
+proptest = "1.11.0"
+rand = "0.8"
+tempfile = "3.8"
+# Test-only: the storage-policy contract tests shape `Sourced<u32>` policies
+# the way an entry point would, and the in-crate fake-object-store fixtures
+# accept a settings-shaped policy at their own boundary; no production edge
+# to the settings crate.
+empiroar-settings = { path = "../empiroar-settings" }
+
+[dev-dependencies.empiroar-genotype-io]
+path = "../empiroar-genotype-io"
+
+[[bin]]
+name = "ld_runtime_runner"
+path = "src/bin/ld_runtime_runner.rs"
+
+[[bin]]
+name = "generate_missing_injection_fixture"
+path = "src/bin/generate_missing_injection_fixture.rs"
+
+[[example]]
+name = "ld_clump_parallel_bench"
+path = "examples/ld_clump_parallel_bench.rs"
+
+[[example]]
+name = "ld_decode_scaling_bench"
+path = "examples/ld_decode_scaling_bench.rs"
+
+[[example]]
+name = "ld_decode_flat_probe"
+path = "examples/ld_decode_flat_probe.rs"
+
+[[example]]
+name = "ld_clump_io_probe"
+path = "examples/ld_clump_io_probe.rs"
+
+[[example]]
+name = "ld_clump_decode_bench"
+path = "examples/ld_clump_decode_bench.rs"
+
+[[example]]
+name = "ld_dense_kernel_bench"
+path = "examples/ld_dense_kernel_bench.rs"
+
+[[example]]
+name = "ld_missing_kernel_bench"
+path = "examples/ld_missing_kernel_bench.rs"
+
+[[example]]
+name = "ld_pair_microbench"
+path = "examples/ld_pair_microbench.rs"
+
+[[example]]
+name = "ld_scaling_microbench"
+path = "examples/ld_scaling_microbench.rs"
+
+[[example]]
+name = "r2_bound_bench"
+path = "examples/r2_bound_bench.rs"
+
+[[test]]
+name = "ld_prune_test"
+path = "tests/ld_prune_test.rs"
+
+[[test]]
+name = "ld_clump_test"
+path = "tests/ld_clump_test.rs"
+
+[[test]]
+name = "ld_clump_shared_decode_test"
+path = "tests/ld_clump_shared_decode_test.rs"
+
+[[test]]
+name = "parquet_ld_test"
+path = "tests/parquet_ld_test.rs"
+
+[[test]]
+name = "ld_run_metadata_schema_test"
+path = "tests/ld_run_metadata_schema_test.rs"

@@ -1,0 +1,36 @@
+[package]
+name = "empiroar-pgen"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+# The format-agnostic hard-call kernel and the genotype/orientation value types.
+# PGEN's own 2-bit table reduces to `HardCall` here rather than growing a second
+# copy of the arithmetic every other format already shares.
+empiroar-core = { path = "../empiroar-core" }
+# `GenotypeBatchSource` and the shared cohort primitives. Deliberately *not* the
+# sidecar envelope: a PGEN header already carries the per-vblock offsets and the
+# record type and length arrays, so a `.roaridx` would cache what the file ships.
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+# `load_id_set_from_file` for --variant-list / --filter-samples on the export
+# half, rather than a fourth copy of that parser.
+empiroar-identity = { path = "../empiroar-identity" }
+# Ranged shard access (`ShardHandle`, `RangeReader`, `RemoteAccess`), glob
+# expansion, and the fileset publisher the writer commits through.
+empiroar-storage = { path = "../empiroar-storage" }
+# `empiroar-core` sets for `BimRefAllele`.
+# The export half reads ROAR parquet batches, which are Arrow record batches.
+arrow = "59.0.0"
+croaring = "2.2.0"
+log = "0.4"
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3.8"

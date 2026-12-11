@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/multicombo_run_metadata.schema.json",
+  "title": "Multicombo Run Metadata",
+  "description": "Sidecar for empiroar experimental multicombo. Written as JSONL to {output}/metadata/multicombo_run__{run_id}.jsonl. The composite rows are the roar dataset at {output} (metadata.json, chrom=*); per-combo resolution and status are in {output}/_empiroar/multicombo_manifest.parquet.",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "multicombo" },
+    "analysis_specific": { "$ref": "#/$defs/MulticomboAnalysisMetadata" }
+  },
+  "$defs": {
+    "MulticomboInputs": {
+      "type": "object",
+      "required": ["input_path", "combos_path", "output_path", "manifest_path"],
+      "additionalProperties": false,
+      "properties": {
+        "input_path": { "type": "string", "description": "Source roar dataset (--input)." },
+        "combos_path": { "type": "string", "description": "JSONL combo definitions (--combos)." },
+        "output_path": { "type": "string", "description": "Composite roar dataset (--output)." },
+        "manifest_path": {
+          "type": "string",
+          "description": "Per-combo manifest. Written whenever every combo was evaluated, including a run that failed because every combo was skipped."
+        }
+      }
+    },
+    "MulticomboParameters": {
+      "type": "object",
+      "required": [
+        "missing_policy",
+        "allele_swap_remap",
+        "block_size",
+        "write_mode",
+        "num_threads"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "missing_policy": {
+          "type": "string",
+          "enum": ["null-if-ambiguous", "default-if-any-missing"]
+        },
+        "allele_swap_remap": {
+          "type": "boolean",
+          "description": "False when --no-allele-swap-remap was passed: a row stored with REF and ALT swapped counted as absent."
+        },
+        "block_size": { "type": "integer", "minimum": 1 },
+        "write_mode": { "type": "string", "enum": ["error-if-exists", "overwrite"] },
+        "num_threads": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "MulticomboSummary": {
+      "type": "object",
+      "description": "Counts over every combo of the spec. Each skipped combo is counted under exactly one skip reason. Remap counts cover written combos only, and n_remapped counts combos, not terms. A combo is high-null when more than 10% of its samples are null. Name lists hold at most the first 100 names; the counts are exact.",
+      "required": [
+        "n_combos",
+        "n_written",
+        "n_skipped_absent",
+        "n_skipped_multiallelic_swap",
+        "n_remapped",
+        "n_terms_swapped",
+        "n_palindromic_swap",
+        "n_conditions_dropped",
+        "n_high_null",
+        "skipped_absent_names",
+        "remapped_names",
+        "high_null_names"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n_combos": { "type": "integer", "minimum": 0 },
+        "n_written": { "type": "integer", "minimum": 0 },
+        "n_skipped_absent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Combos skipped because a referenced variant, including one only a dropped condition names, is not in --input."
+        },
+        "n_skipped_multiallelic_swap": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Combos skipped because a variant is stored only with REF and ALT swapped at a site that also stores another id (a split multiallelic site), where mirrored calls would be wrong. With n_skipped_absent it sums to the summary line's skipped count."
+        },
+        "n_remapped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Written combos (not terms) with at least one variant matched with REF and ALT swapped. The summary line's remapped count."
+        },
+        "n_terms_swapped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Variants matched swapped, summed over written combos."
+        },
+        "n_palindromic_swap": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Of n_terms_swapped, the A/T or C/G SNVs, where a swap cannot be told from a strand flip."
+        },
+        "n_conditions_dropped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Shadowed conditions removed before evaluation, over every combo."
+        },
+        "n_high_null": { "type": "integer", "minimum": 0 },
+        "skipped_absent_names": { "type": "array", "items": { "type": "string" }, "maxItems": 100 },
+        "remapped_names": { "type": "array", "items": { "type": "string" }, "maxItems": 100 },
+        "high_null_names": { "type": "array", "items": { "type": "string" }, "maxItems": 100 }
+      }
+    },
+    "MulticomboAnalysisMetadata": {
+      "type": "object",
+      "required": ["inputs", "parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "inputs": { "$ref": "#/$defs/MulticomboInputs" },
+        "parameters": { "$ref": "#/$defs/MulticomboParameters" },
+        "summary": {
+          "$ref": "#/$defs/MulticomboSummary",
+          "description": "Absent when the run failed before every combo was evaluated. Present on a failed run whose every combo was skipped."
+        }
+      }
+    }
+  }
+}

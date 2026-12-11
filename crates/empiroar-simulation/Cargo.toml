@@ -1,0 +1,95 @@
+[package]
+name = "empiroar-simulation"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+# A prototype behind `empiroar-experimental`. *Generates* synthetic data from an
+# msprime/tskit tree sequence: a synthetic reference FASTA, a ROAR dataset aligned
+# against it, and a seeded missingness mask over the result.
+#
+# Reading the tree sequence is `empiroar-trees`, which is a stable format crate
+# outside the experimental boundary. The split is what lets `empiroar-convert` gain a
+# `--from trees` direction: convert may depend on `empiroar-trees`, but this crate
+# depends on convert, so a reader living here could only have been reached by closing
+# a cycle.
+#
+# Every dependency the phased plan needs is declared here up front, so the
+# parallel implementation tracks never have to touch this file and cannot
+# conflict with each other in it.
+[dependencies]
+empiroar-core = { path = "../empiroar-core" }
+# The tree-sequence reader: the plan, the decode, the source, and the fingerprinted
+# reference report this crate's two passes hand between themselves.
+empiroar-trees = { path = "../empiroar-trees" }
+# The ROAR write path this crate plugs into: `GenotypeBatchSource`,
+# `ParquetSerializingSource` and `write_chrom_partitions_with_mappings_with_storage`.
+# Reusing it is the point — the simulation side contributes a source, not a writer.
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+# `ReferenceAligningSource` / `wrap_with_minor_encoding` / `ReferenceGenome`. Alt-major
+# sites become `VariantOrientation::Swapped` by going through the real aligner rather
+# than by reimplementing an allele flip here.
+#
+# `features = ["trees"]` is what makes `trees_to_roar` a thin delegation to convert's
+# own `--from trees` ingest rather than a second implementation of it. It is also the
+# half of the feature gate that is easy to forget: convert leaves `trees` out of its
+# `default` so the CLI never compiles tskit, and this line is why the
+# `empiroar[simulation]` wheel still does.
+empiroar-convert = { path = "../empiroar-convert", features = ["trees"] }
+empiroar-storage = { path = "../empiroar-storage" }
+croaring = "2.2.0"
+# Missingness masks are seeded and reproducible, so the RNG is a first-class
+# dependency rather than a test-only one.
+rand = "0.8"
+rand_chacha = "0.3"
+rayon = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0.140"
+# A real dependency, not test-only: the reference workflow's first pass spools a
+# per-chromosome sequence to disk and the second pass consumes it, so the spool needs
+# a temp path whose Drop removes it on every exit path including a panic. This is the
+# same use `empiroar-vcf` puts it to.
+tempfile = "3.8"
+
+[features]
+# Forwarded rather than owned: the tree-sequence *authoring* code lives in
+# `empiroar-trees`, gated there for the same reason, and this crate re-exports the
+# module so its own tests and `tests/` targets keep one path to a fixture. Off by
+# default so a release build carries none of it. Integration tests get it through the
+# self dev-dependency below, which is the only way a `tests/` target can turn on a
+# feature of its own crate.
+fixtures = ["empiroar-trees/fixtures"]
+
+[[example]]
+name = "trees_ingest_scale"
+path = "examples/trees_ingest_scale.rs"
+
+[dev-dependencies]
+empiroar-simulation = { path = ".", features = ["fixtures"] }
+# `examples/trees_ingest_scale.rs` and the storage-budget test binary only, and
+# a dev-dependency for that reason: the example is its own composition root
+# (nothing above its `main` resolves settings for it), so it resolves the
+# selected `runtime.storage_workers` budget through the same public stages of
+# the pure settings crate the facade entry points use; the test shapes
+# `Sourced<u32>` budgets the way an entry point would — the same test-only
+# allowance 12b–12d recorded for the other migrated crates. Keeping it dev-only
+# means the domain crate itself never resolves process settings — that is an
+# entry-layer duty, not a simulation one.
+empiroar-settings = { path = "../empiroar-settings" }
+# `examples/trees_ingest_scale.rs` only, and a dev-dependency for that reason: the
+# example is the one place in this crate that parses argv, and the `empiroar[simulation]`
+# wheel has no CLI to justify carrying a parser. `empiroar-core` declares clap the same
+# way for `examples/sample_subset_simulation.rs`, so this is the workspace's existing
+# shape for a benchmark driver rather than a new dependency decision.
+clap = { version = "4.6.0", features = ["derive"] }
+# `tests/genotype_oracle.rs` only. It cross-checks a written ROAR dataset against a
+# second, independent decode of the same `.trees` file -- a bottom-up walk over
+# `Tree::parents` -- so it has to reach tskit directly rather than through
+# `empiroar-trees`, whose whole job is the top-down walk being checked. That is also
+# why the oracle stays with the ingest it drives instead of moving to the reader.
+tskit = "=0.16.3"

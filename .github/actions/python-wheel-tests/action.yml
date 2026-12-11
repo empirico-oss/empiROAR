@@ -1,0 +1,204 @@
+name: Python unit tests on installed wheels
+description: >-
+  Runs the Python unit tests (`pytest -m "not integration"`) from the source checkout
+  against the wheels CI built, installed into an isolated environment, instead of an
+  editable `just py-dev` build. Nothing native is compiled here. A pytest plugin fails
+  the run if any empiroar import resolved to the checkout rather than the wheels.
+
+inputs:
+  wheel_dir:
+    description: >-
+      Directory holding the complete wheel set to test (both native wheels and the
+      pure-Python ones), e.g. a downloaded wheels-x86-<profile>-profile artifact.
+    required: true
+  python_version_file:
+    description: Path to the Python version file.
+    required: false
+    default: .python-version
+  rust_toolchain:
+    description: >-
+      Rust toolchain for the few tests that compile a build script with rustc
+      (python/empiroar-e2e/tests/test_openblas_shim_build_script.py). Nothing from the
+      workspace is compiled.
+    required: false
+    default: "1.95"
+  java_version:
+    description: >-
+      JDK major version for the PySpark integration tests
+      (python/empiroar/tests/test_pyspark_integration.py), which start a local Spark
+      session in a JVM. Must be one the locked pyspark release supports.
+    required: false
+    default: "21"
+  coverage_artifact_retention_days:
+    description: Retention for the Python coverage HTML artifact.
+    required: false
+    default: "14"
+  pytest_marker:
+    description: >-
+      pytest `-m` expression selecting the tests to run. The default is the whole unit
+      suite, the same selection as `just py-test`. The platform jobs pass a platform
+      marker (`linux_aarch64`, `macos`, see the repository conftest.py) to run only
+      the tests specific to that platform on that platform's native wheels.
+    required: false
+    default: not integration
+  coverage:
+    description: >-
+      "true" measures coverage and uploads the `python-coverage-html` artifact. Set
+      "false" for a partial selection, whose coverage figure would be meaningless, and
+      so that a second run in the same workflow does not collide on the artifact name.
+      Only the exact string "true" enables it.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version-file: ${{ inputs.python_version_file }}
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+
+    # Stated rather than inherited from the runner image: an image is not a contract.
+    # cache: false disables setup-rust-toolchain's own embedded rust-cache (nothing here
+    # is worth caching). v2 defaults `build-warnings: deny`, which exports
+    # CARGO_BUILD_WARNINGS=deny for cargo's `build.warnings` config (cargo >= 1.97).
+    # Opt out so a toolchain bump cannot make warnings fatal.
+    # rustflags: "" keeps the action out of RUSTFLAGS altogether: rust-cache hashes
+    # CARGO*/RUST* env vars into its key, so an unintended RUSTFLAGS is a hard miss for
+    # any job that does cache.
+    - name: Setup Rust toolchain
+      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      with:
+        toolchain: ${{ inputs.rust_toolchain }}
+        components: ""
+        matcher: false
+        cache: false
+        rustflags: ""
+        build-warnings: "allow"
+
+    # test_pyspark_integration.py starts a local Spark session, which needs a JVM on PATH
+    # (or JAVA_HOME). Without one every test in that module errors with
+    # JAVA_GATEWAY_EXITED. This is the only CI job that reaches that module: the file
+    # carries no `integration` marker, so `-m "not integration"` here selects it and
+    # python-integration-tests (`-m integration`) does not. Stated rather than inherited
+    # from the runner image, whose default JDK is not a contract and sets the Spark
+    # runtime version by accident. 21 is within the Java 17/21/25 range documented for
+    # pyspark 4.2.1 (the version in uv.lock). When bumping pyspark in uv.lock, re-check
+    # this against https://spark.apache.org/docs/<version>/.
+    - name: Set up Java for PySpark tests
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: ${{ inputs.java_version }}
+
+    # Locked third-party dependencies (runtime and test groups) without building any
+    # workspace member; the same environment ../source-checks uses for Pyright.
+    - name: Install locked dependencies (no workspace builds)
+      shell: bash
+      run: uv sync --frozen --all-packages --all-groups --no-install-workspace
+
+    # --no-deps: every dependency is already locked in the environment above, and the
+    # wheels pin their siblings exactly, so `uv pip check` below proves they agree.
+    # empiroar-dev and empiroar-e2e are not distributed; they are pure Python and are
+    # installed (not editable) from the checkout because their own tests need them.
+    - name: Install the wheels under test
+      shell: bash
+      env:
+        WHEEL_DIR: ${{ inputs.wheel_dir }}
+      run: |
+        set -euo pipefail
+        shopt -s nullglob
+        wheels=("$WHEEL_DIR"/*.whl)
+        if (( ${#wheels[@]} == 0 )); then
+          echo "::error::no wheels found in $WHEEL_DIR"
+          exit 1
+        fi
+        uv pip install --no-deps "${wheels[@]}" ./python/empiroar-dev ./python/empiroar-e2e
+        uv pip check
+        uv pip list | grep -i '^empiroar'
+
+    # Layout check on the artifacts that ship, not on locally rebuilt dev wheels.
+    - name: Verify the wheels honour the PEP 420 namespace layout
+      shell: bash
+      env:
+        WHEEL_DIR: ${{ inputs.wheel_dir }}
+      run: uv run --frozen --no-sync python -m empiroar.dev.verify_wheel_layout "$WHEEL_DIR"/*.whl
+
+    # uv run puts the environment's bin/ on PATH, so the subprocess tests invoke the
+    # wheel-installed `empiroar` console script.
+    #
+    # Placeholder AWS credentials: the S3 unit tests build boto3-backed stores and
+    # fail on `session.get_credentials() is None`. They make no AWS calls, and a
+    # unit-test job should not need cloud access.
+    #
+    # Coverage is measured by module name, so it follows the installed packages; the
+    # report's paths point into site-packages rather than python/*/.
+    - name: Run Python unit tests against the installed wheels
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.workspace }}/.github/scripts
+        EMPIROAR_CHECKOUT_ROOT: ${{ github.workspace }}
+        AWS_ACCESS_KEY_ID: placeholder
+        AWS_SECRET_ACCESS_KEY: placeholder
+        AWS_DEFAULT_REGION: us-east-1
+        AWS_EC2_METADATA_DISABLED: "true"
+        PYTEST_MARKER: ${{ inputs.pytest_marker }}
+        MEASURE_COVERAGE: ${{ inputs.coverage }}
+      run: |
+        set -euo pipefail
+        # By default the same marker selection as `just py-test`;
+        # python-integration-tests runs the rest.
+        coverage_args=()
+        if [ "$MEASURE_COVERAGE" = "true" ]; then
+          coverage_args=(
+            --cov=empiroar.core
+            --cov=empiroar.results
+            --cov=empiroar.utils
+            --cov=empiroar.testkit
+            --cov=empiroar.dev
+            --cov=empiroar.e2e
+            --cov-report=term-missing
+            --cov-report=html:"${GITHUB_WORKSPACE}/python-coverage-html"
+            --cov-report=json:"${GITHUB_WORKSPACE}/python-coverage-summary.json"
+          )
+        fi
+        # "${arr[@]}" of an empty array is an unbound variable under `set -u` on
+        # bash < 4.4 (macOS ships 3.2), hence the ${arr[@]+...} form.
+        uv run --frozen --no-sync pytest -p pytest_installed_wheels -m "$PYTEST_MARKER" \
+          ${coverage_args[@]+"${coverage_args[@]}"}
+
+    - name: Add Python coverage summary to workflow run
+      if: always() && inputs.coverage == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        SUMMARY_JSON="${GITHUB_WORKSPACE}/python-coverage-summary.json"
+        if [[ ! -f "${SUMMARY_JSON}" ]]; then
+          exit 0
+        fi
+        jq -e '.totals.percent_covered != null' "${SUMMARY_JSON}" >/dev/null
+        TOTAL_LINE=$(jq -r '.totals | "TOTAL \(.percent_covered)% (\(.covered_lines)/\(.num_statements) lines)"' "${SUMMARY_JSON}")
+        {
+          echo "## Python coverage"
+          echo ""
+          echo "Download the **python-coverage-html** artifact and open \`index.html\` for the browsable report."
+          echo ""
+          echo '```text'
+          echo "${TOTAL_LINE}"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload Python coverage (HTML)
+      if: always() && inputs.coverage == 'true'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: python-coverage-html
+        path: python-coverage-html
+        if-no-files-found: ignore
+        retention-days: ${{ inputs.coverage_artifact_retention_days }}

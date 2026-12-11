@@ -1,0 +1,215 @@
+[package]
+name = "empiroar"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+exclude = ["examples/*"]
+publish = false
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+large_enum_variant = "allow"
+lines_filter_map_ok = "allow"
+
+[dependencies]
+empiroar-convert = { path = "../empiroar-convert", optional = true }
+empiroar-core = { path = "../empiroar-core" }
+# `default-features = false` is load-bearing: the experimental crate defaults to
+# every prototype so `cargo test --workspace` compiles its re-exports, and this is
+# what stops that default from reaching a consumer of the facade. The prototypes
+# this facade offers are named one at a time in `[features]` below.
+empiroar-experimental = { path = "../empiroar-experimental", optional = true, default-features = false }
+empiroar-genetic-utils = { path = "../empiroar-genetic-utils", optional = true }
+empiroar-genotype-io = { path = "../empiroar-genotype-io" }
+empiroar-gwas = { path = "../empiroar-gwas", optional = true }
+empiroar-identity = { path = "../empiroar-identity" }
+empiroar-ld = { path = "../empiroar-ld", optional = true }
+empiroar-pheno-analysis = { path = "../empiroar-pheno-analysis", optional = true }
+empiroar-runtime = { path = "../empiroar-runtime" }
+# Low-level pure settings parsing/resolution (shared-process-settings plan).
+# The facade owns the entry-point composition — capture, selection, inspection —
+# while this crate stays free of process-global state; see `cli/settings.rs`.
+empiroar-settings = { path = "../empiroar-settings" }
+# Stable and deliberately *outside* the experimental boundary (`empiroar-ld` is
+# intended to consume it), but only the MR CLI needs it so far — hence optional and
+# enabled by `causal-inference`. It is also a dev-dependency below, which is not
+# redundant: the GWAS-column guard test must run in the default build, where this
+# feature is off.
+empiroar-sumstats = { path = "../empiroar-sumstats", optional = true }
+empiroar-storage = { path = "../empiroar-storage" }
+empiroar-variant-ops = { path = "../empiroar-variant-ops", optional = true }
+empiroar-wgr = { path = "../empiroar-wgr", optional = true }
+rand = "0.8"
+rayon = "1.5"
+croaring = "2.2.0"
+num_cpus = "1.13"
+arrow = "59.0.0"
+parquet = { version = "59.0.0", features = ["object_store"] }
+serde_json = "1.0.140"
+log = "0.4"
+
+opentelemetry = { version = "0.32", optional = true }
+tracing = { version = "0.1", optional = true }
+tracing-opentelemetry = { version = "0.33", optional = true }
+clap = { version = "4.6.0", features = ["derive", "string"] }
+
+[dev-dependencies]
+rand = "0.8"
+tempfile = "3.8"
+empiroar-run-metadata-conformance = { path = "../empiroar-run-metadata-conformance" }
+jsonschema = "0.29"
+# Re-added after 09c241ba pruned it: the HEAD-side remote-budget test
+# (`tests/gwas_input_remote_budget.rs`) builds its phenotype fixture with a
+# polars `df!` frame. Workspace-level feature set, so it resolves to no new
+# build graph.
+polars = { workspace = true }
+
+[dev-dependencies.empiroar-ld]
+path = "../empiroar-ld"
+
+# For the GWAS-column guard test. `empiroar-sumstats` cannot depend on
+# `empiroar-gwas` (it sits below the domain layer), so the test that pins its
+# column constants against the real GWAS schema lives here — the lowest point in
+# the graph where both crates are visible.
+[dev-dependencies.empiroar-sumstats]
+path = "../empiroar-sumstats"
+
+# NOTE: no self dev-dependency here, deliberately.
+#
+# `causal-inference` is not a default feature (the experimental boundary), so the
+# `#[cfg(feature = "causal-inference")]` tests -- the MR arg mapping in
+# `cli_config_tests.rs` and all of `tests/experimental_mr_cli.rs` -- only compile when
+# something enables it. `cargo test --workspace` does, via feature unification with
+# `empiroar-cli`, whose *default* set includes `experimental`; run per-crate with
+# `cargo test -p empiroar --features causal-inference` to get them (153 tests vs 141).
+#
+# A `[dev-dependencies.empiroar] path = "."` entry makes the per-crate command work
+# unqualified, and was tried. Do not reintroduce it: it adds no feature coverage --
+# the resolved feature set is byte-identical with and without, because unification
+# already enables `causal-inference` -- while making `empiroar` a dependency of
+# itself in the workspace graph, and CI's `Rust Test` went from ~7 minutes to over
+# two hours with no test failing. The isolated-run convenience is not worth that.
+
+
+[features]
+# `experimental` is deliberately absent: a library consumer of this facade should
+# compile no prototype analysis unless it asks for one. `empiroar-cli` re-exports
+# the same feature name with the same meaning but ships it in its own default set —
+# see the note there, and `empiroar-experimental`'s crate docs for why the boundary
+# is drawn at the library rather than the binary.
+default = [
+    "gwas",
+    "wgr",
+    "convert",
+    "variant-qc",
+    "sample-qc",
+    "variant-filter",
+    "ld",
+    "pca",
+    "pheno-analysis",
+]
+# Internal marker, not for direct use: every per-prototype feature enables it, so
+# it is what `lib.rs` gates its `pub use` on. Keeping the gate off both `experimental`
+# and any single prototype means adding a prototype never touches that `cfg`, and no
+# feature combination can compile the dependency while omitting the re-export.
+_experimental-boundary = ["dep:empiroar-experimental"]
+# Every prototype currently behind the experimental boundary. Widens as prototypes
+# are added, which is the intended reading of "give me the prototypes" — name the
+# per-prototype feature instead when that matters.
+experimental = ["burden", "causal-inference", "finemap", "gwas-filter", "hail-filter", "multicombo", "sample"]
+burden = ["_experimental-boundary", "empiroar-experimental/burden"]
+sample = ["_experimental-boundary", "empiroar-experimental/sample"]
+causal-inference = [
+    "_experimental-boundary",
+    "empiroar-experimental/causal-inference",
+    "dep:empiroar-sumstats",
+]
+# Tree-sequence to ROAR conversion. Deliberately **not** listed on the
+# `experimental` umbrella above, which is the one deviation from the recipe in
+# `empiroar-experimental`'s crate docs, and is a build-cost decision rather than a
+# design one: `empiroar-cli` ships `experimental` in its *default* set, so an
+# umbrella entry would compile `tskit` — eight vendored C translation units plus a
+# bindgen run needing libclang on the build host — into every release binary,
+# container image and wheel. Nothing would use it: the prototype is reached through
+# `pyo3-empiroar-simulation`, its own extension module in its own wheel, not through
+# `empiroar-cli`. Name this feature explicitly to get it. Fold it into the umbrella
+# when the prototype grows a CLI subcommand on the shipped binary, and not before.
+gwas-filter = ["_experimental-boundary", "empiroar-experimental/gwas-filter"]
+# Hail Table filter. The engine lives in `empiroar-hail-filter` and is reached
+# only through `empiroar_experimental::hail_filter`.
+hail-filter = ["_experimental-boundary", "empiroar-experimental/hail-filter"]
+# Summary-statistics fine-mapping (SuSiEx port). The engine lives in `empiroar-finemap`.
+finemap = ["_experimental-boundary", "empiroar-experimental/finemap"]
+# Multi-variant composite genotypes. The engine lives in `empiroar-multicombo`.
+multicombo = ["_experimental-boundary", "empiroar-experimental/multicombo"]
+simulation = ["_experimental-boundary", "empiroar-experimental/simulation"]
+# Internal link fact consumed by `blas.rs`: every feature below whose Linux
+# x86_64 dependency graph includes sequential MKL enables it. A minimal
+# convert/variant build deliberately leaves it off, so no MKL extern is emitted.
+_mkl-linked = []
+gwas = ["dep:empiroar-gwas", "dep:empiroar-variant-ops", "_mkl-linked"]
+# Test-only GWAS hooks driven through the environment; see empiroar-gwas.
+gwas-test-hooks = ["gwas", "empiroar-gwas/test-hooks"]
+pca = ["dep:empiroar-genetic-utils", "_mkl-linked"]
+wgr = ["dep:empiroar-wgr", "dep:empiroar-variant-ops", "_mkl-linked"]
+convert = ["dep:empiroar-convert"]
+# `convert --from trees`. Off by default, and deliberately not in `convert`: the
+# tree-sequence reader pulls `tskit`, whose build vendors eight C translation units
+# and runs bindgen against libclang, and no release artifact needs it. Named here
+# rather than left to `--features empiroar-convert/trees` because cargo only accepts
+# `dep/feature` syntax for a package's *direct* dependencies, and `empiroar-convert`
+# is two edges below `empiroar-cli` — without this line the gate has no switch a
+# binary build can reach, and `--from trees` refuses on every buildable CLI.
+convert-trees = ["convert", "empiroar-convert/trees"]
+variant-qc = ["dep:empiroar-variant-ops"]
+sample-qc = ["dep:empiroar-variant-ops"]
+variant-filter = ["dep:empiroar-variant-ops"]
+mkl = []
+ld = ["dep:empiroar-ld"]
+pheno-analysis = ["dep:empiroar-pheno-analysis", "_mkl-linked"]
+qc-debug-timing = ["variant-qc", "empiroar-variant-ops/qc-debug-timing"]
+pheno-assoc-profiling = [
+    "pheno-analysis",
+    "empiroar-pheno-analysis/pheno-assoc-profiling",
+]
+# Read-path I/O counters, owned by `empiroar-storage` and recorded by it and by
+# `empiroar-genotype-io`; see `empiroar_storage::s3_io_profiling`. Forwarded so a
+# profiling binary can be built from the facade, which is how the conditional-GWAS
+# baseline is measured. Both are named rather than relying on `empiroar-genotype-io`
+# forwarding, so enabling this on the facade still counts LISTs when a build
+# excludes the genotype reader.
+s3-io-profiling = [
+    "empiroar-storage/s3-io-profiling",
+    "empiroar-genotype-io/s3-io-profiling",
+]
+otel = [
+    "empiroar-genotype-io/otel",
+    "empiroar-convert/otel",
+    "gwas",
+    "wgr",
+    "variant-qc",
+    "empiroar-gwas/otel",
+    "empiroar-runtime/otel",
+    "empiroar-variant-ops/otel",
+    "empiroar-wgr/otel",
+    "pca",
+    "empiroar-genetic-utils/otel",
+    # Forwarded with `?` so telemetry does **not** drag a prototype in: it applies
+    # only when something else already enabled `causal-inference`. Before the
+    # experimental boundary this line read `"causal-inference",
+    # "empiroar-causal-inference/otel"`, which was harmless while the crate was a
+    # default feature and is not now — `--features otel` alone would compile the
+    # prototype for every library consumer. The causal crate still needs its own
+    # `otel` when it *is* compiled, because `runner` calls `span_block!`.
+    "empiroar-experimental?/otel",
+    "dep:opentelemetry",
+    "dep:tracing-opentelemetry",
+    # `span_block!` expands `::tracing::Span` at its call sites in this crate
+    # (`cli.rs`), so the optional facade `tracing` dependency must come with it.
+    "dep:tracing",
+]

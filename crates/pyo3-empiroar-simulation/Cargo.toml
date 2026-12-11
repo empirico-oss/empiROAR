@@ -1,0 +1,47 @@
+[package]
+name = "pyo3-empiroar-simulation"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+
+[lib]
+name = "_simulation"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Reached through the boundary crate rather than by depending on
+# `empiroar-simulation` directly: the rule in `crates/AGENTS.md` is that nothing
+# outside the boundary may depend on a crate *inside* it, and this door is the
+# sanctioned way through. Not via the `empiroar` facade, which the stable bindings
+# use, because the facade does not compile with `default-features = false` (its
+# `cli::args` assumes `convert`), so routing through it would compile gwas, wgr, ld
+# and MKL into a wheel whose only entry points are three tree-sequence operations.
+empiroar-experimental = { path = "../empiroar-experimental", default-features = false, features = [
+    "simulation",
+] }
+# The settings resolver's pure stages, so this composition root resolves the
+# selected `runtime.storage_workers` budget exactly the way the facade entry
+# points do — same selection, same loading, same layered resolution, no second
+# implementation of any tier to drift. A direct dependency rather than reaching
+# through `empiroar-storage`'s re-exports because the resolution inputs
+# (`EnvMap`, `SelectedDocument`, `ResolveInputs`) live here, not there.
+empiroar-settings = { path = "../empiroar-settings" }
+empiroar-storage = { path = "../empiroar-storage" }
+# `extension-module` is enabled by maturin (`[tool.maturin] features`); omitting it
+# here allows `cargo test` to link libpython and run unit tests with an embedded
+# interpreter, matching `pyo3-empiroar`.
+pyo3 = { version = "0.29", features = ["abi3-py311"] }
+serde = "1.0"
+serde_json = "1.0.140"
+
+[dev-dependencies]
+# The composition-root resolution tests only: the one test that pins the
+# explicit tier beating a selected settings file writes that file to a temp
+# directory, exactly the way the facade's mapping suites fixture their YAML
+# documents.
+tempfile = "3.8"

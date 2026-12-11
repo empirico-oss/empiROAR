@@ -1,0 +1,18 @@
+[package]
+name = "empiroar-run-metadata-conformance"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+edition = "2021"
+publish = false
+description = "Test-only: run-metadata schema validation and golden sidecar fixtures"
+
+[dependencies]
+empiroar-runtime = { path = "../empiroar-runtime" }
+empiroar-storage = { path = "../empiroar-storage" }
+jsonschema = "0.29"
+serde = "1.0"
+serde_json = "1.0.140"

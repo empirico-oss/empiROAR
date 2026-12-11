@@ -1,0 +1,40 @@
+# Importer config: reads exported OTLP JSON files and sends to Tempo and Prometheus.
+# Use this to simulate "later" ingestion (e.g. after a Batch job exported to storage).
+#
+# Metrics use prometheusremotewrite (not scrape) so original timestamps from the
+# OTLP JSON files are preserved. Prometheus must have --web.enable-remote-write-receiver
+# and --storage.tsdb.out-of-order-time-window for historical backfill.
+receivers:
+  otlpjsonfile:
+    include:
+      - /input/traces.jsonl
+  otlpjsonfile/metrics:
+    include:
+      - /input/metrics.jsonl
+
+exporters:
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+  prometheusremotewrite:
+    endpoint: http://prometheus:9090/api/v1/write
+    tls:
+      insecure: true
+    namespace: empiroar
+    resource_to_telemetry_conversion:
+      enabled: true
+
+processors:
+  batch: {}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlpjsonfile]
+      processors: [batch]
+      exporters: [otlp/tempo]
+    metrics:
+      receivers: [otlpjsonfile/metrics]
+      processors: [batch]
+      exporters: [prometheusremotewrite]

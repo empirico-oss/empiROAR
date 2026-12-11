@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://empiroar.io/schemas/finemap_susiex_run_metadata.schema.json",
+  "title": "SuSiEx fine-mapping run metadata",
+  "description": "Sidecar for empiroar experimental finemap-susiex. Written as JSONL to {output}/metadata/finemap_susiex_run__{run_id}.jsonl. The command fine-maps regions of one phenotype across sample sets with a port of SuSiEx (MIT, Yuan et al. 2024).",
+  "$ref": "run_metadata_envelope.schema.json",
+  "properties": {
+    "analysis_type": { "const": "finemap_susiex" },
+    "analysis_specific": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "gwas_output",
+        "phenotype",
+        "genetic_data",
+        "sample_sets",
+        "zscore_source",
+        "sample_size",
+        "maf",
+        "low_case_emac",
+        "n_sig",
+        "mult_step",
+        "level",
+        "min_purity",
+        "pval_thresh",
+        "max_iter",
+        "tol",
+        "max_region_variants",
+        "n_regions",
+        "n_regions_converged",
+        "n_credible_sets",
+        "regions",
+        "table_rows"
+      ],
+      "properties": {
+        "run_id": { "type": "string" },
+        "gwas_output": { "type": "string" },
+        "phenotype": { "type": "string" },
+        "genetic_data": { "type": "string" },
+        "sample_sets": { "type": "array", "items": { "type": "string" } },
+        "zscore_source": { "enum": ["beta-se", "signed-p"] },
+        "sample_size": { "enum": ["max", "effective"] },
+        "maf": { "type": "number", "minimum": 0, "exclusiveMaximum": 0.5 },
+        "low_case_emac": { "type": "number", "minimum": 0 },
+        "n_sig": { "type": "integer", "minimum": 1 },
+        "mult_step": { "type": "boolean" },
+        "level": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "min_purity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pval_thresh": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "max_iter": { "type": "integer", "minimum": 1 },
+        "tol": { "type": "number", "exclusiveMinimum": 0 },
+        "max_region_variants": { "type": "integer", "minimum": 1 },
+        "n_regions": { "type": "integer", "minimum": 0 },
+        "n_regions_converged": { "type": "integer", "minimum": 0 },
+        "n_credible_sets": { "type": "integer", "minimum": 0 },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "region_id",
+              "status",
+              "error",
+              "n_variants",
+              "n_sig",
+              "iterations",
+              "n_credible_sets",
+              "elbo",
+              "ancestries"
+            ],
+            "properties": {
+              "region_id": { "type": "string" },
+              "status": {
+                "enum": ["converged", "diverged", "max_iter_reached", "error"],
+                "description": "Only a converged region writes credible sets; the reference reports FAIL otherwise. error means the region could not be assembled (for example no variant with LD and summary statistics)."
+              },
+              "error": { "type": ["string", "null"] },
+              "n_variants": { "type": "integer", "minimum": 0 },
+              "n_sig": {
+                "type": ["integer", "null"],
+                "minimum": 0,
+                "description": "Single effects L of the final fit; with mult_step this is where the schedule stopped."
+              },
+              "iterations": { "type": ["integer", "null"], "minimum": 0 },
+              "n_credible_sets": { "type": "integer", "minimum": 0 },
+              "elbo": { "type": ["number", "null"] },
+              "ancestries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sample_set_id",
+                    "n_gwas",
+                    "n_sumstat_rows",
+                    "n_panel",
+                    "n_maf_filtered",
+                    "n_present",
+                    "tau_sq",
+                    "sigma_sq",
+                    "n_low_case_emac"
+                  ],
+                  "properties": {
+                    "sample_set_id": { "type": "string" },
+                    "n_gwas": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "The single sample size N used for beta_std = z / sqrt(N)."
+                    },
+                    "n_sumstat_rows": { "type": "integer", "minimum": 0 },
+                    "n_panel": { "type": "integer", "minimum": 0 },
+                    "n_maf_filtered": { "type": "integer", "minimum": 0 },
+                    "n_present": { "type": "integer", "minimum": 0 },
+                    "tau_sq": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Fixed prior effect variance: the largest squared standardized effect in the region."
+                    },
+                    "sigma_sq": { "type": ["number", "null"] },
+                    "n_low_case_emac": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Binary traits: present variants whose case EMAC (estimated case minor-allele count, 2 * n_cases * MAF) is below low_case_emac."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "table_rows": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

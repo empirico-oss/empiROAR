@@ -1,0 +1,22 @@
+{
+  "_comment": "OPT-IN SAMPLE ONLY — never installed as an active default. These recipe names came from one specific project (a `just`-driven Python repo) and are not universally correct. Copy to <repo-root>/.opencode/check-recipes.json and edit for YOUR repository's real commands. See docs/check.md for every field.",
+  "version": 1,
+  "recipes": {
+    "tests": {
+      "executable": "just",
+      "args": ["py-test"],
+      "cwd": ".",
+      "timeoutMs": 120000,
+      "parser": "pytest",
+      "allowTargets": true,
+      "filterFlag": "-k"
+    },
+    "typecheck": {
+      "executable": "just",
+      "args": ["py-pyright"],
+      "cwd": ".",
+      "timeoutMs": 120000,
+      "parser": "process"
+    }
+  }
+}

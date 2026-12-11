@@ -1,0 +1,4 @@
+# Benchmark artifacts are environment-dependent; do not commit.
+*
+!.gitkeep
+!.gitignore

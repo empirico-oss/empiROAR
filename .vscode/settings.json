@@ -1,0 +1,5 @@
+{
+  "rust-analyzer.cargo.extraEnv": {
+    "PYO3_NO_PYTHON": "1"
+  }
+}
