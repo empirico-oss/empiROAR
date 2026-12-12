@@ -41,15 +41,21 @@ empiROAR is in active development, working toward a stable 1.0 release in 2027. 
 ## Install
 
 ```bash
+# Python 3.11+
 pip install empiroar
 ```
-
-The package installs both the `empiroar` command and the Python API, on Python 3.11 or later. Extras add DataFrame conversion and plotting: `empiroar[pandas]`, `empiroar[polars]`, `empiroar[pyspark]` and `empiroar[viz]`.
+The package installs both the `empiroar` CLI and the Python API. Extras add DataFrame conversion and plotting: `empiroar[pandas]`, `empiroar[polars]`, `empiroar[pyspark]` and `empiroar[viz]`.
 
 Wheels are published for Linux x86-64, Linux ARM64 and Apple Silicon Macs. See [Where it runs](#where-it-runs) for the exact requirements.
 
+### Docker
+```bash
+docker run --rm empirico/empiroar:latest --help
+```
+
+For more information on installation options, see the following:
 - [Installation guide](docs/getting-started/standard-install.md)
-- [Docker](docs/getting-started/docker.md): `docker pull empirico/empiroar:latest`
+- [Docker](docs/getting-started/docker.md)
 - [Installing from source](docs/getting-started/installing-from-source.md)
 
 ## Quick start
@@ -131,7 +137,7 @@ Each routine step has a matching command. Each command works on its own, on one 
 
 ## What is in the toolkit
 
-Every tool is a CLI command and a Python config. The [commands overview](docs/user-guide/commands.md) lists them all, and `empiroar <command> --help` prints the options.
+Every tool exposes a CLI command and a corresponding python interface. The [commands overview](docs/user-guide/commands.md) lists them all, and `empiroar <command> --help` prints the options.
 
 | Area | Commands | What they do |
 | --- | --- | --- |
@@ -139,6 +145,7 @@ Every tool is a CLI command and a Python config. The [commands overview](docs/us
 | Relatedness and structure | [`king`](docs/user-guide/king.md), [`grm`](docs/user-guide/grm.md), [`pca`, `pca-project`](docs/user-guide/pca.md) | KING-robust kinship; sparse or dense relationship matrices in SAIGE and GCTA formats; principal components, loadings and projection of new samples |
 | Association | [`wgr`](docs/user-guide/wgr.md), [`gwas`](docs/user-guide/gwas.md), [`gwas-conditional`](docs/user-guide/gwas-conditional.md), [`pheno-assoc`](docs/user-guide/pheno-assoc.md) | REGENIE-style ridge regression with leave-one-chromosome-out predictions; linear regression for quantitative traits and score tests with Firth, saddlepoint or Fisher's exact correction for binary traits; conditional analysis; phenotype-to-phenotype associations |
 | Post-association | [`meta`](docs/user-guide/meta.md), [`ld`, `ld-prune`, `ld-clump`](docs/user-guide/ld.md) | Fixed-effect and DerSimonian–Laird random-effects meta-analysis; windowed r², pruning and clumping |
+| Managed distributed analyses | [`empiroar-workflows`](docs/user-guide/python-api/empiroar-workflows/quickstart.md) | Tools for managing large-scale cloud-native analyses that require distributed compute |
 | Experimental | `mr`, `finemap-susiex`, `gwas-filter`, `hail-filter`, `multicombo` ([overview](docs/user-guide/commands.md#experimental-tools)) | Run as `empiroar experimental <tool>`. These may change or be removed in any release, and have no tool guide |
 
 Results are written as Parquet. The [Python API guide](docs/user-guide/python-api/core.md) covers running tools and reading results and run metadata.

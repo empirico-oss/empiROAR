@@ -10,7 +10,6 @@ Version-specific images are tagged accordingly for each release (e.g. `v0.3.0`).
 - **Docker Hub**: `empirico/empiroar`
 
 ```bash
-docker pull empirico/empiroar:latest
 docker run --rm empirico/empiroar:latest --help
 ```
 
@@ -30,12 +29,3 @@ docker run --rm -v /data:/data empirico/empiroar:latest gwas \
 ## Building locally
 
 See the docs on [building from source](installing-from-source.md#building-the-docker-image)
-
-Run this command from the repository root to build a release image with the
-same x86-64-v3 CPU target as the published image:
-
-```bash
-just docker-build
-```
-
-`--build-arg RUSTFLAGS="..."` can be used to change the compiler flags.
