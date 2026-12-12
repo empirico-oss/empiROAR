@@ -3,42 +3,35 @@
   <img src="assets/logo-hero-dark.svg#only-dark" alt="empiROAR" width="260">
 </h1>
 
-A high-performance streaming GWAS and variant analysis toolkit written in Rust.
+**Genetic studies at any scale, from one trait to a whole biobank**
+
+empiROAR is an open-source toolkit, developed at [Empirico](https://empiri.co/), for genotype QC, LD, PCA, whole-genome regression, GWAS and meta-analysis. Run a single-phenotype GWAS or thousands of phenotypes across multiple ancestries — all with the same two lines of code.
+
+It runs on a laptop, on a cloud VM, or in a Jupyter notebook on the All of Us Researcher Workbench, and can read your genotype files straight from cloud storage.
 
 ## Overview
 
-**empiROAR** provides highly efficient **genome-wide association (GWAS) testing operations** with optional support for leave-one-chromosome-out (LOCO) offsets generated through **whole-genome regression (WGR)**. The toolkit includes additional highly-optimized features that support the wider analysis workflow, including operations for tasks such as:
+The [quickstart](https://empiroar.io/quickstart) shows how to convert genotypes and run a genome-wide association study (GWAS). To account for relatedness and population structure, you can add a [whole-genome regression (WGR) step](user-guide/wgr.md). It generates leave-one-chromosome-out (LOCO) predictions for each trait. Pass the output directory to [`gwas`](user-guide/gwas.md#use-loco-offsets-from-wgr) with `--loco-root`.
 
-- genotype format conversion
-- quality control
-- PCA
-- meta-analysis
-- linkage disequilibrium (LD)
-- conditional association analysis
+The same dataset supports [sample QC](user-guide/sample-qc.md), [variant QC](user-guide/variant-qc.md), [linkage disequilibrium (LD) analysis](user-guide/ld.md), [principal component analysis (PCA)](user-guide/pca.md) and [conditional association analysis](user-guide/gwas-conditional.md).
 
-### ROAR Format
+### ROAR format
 
-The toolkit introduces a new genotype data format, referred to as **ROAR** (based on [roaring bitmaps](https://roaringbitmap.org/)), which acts as the foundation for **highly compute and storage-efficient multi-ancestry, biobank-scale analyses**.
+[ROAR](user-guide/formats.md#genetic-data-roar-format) stores hard calls in Parquet files partitioned by chromosome. For each variant, three [Roaring bitmaps](https://roaringbitmap.org/) record the sample indices of heterozygotes, homozygotes for the encoded allele and samples with missing calls.
 
 ### Interface
 
-**empiROAR** provides a CLI interface for running its core operations in classic bioinformatics pipelines. It also offers a Python API for embedding operations in Jupyter Notebooks and applications, which also offers additional orchestration and analytics capabilities.
+Use the [command-line tools](user-guide/commands.md) in shell scripts and bioinformatics pipelines. The [Python API](user-guide/python-api/index.md) lets you configure analyses, run them and read the results in a notebook or application. Both interfaces use the same Rust engine.
 
-### Development status
+## Key features
 
-The project is in active development, working toward a stable v1.0 release in 2027. Its core features have been extensively validated and utilized internally for multiple biobank-scale analyses.
+- **Format conversion.** [`convert`](user-guide/convert.md) reads and writes PLINK BED, PGEN, BGEN, VCF and BCF. It can also import [msprime/tskit tree sequences](user-guide/formats.md#tree-sequences-msprimetskit).
+- **Parallel streaming.** GWAS processes genotype blocks in parallel, so the full dataset can exceed available memory. You can stream blocks directly from [Amazon S3 or Google Cloud Storage](user-guide/cloud-storage.md).
+- **CPU optimizations.** empiROAR uses SIMD instructions for bitmap operations. The Linux x86-64 wheels use Intel MKL for linear algebra.
+- **Multiple ancestry groups.** Use `--sample-set` to analyze groups separately in one pass over the genotypes. You can [meta-analyze](user-guide/meta.md) the group results in the same run.
+- **Workflow orchestration.** [`empiroar-workflows`](user-guide/python-api/empiroar-workflows/quickstart.md) runs analyses locally or distributes them across Google Cloud Batch jobs. See the [All of Us walkthrough](https://empiroar.io/all-of-us) for a Workbench example.
 
-## Key Features
-
-- **ROAR Format**: Custom genotype storage using Roaring bitmaps for improved memory efficiency compared to traditional array representations
-- **Format interoperability**: Easily convert industry-standard genotype data formats to and from ROAR for integrating with existing datasets, with support for PLINK, VCF/BCF, BGEN, PGEN, and [msprime/tskit tree sequences](user-guide/formats.md#tree-sequences-msprimetskit)
-- **Chip-level Optimizations**: Automatically utilizes low-level chipset features to maximize compute efficiency, with support for SIMD and Intel MKL to enable cache-friendly vectorized operations and accelerated linear algebra computations (Intel MKL on x86-64)
-- **Parallel Streaming**: Streaming-first architecture and automatic parallelization for efficient operation on larger-than-memory datasets common in modern biobanks
-- **First-class cloud storage support**: Optimized for datasets stored on [cloud storage](user-guide/cloud-storage.md), a requirement for modern biobank-scale analyses
-- **Multi-Ancestry**: Keep multiple ancestries together in one compact ROAR dataset and analyze multiple sample sets in one run, reducing redundant data access and computation
-- **Cloud job orchestration**: Run locally or split analyses into parallel Google Cloud Batch jobs with [empiroar-workflows](https://github.com/empirico-oss/empiroar/tree/main/python/empiroar-workflows#run-with-google-cloud-batch)
-
-## Quick Start
+## Quick start
 
 For a complete workflow, follow the [end-to-end Python example](user-guide/end-to-end-example.md), with local and Google Cloud Batch versions.
 
@@ -49,19 +42,21 @@ For a complete workflow, follow the [end-to-end Python example](user-guide/end-t
 
 ### Install
 
+Install the command-line tools and Python API with pip or uv.
+
 ```shell
-uv pip install empiroar
-# OR
 pip install empiroar
+# or
+uv pip install empiroar
 ```
-The python package installs the underlying Rust CLI as well as the python API. 
 
-For more information on supported platforms and optional dependencies, see the [installation guide](./getting-started/standard-install.md). To install from source, see the [this guide](./getting-started/installing-from-source.md).
+See the [installation guide](getting-started/standard-install.md) for supported platforms and optional dependencies. The Python example below uses `empiroar-workflows`. Install it with `pip install "empiroar[workflows]"`.
 
-### Basic GWAS Pipeline
+### Basic GWAS pipeline
 
-The example below follows three steps: 
-[convert](user-guide/convert.md) → [WGR](user-guide/wgr.md) → [GWAS](user-guide/gwas.md).
+This example uses three steps to run a GWAS with LOCO correction.
+
+[Convert genotypes](user-guide/convert.md) → [Fit the WGR model](user-guide/wgr.md) → [Run GWAS](user-guide/gwas.md)
 
 === "CLI"
 
@@ -136,8 +131,7 @@ The example below follows three steps:
         )
     )
     ```
-## Learn more
-- [Installation](getting-started/standard-install.md) for detailed installation instructions
-- [Commands Overview](user-guide/commands.md) for all available commands.
-- [Python API](user-guide/python-api/index.md) for an overview of the Python packages and how to get started.
-- [Input formats](user-guide/formats.md) to understand what formats are interoperable with empiroar.
+
+## Development status
+
+empiROAR is in active development, working toward a stable 1.0 release in 2027. Its core features have been validated and used internally for several biobank-scale analyses.
