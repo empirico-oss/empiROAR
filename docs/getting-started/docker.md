@@ -31,11 +31,7 @@ docker run --rm -v /data:/data empirico/empiroar:latest gwas \
 
 See the docs on [building from source](installing-from-source.md#building-the-docker-image)
 
-Run this command from the repository root to build a release image with the
-same x86-64-v3 CPU target as the published image:
-
-```bash
-just docker-build
-```
-
-`--build-arg RUSTFLAGS="..."` can be used to change the compiler flags.
+## Learn more
+- [Commands Overview](../user-guide/commands.md) for all available commands.
+- [Python API](../user-guide/python-api/index.md)
+- [Input formats](../user-guide/formats.md)

@@ -1,6 +1,6 @@
 # empiroar-workflows quickstart
 
-`empiroar-workflows` plans and runs Empiroar commands locally or as Google
+`empiroar-workflows` plans and runs empiROAR commands locally or as Google
 Cloud Batch jobs through one session-scoped surface. `get_session_context()`
 returns a `SessionContext` whose `tools` registry holds one handle per
 generated tool; a handle creates frozen run specs from the real generated

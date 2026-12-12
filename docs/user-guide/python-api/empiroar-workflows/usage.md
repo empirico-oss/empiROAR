@@ -1,6 +1,6 @@
 # empiroar-workflows examples
 
-`empiroar-workflows` runs generated Empiroar tool configs as native commands —
+`empiroar-workflows` runs generated empiROAR tool configs as native commands —
 local subprocesses by default, or one Google Cloud Batch job per step through
 `GcpBatchInvoker`. One session-scoped surface accepts any generated config
 through per-tool handles: a single config (one unchanged step), a homogeneous
@@ -30,7 +30,7 @@ pip install empiroar empiroar-workflows
 empiroar --version
 ```
 
-All examples below use local paths. The output may be read through Empiroar's
+All examples below use local paths. The output may be read through empiROAR's
 normal results API, but workflow run-state storage is local-only.
 
 ## High-level layout
@@ -1019,7 +1019,7 @@ the coordinator thread, and the original exception is re-raised from
 `poll_for_completion()` (see [Started versus reopened
 runs](#started-versus-reopened-runs)).
 
-## Select an explicit Empiroar binary and workspace
+## Select an explicit empiROAR binary and workspace
 
 Use `SubprocessInvoker` when the executable is not resolved from `PATH`, when
 the cancellation grace period should be changed, or when step workspaces and
@@ -1239,7 +1239,7 @@ Before submitting, verify every item:
   names such as `us-central1` and `us-central1-a`. Do not pass
   `regions/us-central1` or `zones/us-central1-a`.
 - **Immutable image.** A container image in a registry the Batch VM can pull
-  (for example Artifact Registry) that contains the Empiroar executable at
+  (for example Artifact Registry) that contains the empiROAR executable at
   the configured `executable` path (`/usr/local/bin/empiroar` by
   default). Always pin a digest (`@sha256:` followed by 64 lowercase hex
   characters); movable tags like `latest` and malformed digest references
@@ -1252,7 +1252,7 @@ Before submitting, verify every item:
   exists.
 - **Cloud-accessible inputs and outputs.** The tool configuration's input and
   result paths must already be readable/writable from the Batch VM (GCS URIs
-  Empiroar supports directly, or bucket-backed mounts the image provides).
+  empiROAR supports directly, or bucket-backed mounts the image provides).
   The workflow performs no uploads, no staging, and no path rewriting.
 
 ### Local state, remote execution

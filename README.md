@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-<p align="center">Statistical genetics at any scale, from one trait to a whole biobank.</p>
+<p align="center">Genetic studies at any scale, from one trait to a whole biobank</p>
 
 <p align="center">
   <a href="https://pypi.org/project/empiroar/"><img src="https://img.shields.io/pypi/v/empiroar" alt="PyPI version"></a>
@@ -15,41 +15,49 @@
 
 <div align="center">
 
-[Documentation][docs] · [Quickstart][quickstart] · [ROAR format][format] · [Paper][paper]
+[Website][website] · [Documentation][docs] · [Quickstart][quickstart] · [ROAR format][format] · [Manuscript][manuscript]
 
 </div>
 
-empiROAR is an open-source toolkit for genotype QC, linkage disequilibrium (LD), PCA, whole-genome regression, genome-wide association studies (GWAS) and meta-analysis. A single-phenotype GWAS takes two commands, and the same commands run thousands of phenotypes across ancestry groups. It has a Rust core, a command-line interface and a Python API.
+empiROAR is an open-source toolkit, developed at [Empirico](https://empiri.co/), for genotype QC, LD, PCA, whole-genome regression, GWAS and meta-analysis. Run a single-phenotype GWAS or thousands of phenotypes across multiple ancestries — all with the same two lines of code.
+
+It runs on a laptop, on a cloud VM, or in a Jupyter notebook on the All of Us Researcher Workbench, and can read your genotype files straight from cloud storage.
+
+```bash
+pip install empiroar
+```
 
 ## Why empiROAR
 
-Biobanks link genomic and phenotypic data for hundreds of thousands of participants, and most require that analysis runs inside pay-for-use cloud environments. A GWAS at that scale is usually assembled from several tools, with a conversion step between the formats each one prefers and a separate genotype file for each ancestry group.
+- **One toolkit, one format.** Convert genotypes to ROAR once, then use the same dataset for QC, LD, PCA, whole-genome regression, GWAS and meta-analysis.
+- **Compact genotype storage.** ROAR represents genotypes using [Roaring bitmaps](https://github.com/roaringbitmap/roaringbitmap), reducing storage and enabling efficient computation on sparse variants.
+- **Many phenotypes and ancestries in one run.** Read each block of variants once, reuse it across phenotypes and ancestry groups, and meta-analyze the results in the same pass.
+- **Stream directly from cloud storage.** Read genotypes from Amazon S3 or Google Cloud Storage without copying them to local disk first.
+- **Scale from a laptop to the cloud.** Run analyses locally or distribute them across Google Cloud Batch using [`empiroar-workflows`](python/empiroar-workflows/README.md).
+- **Works with existing tools.** Import and export PLINK BED, PGEN, BGEN, VCF and BCF.
 
-empiROAR puts those steps under one architecture:
-
-- **One toolkit, one format.** Conversion, QC, LD, PCA, relatedness, whole-genome regression, association testing and meta-analysis all read the same ROAR dataset.
-- **Compact genotype storage.** ROAR (Roaring Optimized Allele Representation) stores only the samples that carry each variant, as [Roaring bitmaps](https://github.com/roaringbitmap/roaringbitmap) in [Parquet](https://github.com/apache/parquet-format/) files.
-- **Streaming from cloud storage.** Pass a `gs://` or `s3://` path anywhere a file is expected. Genotypes are read from the bucket without a local copy.
-- **Many phenotypes and ancestry groups in one pass.** Each block of variants is read once and reused for every phenotype and every sample set, and the groups can be meta-analyzed in the same run.
-- **Native cloud-enabled workflow orchestration** [empiroar-workflows](python/empiroar-workflows/README.md) provides extensive workflow-level state management and enables large-scale fan-out operations commonly performed in biobank-scale analysis. Workflows can be executed locally or in the cloud, including on All-of-Us Researcher Workbench.
-- **Works with existing tools.** `convert` imports PLINK BED, PGEN, BGEN, VCF and BCF, and exports back to those formats when another tool needs the data.
-
-Benchmarks against PLINK 2, Hail, REGENIE, SAIGE and fastGWA, with methods and caveats, are in the [paper walkthrough][paper].
+See the [manuscript walkthrough][manuscript] for benchmarks against PLINK 2, Hail, REGENIE, SAIGE and fastGWA.
 
 empiROAR is in active development, working toward a stable 1.0 release in 2027. Its core features have been validated and used internally for several biobank-scale analyses.
 
 ## Install
 
 ```bash
+# Python 3.11+
 pip install empiroar
 ```
-
-The package installs both the `empiroar` command and the Python API, on Python 3.11 or later. Extras add DataFrame conversion and plotting: `empiroar[pandas]`, `empiroar[polars]`, `empiroar[pyspark]` and `empiroar[viz]`.
+The package installs both the `empiroar` CLI and the Python API. Extras add DataFrame conversion and plotting: `empiroar[pandas]`, `empiroar[polars]`, `empiroar[pyspark]` and `empiroar[viz]`.
 
 Wheels are published for Linux x86-64, Linux ARM64 and Apple Silicon Macs. See [Where it runs](#where-it-runs) for the exact requirements.
 
+### Docker
+```bash
+docker run --rm empirico/empiroar:latest --help
+```
+
+For more information on installation options, see the following:
 - [Installation guide](docs/getting-started/standard-install.md)
-- [Docker](docs/getting-started/docker.md): `docker pull empirico/empiroar:latest`
+- [Docker](docs/getting-started/docker.md)
 - [Installing from source](docs/getting-started/installing-from-source.md)
 
 ## Quick start
@@ -131,7 +139,7 @@ Each routine step has a matching command. Each command works on its own, on one 
 
 ## What is in the toolkit
 
-Every tool is a CLI command and a Python config. The [commands overview](docs/user-guide/commands.md) lists them all, and `empiroar <command> --help` prints the options.
+Every tool exposes a CLI command and a corresponding python interface. The [commands overview](docs/user-guide/commands.md) lists them all, and `empiroar <command> --help` prints the options.
 
 | Area | Commands | What they do |
 | --- | --- | --- |
@@ -200,7 +208,8 @@ Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 empiROAR is released under the [MIT License](LICENSE). Copyright (c) 2026 Empirico Inc. and its contributors. Third-party license notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
-[docs]: https://docs.empiroar.io
+[website]: https://empiroar.io/
+[docs]: https://docs.empiroar.io/latest/
 [quickstart]: https://empiroar.io/quickstart
 [format]: https://empiroar.io/format
-[paper]: https://empiroar.io/paper
+[manuscript]: https://empiroar.io/manuscript
