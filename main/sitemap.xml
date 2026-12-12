@@ -2,118 +2,118 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.empiroar.io/main/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/references/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/getting-started/docker/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/getting-started/installing-from-source/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/getting-started/standard-install/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/cloud-storage/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/commands/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/configuration/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/convert/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/dosage-vs-hard-calls/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/end-to-end-example/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/formats/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/grm/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/gwas-conditional/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/gwas/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/king/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/ld/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/meta/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/pca/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/pheno-assoc/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/run-metadata/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/sample-qc/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/variant-filter/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/variant-qc/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/wgr/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/python-api/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/python-api/core/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/python-api/empiroar-workflows/quickstart/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://docs.empiroar.io/main/user-guide/python-api/empiroar-workflows/usage/</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
 </urlset>
