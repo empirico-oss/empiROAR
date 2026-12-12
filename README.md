@@ -42,12 +42,22 @@ empiROAR is in active development, working toward a stable 1.0 release in 2027. 
 
 ## Install
 
-The package installs both the `empiroar` command and the Python API, on Python 3.11 or later. Extras add DataFrame conversion and plotting: `empiroar[pandas]`, `empiroar[polars]`, `empiroar[pyspark]` and `empiroar[viz]`.
+```bash
+# Python 3.11+
+pip install empiroar
+```
+The package installs both the `empiroar` CLI and the Python API. Extras add DataFrame conversion and plotting: `empiroar[pandas]`, `empiroar[polars]`, `empiroar[pyspark]` and `empiroar[viz]`.
 
 Wheels are published for Linux x86-64, Linux ARM64 and Apple Silicon Macs. See [Where it runs](#where-it-runs) for the exact requirements.
 
+### Docker
+```bash
+docker run --rm empirico/empiroar:latest --help
+```
+
+For more information on installation options, see the following:
 - [Installation guide](docs/getting-started/standard-install.md)
-- [Docker](docs/getting-started/docker.md): `docker pull empirico/empiroar:latest`
+- [Docker](docs/getting-started/docker.md)
 - [Installing from source](docs/getting-started/installing-from-source.md)
 
 ## Quick start
@@ -129,7 +139,7 @@ Each routine step has a matching command. Each command works on its own, on one 
 
 ## What is in the toolkit
 
-Every tool is a CLI command and a Python config. The [commands overview](docs/user-guide/commands.md) lists them all, and `empiroar <command> --help` prints the options.
+Every tool exposes a CLI command and a corresponding python interface. The [commands overview](docs/user-guide/commands.md) lists them all, and `empiroar <command> --help` prints the options.
 
 | Area | Commands | What they do |
 | --- | --- | --- |
