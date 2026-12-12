@@ -4,13 +4,21 @@
 The core engine is distributed as a python package and hosted on pypi.org. Install it with your favorite package manager that supports pypi:
 ```bash
 # uv
+## install as a global tool
 uv tool install empiroar
+## install in an existing project
+uv add empiroar
+
 # pip
-pip install empiroar
+source venv/bin/activate
+python -m pip install empiroar
+
 # conda
+conda activate <env>
 conda pip install empiroar
+
 # pixi
-pixi pip install empiroar
+pixi add --pypi empiroar
 
 # Verification
 empiroar --version
