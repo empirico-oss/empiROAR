@@ -331,7 +331,7 @@
   <a href="#roar-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ROAR Format
+        ROAR format
       
     </span>
   </a>
@@ -349,17 +349,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#development-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Development status
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -369,7 +358,7 @@
   <a href="#key-features" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Key Features
+        Key features
       
     </span>
   </a>
@@ -380,12 +369,12 @@
   <a href="#quick-start" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick Start
+        Quick start
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Quick Start">
+    <nav class="md-nav" aria-label="Quick start">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -414,7 +403,7 @@
   <a href="#basic-gwas-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Basic GWAS Pipeline
+        Basic GWAS pipeline
       
     </span>
   </a>
@@ -427,10 +416,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#learn-more" class="md-nav__link">
+  <a href="#development-status" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Learn more
+        Development status
       
     </span>
   </a>
@@ -1867,7 +1856,7 @@
   <a href="#roar-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ROAR Format
+        ROAR format
       
     </span>
   </a>
@@ -1885,17 +1874,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#development-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Development status
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1905,7 +1883,7 @@
   <a href="#key-features" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Key Features
+        Key features
       
     </span>
   </a>
@@ -1916,12 +1894,12 @@
   <a href="#quick-start" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick Start
+        Quick start
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Quick Start">
+    <nav class="md-nav" aria-label="Quick start">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1950,7 +1928,7 @@
   <a href="#basic-gwas-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Basic GWAS Pipeline
+        Basic GWAS pipeline
       
     </span>
   </a>
@@ -1963,10 +1941,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#learn-more" class="md-nav__link">
+  <a href="#development-status" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Learn more
+        Development status
       
     </span>
   </a>
@@ -2003,34 +1981,25 @@
   <img src="assets/logo-hero-dark.svg#only-dark" alt="empiROAR" width="260">
 </h1>
 
-<p>A high-performance streaming GWAS and variant analysis toolkit written in Rust.</p>
+<p><strong>Genetic studies at any scale, from one trait to a whole biobank</strong></p>
+<p>empiROAR is an open-source toolkit, developed at <a href="https://empiri.co/">Empirico</a>, for genotype QC, LD, PCA, whole-genome regression, GWAS and meta-analysis. Run a single-phenotype GWAS or thousands of phenotypes across multiple ancestries — all with the same two lines of code.</p>
+<p>It runs on a laptop, on a cloud VM, or in a Jupyter notebook on the All of Us Researcher Workbench, and can read your genotype files straight from cloud storage.</p>
 <h2 id="overview">Overview</h2>
-<p><strong>empiROAR</strong> provides highly efficient <strong>genome-wide association (GWAS) testing operations</strong> with optional support for leave-one-chromosome-out (LOCO) offsets generated through <strong>whole-genome regression (WGR)</strong>. The toolkit includes additional highly-optimized features that support the wider analysis workflow, including operations for tasks such as:</p>
-<ul>
-<li>genotype format conversion</li>
-<li>quality control</li>
-<li>PCA</li>
-<li>meta-analysis</li>
-<li>linkage disequilibrium (LD)</li>
-<li>conditional association analysis</li>
-</ul>
-<h3 id="roar-format">ROAR Format</h3>
-<p>The toolkit introduces a new genotype data format, referred to as <strong>ROAR</strong> (based on <a href="https://roaringbitmap.org/">roaring bitmaps</a>), which acts as the foundation for <strong>highly compute and storage-efficient multi-ancestry, biobank-scale analyses</strong>.</p>
+<p>The <a href="https://empiroar.io/quickstart">quickstart</a> shows how to convert genotypes and run a genome-wide association study (GWAS). To account for relatedness and population structure, you can add a <a href="user-guide/wgr/">whole-genome regression (WGR) step</a>. It generates leave-one-chromosome-out (LOCO) predictions for each trait. Pass the output directory to <a href="user-guide/gwas/#use-loco-offsets-from-wgr"><code>gwas</code></a> with <code>--loco-root</code>.</p>
+<p>The same dataset supports <a href="user-guide/sample-qc/">sample QC</a>, <a href="user-guide/variant-qc/">variant QC</a>, <a href="user-guide/ld/">linkage disequilibrium (LD) analysis</a>, <a href="user-guide/pca/">principal component analysis (PCA)</a> and <a href="user-guide/gwas-conditional/">conditional association analysis</a>.</p>
+<h3 id="roar-format">ROAR format</h3>
+<p><a href="user-guide/formats/#genetic-data-roar-format">ROAR</a> stores hard calls in Parquet files partitioned by chromosome. For each variant, three <a href="https://roaringbitmap.org/">Roaring bitmaps</a> record the sample indices of heterozygotes, homozygotes for the encoded allele and samples with missing calls.</p>
 <h3 id="interface">Interface</h3>
-<p><strong>empiROAR</strong> provides a CLI interface for running its core operations in classic bioinformatics pipelines. It also offers a Python API for embedding operations in Jupyter Notebooks and applications, which also offers additional orchestration and analytics capabilities.</p>
-<h3 id="development-status">Development status</h3>
-<p>The project is in active development, working toward a stable v1.0 release in 2027. Its core features have been extensively validated and utilized internally for multiple biobank-scale analyses.</p>
-<h2 id="key-features">Key Features</h2>
+<p>Use the <a href="user-guide/commands/">command-line tools</a> in shell scripts and bioinformatics pipelines. The <a href="user-guide/python-api/">Python API</a> lets you configure analyses, run them and read the results in a notebook or application. Both interfaces use the same Rust engine.</p>
+<h2 id="key-features">Key features</h2>
 <ul>
-<li><strong>ROAR Format</strong>: Custom genotype storage using Roaring bitmaps for improved memory efficiency compared to traditional array representations</li>
-<li><strong>Format interoperability</strong>: Easily convert industry-standard genotype data formats to and from ROAR for integrating with existing datasets, with support for PLINK, VCF/BCF, BGEN, PGEN, and <a href="user-guide/formats/#tree-sequences-msprimetskit">msprime/tskit tree sequences</a></li>
-<li><strong>Chip-level Optimizations</strong>: Automatically utilizes low-level chipset features to maximize compute efficiency, with support for SIMD and Intel MKL to enable cache-friendly vectorized operations and accelerated linear algebra computations (Intel MKL on x86-64)</li>
-<li><strong>Parallel Streaming</strong>: Streaming-first architecture and automatic parallelization for efficient operation on larger-than-memory datasets common in modern biobanks</li>
-<li><strong>First-class cloud storage support</strong>: Optimized for datasets stored on <a href="user-guide/cloud-storage/">cloud storage</a>, a requirement for modern biobank-scale analyses</li>
-<li><strong>Multi-Ancestry</strong>: Keep multiple ancestries together in one compact ROAR dataset and analyze multiple sample sets in one run, reducing redundant data access and computation</li>
-<li><strong>Cloud job orchestration</strong>: Run locally or split analyses into parallel Google Cloud Batch jobs with <a href="https://github.com/empirico-oss/empiroar/tree/main/python/empiroar-workflows#run-with-google-cloud-batch">empiroar-workflows</a></li>
+<li><strong>Format conversion.</strong> <a href="user-guide/convert/"><code>convert</code></a> reads and writes PLINK BED, PGEN, BGEN, VCF and BCF. It can also import <a href="user-guide/formats/#tree-sequences-msprimetskit">msprime/tskit tree sequences</a>.</li>
+<li><strong>Parallel streaming.</strong> GWAS processes genotype blocks in parallel, so the full dataset can exceed available memory. You can stream blocks directly from <a href="user-guide/cloud-storage/">Amazon S3 or Google Cloud Storage</a>.</li>
+<li><strong>CPU optimizations.</strong> empiROAR uses SIMD instructions for bitmap operations. The Linux x86-64 wheels use Intel MKL for linear algebra.</li>
+<li><strong>Multiple ancestry groups.</strong> Use <code>--sample-set</code> to analyze groups separately in one pass over the genotypes. You can <a href="user-guide/meta/">meta-analyze</a> the group results in the same run.</li>
+<li><strong>Workflow orchestration.</strong> <a href="user-guide/python-api/empiroar-workflows/quickstart/"><code>empiroar-workflows</code></a> runs analyses locally or distributes them across Google Cloud Batch jobs. See the <a href="https://empiroar.io/all-of-us">All of Us walkthrough</a> for a Workbench example.</li>
 </ul>
-<h2 id="quick-start">Quick Start</h2>
+<h2 id="quick-start">Quick start</h2>
 <p>For a complete workflow, follow the <a href="user-guide/end-to-end-example/">end-to-end Python example</a>, with local and Google Cloud Batch versions.</p>
 <h3 id="requirements">Requirements</h3>
 <ul>
@@ -2038,15 +2007,15 @@
 <li><strong>Linux x86-64</strong> (glibc 2.35+, CPU with AVX2), <strong>Linux ARM64</strong> (glibc 2.35+) or an <strong>Apple Silicon Mac</strong> (macOS 11+). Other platforms need a <a href="getting-started/installing-from-source/">source build</a>, which also requires Rust.</li>
 </ul>
 <h3 id="install">Install</h3>
-<p><div class="highlight"><pre><span></span><code>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>empiroar
-<span class="c1"># OR</span>
-pip<span class="w"> </span>install<span class="w"> </span>empiroar
+<p>Install the command-line tools and Python API with pip or uv.</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>empiroar
+<span class="c1"># or</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>empiroar
 </code></pre></div>
-The python package installs the underlying Rust CLI as well as the python API. </p>
-<p>For more information on supported platforms and optional dependencies, see the <a href="getting-started/standard-install/">installation guide</a>. To install from source, see the <a href="getting-started/installing-from-source/">this guide</a>.</p>
-<h3 id="basic-gwas-pipeline">Basic GWAS Pipeline</h3>
-<p>The example below follows three steps: 
-<a href="user-guide/convert/">convert</a> → <a href="user-guide/wgr/">WGR</a> → <a href="user-guide/gwas/">GWAS</a>.</p>
+<p>See the <a href="getting-started/standard-install/">installation guide</a> for supported platforms and optional dependencies. The Python example below uses <code>empiroar-workflows</code>. Install it with <code>pip install "empiroar[workflows]"</code>.</p>
+<h3 id="basic-gwas-pipeline">Basic GWAS pipeline</h3>
+<p>This example uses three steps to run a GWAS with LOCO correction.</p>
+<p><a href="user-guide/convert/">Convert genotypes</a> → <a href="user-guide/wgr/">Fit the WGR model</a> → <a href="user-guide/gwas/">Run GWAS</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">CLI</label><label for="__tabbed_1_2">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2121,13 +2090,8 @@ empiroar<span class="w"> </span>gwas<span class="w"> </span><span class="se">\</
 </div>
 </div>
 </div>
-<h2 id="learn-more">Learn more</h2>
-<ul>
-<li><a href="getting-started/standard-install/">Installation</a> for detailed installation instructions</li>
-<li><a href="user-guide/commands/">Commands Overview</a> for all available commands.</li>
-<li><a href="user-guide/python-api/">Python API</a> for an overview of the Python packages and how to get started.</li>
-<li><a href="user-guide/formats/">Input formats</a> to understand what formats are interoperable with empiroar.</li>
-</ul>
+<h2 id="development-status">Development status</h2>
+<p>empiROAR is in active development, working toward a stable 1.0 release in 2027. Its core features have been validated and used internally for several biobank-scale analyses.</p>
 
 
 
