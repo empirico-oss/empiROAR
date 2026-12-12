@@ -1165,7 +1165,7 @@
   <a href="#select-an-explicit-empiroar-binary-and-workspace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Select an explicit Empiroar binary and workspace
+        Select an explicit empiROAR binary and workspace
       
     </span>
   </a>
@@ -2545,7 +2545,7 @@
   <a href="#select-an-explicit-empiroar-binary-and-workspace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Select an explicit Empiroar binary and workspace
+        Select an explicit empiROAR binary and workspace
       
     </span>
   </a>
@@ -2683,7 +2683,7 @@
 
 
 <h1 id="empiroar-workflows-examples">empiroar-workflows examples</h1>
-<p><code>empiroar-workflows</code> runs generated Empiroar tool configs as native commands —
+<p><code>empiroar-workflows</code> runs generated empiROAR tool configs as native commands —
 local subprocesses by default, or one Google Cloud Batch job per step through
 <code>GcpBatchInvoker</code>. One session-scoped surface accepts any generated config
 through per-tool handles: a single config (one unchanged step), a homogeneous
@@ -2707,7 +2707,7 @@ background</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="go">pip install empiroar empiroar-workflows</span>
 <span class="go">empiroar --version</span>
 </code></pre></div>
-<p>All examples below use local paths. The output may be read through Empiroar's
+<p>All examples below use local paths. The output may be read through empiROAR's
 normal results API, but workflow run-state storage is local-only.</p>
 <h2 id="high-level-layout">High-level layout</h2>
 <p>There are a handful of important domain concepts that <code>empiroar-workflows</code>
@@ -3589,7 +3589,7 @@ children before raising in the caller. With <code>submit</code> the same cleanup
 the coordinator thread, and the original exception is re-raised from
 <code>poll_for_completion()</code> (see <a href="#started-versus-reopened-runs">Started versus reopened
 runs</a>).</p>
-<h2 id="select-an-explicit-empiroar-binary-and-workspace">Select an explicit Empiroar binary and workspace</h2>
+<h2 id="select-an-explicit-empiroar-binary-and-workspace">Select an explicit empiROAR binary and workspace</h2>
 <p>Use <code>SubprocessInvoker</code> when the executable is not resolved from <code>PATH</code>, when
 the cancellation grace period should be changed, or when step workspaces and
 logs need a dedicated root independent of run state:</p>
@@ -3788,7 +3788,7 @@ If planning raises an <code>InvalidConfigurationError</code> for this condition,
   names such as <code>us-central1</code> and <code>us-central1-a</code>. Do not pass
   <code>regions/us-central1</code> or <code>zones/us-central1-a</code>.</li>
 <li><strong>Immutable image.</strong> A container image in a registry the Batch VM can pull
-  (for example Artifact Registry) that contains the Empiroar executable at
+  (for example Artifact Registry) that contains the empiROAR executable at
   the configured <code>executable</code> path (<code>/usr/local/bin/empiroar</code> by
   default). Always pin a digest (<code>@sha256:</code> followed by 64 lowercase hex
   characters); movable tags like <code>latest</code> and malformed digest references
@@ -3801,7 +3801,7 @@ If planning raises an <code>InvalidConfigurationError</code> for this condition,
   exists.</li>
 <li><strong>Cloud-accessible inputs and outputs.</strong> The tool configuration's input and
   result paths must already be readable/writable from the Batch VM (GCS URIs
-  Empiroar supports directly, or bucket-backed mounts the image provides).
+  empiROAR supports directly, or bucket-backed mounts the image provides).
   The workflow performs no uploads, no staging, and no path rewriting.</li>
 </ul>
 <h3 id="local-state-remote-execution">Local state, remote execution</h3>
