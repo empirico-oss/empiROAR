@@ -94,4 +94,4 @@ The [end-to-end example](user-guide/end-to-end-example.md) uses a subset of the 
 
 ## Licenses
 
-Citations are separate from software licenses. Third-party license notices are in `THIRD_PARTY_NOTICES.md` and `THIRD_PARTY_LICENSES.md` at the repository root.
+Citations are separate from software licenses. Third-party license notices are in [THIRD_PARTY_NOTICES.md](https://github.com/empirico-oss/empiroar/blob/main/THIRD_PARTY_NOTICES.md) and [THIRD_PARTY_LICENSES.md](https://github.com/empirico-oss/empiroar/blob/main/THIRD_PARTY_LICENSES.md) at the repository root.
