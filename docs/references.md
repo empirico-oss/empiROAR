@@ -4,9 +4,7 @@ empiROAR and the methods it implements are described in academic publications. I
 
 ## Citing empiROAR
 
-> Jakubosky, D., Avila, R., Bartell, E., Romer, Z., Stepanovich, G., Karra, N., McInnes, G., Bruse, S., Cajes, B. & Gottesman, O. empiROAR: a next-generation toolkit for biobank-scale genetic studies. Manuscript in preparation (2026).
-
-This entry will be replaced with the preprint reference when it is posted.
+> Jakubosky, D., Avila, R., McInnes, G., Bartell, E., Romer, Z., Stepanovich, G., Karra, N., Bruse, S., Cajes, B. & Gottesman, O. empiROAR: a next-generation toolkit for biobank-scale genetic studies. [Manuscript](https://empiroar.io/manuscript) (2026).
 
 `empiroar citation` and `empiroar.core.citation()` print the citation for the build you ran, including the version and commit. `empiroar citation --bibtex` prints the same facts as a BibTeX entry.
 

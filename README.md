@@ -182,11 +182,9 @@ The x86-64 builds are compiled for the x86-64-v3 level. They fail with an illega
 
 ## Citing empiROAR
 
-If you use empiROAR in published work, please cite the paper and the build that produced the results.
+If you use empiROAR in published work, please cite the [manuscript][manuscript] and the build that produced the results.
 
-> Jakubosky, D., Avila, R., Bartell, E., Romer, Z., Stepanovich, G., Karra, N., McInnes, G., Bruse, S., Cajes, B. & Gottesman, O. empiROAR: a next-generation toolkit for biobank-scale genetic studies. Manuscript in preparation (2026).
-
-This entry will be replaced with the preprint reference when it is posted.
+> Jakubosky, D., Avila, R., McInnes, G., Bartell, E., Romer, Z., Stepanovich, G., Karra, N., Bruse, S., Cajes, B. & Gottesman, O. empiROAR: a next-generation toolkit for biobank-scale genetic studies. [Manuscript][manuscript] (2026).
 
 `empiroar citation` and `empiroar.core.citation()` print the citation for the build you ran, including the version and commit. `empiroar citation --bibtex` prints the same facts as a BibTeX entry. [CITATION.cff](CITATION.cff) names the last tagged release.
 
