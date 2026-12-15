@@ -11,13 +11,13 @@ const SOFTWARE_TITLE: &str = "empiROAR";
 
 /// Authors in `CITATION.cff` order, in the style `docs/references.md` uses.
 /// The string ends with the initial's period.
-const SOFTWARE_AUTHORS: &str = "Jakubosky, D., Avila, R., Bartell, E., Romer, Z., \
-     Stepanovich, G., Karra, N., McInnes, G., Bruse, S., Cajes, B. & Gottesman, O.";
+const SOFTWARE_AUTHORS: &str = "Jakubosky, D., Avila, R., McInnes, G., Bartell, E., \
+     Romer, Z., Stepanovich, G., Karra, N., Bruse, S., Cajes, B. & Gottesman, O.";
 
 /// The same authors as a BibTeX `author` field.
 const SOFTWARE_AUTHORS_BIBTEX: &str = "Jakubosky, David and Avila, Ricardo and \
-     Bartell, Eric and Romer, Zach and Stepanovich, Gabe and Karra, Narayan and \
-     McInnes, Greg and Bruse, Shannon and Cajes, Brian and Gottesman, Omri";
+     McInnes, Greg and Bartell, Eric and Romer, Zach and Stepanovich, Gabe and \
+     Karra, Narayan and Bruse, Shannon and Cajes, Brian and Gottesman, Omri";
 
 /// Repository the commit URL is rooted at.
 const REPOSITORY_URL: &str = "https://github.com/empirico-oss/empiroar";
