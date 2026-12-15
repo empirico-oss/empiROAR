@@ -5,7 +5,7 @@
 
 **Genetic studies at any scale, from one trait to a whole biobank**
 
-empiROAR is an open-source toolkit, developed at [Empirico](https://empiri.co/), for genotype QC, LD, PCA, whole-genome regression, GWAS and meta-analysis. Run a single-phenotype GWAS or thousands of phenotypes across multiple ancestries — all with the same two lines of code.
+empiROAR is an open-source toolkit, developed by [Empirico](https://empiri.co/), for genotype QC, LD, PCA, whole-genome regression, GWAS and meta-analysis. Run a single-phenotype GWAS or thousands of phenotypes across multiple ancestries.
 
 It runs on a laptop, on a cloud VM, or in a Jupyter notebook on the All of Us Researcher Workbench, and can read your genotype files straight from cloud storage.
 

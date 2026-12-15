@@ -19,7 +19,7 @@
 
 </div>
 
-empiROAR is an open-source toolkit, developed at [Empirico](https://empiri.co/), for genotype QC, LD, PCA, whole-genome regression, GWAS and meta-analysis. Run a single-phenotype GWAS or thousands of phenotypes across multiple ancestries — all with the same two lines of code.
+empiROAR is an open-source toolkit, developed by [Empirico](https://empiri.co/), for genotype QC, LD, PCA, whole-genome regression, GWAS and meta-analysis. Run a single-phenotype GWAS or thousands of phenotypes across multiple ancestries.
 
 It runs on a laptop, on a cloud VM, or in a Jupyter notebook on the All of Us Researcher Workbench, and can read your genotype files straight from cloud storage.
 
@@ -31,12 +31,12 @@ pip install empiroar
 
 - **One toolkit, one format.** Convert genotypes to ROAR once, then use the same dataset for QC, LD, PCA, whole-genome regression, GWAS and meta-analysis.
 - **Compact genotype storage.** ROAR represents genotypes using [Roaring bitmaps](https://github.com/roaringbitmap/roaringbitmap), reducing storage and enabling efficient computation on sparse variants.
-- **Many phenotypes and ancestries in one run.** Read each block of variants once, reuse it across phenotypes and ancestry groups, and meta-analyze the results in the same pass.
+- **Many phenotypes and ancestries in one run.** Empirico built empiROAR for studies that test thousands of phenotypes in several ancestry groups. It reads each block of variants once and reuses it for every phenotype and every group, then meta-analyzes the groups, all in one run.
 - **Stream directly from cloud storage.** Read genotypes from Amazon S3 or Google Cloud Storage without copying them to local disk first.
 - **Scale from a laptop to the cloud.** Run analyses locally or distribute them across Google Cloud Batch using [`empiroar-workflows`](python/empiroar-workflows/README.md).
 - **Works with existing tools.** Import and export PLINK BED, PGEN, BGEN, VCF and BCF.
 
-See the [manuscript walkthrough][manuscript] for benchmarks against PLINK 2, Hail, REGENIE, SAIGE and fastGWA.
+See the [manuscript walkthrough][manuscript] for benchmarks against PLINK 2, Hail, REGENIE, SAIGE and fastGWA. Those results come from the empiROAR manuscript by researchers at Empirico. empiROAR is not the fastest at every step: fitting the whole-genome regression model took more compute than SAIGE or fastGWA, and no more than REGENIE.
 
 empiROAR is in active development, working toward a stable 1.0 release in 2027. Its core features have been validated and used internally for several biobank-scale analyses.
 
@@ -207,6 +207,8 @@ Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 ## License
 
 empiROAR is released under the [MIT License](LICENSE). Copyright (c) 2026 Empirico Inc. and its contributors. Third-party license notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+Empirico is a clinical-stage biotechnology company that combines human genetics-driven target discovery with siRNA medicines, developing a new generation of genetic medicines for common diseases with unmet need. Empirico built empiROAR to run biobank-scale analyses of UK Biobank and All of Us for its own target discovery, including the All of Us phenome-wide analysis in the [manuscript][manuscript]. It is released under the MIT license so other researchers can use and extend it.
 
 [website]: https://empiroar.io/
 [docs]: https://docs.empiroar.io/latest/
