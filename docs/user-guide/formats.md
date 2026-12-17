@@ -56,8 +56,7 @@ heterozygous, homozygous alternate, or missing.
 Imputed genotype probabilities and dosages are hard-called once, at `convert`, by the rule you
 choose with `--hard-calls`. They are not copied into the dataset, and the source file is not
 modified. A dosage-based association analysis has to be run on the source file, with a tool that
-analyses dosages. [Dosage analysis vs hard-call analysis](dosage-vs-hard-calls.md) measures
-the effect of hard calling on one simulated imputed cohort.
+analyses dosages.
 
 The rules, their thresholds, which field each format reads, and when a rule is required are
 described in the [convert guide](convert.md#hard-calls). The rule a dataset was made by is

@@ -1327,9 +1327,8 @@ sdf = view.sort("pos").to_pyspark(spark, limit=3, columns=["pos", "alt"])
 
 ## How it works
 
-The orientation and call rules behind these conversions are covered in
-[Dosage vs Hard Calls](dosage-vs-hard-calls.md), and the sample layout in
-[Layout Optimization](#layout-optimization).
+For details on the sample layout, see [Layout Optimization](#layout-optimization).
+
 
 ### Staging remote PLINK inputs
 
@@ -1526,5 +1525,4 @@ Use `--variant-list` to name the sites. For anything larger, export the dataset 
 
 - [Input/Output Formats](formats.md): what each input and export format holds
 - [`variant-filter`](variant-filter.md): filter a Roar dataset after conversion
-- [Dosage vs Hard Calls](dosage-vs-hard-calls.md): what is lost when probabilities become calls
-- [Cloud Storage](cloud-storage.md): authentication for `gs://` and `s3://` paths
+- [Cloud Storage](cloud-storage.md): authentication for cloud storage such as GCS and AWS S3
