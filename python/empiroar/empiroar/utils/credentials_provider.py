@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
 from boto3.session import Session
@@ -46,5 +46,7 @@ class Boto3CredentialProvider:
             "access_key_id": frozen_credentials.access_key,
             "secret_access_key": frozen_credentials.secret_key,
             "token": frozen_credentials.token,
-            "expires_at": expiry if isinstance(expiry, datetime) else None,
+            "expires_at": expiry.astimezone(timezone.utc)
+            if isinstance(expiry, datetime)
+            else None,
         }
