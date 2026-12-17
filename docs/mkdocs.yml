@@ -47,7 +47,7 @@ nav:
       - End-to-end example: user-guide/end-to-end-example.md
   - Concepts:
       - Input/Output Formats: user-guide/formats.md
-      - Dosage vs Hard Calls: user-guide/dosage-vs-hard-calls.md
+
       - Python API:
           - Overview: user-guide/python-api/index.md
           - Core: user-guide/python-api/core.md
