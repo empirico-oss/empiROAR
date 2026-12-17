@@ -172,12 +172,13 @@ class GcpBatchInvoker(Invoker):
             profiles, so ambient ``GC_BATCH_*`` variables can never alter
             it.
         region: Optional GCP region jobs are submitted to, e.g.
-            ``us-central1``. Resolution order: the explicit ``region``,
-            then the configured job profile's single allowed region (a
-            profile with more than one is rejected), then the active
-            gcloud configuration's ``compute/region``. When none of the
-            three yields a region, construction raises
-            :class:`InvalidConfigurationError`.
+            ``us-central1``. An explicit ``region`` takes precedence. If
+            the job profile opts in, gc-batch detects the region from VM
+            metadata or the active gcloud configuration before falling
+            back to the profile's region. A profile used as a fallback
+            must specify at most one region. If the profile provides no
+            region, the invoker tries gcloud's ``compute/region`` and
+            raises :class:`InvalidConfigurationError` if it is unset.
         network_config: Optional settings controlling the Batch job's
             network configuration. A `job_profile` can be provided to
             apply pre-set network configurations.
@@ -683,7 +684,9 @@ class GcpBatchInvoker(Invoker):
         )
 
         if self._job_profile is not None:
-            job_config = job_config.apply_profile(self._job_profile)
+            job_config = job_config.apply_profile(
+                self._job_profile, region=self._location
+            )
             job_config = job_config.model_copy(
                 update={
                     "machine_type": instance.machine_type,

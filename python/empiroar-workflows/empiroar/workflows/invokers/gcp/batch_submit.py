@@ -38,6 +38,7 @@ from empiroar.workflows.invokers.gcp.batch_spec import (
 from empiroar.workflows.invokers.gcp.constants import (
     GCP_BATCH_MAX_ERROR_MESSAGE_CHARS,
 )
+from gc_batch import utils as gc_batch_utils
 from gc_batch.client import GCBatchClient
 from gc_batch.constants import BatchProvisioningModel
 from gc_batch.models.batch_config import BatchClientConfig
@@ -477,15 +478,18 @@ def _resolve_region(
     region: str | None,
     job_profile_obj: JobProfile | None,
 ) -> str:
-    """Resolve the region from the explicit argument, a profile, or gcloud.
+    """Resolve one region for both the Batch resource and job allocation.
 
-    The precedence is fixed: an explicit ``region`` wins, then the job
-    profile's single allowed region (more than one is a configuration
-    error), then the active gcloud configuration. With none of the three the
-    configuration is invalid.
+    An explicit ``region`` wins. For profiles that opt in, gc-batch detects
+    the workspace region before using the profile's configured region.
+    The active gcloud configuration is the fallback when no profile
+    provides a region.
     """
     if region is not None:
         return region
+    if job_profile_obj is not None and job_profile_obj.region_from_environment:
+        if (workspace_region := gc_batch_utils.get_current_region()) is not None:
+            return workspace_region
     if job_profile_obj is not None and job_profile_obj.regions:
         if len(job_profile_obj.regions) > 1:
             raise InvalidConfigurationError(
