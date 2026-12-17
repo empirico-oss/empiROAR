@@ -543,34 +543,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../dosage-vs-hard-calls/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Dosage vs Hard Calls
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
     
     
     
@@ -584,10 +556,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -605,8 +577,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -691,10 +663,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3_3" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_3_3" id="__nav_3_3_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2_3" id="__nav_3_2_3_label" tabindex="0">
             
   
   
@@ -712,8 +684,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -5805,9 +5777,7 @@ empty column lists. <code>limit=</code> caps the rows after filtering and sortin
 <span class="n">sdf</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;pos&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_pyspark</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;pos&quot;</span><span class="p">,</span> <span class="s2">&quot;alt&quot;</span><span class="p">])</span>
 </code></pre></div>
 <h2 id="how-it-works">How it works</h2>
-<p>The orientation and call rules behind these conversions are covered in
-<a href="../dosage-vs-hard-calls/">Dosage vs Hard Calls</a>, and the sample layout in
-<a href="#layout-optimization">Layout Optimization</a>.</p>
+<p>For details on the sample layout, see <a href="#layout-optimization">Layout Optimization</a>.</p>
 <h3 id="staging-remote-plink-inputs">Staging remote PLINK inputs</h3>
 <p>For <code>gs://</code> PLINK inputs, files are staged into a local working directory first, then processed
 through the same local PLINK parser path. This preserves fast <code>File + Seek</code> behavior for BED
@@ -6023,8 +5993,7 @@ dataset when that is omitted. A refused export writes no file.</p>
 <ul>
 <li><a href="../formats/">Input/Output Formats</a>: what each input and export format holds</li>
 <li><a href="../variant-filter/"><code>variant-filter</code></a>: filter a Roar dataset after conversion</li>
-<li><a href="../dosage-vs-hard-calls/">Dosage vs Hard Calls</a>: what is lost when probabilities become calls</li>
-<li><a href="../cloud-storage/">Cloud Storage</a>: authentication for <code>gs://</code> and <code>s3://</code> paths</li>
+<li><a href="../cloud-storage/">Cloud Storage</a>: authentication for cloud storage such as GCS and AWS S3</li>
 </ul>
 
 
