@@ -35,6 +35,7 @@ from empiroar.workflows.model import (
     InvocationStatus,
     ToolCommand,
 )
+from gc_batch import utils as gc_batch_utils
 from google.cloud.batch_v1.types import JobStatus
 
 RUN_ID = "0123456789abcdef0123456789abcdef"
@@ -242,10 +243,9 @@ def _make_invoker(
     network. The remaining overrides map onto the defining module's private
     seams the same way: ``account_resolver`` patches ``_current_account``,
     ``project_resolver`` patches ``_gcloud_project``, ``region_resolver``
-    patches ``_get_gcloud_region`` (defaulting to ``None`` so no test ever
-    consults the ambient ``gcloud`` configuration), ``clock`` patches
-    ``_monotonic`` on the submit module and the placement walk, and
-    ``sleeper`` patches ``_sleep``. Every patch is
+    patches both region detectors (defaulting to ``None`` to avoid ambient
+    lookups), ``clock`` patches ``_monotonic`` on the submit module and the
+    placement walk, and ``sleeper`` patches ``_sleep``. Every patch is
     undone automatically when the test's ``monkeypatch`` fixture is torn
     down.
     """
@@ -256,12 +256,9 @@ def _make_invoker(
     resolver = overrides.pop("project_resolver", None)
     if resolver is not None:
         monkeypatch.setattr(batch_submit_module, "_gcloud_project", resolver)
-    resolver = overrides.pop("region_resolver", None)
-    monkeypatch.setattr(
-        batch_submit_module,
-        "_get_gcloud_region",
-        resolver if resolver is not None else (lambda: None),
-    )
+    region_resolver = overrides.pop("region_resolver", lambda: None)
+    monkeypatch.setattr(batch_submit_module, "_get_gcloud_region", region_resolver)
+    monkeypatch.setattr(gc_batch_utils, "get_current_region", region_resolver)
     clock = overrides.pop("clock", None)
     if clock is not None:
         monkeypatch.setattr(batch_submit_module, "_monotonic", clock)

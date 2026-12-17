@@ -29,6 +29,7 @@ from empiroar.workflows.invokers.gcp.batch_spec import _MAX_JOB_NAME_PREFIX_CHAR
 from empiroar.workflows.model import ToolCommand, validate_run_id
 from gc_batch.client import GCBatchClient
 from gc_batch.constants import BatchProvisioningModel
+from gc_batch.models import job_request as job_request_module
 from gc_batch.models.job_request import BatchBootDiskType
 
 from .support import (
@@ -76,13 +77,32 @@ class TestSubmissionAndClientLifecycle:
         assert type(payload["config"]["provisioning_model"]) is str
         assert type(payload["config"]["boot_disk_type"]) is str
 
+    @pytest.mark.parametrize(
+        ("region", "workspace_region", "expected_region"),
+        [
+            (None, None, "us-central1"),
+            (None, "us-west4", "us-west4"),
+            ("us-east1", "us-west4", "us-east1"),
+        ],
+        ids=["profile-default", "workspace-region", "explicit-override"],
+    )
     def test_all_of_us_job_profile_is_applied_to_the_job_request(
-        self, monkeypatch: pytest.MonkeyPatch
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        region: str | None,
+        workspace_region: str | None,
+        expected_region: str,
     ) -> None:
+        def resolve_region() -> str | None:
+            return workspace_region
+
+        monkeypatch.setattr(job_request_module, "get_current_region", resolve_region)
         factory = RecordingFactory()
         invoker = _make_invoker(
             monkeypatch,
             factory,
+            region=region,
+            region_resolver=resolve_region,
             job_profile="all-of-us",
             account_resolver=lambda: "researcher@example.org",
         )
@@ -90,10 +110,11 @@ class TestSubmissionAndClientLifecycle:
         _submit(invoker)
 
         config = factory.client.requests[0].config
+        assert factory.configs[0].location == expected_region
         assert config.network == "global/networks/network"
-        assert config.subnetwork == "regions/us-central1/subnetworks/subnetwork"
+        assert config.subnetwork == f"regions/{expected_region}/subnetworks/subnetwork"
         assert config.use_private_address is True
-        assert config.regions == ["us-central1"]
+        assert config.regions == [expected_region]
         assert config.service_account == "researcher@example.org"
         assert invoker.to_config()["job_profile"] == "all-of-us"
         assert invoker.to_config()["service_account"] == "researcher@example.org"
