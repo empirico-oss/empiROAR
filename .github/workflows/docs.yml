@@ -1,0 +1,93 @@
+name: Docs
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+  # Every published release (including prereleases) gets a snapshot, even if docs are unchanged.
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  build:
+    name: Docs Build (mkdocs --strict)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs
+            .python-version
+          sparse-checkout-cone-mode: false
+
+      - name: Setup python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: ".python-version"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "<0.14.0"
+          enable-cache: false
+          working-directory: docs
+
+      - name: Build docs
+        working-directory: docs
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        # MkDocs requires an explicit config file when docs_dir is the config's directory.
+        run: uv run --frozen --group docs mkdocs build --strict -f mkdocs.yml
+
+  deploy:
+    name: Deploy Docs
+    if: github.repository == 'empirico-oss/empiroar' && (github.event_name == 'release' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # Main and release deploys share gh-pages. Don't replace pending releases.
+    concurrency:
+      group: docs-gh-pages
+      queue: max
+
+    steps:
+      - name: Resolve release docs version
+        id: release-version
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          # Require a version number so a release cannot claim main or latest.
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+[[:alnum:].+-]*$ ]]; then
+            echo "::error::Release tag must contain a version number (for example v0.3.0)."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # mike fetches and pushes gh-pages with the checkout credentials.
+      - name: Checkout event commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
+        with:
+          # This is the pushed commit or the commit tagged by the published release.
+          ref: ${{ github.sha }}
+
+      - name: Deploy docs
+        uses: ./.github/actions/docs-deploy
+        with:
+          version_alias: ${{ steps.release-version.outputs.version || 'main' }}
+          # Keep /latest/ serving main until the stable-release cutover.
+          extra_aliases: ${{ github.event_name == 'push' && 'latest' || '' }}

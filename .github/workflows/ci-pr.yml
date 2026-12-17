@@ -30,73 +30,10 @@ env:
   
 jobs:
   changes:
-    name: Detect crate changes
-    runs-on: ubuntu-latest
+    name: Detect CI changes
     permissions:
       contents: read
-      pull-requests: read
-    outputs:
-      crates: ${{ steps.filter.outputs.crates }}
-      pyo3: ${{ steps.filter.outputs.pyo3 }}
-      # Per-job run predicates: the single source of truth for whether each conditional
-      # job runs. The jobs' `if:` conditions read these, and `ci-gate` reads the same
-      # values to know which skips are expected, so the two cannot disagree.
-      #
-      # Rust verification follows review-readiness. A draft runs the
-      # workspace Rust tests only when Rust changed: `crates`, or `pyo3`, the crate that
-      # filter excludes and coverage does not measure. A ready PR, whatever its base or
-      # stack position, runs coverage (its one workspace test run) plus Rust Test's
-      # supplemental checks (see the rust-test job).
-      run_rust_test: ${{ github.event.pull_request.draft != true || steps.filter.outputs.crates == 'true' || steps.filter.outputs.pyo3 == 'true' }}
-      run_coverage: ${{ github.event.pull_request.draft != true }}
-      #
-      # Packaging and integration also follow readiness, regardless of base branch or
-      # stack position: a ready PR runs them all, a draft skips them. In a stack, every
-      # ready PR -- not only the tip -- is checked; `gh stack merge` lands the tip's tree,
-      # which has been checked too.
-      run_docker: ${{ github.event.pull_request.draft != true }}
-    steps:
-      # No checkout needed: on pull_request events dorny/paths-filter fetches
-      # the changed file list via the GitHub REST API.
-      - name: Filter changed paths
-        id: filter
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
-        with:
-          # `predicate-quantifier: 'every'` requires a changed file to match ALL
-          # rules for the filter to fire. Combined with the negated rule below,
-          # a file only counts when it is under one of the include paths AND not
-          # under crates/pyo3-empiroar/**. Under the default 'some' quantifier the
-          # negation would be ignored (crates/pyo3-empiroar/foo.rs still matches
-          # 'crates/**'), so 'every' is required for the exclusion to work.
-          #
-          # BEWARE when widening this: because the rules are ANDed, adding a new
-          # path as its OWN rule (e.g. a third `- 'Cargo.toml'` line) makes the
-          # filter match NOTHING -- no single file can be both under crates/** and
-          # equal to Cargo.toml -- which silently skips rust-test, coverage, and
-          # docker on every PR. Additional paths must therefore be added
-          # inside the brace alternation of the first rule, keeping it one rule.
-          #
-          # The include set is "things that change what the crates compile to":
-          # the crate sources themselves, the workspace manifest and lockfile
-          # (profiles, dependency versions, patches), the pinned toolchain, and
-          # .cargo/config.toml (rustflags, target-cpu). A profile change in the
-          # root Cargo.toml runs every crate job. THIRD_PARTY_LICENSES.md is included
-          # because the wheels and the Docker image ship it (rust-test, coverage and
-          # docker verify that packaging).
-          #
-          # Net effect: `crates` is 'true' when any non-pyo3-empiroar crate file or
-          # build-affecting manifest changed. A PR touching only
-          # crates/pyo3-empiroar/** yields 'false'; a PR touching any other crate
-          # (even alongside pyo3-empiroar) yields 'true'.
-          predicate-quantifier: 'every'
-          filters: |
-            crates:
-              - '{crates/**,Cargo.toml,Cargo.lock,rust-toolchain.toml,.cargo/config.toml,THIRD_PARTY_LICENSES.md}'
-              - '!crates/pyo3-empiroar/**'
-            # The crate `crates` excludes: drafts run Rust Test when it changes, since
-            # coverage (ready PRs) never measures it.
-            pyo3:
-              - 'crates/pyo3-empiroar/**'
+    uses: ./.github/workflows/ci-changes.yml
 
   # Copyleft gate for both dependency graphs. Runs on every PR, including
   # intermediate stacked PRs as it is cheap to run. Being unconditional, it also covers
@@ -246,9 +183,8 @@ jobs:
     name: Code coverage (llvm-cov)
     runs-on: ubuntu-latest-m
     needs: changes
-    # Every ready PR, regardless of base or changed paths; drafts skip it. See
-    # `run_coverage` above.
-    if: needs.changes.outputs.run_coverage == 'true'
+    # Ready PRs with source changes run coverage, regardless of base branch.
+    if: needs.changes.outputs.run_full == 'true'
     timeout-minutes: 45
     permissions:
       contents: read
@@ -284,8 +220,7 @@ jobs:
     name: Docker Build
     runs-on: ubuntu-latest-m
     needs: changes
-    # Every ready PR; drafts skip it. See `run_docker` above.
-    if: needs.changes.outputs.run_docker == 'true'
+    if: needs.changes.outputs.run_full == 'true'
     permissions:
       contents: read
       packages: read
@@ -373,7 +308,8 @@ jobs:
   python-integration-tests:
     name: Python Integration Tests
     runs-on: ubuntu-latest-m
-    if: github.event.pull_request.draft != true
+    needs: changes
+    if: needs.changes.outputs.run_full == 'true'
     timeout-minutes: 30
     permissions:
       contents: read
@@ -390,7 +326,8 @@ jobs:
   ld-prune-scan-probe:
     name: LD prune scan probe
     # Integration probe: ready PRs only, like the other integration jobs.
-    if: github.event.pull_request.draft != true
+    needs: changes
+    if: needs.changes.outputs.run_full == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -408,17 +345,18 @@ jobs:
   # own architecture. They wait for source-checks and license-check, so a formatting,
   # type or license failure costs two minutes, not a ten-minute build.
   #
-  # Two jobs rather than a matrix so the arm64 build can skip drafts without a runner.
+  # Separate jobs let the arm64 and macOS builds skip drafts without a runner.
   # The display names are a contract: a downstream publishing pipeline matches exactly
   # "Python Build (x86)", "Python Build (arm64)" and "Python Build (macOS
   # arm64)", and needs all three to exist in the run -- a skipped arm64 or macOS job is
   # fine, a missing one is not. Never rename them, and don't drop the arm64 or macOS job
   # on drafts by making it conditional some other way.
   #
-  # Every PR builds wheels, whatever its base branch, so stacked PRs get wheel tests.
+  # PRs with source changes build wheels regardless of their base branch.
   wheels-build-x86:
     name: Python Build (x86)
-    needs: [source-checks, license-check]
+    needs: [changes, source-checks, license-check]
+    if: needs.changes.outputs.run_source == 'true'
     runs-on: ubuntu-latest-m
     timeout-minutes: 90
     permissions:
@@ -452,8 +390,8 @@ jobs:
   # the compiler baseline armv8-a is the compatibility floor.
   wheels-build-arm64:
     name: Python Build (arm64)
-    needs: [source-checks, license-check]
-    if: github.event.pull_request.draft != true
+    needs: [changes, source-checks, license-check]
+    if: needs.changes.outputs.run_full == 'true'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     permissions:
@@ -494,8 +432,8 @@ jobs:
   # installs both native wheels into a clean venv and imports their extensions.
   wheels-build-macos-arm64:
     name: Python Build (macOS arm64)
-    needs: [source-checks, license-check]
-    if: github.event.pull_request.draft != true
+    needs: [changes, source-checks, license-check]
+    if: needs.changes.outputs.run_full == 'true'
     runs-on: macos-15
     timeout-minutes: 90
     permissions:
@@ -673,48 +611,6 @@ jobs:
       - name: Run drop-runner-rust-toolchain step test
         run: bash .github/actions/drop-runner-rust-toolchain/test_drop_toolchain.sh
 
-  # Builds the docs site strictly, so a broken link, a broken anchor or a nav entry for a
-  # missing page fails the PR instead of reaching the mike deploy. Anchor and link
-  # validation is configured under `validation:` in docs/mkdocs.yml. Runs on every PR
-  # because it takes seconds. `-f mkdocs.yml` is required: MkDocs rejects the implicit
-  # config file because docs_dir is that file's own directory.
-  docs-build:
-    name: Docs Build (mkdocs --strict)
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            docs
-            .python-version
-          sparse-checkout-cone-mode: false
-
-      - name: Setup python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: ".python-version"
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "<0.14.0"
-          enable-cache: true
-          working-directory: docs
-          cache-dependency-glob: |
-            uv.lock
-            pyproject.toml
-
-      - name: Build docs
-        working-directory: docs
-        env:
-          NO_MKDOCS_2_WARNING: "1"
-        run: uv run --frozen --group docs mkdocs build --strict -f mkdocs.yml
-
   # The single place to decide "this run passed". A skipped job counts as passing for a
   # branch-protection check, so requiring the individual jobs lets a wrongly skipped one
   # through. This job needs every other job, runs even when they fail or are skipped,
@@ -723,10 +619,9 @@ jobs:
   # Adding a job to this workflow means adding it to `needs` and to EXPECT_JSON below;
   # the script and its unit test both fail otherwise.
   #
-  # Conditions written inline in a job's `if:` (the draft flag) are repeated in
-  # EXPECT_JSON; change both together. The Python
-  # Build jobs' display names are matched by an external publishing pipeline: never rename
-  # them.
+  # Conditions for jobs and their dependent checks are reflected in EXPECT_JSON.
+  # The Python Build jobs' display names are matched by an external publishing
+  # pipeline: never rename them.
   ci-gate:
     name: CI Gate
     runs-on: ubuntu-latest
@@ -749,7 +644,6 @@ jobs:
         python-wheel-tests-arm64,
         python-wheel-tests-macos-arm64,
         ci-scripts-test,
-        docs-build,
       ]
     # Not `!cancelled()`: a superseded run (cancel-in-progress) shows a cancelled gate,
     # which is the failure we want. With `!cancelled()` the gate would be skipped
@@ -780,17 +674,16 @@ jobs:
               "workflow-lint": "required",
               "dco": "conditional:${{ github.event.pull_request.head.repo.full_name != github.repository }}",
               "rust-test": "conditional:${{ needs.changes.outputs.run_rust_test }}",
-              "coverage": "conditional:${{ needs.changes.outputs.run_coverage }}",
-              "docker": "conditional:${{ needs.changes.outputs.run_docker }}",
-              "python-integration-tests": "conditional:${{ github.event.pull_request.draft != true }}",
-              "ld-prune-scan-probe": "conditional:${{ github.event.pull_request.draft != true }}",
-              "wheels-build-x86": "required",
-              "wheels-build-arm64": "conditional:${{ github.event.pull_request.draft != true }}",
-              "wheels-build-macos-arm64": "conditional:${{ github.event.pull_request.draft != true }}",
-              "python-wheel-tests": "required",
-              "python-wheel-tests-arm64": "conditional:${{ github.event.pull_request.draft != true }}",
-              "python-wheel-tests-macos-arm64": "conditional:${{ github.event.pull_request.draft != true }}",
-              "ci-scripts-test": "required",
-              "docs-build": "required"
+              "coverage": "conditional:${{ needs.changes.outputs.run_full }}",
+              "docker": "conditional:${{ needs.changes.outputs.run_full }}",
+              "python-integration-tests": "conditional:${{ needs.changes.outputs.run_full }}",
+              "ld-prune-scan-probe": "conditional:${{ needs.changes.outputs.run_full }}",
+              "wheels-build-x86": "conditional:${{ needs.changes.outputs.run_source }}",
+              "wheels-build-arm64": "conditional:${{ needs.changes.outputs.run_full }}",
+              "wheels-build-macos-arm64": "conditional:${{ needs.changes.outputs.run_full }}",
+              "python-wheel-tests": "conditional:${{ needs.changes.outputs.run_source }}",
+              "python-wheel-tests-arm64": "conditional:${{ needs.changes.outputs.run_full }}",
+              "python-wheel-tests-macos-arm64": "conditional:${{ needs.changes.outputs.run_full }}",
+              "ci-scripts-test": "required"
             }
         run: python3 .github/scripts/ci_gate.py
