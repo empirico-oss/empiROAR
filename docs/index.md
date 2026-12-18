@@ -15,6 +15,12 @@ The [quickstart](https://empiroar.io/quickstart) shows how to convert genotypes 
 
 The same dataset supports [sample QC](user-guide/sample-qc.md), [variant QC](user-guide/variant-qc.md), [linkage disequilibrium (LD) analysis](user-guide/ld.md), [principal component analysis (PCA)](user-guide/pca.md) and [conditional association analysis](user-guide/gwas-conditional.md).
 
+### Architecture
+
+How does empiROAR analyze several sample sets without rereading genotypes for each one? The [architecture walkthrough](architecture/overview.md) follows a genotype block from a shared read to separate association tests.
+
+[![The CLI and Python API share a Rust interface for tool configuration and execution. GWAS reads each block once per phenotype batch and tests each sample set separately.](assets/architecture/overview.svg)](assets/architecture/overview.svg)
+
 ### ROAR format
 
 [ROAR](user-guide/formats.md#genetic-data-roar-format) stores hard calls in Parquet files partitioned by chromosome. For each variant, three [Roaring bitmaps](https://roaringbitmap.org/) record the sample indices of heterozygotes, homozygotes for the encoded allele and samples with missing calls.

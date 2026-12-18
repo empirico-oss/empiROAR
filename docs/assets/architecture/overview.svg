@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960"
+     role="img" aria-labelledby="overview-title overview-desc" id="overview-root">
+  <title id="overview-title">empiROAR architecture and GWAS across sample sets</title>
+  <desc id="overview-desc">The CLI and Python API use a shared Rust interface to configure and run tools and analyses. GWAS reads genotype blocks once per phenotype batch across sample sets. The masks show three members of sample set A, two with a recorded phenotype. All three contribute to variant QC. A new tool combines a statistical method or data operation with a processing pipeline and CLI and Python bindings.</desc>
+  <defs>
+      <style>#overview-root { font-family: Arial, Helvetica, sans-serif; }
+      #overview-root text { fill: #112337; font-size: 18px; text-anchor: middle; }
+      #overview-root .heading { font-size: 26px; font-weight: 700; text-anchor: start; }
+      #overview-root .letter { font-size: 26px; font-weight: 700; fill: #156c9a; }
+      #overview-root .level { font-weight: 700; fill: #1c5d86; }
+      #overview-root .layer { font-size: 20px; font-weight: 700; text-anchor: start; }
+      #overview-root .name { font-size: 19px; font-weight: 700; }
+      #overview-root .detail { font-size: 17px; fill: #344958; }
+      #overview-root .note { font-size: 16px; fill: #485968; text-anchor: end; }
+      #overview-root .box { fill: #f6f8fa; stroke: #95a7b6; }
+      #overview-root .analysis { fill: #e3f2fa; stroke: #77a9c5; }
+      #overview-root .shared { fill: #e3f4ef; stroke: #77ad9f; }
+      #overview-root .focus { fill: #d6edf9; stroke: #156c9a; stroke-width: 1.5; }
+      #overview-root .a { fill: #b4dcf3; stroke: #568db3; }
+      #overview-root .b { fill: #c6ecde; stroke: #5b9c89; }
+      #overview-root .c { fill: #f9e6b9; stroke: #bd9352; }
+      #overview-root .rule { fill: none; stroke: #bdcbd4; stroke-width: 1.5; }
+      #overview-root .arrow { fill: none; stroke: #485968; stroke-width: 2; marker-end: url(#overview-arrow); }</style>
+    <marker id="overview-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#485968"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="960" fill="#fff"/>
+  <path class="rule" d="M24 524H1256 M24 788H1256"/>
+
+  <g id="architecture">
+    <text class="letter" x="36" y="30">a</text>
+    <text class="heading" x="64" y="30">empiROAR software architecture</text>
+    <text class="note" x="1256" y="28">Dependencies run downward · Experimental and support crates omitted</text>
+    <path class="arrow" d="M36 92V160"/>
+    <path class="arrow" d="M36 200V328"/>
+    <path class="arrow" d="M36 364V396"/>
+    <path class="arrow" d="M36 432V464"/>
+    <text class="level" x="36" y="78">L4</text>
+    <text class="layer" x="64" y="78">Interfaces</text>
+    <text class="level" x="36" y="184">L3</text>
+    <text class="layer" x="64" y="184">Tools &amp; analyses</text>
+    <text class="layer" x="64" y="284">Shared utilities</text>
+    <text class="level" x="36" y="352">L2</text>
+    <text class="layer" x="64" y="352">Data access</text>
+    <text class="level" x="36" y="420">L1</text>
+    <text class="layer" x="64" y="420">Infrastructure</text>
+    <text class="level" x="36" y="486">L0</text>
+    <text class="layer" x="64" y="486">Core</text>
+
+    <path class="arrow" d="M488 72H536"/>
+    <path class="arrow" d="M1008 72H960"/>
+    <path class="arrow" d="M748 100V120"/>
+    <rect class="box" x="240" y="44" width="248" height="56" rx="6"/>
+    <rect class="focus" x="536" y="44" width="424" height="56" rx="6"/>
+    <rect class="box" x="1008" y="44" width="248" height="56" rx="6"/>
+    <text class="name" x="364" y="78">CLI</text>
+    <text class="name" x="748" y="68">Shared Rust interface</text>
+    <text class="detail" x="748" y="90">Tool configuration and execution</text>
+    <text class="name" x="1132" y="78">Python API</text>
+
+    <rect class="analysis" x="240" y="120" width="1016" height="120" rx="6"/>
+    <path fill="none" stroke="#77a9c5" d="M240 196H1256 M492 132V184 M748 132V184 M1004 132V184 M576 204V232 M920 204V232"/>
+    <text class="name" x="364" y="143">WGR</text>
+    <text class="detail" x="364" y="165">Whole-genome regression</text>
+    <text class="detail" x="364" y="185">LOCO predictions</text>
+    <text class="name" x="620" y="143">GWAS</text>
+    <text class="detail" x="620" y="165">Association, conditional</text>
+    <text class="detail" x="620" y="185">tests and meta-analysis</text>
+    <text class="name" x="876" y="143">LD</text>
+    <text class="detail" x="876" y="165">Pairwise LD, pruning</text>
+    <text class="detail" x="876" y="185">and clumping</text>
+    <text class="name" x="1132" y="153">Genetic utilities</text>
+    <text class="detail" x="1132" y="176">PCA, GRM, KING</text>
+    <text class="name" x="406" y="226">Genotype conversion</text>
+    <text class="name" x="748" y="226">Sample quality control</text>
+    <text class="name" x="1090" y="226">Phenotype association</text>
+
+    <rect class="shared" x="240" y="248" width="332" height="60" rx="6"/>
+    <rect class="shared" x="580" y="248" width="336" height="60" rx="6"/>
+    <rect class="shared" x="924" y="248" width="332" height="60" rx="6"/>
+    <text class="name" x="406" y="273">Variant operations</text>
+    <text class="detail" x="406" y="296">QC and filtering</text>
+    <text class="name" x="748" y="273">Regression</text>
+    <text class="detail" x="748" y="296">Statistical primitives</text>
+    <text class="name" x="1090" y="273">Summary statistics</text>
+    <text class="detail" x="1090" y="296">Readers and allele handling</text>
+
+    <rect class="box" x="240" y="316" width="248" height="60" rx="6"/>
+    <rect class="box" x="496" y="316" width="208" height="60" rx="6"/>
+    <rect class="box" x="712" y="316" width="204" height="60" rx="6"/>
+    <rect class="box" x="924" y="316" width="332" height="60" rx="6"/>
+    <text class="name" x="364" y="341">Genotype I/O</text>
+    <text class="detail" x="364" y="364">ROAR and format adapters</text>
+    <text class="name" x="600" y="341">Selection</text>
+    <text class="detail" x="600" y="364">Samples and variants</text>
+    <text class="name" x="814" y="341">Phenotypes</text>
+    <text class="detail" x="814" y="364">Traits and covariates</text>
+    <text class="name" x="1090" y="341">Result writing</text>
+    <text class="detail" x="1090" y="364">Schemas and record batches (Arrow)</text>
+
+    <rect class="box" x="240" y="384" width="332" height="60" rx="6"/>
+    <rect class="box" x="580" y="384" width="336" height="60" rx="6"/>
+    <rect class="box" x="924" y="384" width="332" height="60" rx="6"/>
+    <text class="name" x="406" y="409">Runtime</text>
+    <text class="detail" x="406" y="432">Run metadata and logging</text>
+    <text class="name" x="748" y="409">Columnar I/O</text>
+    <text class="detail" x="748" y="432">Partitioned output (Parquet)</text>
+    <text class="name" x="1090" y="409">Storage backends</text>
+    <text class="detail" x="1090" y="432">Local, S3, GCS, memory</text>
+
+    <rect class="shared" x="240" y="452" width="504" height="56" rx="6"/>
+    <rect class="shared" x="752" y="452" width="504" height="56" rx="6"/>
+    <text class="name" x="492" y="476">ROAR genotypes and phenotype masks</text>
+    <text class="detail" x="492" y="498">In-memory Roaring bitmaps</text>
+    <text class="name" x="1004" y="476">Computational kernels</text>
+    <text class="detail" x="1004" y="498">Set operations and matrix conversion</text>
+  </g>
+
+  <g id="sample-set-gwas">
+    <text class="letter" x="36" y="558">b</text>
+    <text class="heading" x="64" y="558">GWAS across independent sample sets</text>
+    <text class="note" x="1256" y="556">One shared read per genotype block per phenotype batch · Masks are illustrative</text>
+    <text class="name" x="150" y="592">Order samples</text>
+    <text class="name" x="462" y="592">Decode shared blocks</text>
+    <text class="name" x="800" y="592">Analyze each sample set</text>
+    <text class="name" x="1122" y="592">Pool results (optional)</text>
+    <path class="arrow" d="M276 688H312"/>
+    <path class="arrow" d="M612 688H648"/>
+    <path class="arrow" stroke-dasharray="5 4" d="M952 688H988"/>
+
+    <rect class="box" x="24" y="608" width="252" height="164" rx="6"/>
+    <text class="detail" x="150" y="635">Sample index</text>
+    <rect class="a" x="48" y="648" width="68" height="32"/>
+    <rect class="b" x="116" y="648" width="68" height="32"/>
+    <rect class="c" x="184" y="648" width="68" height="32"/>
+    <text class="name" x="82" y="671">A</text>
+    <text class="name" x="150" y="671">B</text>
+    <text class="name" x="218" y="671">C</text>
+    <path class="arrow" d="M48 696H252"/>
+    <text class="detail" x="150" y="729">Group by sample set</text>
+    <text class="detail" x="150" y="751">at conversion (optional).</text>
+
+    <rect class="focus" x="312" y="608" width="300" height="164" rx="6"/>
+    <text class="detail" x="462" y="635">Union of selected sample sets</text>
+    <rect class="a" x="352" y="648" width="48" height="32" rx="4"/>
+    <rect class="b" x="440" y="648" width="48" height="32" rx="4"/>
+    <rect class="c" x="528" y="648" width="48" height="32" rx="4"/>
+    <text class="name" x="376" y="671">A</text>
+    <text class="name" x="464" y="671">B</text>
+    <text class="name" x="552" y="671">C</text>
+    <path d="M412 658V665a8 8 0 0 0 16 0V658 M500 658V665a8 8 0 0 0 16 0V658" fill="none" stroke="#112337" stroke-width="2.5"/>
+    <text class="detail" x="462" y="707">Skip Roaring containers</text>
+    <text class="detail" x="462" y="729">whose index ranges contain</text>
+    <text class="detail" x="462" y="751">no selected samples.</text>
+
+    <rect class="box" x="648" y="608" width="304" height="164" rx="6"/>
+    <text class="detail" x="724" y="635">Sample set A</text>
+    <text class="detail" x="724" y="659">Trait recorded</text>
+    <text class="detail" x="724" y="683">Eligible in A</text>
+    <g fill="#fff" stroke="#97aaba">
+      <rect x="792" y="620" width="144" height="16"/>
+      <rect x="792" y="644" width="144" height="16"/>
+      <rect x="792" y="668" width="144" height="16"/>
+    </g>
+    <path fill="#568db3" d="M792 620h48v16h-48z M792 668h16v16h-16z M824 668h16v16h-16z"/>
+    <path fill="#6a7c8b" d="M792 644h16v16h-16z M824 644h32v16h-32z M872 644h16v16h-16z M904 644h32v16h-32z"/>
+    <path stroke="#acbdc9" stroke-width="1.5" stroke-dasharray="16 8" d="M808 620v64 M824 620v64 M840 620v64 M856 620v64 M872 620v64 M888 620v64 M904 620v64 M920 620v64"/>
+    <text class="name" x="800" y="720">Per-set QC and GWAS</text>
+    <text class="detail" x="800" y="744">Optional LOCO adjustment</text>
+
+    <rect class="analysis" x="988" y="608" width="268" height="164" rx="6"/>
+    <path class="arrow" d="M1040 652V676"/>
+    <path class="arrow" d="M1120 652V676"/>
+    <path class="arrow" d="M1200 652V676"/>
+    <rect class="a" x="1016" y="624" width="48" height="28" rx="4"/>
+    <rect class="b" x="1096" y="624" width="48" height="28" rx="4"/>
+    <rect class="c" x="1176" y="624" width="48" height="28" rx="4"/>
+    <text class="name" x="1040" y="645">A</text>
+    <text class="name" x="1120" y="645">B</text>
+    <text class="name" x="1200" y="645">C</text>
+    <rect x="1008" y="676" width="224" height="36" rx="4" fill="#fff" stroke="#77a9c5"/>
+    <text class="name" x="1120" y="701">IVW meta-analysis</text>
+    <text class="detail" x="1122" y="735">During GWAS or from</text>
+    <text class="detail" x="1122" y="757">saved GWAS results</text>
+  </g>
+
+  <g id="adding-a-tool-or-analysis">
+    <text class="letter" x="36" y="822">c</text>
+    <text class="heading" x="64" y="822">Adding a tool or analysis</text>
+    <path class="arrow" d="M424 868H464"/>
+    <path class="arrow" d="M816 868H856"/>
+    <path class="arrow" d="M640 896V916"/>
+    <rect class="box" x="24" y="840" width="400" height="56" rx="6"/>
+    <rect class="analysis" x="464" y="840" width="352" height="56" rx="6"/>
+    <rect class="box" x="856" y="840" width="400" height="56" rx="6"/>
+    <text class="name" x="224" y="864">Method or operation</text>
+    <text class="detail" x="224" y="886">Statistical model, test or data transformation</text>
+    <text class="name" x="640" y="864">Processing pipeline</text>
+    <text class="detail" x="640" y="886">Inputs, computation and outputs</text>
+    <text class="name" x="1056" y="864">CLI and Python bindings</text>
+    <text class="detail" x="1056" y="886">Python configurations from CLI definitions</text>
+    <rect class="shared" x="24" y="916" width="1232" height="32" rx="6"/>
+    <text x="640" y="938">Reuse data access, computational kernels, result writers, run metadata and storage as needed.</text>
+  </g>
+</svg>
