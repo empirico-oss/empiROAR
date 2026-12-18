@@ -579,11 +579,11 @@ specifics:
   per run to the per-round and summary dataset roots it writes (`error-if-exists`
   aborts, `overwrite` clears this sample set's partitions). `gwas-conditional`
   has no existing-output preflight of its own: every region file is named by the
-  run id, the run-metadata sidecar refuses an `error-if-exists` rerun of a
+  run id, the run metadata file refuses an `error-if-exists` rerun of a
   finished run id, and `overwrite` with a reused run id replaces that run's files
   in place.
 - `append-skip-existing` is refused by both commands, because neither has a unit
-  it could skip. It fails before the run-metadata sidecar is written or any
+  it could skip. It fails before the run metadata file is written or any
   input is read, on a fresh `--output` too:
 
     ```

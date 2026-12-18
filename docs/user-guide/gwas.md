@@ -252,7 +252,7 @@ replaced by underscores (`--loco-root` → `loco_root`). For `gwas`, repeatable
 | `--prefetch-depth <N>`         | 0           | Number of genotype blocks to buffer while analysis runs. `0` uses 2; `1` disables background loading. |
 | `--prefetch-read-concurrency <N>` | 0        | Additional threads for loading and decoding genotype blocks. `0` uses 8; ignored when `--prefetch-depth` is `1`. |
 | `--phenotype-batch-size <N>`   | all phenotypes | Number of phenotypes analyzed per pass through the genotypes. Smaller batches require more passes. With `--meta-output-dir`, each pass publishes its phenotypes' meta partitions. On glibc Linux, the scan returns freed memory to the OS between passes, on a best-effort basis. |
-| `--memory-budget <GiB\|auto>`  | off         | Pick `--phenotype-batch-size` from a memory budget; exclusive with it. A budget that cannot fit one phenotype per pass fails before any partition or run-metadata sidecar is written; the run log records the refusal. Refused by `gwas-conditional` and `gwas-conditional-loci`. See [Running thousands of phenotypes](#running-thousands-of-phenotypes). |
+| `--memory-budget <GiB\|auto>`  | off         | Pick `--phenotype-batch-size` from a memory budget; exclusive with it. A budget that cannot fit one phenotype per pass fails before any partition or run metadata file is written; the run log records the refusal. Refused by `gwas-conditional` and `gwas-conditional-loci`. See [Running thousands of phenotypes](#running-thousands-of-phenotypes). |
 | `--target-chromosomes <CSV>`   | all         | Comma-separated chromosomes to analyze. Omit to analyze every chromosome. |
 | `--covariate-data <PATH>`      | none        | Numeric or boolean covariate table. Accepts Parquet files or directories, or local delimited files (`.csv`, `.tsv`, `.txt`, or no extension). |
 | `-c, --covariates <CSV>`       | every non-id column | Comma-separated covariate column names to include. Names must exist and cannot identify the sample ID column. |
@@ -817,7 +817,7 @@ still to run, so it can pick a smaller batch than a fresh run over only the
 remaining phenotypes would.
 
 If the budget cannot fit one phenotype per batch, or cannot fit the availability
-pass, the run fails before it writes any partition or run-metadata sidecar; the
+pass, the run fails before it writes any partition or run metadata file; the
 run log records the refusal, and the error names the budget and every part of
 the estimate. Any other error in a budgeted run, such as an unreadable input or
 a genotype footer that cannot be read, is recorded as a failed run, as without
@@ -1061,7 +1061,7 @@ cardinality. Per-row invariants:
 These values are path-independent: Fisher-fallback, score-test, and
 Firth-fallback rows for the same variant report identical sample counts.
 `phenotype_base_count` matches the per-(sample-set, phenotype)
-`intersected_sample_count` in the run metadata sidecar when LOCO covers every
+`intersected_sample_count` in the run metadata file when LOCO covers every
 cohort sample.
 
 When LOCO covers only a subset of cohort samples for a

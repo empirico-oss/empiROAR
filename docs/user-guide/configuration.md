@@ -19,7 +19,7 @@ on a fresh output too. An unsupported mode is refused with one message:
 ```
 
 A run refused for an unsupported mode changes no result and writes no
-run-metadata sidecar; only its run log under `logs/` is written.
+run metadata file; only its run log under `logs/` is written.
 
 The table lists every command and argument case that takes `--write-mode`.
 **Unit** is what one write-mode decision covers. **Existing output refused** is
@@ -97,9 +97,9 @@ until a later overwrite of that chromosome removes them. See
   exact conflict count and example keys. It only probes existing files, so it is
   not collision protection between concurrent processes.
 - **`overwrite`** deletes and rewrites the units this run writes. Units it does
-  not write stay, and so do other runs' sidecars under `metadata/`. The
+  not write stay, and so do other runs' metadata files under `metadata/`. The
   exceptions are `pheno-assoc` and `variant-filter`, which clear the output root
-  except `logs/`: use a new `--output` to keep other results or sidecars.
+  except `logs/`: use a new `--output` to keep other results or run metadata.
   In every write mode, `variant-filter` and `pheno-assoc` refuse an `--output`
   that equals an input, aliases it, contains it, or sits inside it, before that
   clear.

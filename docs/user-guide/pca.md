@@ -204,7 +204,7 @@ not use power iterations.
 | `--reference-sample-list <FILE>` | full reference dataset, if the fallback runs | Sample ids the reference PCA ran on: FAM (column 2, the individual id) or one id per line. Used only by that `af` recompute so the frequency matches the reference sample set |
 | `--write-mode <MODE>` | `error-if-exists` | Same modes as `pca` |
 | `-t, --threads <NUM>` | all CPUs | Rayon worker threads |
-| `-d` / `--description`, `--tags` | - | Same sidecar annotations as `pca` |
+| `-d` / `--description`, `--tags` | - | Same run metadata annotations as `pca` |
 
 `pca-project` does not take `--k`, `--solver`, `--power-iterations`,
 `--missingness`, `--score-scaling`, or the Gram flags. `k` is inferred from
