@@ -2031,7 +2031,7 @@ on a fresh output too. An unsupported mode is refused with one message:</p>
 <div class="highlight"><pre><span></span><code>{command}: --write-mode {mode} is not supported for {scope}; supported: {allowed}
 </code></pre></div>
 <p>A run refused for an unsupported mode changes no result and writes no
-run-metadata sidecar; only its run log under <code>logs/</code> is written.</p>
+run metadata file; only its run log under <code>logs/</code> is written.</p>
 <p>The table lists every command and argument case that takes <code>--write-mode</code>.
 <strong>Unit</strong> is what one write-mode decision covers. <strong>Existing output refused</strong> is
 when <code>error-if-exists</code> refuses output that is already there: before compute,
@@ -2463,9 +2463,9 @@ until a later overwrite of that chromosome removes them. See
   exact conflict count and example keys. It only probes existing files, so it is
   not collision protection between concurrent processes.</li>
 <li><strong><code>overwrite</code></strong> deletes and rewrites the units this run writes. Units it does
-  not write stay, and so do other runs' sidecars under <code>metadata/</code>. The
+  not write stay, and so do other runs' metadata files under <code>metadata/</code>. The
   exceptions are <code>pheno-assoc</code> and <code>variant-filter</code>, which clear the output root
-  except <code>logs/</code>: use a new <code>--output</code> to keep other results or sidecars.
+  except <code>logs/</code>: use a new <code>--output</code> to keep other results or run metadata.
   In every write mode, <code>variant-filter</code> and <code>pheno-assoc</code> refuse an <code>--output</code>
   that equals an input, aliases it, contains it, or sits inside it, before that
   clear.</li>

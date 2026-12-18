@@ -3243,12 +3243,12 @@ specifics:</p>
   per run to the per-round and summary dataset roots it writes (<code>error-if-exists</code>
   aborts, <code>overwrite</code> clears this sample set's partitions). <code>gwas-conditional</code>
   has no existing-output preflight of its own: every region file is named by the
-  run id, the run-metadata sidecar refuses an <code>error-if-exists</code> rerun of a
+  run id, the run metadata file refuses an <code>error-if-exists</code> rerun of a
   finished run id, and <code>overwrite</code> with a reused run id replaces that run's files
   in place.</li>
 <li>
 <p><code>append-skip-existing</code> is refused by both commands, because neither has a unit
-  it could skip. It fails before the run-metadata sidecar is written or any
+  it could skip. It fails before the run metadata file is written or any
   input is read, on a fresh <code>--output</code> too:</p>
 <div class="highlight"><pre><span></span><code>gwas-conditional-loci: --write-mode append-skip-existing is not supported
 for a conditional-loci run; supported: error-if-exists, overwrite

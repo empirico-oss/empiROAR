@@ -2647,7 +2647,7 @@ the general rules are in <a href="../configuration/#write-modes">Write modes</a>
 </table>
 <p>Refusal and skipping avoid result-row reads of a skipped group, not all input
 access: replay lists the GWAS tree (never parsing <code>metadata/</code> or <code>logs/</code>, and
-never reading a GWAS sidecar) and may read parquet footers before the
+never reading a GWAS run metadata file) and may read parquet footers before the
 write-mode decision. If listing the output root fails (an auth error, a
 throttled bucket), the run exits with an error rather than treating the output
 as empty. A run cannot append into a partition another run wrote, because the
@@ -2655,7 +2655,7 @@ result sink merge-compacts within a partition. Reuse a completed partition with
 <code>overwrite</code>, or write independent versions to a separate <code>--output</code>.</p>
 <h4 id="after-a-failed-run">After a failed run</h4>
 <p>Replay publishes each <code>(phenotype_id, chrom)</code> partition when its group
-finishes, not at the end of the run. A failed run writes its sidecar with
+finishes, not at the end of the run. A failed run writes its run metadata file with
 <code>status: failed</code> and the error in <code>analysis_specific.error_message</code>.</p>
 <ul>
 <li>A group that fails, or that another group's failure stops, deletes the rows

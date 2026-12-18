@@ -3341,7 +3341,7 @@ replaced by underscores (<code>--loco-root</code> → <code>loco_root</code>). F
 <tr>
 <td><code>--memory-budget &lt;GiB\|auto&gt;</code></td>
 <td>off</td>
-<td>Pick <code>--phenotype-batch-size</code> from a memory budget; exclusive with it. A budget that cannot fit one phenotype per pass fails before any partition or run-metadata sidecar is written; the run log records the refusal. Refused by <code>gwas-conditional</code> and <code>gwas-conditional-loci</code>. See <a href="#running-thousands-of-phenotypes">Running thousands of phenotypes</a>.</td>
+<td>Pick <code>--phenotype-batch-size</code> from a memory budget; exclusive with it. A budget that cannot fit one phenotype per pass fails before any partition or run metadata file is written; the run log records the refusal. Refused by <code>gwas-conditional</code> and <code>gwas-conditional-loci</code>. See <a href="#running-thousands-of-phenotypes">Running thousands of phenotypes</a>.</td>
 </tr>
 <tr>
 <td><code>--target-chromosomes &lt;CSV&gt;</code></td>
@@ -4316,7 +4316,7 @@ An <code>append-skip-existing</code> resume is charged as if every selected phen
 still to run, so it can pick a smaller batch than a fresh run over only the
 remaining phenotypes would.</p>
 <p>If the budget cannot fit one phenotype per batch, or cannot fit the availability
-pass, the run fails before it writes any partition or run-metadata sidecar; the
+pass, the run fails before it writes any partition or run metadata file; the
 run log records the refusal, and the error names the budget and every part of
 the estimate. Any other error in a budgeted run, such as an unreadable input or
 a genotype footer that cannot be read, is recorded as a failed run, as without
@@ -4668,7 +4668,7 @@ cardinality. Per-row invariants:</p>
 <p>These values are path-independent: Fisher-fallback, score-test, and
 Firth-fallback rows for the same variant report identical sample counts.
 <code>phenotype_base_count</code> matches the per-(sample-set, phenotype)
-<code>intersected_sample_count</code> in the run metadata sidecar when LOCO covers every
+<code>intersected_sample_count</code> in the run metadata file when LOCO covers every
 cohort sample.</p>
 <p>When LOCO covers only a subset of cohort samples for a
 <code>(sample_set, phenotype, chromosome)</code>, the run logs a warning and records a

@@ -834,7 +834,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#where-the-sidecar-is" class="md-nav__link">
+  <a href="#where-the-run-metadata-file-is" class="md-nav__link">
     <span class="md-ellipsis">
       
         Where the run metadata file is
@@ -1871,7 +1871,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#where-the-sidecar-is" class="md-nav__link">
+  <a href="#where-the-run-metadata-file-is" class="md-nav__link">
     <span class="md-ellipsis">
       
         Where the run metadata file is
@@ -2063,7 +2063,7 @@ machine, completion status, inputs, parameters, and summary counts. This file
 lets you find and interpret a run without opening its result tables.</p>
 <p>This page explains the metadata format shared by these analyses. The per-command pages
 describe each command's result files.</p>
-<h2 id="where-the-sidecar-is">Where the run metadata file is</h2>
+<h2 id="where-the-run-metadata-file-is">Where the run metadata file is</h2>
 <div class="highlight"><pre><span></span><code>{output_root}/metadata/{prefix}__{run_id}.jsonl
 {output_root}/logs/{command}_run__{run_id}.log
 </code></pre></div>
@@ -2222,7 +2222,7 @@ parts, each present under its own rule:</p>
   <code>scheduling</code> is, even if the run failed or had nothing to scan. The one
   exception is a <code>--memory-budget</code> run that failed before its budget was
   decided, for example on an unreadable input; that
-  failed sidecar has no <code>scheduling</code>.<ul>
+  failed run's metadata has no <code>scheduling</code>.<ul>
 <li><code>source</code>: <code>explicit</code> (<code>--phenotype-batch-size</code>), <code>budget</code>
   (<code>--memory-budget</code> with a size), or <code>auto</code> (<code>--memory-budget auto</code>).</li>
 <li><code>width</code>: the width chosen. This is the <code>--phenotype-batch-size</code> value,
@@ -2347,7 +2347,7 @@ the text of the error that ended the run. A run that finished omits it.</p>
 </tr>
 <tr>
 <td>multicombo</td>
-<td><code>summary</code>: <code>n_combos</code>, <code>n_written</code>, <code>n_skipped_absent</code>, <code>n_skipped_multiallelic_swap</code> (a variant stored only swapped at a split multiallelic site; the two skip counts sum to the summary line's skipped count), <code>n_remapped</code>, <code>n_terms_swapped</code>, <code>n_palindromic_swap</code>, <code>n_conditions_dropped</code>, <code>n_high_null</code>, and the first 100 names in <code>skipped_absent_names</code>, <code>remapped_names</code>, <code>high_null_names</code>. Remap counts cover written combos only, and <code>n_remapped</code> counts combos, not terms; high-null is more than 10% of samples null. Present on the <code>failed</code> sidecar of a run whose every combo was skipped; that run writes no dataset, and under <code>--write-mode overwrite</code> it removes the earlier one, so <code>{output}</code> holds only the manifest and run files. Per-combo detail is in <code>{output}/_empiroar/multicombo_manifest.parquet</code>.</td>
+<td><code>summary</code>: <code>n_combos</code>, <code>n_written</code>, <code>n_skipped_absent</code>, <code>n_skipped_multiallelic_swap</code> (a variant stored only swapped at a split multiallelic site; the two skip counts sum to the summary line's skipped count), <code>n_remapped</code>, <code>n_terms_swapped</code>, <code>n_palindromic_swap</code>, <code>n_conditions_dropped</code>, <code>n_high_null</code>, and the first 100 names in <code>skipped_absent_names</code>, <code>remapped_names</code>, <code>high_null_names</code>. Remap counts cover written combos only, and <code>n_remapped</code> counts combos, not terms; high-null is more than 10% of samples null. Present in the <code>failed</code> metadata of a run whose every combo was skipped; that run writes no dataset, and under <code>--write-mode overwrite</code> it removes the earlier one, so <code>{output}</code> holds only the manifest and run files. Per-combo detail is in <code>{output}/_empiroar/multicombo_manifest.parquet</code>.</td>
 </tr>
 <tr>
 <td>gwas-conditional, pheno-assoc, pairwise MR</td>
@@ -2364,7 +2364,7 @@ set read, one entry per sample set. <code>pca</code> and <code>grm</code> write 
 is given. <code>gwas</code> writes it when <code>--variant-list</code> is given, including a
 per-sample-set <code>--variant-list-override</code>. <code>wgr</code> writes it when
 <code>--variants</code> or a cohort allowlist is given. It is omitted otherwise.
-<code>variant-filter</code> writes no run sidecar, so its dataset <code>metadata.json</code> keeps
+<code>variant-filter</code> writes no run metadata file, so its dataset <code>metadata.json</code> keeps
 only the value passed. Each entry has these fields:</p>
 <table>
 <thead>
@@ -2487,7 +2487,7 @@ fully gated. It is stored directly under <code>analysis_specific</code>, separat
 partition a run writes holds one file named after the run:</p>
 <div class="highlight"><pre><span></span><code>&lt;partition&gt;/&lt;run_id&gt;-part-001.parquet
 </code></pre></div>
-<p><code>&lt;run_id&gt;</code> is the run ID recorded in the sidecar beside the partitions. The file
+<p><code>&lt;run_id&gt;</code> is the run ID recorded in the run metadata file under <code>metadata/</code>. The file
 name identifies the run that wrote it without opening the file or the metadata. <code>001</code>
 is the part index, zero-padded to at least three digits, and always <code>001</code> today.
 <code>gwas</code>, <code>meta</code> (standalone and inline <code>--meta-output-dir</code>, using the meta
@@ -2499,7 +2499,7 @@ run wrote. Readers treat every <code>*.parquet</code> file in a partition direct
 of that partition: the typed results readers (<code>GwasResults</code>, <code>MetaResults</code>,
 <code>PhenoAssocResults</code>, <code>MrResults</code>, and so on) and any Hive-partitioned parquet
 reader (PyArrow, Polars, DuckDB) return the union of all files. Metadata
-lookup is separate: <code>results.metadata.get(run_id)</code> addresses one run's sidecar
+lookup is separate: <code>results.metadata.get(run_id)</code> addresses one run's metadata file
 and does not filter the rows read, so selecting one run's rows is not a
 file-name operation. To keep runs apart, write each to its own <code>--output</code>.</p>
 <p>No write mode adds one run's file beside another run's inside a partition it

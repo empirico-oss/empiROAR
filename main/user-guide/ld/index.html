@@ -1181,6 +1181,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#r2-bound-skip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skipping pairs that cannot reach the r² threshold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#common-tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1325,13 +1336,41 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#clump-a-phenome-wide-association-corpus" class="md-nav__link">
+  <a href="#clump-several-phenotypes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Clump a phenome-wide association corpus
+        Clump several phenotypes in one run
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Clump several phenotypes in one run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-multi-phenotype-run-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a multi-phenotype run works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clumping-many-phenotypes-in-batches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clumping many phenotypes in batches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2264,6 +2303,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#r2-bound-skip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skipping pairs that cannot reach the r² threshold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#common-tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2408,13 +2458,41 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#clump-a-phenome-wide-association-corpus" class="md-nav__link">
+  <a href="#clump-several-phenotypes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Clump a phenome-wide association corpus
+        Clump several phenotypes in one run
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Clump several phenotypes in one run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-multi-phenotype-run-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a multi-phenotype run works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clumping-many-phenotypes-in-batches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clumping many phenotypes in batches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2928,6 +3006,44 @@ released binaries, the Docker image and wheels include it.</p>
 <p>This writes one row per in-window variant pair with r² ≥ 0.2 to
 <code>ld_pairs.parquet</code>. For each pair, r² is the squared Pearson correlation of hard-call allele counts among samples called at both variants. Request <code>--metrics r2,dprime</code> to also report composite D′. That D′ matches PLINK <code>--r2-unphased</code>, not <code>--r2 dprime</code> or <code>--r2-phased</code>. <a href="#outputs">Outputs</a> for the columns, and
 <a href="#working-with-results">Working with results</a> to read it back.</p>
+<h2 id="r2-bound-skip">Skipping pairs that cannot reach the r² threshold</h2>
+<p>Most variant pairs in an LD window are nowhere near the <code>--r2</code> threshold.
+Two variants with very different genotype frequencies cannot be highly
+correlated: a variant with 10 carriers and one with 10,000 carriers have a
+low maximum possible r², whatever the samples are. empiROAR computes that
+maximum from each variant's hom-ref, het and hom-alt counts, and skips the
+full r² calculation for any pair whose maximum is below <code>--r2</code>. A skipped pair
+could not have passed the threshold, so skipping never changes the output.</p>
+<p><code>--r2-bound-skip</code> (Python <code>r2_bound_skip</code>) chooses which pairs can be skipped:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Pairs skipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exact</code> (default)</td>
+<td>Pairs where neither variant has missing calls</td>
+</tr>
+<tr>
+<td><code>fast</code></td>
+<td>Also pairs with missing calls, when a bound that covers every possible value of the missing calls is below <code>--r2</code></td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td>None; every pair in the window is computed</td>
+</tr>
+</tbody>
+</table>
+<p>All three modes give the same result as computing every pair. <code>fast</code> only adds
+skips, and is faster on cohorts with missing calls. On a missing-free cohort
+<code>fast</code> and <code>exact</code> skip the same pairs.</p>
+<p>Skipping applies to <code>ld-prune</code>, <code>ld-clump</code>, and <code>ld</code> with an <code>--r2</code> threshold
+and <code>--metrics r2</code>. <code>ld</code> computes every pair with <code>--metrics r2,dprime</code> or
+<code>--all-by-all</code>. Each run records its mode in run metadata; <code>ld-prune</code> also
+records the number of skipped pairs per chromosome as <code>r2_bound_skipped</code>.</p>
 <h2 id="common-tasks">Common tasks</h2>
 <h3 id="emit-every-in-window-pair">Emit every in-window pair</h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">CLI</label><label for="__tabbed_2_2">Python</label></div>
@@ -3352,8 +3468,10 @@ which run produced the associations. See
 </div>
 </div>
 </div>
-<h3 id="clump-a-phenome-wide-association-corpus">Clump a phenome-wide association corpus</h3>
-<p>Three phenotypes, Hive output, streamed from the partitioned corpus.</p>
+<h3 id="clump-several-phenotypes">Clump several phenotypes in one run</h3>
+<p><code>ld-clump</code> can clump a few phenotypes in one run. It is not built to clump a
+whole phenome in a single call. This example clumps three phenotypes from a
+partitioned association dataset and writes Hive output.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">CLI</label><label for="__tabbed_14_2">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3368,8 +3486,6 @@ which run produced the associations. See
 <span class="w">  </span>--output-layout<span class="w"> </span>hive<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--clump-p1<span class="w"> </span>5e-8<span class="w"> </span>--clump-p2<span class="w"> </span>1e-5<span class="w"> </span>--r2<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span>--clump-kb<span class="w"> </span><span class="m">250</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output<span class="w"> </span>clumps/
-
-<span class="c1"># Full phenome-wide run: same command without the --phenotype selector.</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -3400,12 +3516,58 @@ which run produced the associations. See
 </div>
 </div>
 </div>
-<p><code>--phenotype</code> (and <code>--phenotype-list FILE</code> for large selections) prune the unit
-plan at <strong>discovery time</strong>, so unmatched partitions are never opened. Start with
-a handful of phenotypes to measure throughput, then drop the selector to scale
-to the full grid.</p>
-<p>See <a href="#ld-clump-p-value-sources">Association input sources</a> for the partitioned
-input layout.</p>
+<p><code>--phenotype</code> and <code>--phenotype-list FILE</code> choose the phenotypes before any
+association rows are read, so partitions for other phenotypes are never opened.</p>
+<h4 id="how-a-multi-phenotype-run-works">How a multi-phenotype run works</h4>
+<p>Each <code>(sample_set, phenotype)</code> pair is clumped on its own, using only that
+phenotype's variants with <code>p &lt;= --clump-p2</code>. Its clumps are the same as they
+would be in a run with that phenotype alone. Running several phenotypes
+together only changes how often the LD reference is read:</p>
+<ol>
+<li>Every selected phenotype's significant variants are loaded first.</li>
+<li>Phenotypes that share a sample set are grouped. Each group reads the LD
+   reference once, for the union of its members' significant variants, rather
+   than once per phenotype. Group size is limited by available memory.</li>
+<li>Each phenotype is clumped against its own variants from that shared read.</li>
+<li>The outputs are written after every phenotype in the run has been clumped.</li>
+</ol>
+<p>This is why a run should hold only a few phenotypes:</p>
+<ul>
+<li>Memory grows with the number of phenotypes. All of them are loaded before
+  clumping starts, and the union of significant variants grows with each
+  phenotype added.</li>
+<li>Nothing is written until the whole run finishes. If a large run fails or is
+  stopped, you lose all of its work.</li>
+<li><code>--write-mode append-skip-existing</code> doesn't make reruns cheap. It checks for
+  an existing output only at write time, after that phenotype has already been
+  loaded and clumped.</li>
+</ul>
+<p>Phenotypes that share many significant variants, such as related traits or the
+same trait across cohorts, gain the most from the shared read.</p>
+<h4 id="clumping-many-phenotypes-in-batches">Clumping many phenotypes in batches</h4>
+<p>To clump a long phenotype list, split it into small batches and run
+<code>ld-clump</code> once per batch, writing to the same <code>--output</code> root:</p>
+<div class="highlight"><pre><span></span><code>split<span class="w"> </span>-l<span class="w"> </span><span class="m">5</span><span class="w"> </span>phenotypes.txt<span class="w"> </span>batch_
+
+<span class="k">for</span><span class="w"> </span>batch<span class="w"> </span><span class="k">in</span><span class="w"> </span>batch_*<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>empiroar<span class="w"> </span>-t<span class="w"> </span><span class="m">32</span><span class="w"> </span>ld-clump<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--genetic-data<span class="w"> </span>ld_reference.roar<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--parquet-results<span class="w"> </span>gs://bucket/assoc/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--parquet-variant-id-field<span class="w"> </span>variant_id<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--parquet-p-field<span class="w"> </span>p<span class="w"> </span>--parquet-chrom-field<span class="w"> </span>chrom<span class="w"> </span>--parquet-pos-field<span class="w"> </span>pos<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--parquet-effect-size-field<span class="w"> </span>beta<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--parquet-phenotype-field<span class="w"> </span>phenotype<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--phenotype-list<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$batch</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-layout<span class="w"> </span>hive<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--clump-p1<span class="w"> </span>5e-8<span class="w"> </span>--clump-p2<span class="w"> </span>1e-5<span class="w"> </span>--r2<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span>--clump-kb<span class="w"> </span><span class="m">250</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>clumps/
+<span class="k">done</span>
+</code></pre></div>
+<p>Start with a batch size of about five and check memory use and run time in the
+run log before increasing it. Each batch writes its own run metadata file, and
+<code>LdClumpResults.from_path("clumps/")</code> reads the clumps from every batch.</p>
+<p>See <a href="#ld-clump-p-value-sources"><code>ld-clump</code> p-value sources</a> for the supported
+input layouts.</p>
 <h2 id="inputs">Inputs</h2>
 <table>
 <thead>
@@ -3692,7 +3854,7 @@ the common rare-variant case.</p>
 <td><code>--r2-bound-skip &lt;exact\|fast\|off&gt;</code></td>
 <td><code>r2_bound_skip</code></td>
 <td><code>"exact"</code></td>
-<td>Which pairs skip exact r² because their genotype r² upper bound is below <code>--r2</code> (<code>--metrics r2</code> only)</td>
+<td>Which pairs skip exact r² because their genotype r² upper bound is below <code>--r2</code> (<code>--metrics r2</code> only). Output-identical; see <a href="#r2-bound-skip">Skipping pairs</a></td>
 </tr>
 <tr>
 <td><code>--decode-width/--prefetch-depth/--wave-blocks</code></td>
@@ -3920,7 +4082,7 @@ GRM, etc.: pass the output root to <code>pca --variants</code> or <code>grm --va
 <td><code>--r2-bound-skip &lt;exact\|fast\|off&gt;</code></td>
 <td><code>r2_bound_skip</code></td>
 <td><code>"exact"</code></td>
-<td>Which pairs skip exact r² because their genotype r² upper bound is below <code>--r2</code></td>
+<td>Which pairs skip exact r² because their genotype r² upper bound is below <code>--r2</code>. Output-identical; see <a href="#r2-bound-skip">Skipping pairs</a></td>
 </tr>
 </tbody>
 </table>
@@ -4139,7 +4301,7 @@ header, and its <code>TOTAL</code> and histogram count only assigned members wit
 <td><code>--r2-bound-skip &lt;exact\|fast\|off&gt;</code></td>
 <td><code>r2_bound_skip</code></td>
 <td><code>"exact"</code></td>
-<td>Which pairs skip exact r² because their genotype r² upper bound is below <code>--r2</code></td>
+<td>Which pairs skip exact r² because their genotype r² upper bound is below <code>--r2</code>. Output-identical; see <a href="#r2-bound-skip">Skipping pairs</a></td>
 </tr>
 <tr>
 <td><code>--write-mode &lt;MODE&gt;</code></td>
@@ -4173,7 +4335,7 @@ pre-filter with <code>ld-prune</code> and pass its output root to <code>pca --va
 the dataset is an error raised before any result file or <code>chrom=</code> claim is
 written, and so is a dataset that spells a requested chromosome
 non-canonically (for example <code>chrom=1</code>). A failed run still writes its
-run-metadata sidecar.</p>
+run metadata file.</p>
 <h3 id="config-validation">Config validation</h3>
 <p>The Python configs validate in the constructor and raise <code>ValueError</code>:</p>
 <table>
@@ -4315,7 +4477,7 @@ rows within each chromosome. The default (<code>0</code>) writes a single file.<
 <ul>
 <li>A single file has no unit to skip, so single-file <code>ld</code> supports only
   <code>error-if-exists</code> and <code>overwrite</code>. <code>append-skip-existing</code> fails before the
-  sidecar is written or the genotype dataset is read, with
+  run metadata file is written or the genotype dataset is read, with
   <code>ld: --write-mode append-skip-existing is not supported for single-file output; supported: error-if-exists, overwrite</code>.</li>
 <li>Sharded <code>error-if-exists</code> refuses an occupied chromosome directory;
   <code>append-skip-existing</code> leaves a <code>chrom=</code> directory that already holds parquet
@@ -4766,11 +4928,11 @@ That <code>(1)</code> is the PLINK file number of the single p-value source, not
 <code>TOTAL</code> is the assigned-member count. PLINK's <code>TOTAL</code> also counts r² partners
 with <code>p &gt;= --clump-p2</code>, which this run never loads. The real r² is in the
 parquet and TSV <code>members</code> field, written as <code>id(r2)</code>.</p>
-<p>The clumps parquet schema is identical in both layouts; hive is the layout for
-the <a href="#clump-a-phenome-wide-association-corpus">phenome-wide clumping example</a>
-because each unit's worker writes its own partition with no cross-worker
-accumulation. Hive layou also writes <code>clumps.tsv</code> and <code>clumps.clumped</code> beside
-<code>clumps.parquet</code>. <code>LdClumpResults.from_path</code> reads either layout (it walks every
+<p>The clumps parquet schema is the same in both layouts. Hive layout writes one
+<code>sample_set_id=…/phenotype_id=…/</code> directory per phenotype, which keeps batched
+runs that share an <code>--output</code> root easy to browse; see
+<a href="#clump-several-phenotypes">Clump several phenotypes in one run</a>. Hive layout
+also writes <code>clumps.tsv</code> and <code>clumps.clumped</code> beside <code>clumps.parquet</code>. <code>LdClumpResults.from_path</code> reads either layout (it walks every
 parquet file beneath the root), and <code>from_run</code> opens only the files recorded
 for that run.</p>
 <p><code>--write-mode</code> applies to the unit, which is the parquet file (<code>clumps.parquet</code>
@@ -4811,8 +4973,9 @@ the output directory.</p>
 </tbody>
 </table>
 <p>Use these files to check pair counts, identify the prune files a run wrote, or
-diagnose a zero-clump unit by checking
-<a href="#clump-a-phenome-wide-association-corpus">LD panel coverage</a>.
+diagnose a phenotype with zero clumps by checking how many of its significant
+variants were found in the LD reference (the Python example in
+<a href="#clump-several-phenotypes">Clump several phenotypes in one run</a>).
 See the <a href="https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json">shared envelope schema</a>
 and <a href="../run-metadata/#reading-run-metadata">Reading run metadata</a> for shell and
 Python examples.</p>
@@ -4950,10 +5113,10 @@ whole file.</p>
   <code>panel_matched_variants</code> with <code>significant_records</code>. Zero overlap usually
   means a <code>chr</code> prefix or REF/ALT-orientation mismatch. See
   <a href="#ld-clumping-ld-clump">association input options</a>.</li>
-<li><strong>A prune or clump with <code>--r2-bound-skip fast</code> differs from <code>exact</code>?</strong> Both
-  modes should preserve results, including with missing calls. A difference
-  under otherwise identical settings is unexpected; compare with <code>off</code> and
-  report a reproducible example.</li>
+<li><strong>A prune or clump with <code>--r2-bound-skip fast</code> differs from <code>exact</code>?</strong> Every
+  mode is designed to give the same output, including with missing calls (see
+  <a href="#r2-bound-skip">Skipping pairs</a>). A difference under otherwise identical
+  settings is a bug; compare with <code>off</code> and report a reproducible example.</li>
 </ul>
 <h2 id="see-also">See also</h2>
 <ul>
