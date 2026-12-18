@@ -56,6 +56,33 @@ This writes one row per in-window variant pair with r² ≥ 0.2 to
 `ld_pairs.parquet`. For each pair, r² is the squared Pearson correlation of hard-call allele counts among samples called at both variants. Request `--metrics r2,dprime` to also report composite D′. That D′ matches PLINK `--r2-unphased`, not `--r2 dprime` or `--r2-phased`. [Outputs](#outputs) for the columns, and
 [Working with results](#working-with-results) to read it back.
 
+## Skipping pairs that cannot reach the r² threshold { #r2-bound-skip }
+
+Most variant pairs in an LD window are nowhere near the `--r2` threshold.
+Two variants with very different genotype frequencies cannot be highly
+correlated: a variant with 10 carriers and one with 10,000 carriers have a
+low maximum possible r², whatever the samples are. empiROAR computes that
+maximum from each variant's hom-ref, het and hom-alt counts, and skips the
+full r² calculation for any pair whose maximum is below `--r2`. A skipped pair
+could not have passed the threshold, so skipping never changes the output.
+
+`--r2-bound-skip` (Python `r2_bound_skip`) chooses which pairs can be skipped:
+
+| Mode | Pairs skipped |
+| --- | --- |
+| `exact` (default) | Pairs where neither variant has missing calls |
+| `fast` | Also pairs with missing calls, when a bound that covers every possible value of the missing calls is below `--r2` |
+| `off` | None; every pair in the window is computed |
+
+All three modes give the same result as computing every pair. `fast` only adds
+skips, and is faster on cohorts with missing calls. On a missing-free cohort
+`fast` and `exact` skip the same pairs.
+
+Skipping applies to `ld-prune`, `ld-clump`, and `ld` with an `--r2` threshold
+and `--metrics r2`. `ld` computes every pair with `--metrics r2,dprime` or
+`--all-by-all`. Each run records its mode in run metadata; `ld-prune` also
+records the number of skipped pairs per chromosome as `r2_bound_skipped`.
+
 ## Common tasks
 
 ### Emit every in-window pair
@@ -510,9 +537,11 @@ which run produced the associations. See
     ).run()
     ```
 
-### Clump a phenome-wide association corpus
+### Clump several phenotypes in one run { #clump-several-phenotypes }
 
-Three phenotypes, Hive output, streamed from the partitioned corpus.
+`ld-clump` can clump a few phenotypes in one run. It is not built to clump a
+whole phenome in a single call. This example clumps three phenotypes from a
+partitioned association dataset and writes Hive output.
 
 === "CLI"
 
@@ -528,8 +557,6 @@ Three phenotypes, Hive output, streamed from the partitioned corpus.
       --output-layout hive \
       --clump-p1 5e-8 --clump-p2 1e-5 --r2 0.1 --clump-kb 250 \
       --output clumps/
-
-    # Full phenome-wide run: same command without the --phenotype selector.
     ```
 
 === "Python"
@@ -560,13 +587,66 @@ Three phenotypes, Hive output, streamed from the partitioned corpus.
         print(u.phenotype_id, u.num_clumps, f"panel_coverage={coverage:.2%}")
     ```
 
-`--phenotype` (and `--phenotype-list FILE` for large selections) prune the unit
-plan at **discovery time**, so unmatched partitions are never opened. Start with
-a handful of phenotypes to measure throughput, then drop the selector to scale
-to the full grid.
+`--phenotype` and `--phenotype-list FILE` choose the phenotypes before any
+association rows are read, so partitions for other phenotypes are never opened.
 
-See [Association input sources](#ld-clump-p-value-sources) for the partitioned
-input layout.
+#### How a multi-phenotype run works
+
+Each `(sample_set, phenotype)` pair is clumped on its own, using only that
+phenotype's variants with `p <= --clump-p2`. Its clumps are the same as they
+would be in a run with that phenotype alone. Running several phenotypes
+together only changes how often the LD reference is read:
+
+1. Every selected phenotype's significant variants are loaded first.
+2. Phenotypes that share a sample set are grouped. Each group reads the LD
+   reference once, for the union of its members' significant variants, rather
+   than once per phenotype. Group size is limited by available memory.
+3. Each phenotype is clumped against its own variants from that shared read.
+4. The outputs are written after every phenotype in the run has been clumped.
+
+This is why a run should hold only a few phenotypes:
+
+- Memory grows with the number of phenotypes. All of them are loaded before
+  clumping starts, and the union of significant variants grows with each
+  phenotype added.
+- Nothing is written until the whole run finishes. If a large run fails or is
+  stopped, you lose all of its work.
+- `--write-mode append-skip-existing` doesn't make reruns cheap. It checks for
+  an existing output only at write time, after that phenotype has already been
+  loaded and clumped.
+
+Phenotypes that share many significant variants, such as related traits or the
+same trait across cohorts, gain the most from the shared read.
+
+#### Clumping many phenotypes in batches
+
+To clump a long phenotype list, split it into small batches and run
+`ld-clump` once per batch, writing to the same `--output` root:
+
+```bash
+split -l 5 phenotypes.txt batch_
+
+for batch in batch_*; do
+  empiroar -t 32 ld-clump \
+    --genetic-data ld_reference.roar \
+    --parquet-results gs://bucket/assoc/ \
+    --parquet-variant-id-field variant_id \
+    --parquet-p-field p --parquet-chrom-field chrom --parquet-pos-field pos \
+    --parquet-effect-size-field beta \
+    --parquet-phenotype-field phenotype \
+    --phenotype-list "$batch" \
+    --output-layout hive \
+    --clump-p1 5e-8 --clump-p2 1e-5 --r2 0.1 --clump-kb 250 \
+    --output clumps/
+done
+```
+
+Start with a batch size of about five and check memory use and run time in the
+run log before increasing it. Each batch writes its own run metadata file, and
+`LdClumpResults.from_path("clumps/")` reads the clumps from every batch.
+
+See [`ld-clump` p-value sources](#ld-clump-p-value-sources) for the supported
+input layouts.
 
 ## Inputs
 
@@ -679,7 +759,7 @@ the common rare-variant case.
 | `--tags <CSV>` | `tags` | `None` | Comma-separated tags on the envelope |
 | `--dense-fast-path <auto\|on\|off>` | `dense_fast_path` | `"auto"` | Packed-bitplane kernel policy (output-identical; tuning only) |
 | `--ld-pack-mode <all\|gated>` | `ld_pack_mode` | `"all"` | Which variants get packed bit-planes (output-identical) |
-| `--r2-bound-skip <exact\|fast\|off>` | `r2_bound_skip` | `"exact"` | Which pairs skip exact r² because their genotype r² upper bound is below `--r2` (`--metrics r2` only) |
+| `--r2-bound-skip <exact\|fast\|off>` | `r2_bound_skip` | `"exact"` | Which pairs skip exact r² because their genotype r² upper bound is below `--r2` (`--metrics r2` only). Output-identical; see [Skipping pairs](#r2-bound-skip) |
 | `--decode-width/--prefetch-depth/--wave-blocks` | `decode_width`/`prefetch_depth`/`wave_blocks` | `0` (auto) | Streaming/parallelism tuning knobs |
 | `--inter-chrom` | `inter_chrom` | `False` | Cross-chromosome pair report ([inter-chromosomal mode](#inter-chromosomal-mode-inter-chrom)) |
 | `--icld-mem-budget-mib <MIB>` | `icld_mem_budget_mib` | `None` (auto) | Memory budget in MiB for genotypes during cross-chromosome LD analysis. Automatically uses 60% of available RAM, with a 2048 MiB minimum capped at available RAM. Set explicitly if the detected memory limit is incorrect. Used only with `--inter-chrom` |
@@ -788,7 +868,7 @@ GRM, etc.: pass the output root to `pca --variants` or `grm --variants` (see
 | `-d, --description <STR>` | `description` | `None` | Operator description on the envelope |
 | `--tags <CSV>` | `tags` | `None` | Comma-separated tags on the envelope |
 | `--prune-batch-size` / `--prune-prefetch-depth` / `--prune-decode-width` / `--prune-tile-blocks` / `--prune-tile-halo-blocks` / `--prune-wave-blocks` / `--dense-fast-path` / `--ld-pack-mode` | `prune_batch_size`, … , `ld_pack_mode` | `0` / auto | Output-identical tuning knobs; leave at defaults for normal use |
-| `--r2-bound-skip <exact\|fast\|off>` | `r2_bound_skip` | `"exact"` | Which pairs skip exact r² because their genotype r² upper bound is below `--r2` |
+| `--r2-bound-skip <exact\|fast\|off>` | `r2_bound_skip` | `"exact"` | Which pairs skip exact r² because their genotype r² upper bound is below `--r2`. Output-identical; see [Skipping pairs](#r2-bound-skip) |
 
 `ld-prune` also accepts `--resource-profile`, `--resource-profile-interval`,
 and `--resource-profile-output-timeseries` on the CLI. `LdPruneConfig` has no
@@ -836,7 +916,7 @@ header, and its `TOTAL` and histogram count only assigned members with
 | `--sample-set NAME=PATH` | `sample_set` (`dict[str, str]`) | - | Per-set LD-reference override |
 | `--sample-set-config <JSONL>` | `sample_set_config` | `None` | Multi-ancestry JSONL config |
 | `--target-chromosomes <CSV>` | `target_chromosomes` (`list[str]`) | all | Chromosome allowlist; see [Shared options](#shared-options) |
-| `--r2-bound-skip <exact\|fast\|off>` | `r2_bound_skip` | `"exact"` | Which pairs skip exact r² because their genotype r² upper bound is below `--r2` |
+| `--r2-bound-skip <exact\|fast\|off>` | `r2_bound_skip` | `"exact"` | Which pairs skip exact r² because their genotype r² upper bound is below `--r2`. Output-identical; see [Skipping pairs](#r2-bound-skip) |
 | `--write-mode <MODE>` | `write_mode` | `"error-if-exists"` | How an existing unnumbered unit parquet (`clumps.parquet` or `<unit>.clumps.parquet`) is handled |
 | `-d, --description <STR>` | `description` | `None` | Operator description on the envelope |
 | `--tags <CSV>` | `tags` | `None` | Comma-separated tags on the envelope |
@@ -855,7 +935,7 @@ pre-filter with `ld-prune` and pass its output root to `pca --variants` /
 the dataset is an error raised before any result file or `chrom=` claim is
 written, and so is a dataset that spells a requested chromosome
 non-canonically (for example `chrom=1`). A failed run still writes its
-run-metadata sidecar.
+run metadata file.
 
 ### Config validation
 
@@ -919,7 +999,7 @@ rows within each chromosome. The default (`0`) writes a single file.
 
 - A single file has no unit to skip, so single-file `ld` supports only
   `error-if-exists` and `overwrite`. `append-skip-existing` fails before the
-  sidecar is written or the genotype dataset is read, with
+  run metadata file is written or the genotype dataset is read, with
   `ld: --write-mode append-skip-existing is not supported for single-file output; supported: error-if-exists, overwrite`.
 - Sharded `error-if-exists` refuses an occupied chromosome directory;
   `append-skip-existing` leaves a `chrom=` directory that already holds parquet
@@ -1197,11 +1277,11 @@ That `(1)` is the PLINK file number of the single p-value source, not an r².
 with `p >= --clump-p2`, which this run never loads. The real r² is in the
 parquet and TSV `members` field, written as `id(r2)`.
 
-The clumps parquet schema is identical in both layouts; hive is the layout for
-the [phenome-wide clumping example](#clump-a-phenome-wide-association-corpus)
-because each unit's worker writes its own partition with no cross-worker
-accumulation. Hive layou also writes `clumps.tsv` and `clumps.clumped` beside
-`clumps.parquet`. `LdClumpResults.from_path` reads either layout (it walks every
+The clumps parquet schema is the same in both layouts. Hive layout writes one
+`sample_set_id=…/phenotype_id=…/` directory per phenotype, which keeps batched
+runs that share an `--output` root easy to browse; see
+[Clump several phenotypes in one run](#clump-several-phenotypes). Hive layout
+also writes `clumps.tsv` and `clumps.clumped` beside `clumps.parquet`. `LdClumpResults.from_path` reads either layout (it walks every
 parquet file beneath the root), and `from_run` opens only the files recorded
 for that run.
 
@@ -1226,8 +1306,9 @@ the output directory.
 | `ld-clump` | `ld_clump_run__{run_id}.jsonl` | [LD clumping](https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/ld_clump_run_metadata.schema.json) |
 
 Use these files to check pair counts, identify the prune files a run wrote, or
-diagnose a zero-clump unit by checking
-[LD panel coverage](#clump-a-phenome-wide-association-corpus).
+diagnose a phenotype with zero clumps by checking how many of its significant
+variants were found in the LD reference (the Python example in
+[Clump several phenotypes in one run](#clump-several-phenotypes)).
 See the [shared envelope schema](https://github.com/empirico-oss/empiroar/blob/main/crates/empiroar/schemas/run_metadata_envelope.schema.json)
 and [Reading run metadata](run-metadata.md#reading-run-metadata) for shell and
 Python examples.
@@ -1391,10 +1472,10 @@ pl_df = clumps.results.to_polars(lazy=False)   # eager; the default is a LazyFra
   `panel_matched_variants` with `significant_records`. Zero overlap usually
   means a `chr` prefix or REF/ALT-orientation mismatch. See
   [association input options](#ld-clumping-ld-clump).
-- **A prune or clump with `--r2-bound-skip fast` differs from `exact`?** Both
-  modes should preserve results, including with missing calls. A difference
-  under otherwise identical settings is unexpected; compare with `off` and
-  report a reproducible example.
+- **A prune or clump with `--r2-bound-skip fast` differs from `exact`?** Every
+  mode is designed to give the same output, including with missing calls (see
+  [Skipping pairs](#r2-bound-skip)). A difference under otherwise identical
+  settings is a bug; compare with `off` and report a reproducible example.
 
 ## See also
 

@@ -8,7 +8,7 @@ lets you find and interpret a run without opening its result tables.
 This page explains the metadata format shared by these analyses. The per-command pages
 describe each command's result files.
 
-## Where the run metadata file is { #where-the-sidecar-is }
+## Where the run metadata file is { #where-the-run-metadata-file-is }
 
 ```text
 {output_root}/metadata/{prefix}__{run_id}.jsonl
@@ -110,7 +110,7 @@ parts, each present under its own rule:
   `scheduling` is, even if the run failed or had nothing to scan. The one
   exception is a `--memory-budget` run that failed before its budget was
   decided, for example on an unreadable input; that
-  failed sidecar has no `scheduling`.
+  failed run's metadata has no `scheduling`.
     - `source`: `explicit` (`--phenotype-batch-size`), `budget`
       (`--memory-budget` with a size), or `auto` (`--memory-budget auto`).
     - `width`: the width chosen. This is the `--phenotype-batch-size` value,
@@ -211,7 +211,7 @@ Most tools include additional summary statistics under the `analysis_specific` k
 | meta | `cohorts`, counters, `error_message` on failure |
 | variant-qc | `summary`: `n_variants_processed`, `n_metric_rows` (rows computed), `n_sample_sets`, `processing_time_ms`, `rows_written` and `skipped_partitions` (the write outcome; a skipped partition is not in `rows_written`) |
 | sample-qc | `summary`: `n_variants_processed`, `n_variants_complemented` (rows whose hom-alt calls are implicit), `n_variants_without_alleles`, `variants_by_allele_type`, `n_sample_sets`, `rows_written`, `skipped_sample_sets`, `processing_time_ms`, and the accumulator plan (`accumulator_slots`, `accumulator_slot_bytes`, `memory_budget_bytes`, `memory_budget_source`) |
-| multicombo | `summary`: `n_combos`, `n_written`, `n_skipped_absent`, `n_skipped_multiallelic_swap` (a variant stored only swapped at a split multiallelic site; the two skip counts sum to the summary line's skipped count), `n_remapped`, `n_terms_swapped`, `n_palindromic_swap`, `n_conditions_dropped`, `n_high_null`, and the first 100 names in `skipped_absent_names`, `remapped_names`, `high_null_names`. Remap counts cover written combos only, and `n_remapped` counts combos, not terms; high-null is more than 10% of samples null. Present on the `failed` sidecar of a run whose every combo was skipped; that run writes no dataset, and under `--write-mode overwrite` it removes the earlier one, so `{output}` holds only the manifest and run files. Per-combo detail is in `{output}/_empiroar/multicombo_manifest.parquet`. |
+| multicombo | `summary`: `n_combos`, `n_written`, `n_skipped_absent`, `n_skipped_multiallelic_swap` (a variant stored only swapped at a split multiallelic site; the two skip counts sum to the summary line's skipped count), `n_remapped`, `n_terms_swapped`, `n_palindromic_swap`, `n_conditions_dropped`, `n_high_null`, and the first 100 names in `skipped_absent_names`, `remapped_names`, `high_null_names`. Remap counts cover written combos only, and `n_remapped` counts combos, not terms; high-null is more than 10% of samples null. Present in the `failed` metadata of a run whose every combo was skipped; that run writes no dataset, and under `--write-mode overwrite` it removes the earlier one, so `{output}` holds only the manifest and run files. Per-combo detail is in `{output}/_empiroar/multicombo_manifest.parquet`. |
 | gwas-conditional, pheno-assoc, pairwise MR | See the [analysis catalog](#analysis-catalog) for schema and Python reader availability. Conditional run metadata does not record case-count skips. |
 
 The loaded GWAS variant-id vector is never copied into the run metadata file payload,
@@ -225,7 +225,7 @@ set read, one entry per sample set. `pca` and `grm` write it when `--variants`
 is given. `gwas` writes it when `--variant-list` is given, including a
 per-sample-set `--variant-list-override`. `wgr` writes it when
 `--variants` or a cohort allowlist is given. It is omitted otherwise.
-`variant-filter` writes no run sidecar, so its dataset `metadata.json` keeps
+`variant-filter` writes no run metadata file, so its dataset `metadata.json` keeps
 only the value passed. Each entry has these fields:
 
 | Field | Meaning |
@@ -305,7 +305,7 @@ partition a run writes holds one file named after the run:
 <partition>/<run_id>-part-001.parquet
 ```
 
-`<run_id>` is the run ID recorded in the sidecar beside the partitions. The file
+`<run_id>` is the run ID recorded in the run metadata file under `metadata/`. The file
 name identifies the run that wrote it without opening the file or the metadata. `001`
 is the part index, zero-padded to at least three digits, and always `001` today.
 `gwas`, `meta` (standalone and inline `--meta-output-dir`, using the meta
@@ -318,7 +318,7 @@ run wrote. Readers treat every `*.parquet` file in a partition directory as part
 of that partition: the typed results readers (`GwasResults`, `MetaResults`,
 `PhenoAssocResults`, `MrResults`, and so on) and any Hive-partitioned parquet
 reader (PyArrow, Polars, DuckDB) return the union of all files. Metadata
-lookup is separate: `results.metadata.get(run_id)` addresses one run's sidecar
+lookup is separate: `results.metadata.get(run_id)` addresses one run's metadata file
 and does not filter the rows read, so selecting one run's rows is not a
 file-name operation. To keep runs apart, write each to its own `--output`.
 

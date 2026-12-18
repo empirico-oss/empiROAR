@@ -238,7 +238,7 @@ the general rules are in [Write modes](configuration.md#write-modes). For meta:
 
 Refusal and skipping avoid result-row reads of a skipped group, not all input
 access: replay lists the GWAS tree (never parsing `metadata/` or `logs/`, and
-never reading a GWAS sidecar) and may read parquet footers before the
+never reading a GWAS run metadata file) and may read parquet footers before the
 write-mode decision. If listing the output root fails (an auth error, a
 throttled bucket), the run exits with an error rather than treating the output
 as empty. A run cannot append into a partition another run wrote, because the
@@ -248,7 +248,7 @@ result sink merge-compacts within a partition. Reuse a completed partition with
 #### After a failed run
 
 Replay publishes each `(phenotype_id, chrom)` partition when its group
-finishes, not at the end of the run. A failed run writes its sidecar with
+finishes, not at the end of the run. A failed run writes its run metadata file with
 `status: failed` and the error in `analysis_specific.error_message`.
 
 - A group that fails, or that another group's failure stops, deletes the rows
