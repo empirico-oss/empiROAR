@@ -1,0 +1,96 @@
+name: Docs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+  # Every published release (including prereleases) gets a snapshot, even if docs are unchanged.
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published release tag to backfill or replace (for example v0.3.0).
+        type: string
+        required: true
+      use_main_docs:
+        description: Use the dispatched main commit's docs instead of the release tag's docs.
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  deploy:
+    name: Deploy Docs
+    if: github.repository == 'empirico-oss/empiroar' && (github.event_name == 'release' || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # Main and release deploys share gh-pages. Don't replace pending releases.
+    concurrency:
+      group: docs-gh-pages
+      queue: max
+
+    steps:
+      - name: Resolve release docs deployment
+        id: release-version
+        if: github.event_name != 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+          USE_MAIN_DOCS: ${{ inputs.use_main_docs }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          # Version numbers cannot collide with dev or latest.
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+[[:alnum:].+-]*$ ]]; then
+            echo "::error::Release tag must contain a version number (for example v0.3.0)."
+            exit 1
+          fi
+
+          release="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG")"
+          if ! jq -e '.draft == false and .published_at != null' <<< "$release" >/dev/null; then
+            echo "::error::Docs can only be deployed for a published release."
+            exit 1
+          fi
+
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            versions="$(gh api "repos/$GITHUB_REPOSITORY/contents/versions.json?ref=gh-pages" --jq .content | base64 --decode)"
+            exists="$(jq -r --arg version "$version" 'any(.[]; .version == $version)' <<< "$versions")"
+            if [[ "$exists" == true ]]; then
+              echo "Version $version already exists. Use a manual run to replace it."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$USE_MAIN_DOCS" != true ]]; then
+            commit="$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$RELEASE_TAG" --jq .sha)"
+            echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          fi
+
+          if jq -e '.prerelease == false' <<< "$release" >/dev/null; then
+            latest_tag="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+            if [[ "$RELEASE_TAG" == "$latest_tag" ]]; then
+              echo "alias=latest" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # mike fetches and pushes gh-pages with the checkout credentials.
+      - name: Checkout docs source
+        if: steps.release-version.outputs.skip != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
+        with:
+          # Release events already point at the tagged commit; pushes are pinned to main.
+          ref: ${{ steps.release-version.outputs.commit || github.sha }}
+
+      - name: Deploy docs
+        if: steps.release-version.outputs.skip != 'true'
+        uses: ./.github/actions/docs-deploy
+        with:
+          version_alias: ${{ steps.release-version.outputs.version || 'dev' }}
+          extra_aliases: ${{ steps.release-version.outputs.alias }}

@@ -1,0 +1,78 @@
+name: Detect CI changes
+
+on:
+  workflow_call:
+    outputs:
+      run_source:
+        value: ${{ jobs.detect.outputs.run_source }}
+      run_rust_test:
+        value: ${{ jobs.detect.outputs.run_rust_test }}
+      run_full:
+        value: ${{ jobs.detect.outputs.run_full }}
+      run_docs:
+        value: ${{ jobs.detect.outputs.run_docs }}
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      # Both the jobs and CI Gate use these predicates. Manual main CI runs all
+      # jobs; draft PRs build x86 wheels and run Rust tests if Rust inputs changed.
+      run_source: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.rust == 'true' || steps.filter.outputs.build == 'true' }}
+      run_rust_test: ${{ steps.filter.outputs.rust == 'true' || (github.event.pull_request.draft != true && steps.filter.outputs.build == 'true') }}
+      run_full: ${{ github.event.pull_request.draft != true && (steps.filter.outputs.rust == 'true' || steps.filter.outputs.build == 'true') }}
+      run_docs: ${{ steps.filter.outputs.docs == 'true' }}
+
+    steps:
+      - name: Checkout commit history
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout: .github
+
+      - name: Filter changed paths
+        if: github.event_name != 'workflow_dispatch'
+        id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
+        with:
+          # Diff the PR merge commit against its base, or the entire push against
+          # its previous SHA. Unlike the PR files API, git diff has no file limit.
+          token: ''
+          filters: |
+            rust:
+              - 'crates/**'
+              - 'xtask/**'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
+              - 'rust-toolchain.toml'
+              - '.cargo/**'
+              - 'THIRD_PARTY_LICENSES.md'
+            build:
+              - 'python/!(docs)/**'
+              - 'python/*'
+              - 'tests/**'
+              - 'examples/**'
+              - 'docker/**'
+              - '.dockerignore'
+              - '.config/coverage-ignore-regex'
+              - '.justfile'
+              - '.python-version'
+              - 'conftest.py'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - 'testkit.settings.yaml'
+              - 'scripts/install_intel_mkl_on_ubuntu.sh'
+              - 'LICENSE'
+              - 'THIRD_PARTY_NOTICES.md'
+              - '.github/actions/{build-wheels,docker-build,drop-runner-rust-toolchain,install-just,ld-prune-scan-probe,provision-arm-blas,python-integration-tests,python-wheel-tests,rust-ci,rust-coverage}/**'
+              - '.github/scripts/{check_version_agreement,check_wheel_mkl,image_handoff_meta,pep440_to_cargo,provision_arm_blas,pytest_installed_wheels,report_rust_cache,smoke_arm_artifacts,smoke_native_wheels}.py'
+              - '.github/workflows/ci-{changes,main,pr}.yml'
+            docs:
+              - 'docs/**'
+              - '.github/workflows/docs.yml'
+              - '.github/actions/docs-deploy/**'
