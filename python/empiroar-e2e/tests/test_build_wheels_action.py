@@ -623,13 +623,10 @@ class TestWheelsRunnerMatrix:
 
         assert job["name"] == f"Python Build ({leg['arch']})"
         assert job["runs-on"] == leg["runner"]
-        # Packaging waits for the cheap checks, and builds for every PR,
-        # whatever its base branch; only arm64 skips drafts.
-        assert job["needs"] == ["source-checks", "license-check"]
-        if leg["arch"] == "arm64":
-            assert job["if"] == "github.event.pull_request.draft != true"
-        else:
-            assert "if" not in job
+        # Source changes build x86 on drafts and both architectures when ready.
+        assert job["needs"] == ["changes", "source-checks", "license-check"]
+        predicate = "run_full" if leg["arch"] == "arm64" else "run_source"
+        assert job["if"] == f"needs.changes.outputs.{predicate} == 'true'"
 
         self._assert_deep_checkout(job)
         build = next(s for s in job["steps"] if s["name"] == "Build Python wheels")
@@ -659,8 +656,8 @@ class TestWheelsRunnerMatrix:
 
         assert job["name"] == "Python Build (macOS arm64)"
         assert job["runs-on"] == "macos-15"
-        assert job["needs"] == ["source-checks", "license-check"]
-        assert job["if"] == "github.event.pull_request.draft != true"
+        assert job["needs"] == ["changes", "source-checks", "license-check"]
+        assert job["if"] == "needs.changes.outputs.run_full == 'true'"
         self._assert_deep_checkout(job)
         build = next(s for s in job["steps"] if s["name"] == "Build Python wheels")
         assert build["uses"] == "./.github/actions/build-wheels"
@@ -755,8 +752,8 @@ class TestWheelsRunnerMatrix:
 
         assert job["name"] == "Python Wheels Build (macOS arm64)"
         assert job["runs-on"] == "macos-15"
-        assert job["needs"] == ["source-checks", "license-check"]
-        assert "if" not in job
+        assert job["needs"] == ["changes", "source-checks", "license-check"]
+        assert job["if"] == "needs.changes.outputs.run_source == 'true'"
         self._assert_deep_checkout(job)
         build = next(s for s in job["steps"] if s["name"] == "Build Python wheels")
         assert build["with"] == {

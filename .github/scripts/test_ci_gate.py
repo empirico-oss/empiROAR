@@ -167,9 +167,24 @@ class RealWorkflowTests(unittest.TestCase):
     def test_ci_main_gate_covers_every_job(self) -> None:
         self._check("ci-main.yml")
 
-    def test_ci_pr_requires_changes_job_to_succeed(self) -> None:
+    def test_ci_gates_require_the_shared_change_detector_to_succeed(self) -> None:
+        for name in ("ci-pr.yml", "ci-main.yml"):
+            with self.subTest(workflow=name):
+                text = (WORKFLOWS / name).read_text()
+                self.assertIn(
+                    "uses: ./.github/workflows/ci-changes.yml", _job_block(text, "changes")
+                )
+                self.assertEqual(_gate_expectations(text)["changes"], "required")
+
+    def test_ci_pr_gate_enforces_strict_docs_build_on_docs_changes(self) -> None:
         text = (WORKFLOWS / "ci-pr.yml").read_text()
-        self.assertEqual(_gate_expectations(text)["changes"], "required")
+        block = _job_block(text, "docs-build")
+        self.assertEqual(_job_if(block), "needs.changes.outputs.run_docs == 'true'")
+        self.assertIn("mkdocs build --strict -f mkdocs.yml", block)
+        self.assertIn(
+            '"docs-build": "conditional:${{ needs.changes.outputs.run_docs }}"',
+            _gate_block(text),
+        )
 
     def test_docker_job_is_named_docker_build_in_both_workflows(self) -> None:
         for name in ("ci-pr.yml", "ci-main.yml"):
@@ -177,9 +192,9 @@ class RealWorkflowTests(unittest.TestCase):
                 block = _job_block((WORKFLOWS / name).read_text(), "docker")
                 self.assertIn("    name: Docker Build\n", block)
 
-    def test_ci_pr_builds_every_ready_pr(self) -> None:
+    def test_ci_pr_builds_docker_for_ready_source_changes(self) -> None:
         block = _job_block((WORKFLOWS / "ci-pr.yml").read_text(), "docker")
-        self.assertIn("if: needs.changes.outputs.run_docker == 'true'", block)
+        self.assertEqual(_job_if(block), "needs.changes.outputs.run_full == 'true'")
 
     def test_upload_gate_is_exact_in_both_workflows(self) -> None:
         for name in ("ci-pr.yml", "ci-main.yml"):
@@ -248,9 +263,11 @@ class RealWorkflowTests(unittest.TestCase):
 PUBLISH_GUARD = "github.repository == 'empirico-oss/empiroar'"
 PYPI_GUARD = "github.repository == 'empirico-oss/empiroar' && "
 PUBLISHING_JOBS = {
-    ("ci-main.yml", "docs"): PUBLISH_GUARD,
-    ("docs-deploy.yml", "deploy"): PUBLISH_GUARD,
-    ("docs-cleanup.yml", "cleanup"): PUBLISH_GUARD,
+    ("docs.yml", "deploy"): PUBLISH_GUARD + (
+        " && (github.event_name == 'release' || "
+        "(github.ref == 'refs/heads/main' && "
+        "(github.event_name == 'push' || github.event_name == 'workflow_dispatch')))"
+    ),
     ("release.yml", "docker-release"): PUBLISH_GUARD,
     ("release-pypi.yml", "build"): PYPI_GUARD,
     ("release-pypi.yml", "select"): PYPI_GUARD,
@@ -283,12 +300,6 @@ class RepositoryGuardTests(unittest.TestCase):
                 if any(marker in block for marker in markers):
                     with self.subTest(workflow=path.name, job=job):
                         self.assertIn((path.name, job), PUBLISHING_JOBS)
-
-    def test_ci_main_gate_repeats_the_docs_guard(self) -> None:
-        text = (WORKFLOWS / "ci-main.yml").read_text()
-        self.assertIn(
-            f'"docs": "conditional:${{{{ {PUBLISH_GUARD} }}}}"', _gate_block(text)
-        )
 
 
 if __name__ == "__main__":
