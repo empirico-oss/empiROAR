@@ -15,7 +15,7 @@
 
 <div align="center">
 
-[Website][website] · [Documentation][docs] · [Quickstart][quickstart] · [ROAR format][format] · [Manuscript][manuscript]
+[Website][website] · [Documentation][docs] · [Quickstart][quickstart] · [Architecture](docs/architecture/overview.md) · [ROAR format][format] · [Manuscript][manuscript]
 
 </div>
 

@@ -46,6 +46,7 @@ nav:
       - Docker: getting-started/docker.md
       - End-to-end example: user-guide/end-to-end-example.md
   - Concepts:
+      - Architecture: architecture/overview.md
       - Input/Output Formats: user-guide/formats.md
 
       - Python API:
