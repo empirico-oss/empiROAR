@@ -20,14 +20,9 @@ updates:
       - "/docs"
     schedule:
       interval: "weekly"
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
+    open-pull-requests-limit: 0
+    # Keep security fixes from raising published dependency minimums.
+    versioning-strategy: "lockfile-only"
 
   - package-ecosystem: "github-actions"
     directories:
