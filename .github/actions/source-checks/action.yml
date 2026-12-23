@@ -35,7 +35,7 @@ runs:
     # No rust-cache step: the only thing compiled here is xtask (syn/quote/prettyplease,
     # ~15 s cold), which is cheaper than restoring and saving a cache.
     - name: Setup Rust toolchain
-      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
       with:
         toolchain: ${{ inputs.rust_toolchain }}
         components: rustfmt
